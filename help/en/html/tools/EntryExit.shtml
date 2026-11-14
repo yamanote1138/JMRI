@@ -265,6 +265,7 @@
     .opt p { font-size: 0.78rem !important; margin: 0 !important; line-height: 1.55 !important; }
     .nx-diagram text { font-family: Verdana, sans-serif; }
   </style>
+  <!--#include virtual="/help/en/parts/FaceliftSidebar.shtml" -->
 </head>
 <body>
   <!--#include virtual="/help/en/parts/Header.shtml" -->

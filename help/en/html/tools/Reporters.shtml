@@ -265,6 +265,7 @@
     .unk { display: inline-block; color: #94a3b8; background: #f1f5f9; border-radius: 4px; padding: 0 6px; font-weight: 700; }
     .legend { font-size: 0.76rem !important; color: #64748b !important; }
   </style>
+  <!--#include virtual="/help/en/parts/FaceliftSidebar.shtml" -->
 </head>
 <body>
   <!--#include virtual="/help/en/parts/Header.shtml" -->

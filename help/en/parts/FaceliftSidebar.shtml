@@ -1,0 +1,81 @@
+<!-- FaceliftSidebar.shtml: sidebar styling for the Tailwind-styled help pages -->
+  <style>
+    #side.fs dl { padding: 8px 8px 0; }
+    #side.fs dt { margin: 10px 0 0; padding: 5px 8px; border-radius: 8px; font-size: 0.8rem; background: #f1f0fa; }
+    #side.fs dt:first-child { margin-top: 0; }
+    #side.fs dt > a { display: block; text-decoration: none; }
+    #side.fs dt.is-current > a { color: #3c3880 !important; }
+    #side.fs dd { border: none; margin: 0; padding: 2px 0 4px; }
+    #side.fs .side-desc { font-size: 0.68rem; color: #778899; margin: 4px 8px 4px; line-height: 1.4; }
+    #side.fs ul { padding: 0; margin: 0; }
+    #side.fs li { display: flex; flex-wrap: wrap; align-items: baseline; padding: 0; font-size: 0.76rem; }
+    #side.fs li > a { flex: 1; display: block; padding: 3px 8px; border-radius: 6px; text-decoration: none; }
+    #side.fs li > a:hover { background: #f1f0fa; }
+    #side.fs li > ul, #side.fs li > .side-label { flex-basis: 100%; }
+    #side.fs .side-label {
+      font-size: 0.62rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.07em;
+      color: #94a3b8; padding: 10px 8px 3px; font-style: normal;
+    }
+    #side.fs .side-group > ul { border-left: 1px solid #e2e8f0; margin-left: 9px; padding-left: 3px; }
+    #side.fs li.is-current > a { background: #554FA0; color: #fff !important; font-weight: 700; }
+    #side.fs li.side-more > i, #side.fs li.side-more > em { flex: 1; font-style: normal; }
+    #side.fs li.side-more a { display: block; padding: 3px 8px; border-radius: 6px; color: #64748b !important; font-size: 0.72rem; text-decoration: none; }
+    #side.fs li.side-more a:hover { background: #f1f0fa; }
+    #side.fs .since {
+      font-size: 0.56rem; font-weight: 700; color: #554FA0; background: #f1f0fa; border: 1px solid #d9d6f0;
+      border-radius: 999px; padding: 0 5px; margin: 0 4px; line-height: 1.5; letter-spacing: 0; text-transform: none;
+    }
+    #side.fs .noted { margin: 14px 12px 0; padding: 10px 12px; background: #f8f7fd; border: 1px solid #e2e8f0; border-radius: 10px; }
+    #side.fs .noted h3 { padding: 0 0 6px !important; }
+    #side.fs .noted p { margin: 0; }
+    #side.fs .noted p a { display: inline-block; margin: 0 8px 4px 0; font-size: 0.74rem; }
+    #side.fs > p { padding: 10px 14px 0 !important; }
+  </style>
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      var side = document.getElementById('side');
+      if (!side) return;
+      side.classList.add('fs');
+      var norm = function (p) { return p.replace(/\/$/, '/index.shtml'); };
+      var here = norm(location.pathname);
+
+      // italic group labels become small headings; italic links become "more" links
+      side.querySelectorAll('li > i, li > em').forEach(function (el) {
+        var li = el.parentNode;
+        if (el.querySelector('a')) { li.classList.add('side-more'); return; }
+        li.classList.add('side-group');
+        var lab = document.createElement('div');
+        lab.className = 'side-label';
+        lab.innerHTML = el.innerHTML.replace(/:(\s*)(?=<span|$)/, '$1');
+        el.replaceWith(lab);
+      });
+
+      // wrap each section's loose intro text
+      side.querySelectorAll('dd').forEach(function (dd) {
+        var txt = '';
+        while (dd.firstChild && dd.firstChild.nodeType === 3) { txt += dd.firstChild.textContent; dd.removeChild(dd.firstChild); }
+        if (txt.trim()) {
+          var p = document.createElement('p');
+          p.className = 'side-desc';
+          p.textContent = txt.trim().replace(/:$/, '');
+          dd.insertBefore(p, dd.firstChild);
+        }
+      });
+
+      // highlight the current page wherever it's listed
+      side.querySelectorAll('a[href]').forEach(function (a) {
+        if (a.host === location.host && norm(a.pathname) === here) {
+          var host = a.closest('li, dt');
+          if (host) host.classList.add('is-current');
+        }
+      });
+
+      // bring the current page into view inside the sidebar
+      var target = side.querySelector('li.is-current, dt.is-current');
+      if (target) {
+        var off = target.getBoundingClientRect().top - side.getBoundingClientRect().top;
+        side.scrollTop += off - side.clientHeight / 4;
+      }
+    });
+  </script>
+<!-- /FaceliftSidebar.shtml -->

@@ -197,6 +197,7 @@
     .shot figcaption { font-size: 0.72rem; color: #778899; text-align: center; margin-top: 8px; }
     @media (max-width: 900px) { .shot { position: static; } }
   </style>
+  <!--#include virtual="/help/en/parts/FaceliftSidebar.shtml" -->
 </head>
 <body>
   <!--#include virtual="/help/en/parts/Header.shtml" -->

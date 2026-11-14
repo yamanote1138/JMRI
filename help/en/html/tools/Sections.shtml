@@ -251,6 +251,7 @@
     .wide-shot { margin: 0 0 16px; }
     .wide-shot img { width: 100%; max-width: 842px; height: auto; display: block; border-radius: 8px; }
   </style>
+  <!--#include virtual="/help/en/parts/FaceliftSidebar.shtml" -->
 </head>
 <body>
   <!--#include virtual="/help/en/parts/Header.shtml" -->

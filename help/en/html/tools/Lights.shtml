@@ -207,6 +207,7 @@
     }
     .link-card:hover { box-shadow: 0 2px 12px rgba(85,79,160,0.12); }
   </style>
+  <!--#include virtual="/help/en/parts/FaceliftSidebar.shtml" -->
 </head>
 <body>
   <!--#include virtual="/help/en/parts/Header.shtml" -->

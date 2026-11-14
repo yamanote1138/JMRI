@@ -253,6 +253,7 @@
     .steps > li p.sub { font-size: 0.78rem; color: #64748b; }
     .since-chip { display: inline-block; font-size: 0.68rem; font-weight: 700; color: #554FA0; background: #f1f0fa; border: 1px solid #d9d6f0; border-radius: 999px; padding: 1px 9px; margin-right: 6px; }
   </style>
+  <!--#include virtual="/help/en/parts/FaceliftSidebar.shtml" -->
 </head>
 <body>
   <!--#include virtual="/help/en/parts/Header.shtml" -->

@@ -254,6 +254,7 @@
     .rule.no { background: #fdecec; color: #a12727; }
     .rule code { background: rgba(255,255,255,0.7) !important; color: inherit !important; }
   </style>
+  <!--#include virtual="/help/en/parts/FaceliftSidebar.shtml" -->
 </head>
 <body>
   <!--#include virtual="/help/en/parts/Header.shtml" -->

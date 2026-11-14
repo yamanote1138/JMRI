@@ -271,6 +271,7 @@
       overflow-x: auto; margin: 0 0 12px;
     }
   </style>
+  <!--#include virtual="/help/en/parts/FaceliftSidebar.shtml" -->
 </head>
 <body>
   <!--#include virtual="/help/en/parts/Header.shtml" -->

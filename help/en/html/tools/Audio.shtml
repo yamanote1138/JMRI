@@ -241,6 +241,7 @@
     .diagram figcaption { font-size: 0.72rem; color: #778899; text-align: center; margin-top: 6px; }
     main .card pre { font-size: 0.75rem; background: #f1f0fa; border-radius: 6px; padding: 8px 10px; overflow-x: auto; }
   </style>
+  <!--#include virtual="/help/en/parts/FaceliftSidebar.shtml" -->
 </head>
 <body>
   <!--#include virtual="/help/en/parts/Header.shtml" -->

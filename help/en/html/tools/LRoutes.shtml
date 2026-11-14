@@ -264,6 +264,7 @@
     .logic { font-family: Menlo, Consolas, monospace; font-size: 0.8rem; background: #1e1b4b; color: #e0e7ff; border-radius: 10px; padding: 12px 16px; margin: 0 0 14px; overflow-x: auto; }
     .logic .v { color: #fca5a5; } .logic .t { color: #86efac; } .logic .op { color: #FFD700; font-weight: 700; }
   </style>
+  <!--#include virtual="/help/en/parts/FaceliftSidebar.shtml" -->
 </head>
 <body>
   <!--#include virtual="/help/en/parts/Header.shtml" -->

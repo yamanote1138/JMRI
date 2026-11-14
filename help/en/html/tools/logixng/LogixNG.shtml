@@ -264,6 +264,7 @@
     kbd { font-family: Menlo, Consolas, monospace; font-size: 0.7rem; background: #f8fafc; border: 1px solid #cbd5e1; border-bottom-width: 2px; border-radius: 4px; padding: 0 5px; color: #1f2937; white-space: nowrap; }
     .keybox { display: flex; gap: 3px; align-items: center; }
   </style>
+  <!--#include virtual="/help/en/parts/FaceliftSidebar.shtml" -->
 </head>
 <body>
   <!--#include virtual="/help/en/parts/Header.shtml" -->

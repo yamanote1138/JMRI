@@ -253,6 +253,7 @@
     .opt { display: inline-flex; align-items: center; justify-content: center; width: 26px; height: 26px; border-radius: 6px;
       background: #FFD700; color: #3c3880; font-weight: 800; font-size: 0.85rem; }
   </style>
+  <!--#include virtual="/help/en/parts/FaceliftSidebar.shtml" -->
 </head>
 <body>
   <!--#include virtual="/help/en/parts/Header.shtml" -->

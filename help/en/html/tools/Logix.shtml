@@ -269,6 +269,7 @@
     details.faq[open] > summary::before { transform: rotate(90deg); }
     details.faq > .faq-body { padding: 0 16px 6px 36px; }
   </style>
+  <!--#include virtual="/help/en/parts/FaceliftSidebar.shtml" -->
 </head>
 <body>
   <!--#include virtual="/help/en/parts/Header.shtml" -->

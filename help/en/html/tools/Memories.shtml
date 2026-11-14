@@ -254,6 +254,7 @@
     .nixie { display: flex; align-items: center; gap: 10px; border: 1px solid #e2e8f0; border-radius: 10px; padding: 8px 14px 8px 10px; background: #fff; font-size: 0.78rem; color: #374151; }
     .nixie img { height: 48px; width: auto; image-rendering: auto; }
   </style>
+  <!--#include virtual="/help/en/parts/FaceliftSidebar.shtml" -->
 </head>
 <body>
   <!--#include virtual="/help/en/parts/Header.shtml" -->
