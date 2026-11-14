@@ -1,50 +1,284 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta name="generator" content="HTML Tidy for HTML5 for Apple macOS version 5.8.0">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>JMRI: Transits Documentation</title>
   <meta name="author" content="Dave Duchamp">
-  <meta name="keywords" content="JMRI help Sections"><!--#include virtual="/help/en/parts/Style.shtml" -->
+  <meta name="keywords" content="JMRI help Sections">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+  <link rel="icon" href="/images/jmri.ico" type="image/png">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="/js/help.js"></script>
+  <style>
+    /* Base */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; font-family: Verdana, sans-serif; font-size: 90%; color: #1e293b; }
+    a:link { color: #554FA0; }
+    a:visited { color: #090051; }
+    a:hover { color: #7b74c8; }
+    .skipLink { position: absolute; left: -999px; width: 990px; }
+
+    /* Fixed nav bar — styles Header.shtml's markup */
+    #mainNav {
+      background: #554FA0;
+      color: white;
+      width: 100%;
+      position: fixed;
+      top: 0;
+      height: 64px;
+      z-index: 50;
+      display: flex;
+      align-items: center;
+      padding: 0 8px;
+      overflow: visible;
+    }
+    .button {
+      color: white;
+      background: transparent;
+      border: none;
+      padding: 8px 14px;
+      cursor: pointer;
+      text-decoration: none;
+      white-space: nowrap;
+      font-family: inherit;
+      font-size: 0.85rem;
+      vertical-align: middle;
+    }
+    #mainNav a:link, #mainNav a:visited { color: white; text-decoration: none; }
+    .button:hover { background: rgba(255,255,255,0.12); border-radius: 6px; }
+    .inline { display: inline-flex; align-items: center; }
+    .xlarge { font-size: 1.3rem; }
+    #mainNav .floatRight { margin-left: auto; }
+    .dropdown { position: relative; }
+    .dropdown-content {
+      position: absolute;
+      top: 100%;
+      right: 0;
+      background: #3c3880;
+      min-width: 170px;
+      z-index: 100;
+      box-shadow: 0 4px 12px rgba(0,0,0,.3);
+      border-radius: 0 0 8px 8px;
+    }
+    .dropdown-menuitem {
+      display: block;
+      padding: 9px 16px;
+      color: white;
+      text-decoration: none;
+      white-space: nowrap;
+      font-size: 0.82rem;
+    }
+    .dropdown-menuitem:hover { background: rgba(255,255,255,0.12); }
+    @media (max-width: 1024px) { #hor-nav { display: none; } }
+    @media (min-width: 1025px) { #drop-nav, #show-side { display: none; } }
+
+    /* Sidebar — matches homepage and Acknowledgements page */
+    #side {
+      position: sticky;
+      top: 64px;
+      width: 220px;
+      flex-shrink: 0;
+      align-self: flex-start;
+      max-height: calc(100vh - 64px);
+      overflow-y: auto;
+      background: #fff;
+      border-right: 1px solid rgba(119,136,153,0.15);
+      box-shadow: 2px 0 12px rgba(0,0,0,0.04);
+      padding: 0 0 2rem 0;
+    }
+    #side > div[style*="text-align: center"],
+    #side > div#manual {
+      background: #554FA0;
+      color: white !important;
+      font-weight: 600;
+      font-size: 0.78rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 0.65rem 1rem;
+      margin: 0;
+    }
+    #side dl { padding: 0.25rem 0.75rem 0 0.75rem; margin: 0; }
+    #side dt {
+      font-size: 0.82rem;
+      font-weight: 700;
+      margin: 0.65rem 0 0.1rem 0;
+      padding: 0;
+      color: #554FA0;
+      border: none;
+    }
+    #side dt a, #side dt a:visited { color: #554FA0 !important; font-weight: 700; }
+    #side dd {
+      font-size: 0.72rem;
+      color: #555;
+      line-height: 1.45;
+      margin: 0 0 0.35rem 0;
+      padding: 0 0 0.45rem 0;
+      border-bottom: 1px solid rgba(119,136,153,0.1);
+    }
+    #side dd a, #side dd a:visited { color: #554FA0 !important; font-weight: normal; }
+    #side h3 {
+      font-size: 0.72rem !important;
+      font-weight: 700 !important;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: #778899 !important;
+      padding: 0.85rem 0.75rem 0.25rem 0.75rem !important;
+      margin: 0 !important;
+      border: none !important;
+      background: none;
+    }
+    #side h4 {
+      font-size: 0.72rem !important;
+      color: #778899 !important;
+      font-weight: 600 !important;
+      padding: 0.35rem 0 0.1rem 0.4rem !important;
+      margin: 0 !important;
+      border: none !important;
+    }
+    #side ul { padding: 0 0 0 0.4rem; margin: 0; }
+    #side li { font-size: 0.74rem; padding: 0.12rem 0 0.12rem 0.3rem; border: none; color: #444; list-style: none; }
+    #side li a, #side li a:visited { color: #554FA0 !important; font-weight: normal; }
+    #side p { font-size: 0.72rem; color: #555; margin: 0.1rem 0 0.25rem 0; line-height: 1.4; }
+
+    /* Facelift content styles */
+    html { scroll-behavior: smooth; }
+    main h2 {
+      font-size: 1.15rem; font-weight: 800; color: #3c3880;
+      margin: 36px 0 12px; padding-bottom: 8px; border-bottom: 2px solid #e2e8f0;
+      scroll-margin-top: 80px;
+    }
+    main h3 { font-size: 0.95rem; font-weight: 800; color: #554FA0; margin: 20px 0 8px; scroll-margin-top: 80px; }
+    main p, main li { font-size: 0.85rem; color: #374151; line-height: 1.7; }
+    main p { margin: 0 0 12px; }
+    main ul.prose, main ol.prose { margin: 0 0 12px; padding-left: 1.4rem; }
+    main ul.prose { list-style: disc; }
+    main ol.prose { list-style: decimal; }
+    main code { font-size: 0.8em; background: #f1f0fa; color: #3c3880; padding: 1px 5px; border-radius: 4px; }
+    .hero { background: linear-gradient(135deg, #554FA0 0%, #3c3880 100%); border-radius: 12px; padding: 32px 36px; margin-bottom: 28px; }
+    .hero h1 { color: white; font-size: 1.75rem; font-weight: 800; margin: 0 0 10px; line-height: 1.2; border: none; text-align: left; }
+    .hero h1 .fa { color: #FFD700; margin-right: 10px; }
+    .hero p { color: rgba(255,255,255,0.88); font-size: 0.88rem; margin: 0 0 20px; line-height: 1.65; max-width: 560px; }
+    .hero p a { color: #FFD700; }
+    .hero-pills { display: flex; gap: 8px; flex-wrap: wrap; }
+    .hero-pill {
+      border: 1.5px solid rgba(255,255,255,0.55); color: white !important; font-size: 0.78rem;
+      padding: 6px 14px; border-radius: 8px; text-decoration: none; font-weight: 500;
+      background: rgba(255,255,255,0.1);
+    }
+    .hero-pill:hover { background: rgba(255,255,255,0.22); }
+    .hero-pill.primary { background: #FFD700; color: #3c3880 !important; font-weight: 700; border-color: #FFD700; }
+    .callout {
+      display: flex; gap: 14px; align-items: flex-start; background: #f1f0fa;
+      border-left: 4px solid #554FA0; border-radius: 8px; padding: 16px 18px; margin-bottom: 14px;
+    }
+    .callout > .fa { color: #554FA0; font-size: 1.4rem; margin-top: 2px; }
+    .callout h2 { margin: 0 0 6px; padding: 0; border: none; font-size: 1rem; }
+    .callout p:last-child { margin-bottom: 0; }
+    .note {
+      display: flex; gap: 12px; align-items: flex-start; background: #fff8db;
+      border-left: 4px solid #e0b100; border-radius: 8px; padding: 12px 16px; font-size: 0.82rem !important;
+    }
+    .note > .fa { color: #b38b00; font-size: 1.1rem; margin-top: 3px; }
+    .card-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 12px; margin-bottom: 14px; }
+    .card {
+      border: 1px solid #e2e8f0; border-top: 4px solid #554FA0; border-radius: 10px;
+      background: #fff; padding: 14px 16px; scroll-margin-top: 80px;
+    }
+    .card h3 { margin: 0 0 8px; display: flex; align-items: center; gap: 8px; }
+    .card p, .card li { font-size: 0.8rem; }
+    .card > :last-child { margin-bottom: 0; }
+    .chip-row { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 14px; padding: 0; list-style: none; }
+    .chip-row li, a.chip {
+      display: inline-flex; align-items: center; gap: 7px; font-size: 0.78rem; color: #3c3880 !important;
+      padding: 5px 12px; border: 1px solid #e2e8f0; border-radius: 999px; background: #f8f7fd; text-decoration: none;
+    }
+    a.chip:hover { background: #f1f0fa; }
+    .chip-row .fa { color: #554FA0; }
+    .col-table { width: 100%; max-width: 680px; border-collapse: collapse; font-size: 0.8rem; margin: 4px 0 14px; }
+    .col-table th { background: #f1f0fa; color: #554FA0; font-weight: 700; padding: 7px 12px; text-align: left; border: 1px solid #e2e8f0; }
+    .col-table td { padding: 6px 12px; border: 1px solid #e2e8f0; color: #374151; vertical-align: top; }
+    .col-table td:first-child { font-weight: 700; color: #3c3880; white-space: nowrap; }
+    .col-table tr:nth-child(even) td { background: #fafafa; }
+    .steps-wrap { display: flex; gap: 24px; align-items: flex-start; flex-wrap: wrap; }
+    .steps { counter-reset: step; list-style: none; margin: 0 0 12px; padding: 0; flex: 1 1 380px; min-width: 0; }
+    .steps > li { counter-increment: step; position: relative; padding: 4px 0 14px 46px; }
+    .steps > li::before {
+      content: counter(step); position: absolute; left: 0; top: 0; width: 30px; height: 30px; border-radius: 50%;
+      background: #554FA0; color: white; font-weight: 800; font-size: 0.85rem;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .steps > li::after { content: ""; position: absolute; left: 14px; top: 34px; bottom: 4px; width: 2px; background: #e2e8f0; }
+    .steps > li:last-child::after { display: none; }
+    .shot { flex: 0 1 380px; margin: 0; }
+    .shot.sticky { position: sticky; top: 84px; }
+    .shot img { width: 100%; height: auto; border-radius: 8px; border: 1px solid #e2e8f0; box-shadow: 0 4px 18px rgba(0,0,0,0.08); display: block; }
+    .shot figcaption { font-size: 0.72rem; color: #778899; text-align: center; margin-top: 8px; }
+    @media (max-width: 900px) { .shot.sticky { position: static; } }
+    .split { display: flex; gap: 24px; align-items: flex-start; flex-wrap: wrap; }
+    .split > .split-main { flex: 1 1 380px; min-width: 0; }
+    .link-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 10px; margin-bottom: 14px; }
+    .link-card {
+      display: flex; align-items: center; gap: 10px; padding: 12px 14px; font-size: 0.82rem; font-weight: 700;
+      border: 1px solid #e2e8f0; border-left: 4px solid #554FA0; border-radius: 8px; background: #fff;
+      color: #554FA0 !important; text-decoration: none;
+    }
+    .link-card:hover { box-shadow: 0 2px 12px rgba(85,79,160,0.12); }
+    .link-card small { display: block; font-weight: 400; color: #4b5563; font-size: 0.74rem; margin-top: 2px; }
+    .topic-card {
+      display: flex; gap: 14px; align-items: flex-start; padding: 14px 16px;
+      border: 1px solid #e2e8f0; border-left: 4px solid #554FA0; border-radius: 10px;
+      background: #fff; text-decoration: none; color: inherit !important;
+    }
+    a.topic-card:hover { box-shadow: 0 2px 14px rgba(85,79,160,0.14); border-left-color: #3c3880; }
+    .topic-icon {
+      width: 40px; height: 40px; flex-shrink: 0; border-radius: 10px; display: flex; align-items: center; justify-content: center;
+      background: linear-gradient(135deg, #554FA0 0%, #3c3880 100%); color: white; font-size: 1.1rem;
+    }
+    .topic-name { font-weight: 800; color: #554FA0; font-size: 0.88rem; margin: 1px 0 4px; }
+    .topic-desc { font-size: 0.77rem !important; color: #4b5563 !important; line-height: 1.5 !important; margin: 0 !important; }
+    .diagram { background: #fff; border: 1px solid #e2e8f0; border-radius: 10px; padding: 14px 16px; margin: 0; }
+    .diagram svg { width: 100%; height: auto; display: block; }
+    .diagram figcaption { font-size: 0.72rem; color: #778899; text-align: center; margin-top: 6px; }
+    .flow { display: flex; align-items: stretch; gap: 8px; flex-wrap: wrap; margin: 4px 0 18px; }
+    .flow-box { border: 1px solid #e2e8f0; border-radius: 10px; background: #fff; padding: 10px 14px; font-size: 0.8rem; font-weight: 700;
+      color: #3c3880; display: flex; flex-direction: column; justify-content: center; gap: 2px; min-width: 120px; }
+    .flow-box small { font-weight: 400; color: #64748b; font-size: 0.7rem; }
+    .flow-box .fa { color: #554FA0; margin-right: 6px; }
+    .flow-box.hot { background: #f1f0fa; border-color: #554FA0; }
+    .flow-arrow { display: flex; align-items: center; color: #94a3b8; }
+    .wide-shot { margin: 0 0 16px; }
+    .wide-shot img { width: 100%; max-width: 842px; height: auto; display: block; border-radius: 8px; }
+  </style>
 </head>
 <body>
   <!--#include virtual="/help/en/parts/Header.shtml" -->
 
-  <div id="mBody">
+  <div style="display: flex; padding-top: 64px; min-height: calc(100vh - 64px);">
     <!--#include virtual="Sidebar.shtml" -->
 
-    <div id="mainContent">
-      <h1>JMRI: Transits Documentation</h1>
+    <main style="flex: 1; min-width: 0; padding: 32px 24px 48px;">
+      <div class="hero">
+        <h1 id="TopOfPage"><i class="fa fa-map-signs" aria-hidden="true"></i>JMRI&reg; Transits</h1>
+        <p>This document describes the characteristics of Transits. Sections and Transits provide the foundation for the Dispatcher tool.</p>
+        <div class="hero-pills">
+          <a class="hero-pill primary" href="../../package/jmri/jmrit/beantable/TransitTable.shtml">Transit Table &rarr;</a>
+          <a class="hero-pill" href="#what">What is a Transit?</a>
+          <a class="hero-pill" href="#activated">Activation &amp; use</a>
+          <a class="hero-pill" href="#requirements">Requirements</a>
+          <a class="hero-pill" href="#setup">Setting up</a>
+        </div>
+      </div>
 
-      <p>This document describes the characteristics of Transits. Sections and Transits provide the
-      foundation for the Dispatcher tool.</p>
+      <div class="link-grid">
+        <a class="link-card" href="../../package/jmri/jmrit/beantable/TransitTable.shtml"><i class="fa fa-table" aria-hidden="true"></i><span>Using the Transit Table</span></a>
+        <a class="link-card" href="../../package/jmri/jmrit/beantable/TransitAddEdit.shtml"><i class="fa fa-pencil-square-o" aria-hidden="true"></i><span>Add/Edit Transit</span></a>
+        <a class="link-card" href="../../package/jmri/jmrit/beantable/ViewSpecialActions.shtml"><i class="fa fa-bolt" aria-hidden="true"></i><span>Transit Actions</span></a>
+        <a class="link-card" href="Sections.shtml"><i class="fa fa-object-ungroup" aria-hidden="true"></i><span>Sections Documentation</span></a>
+        <a class="link-card" href="../../package/jmri/jmrit/dispatcher/Dispatcher.shtml"><i class="fa fa-desktop" aria-hidden="true"></i><span>Dispatcher Documentation</span></a>
+      </div>
 
-      <p>Links:</p>
-
-      <ul>
-        <li>
-          <a href="../../package/jmri/jmrit/beantable/TransitTable.shtml">Using the Transit
-          Table</a>
-        </li>
-
-        <li>
-          <a href="../../package/jmri/jmrit/beantable/TransitAddEdit.shtml">Add/Edit Transit</a>
-        </li>
-
-        <li>
-          <a href="../../package/jmri/jmrit/beantable/ViewSpecialActions.shtml">Transit Actions</a>
-        </li>
-
-        <li>
-          <a href="Sections.shtml">Sections Documentation</a>
-        </li>
-
-        <li>
-          <a href="../../package/jmri/jmrit/dispatcher/Dispatcher.shtml">Dispatcher
-          Documentation</a>
-        </li>
-      </ul>
-
-      <h2>What is a Transit?</h2>
+      <h2 id="what">What is a Transit?</h2>
 
       <p>A <strong>Transit</strong> is a group of two or more connected <strong><a href=
       "Sections.shtml">Sections</a></strong> that describes a route around the layout of a Train
@@ -57,26 +291,49 @@
       the direction of travel in the Transit. Trains travel from Sections with lower sequence
       numbers toward Sections with higher sequence numbers. Normally Transits would only be defined
       for mainline track, and sometimes staging yard track.</p>
-      <!-- image by Egbert Broerse @silverailscolo 2018 -->
-      <img src="images/DispatcherTransit.png" width="842" height="137" alt="sample transits">
-      <p>In user-specified areas of a Transit, <em>alternate</em> Sections may be designated. For
-      example, to move between the "2nd" and "4th" Sections in a Transit, there may be multiple
-      "3rd" Sections, any of which might be used to travel between the 2nd and 4th Sections.
-      Alternate Sections provide for passing tracks and staging yards. Transits also provide for
-      reverse loops. To provide for back-and-forth running, e.g. for trolley cars, an option is
-      provided in Dispatcher to automatically reverse the direction of running through a Transit
-      when the Train reaches the end of its Transit, and have the Train run in reverse to the
-      beginning of its Transit.</p>
 
-      <p>Transits support both Manual and Automatic operation of Trains. When a Train is running in
-      automatic mode, Transits provide for <strong>Actions</strong> to be activated when the Train
-      reaches a designated Section in the Transit. An Action may be initiated by a number of
-      events, for example, when the Train enters a Section, or when the Train stops. A variety of
-      actions are possible, such as pausing the Train for a user-designated number of fast clock
-      minutes (a station stop), reverting to manual mode for local manual operation, or sounding
-      the horn on a sound decoder.</p>
+      <figure class="diagram wide-shot">
+        <!-- image by Egbert Broerse @silverailscolo 2018 -->
+        <img src="images/DispatcherTransit.png" width="842" height="137" alt="sample transits">
+      </figure>
 
-      <h2>How are Transits Activated and Used?</h2>
+      <div class="card-grid" style="align-items: start;">
+        <div class="card" id="alternate">
+          <h3><i class="fa fa-random" aria-hidden="true"></i> Alternate Sections &amp; reversing</h3>
+          <p>In user-specified areas of a Transit, <em>alternate</em> Sections may be designated. For
+          example, to move between the "2nd" and "4th" Sections in a Transit, there may be multiple
+          "3rd" Sections, any of which might be used to travel between the 2nd and 4th Sections.
+          Alternate Sections provide for passing tracks and staging yards. Transits also provide for
+          reverse loops. To provide for back-and-forth running, e.g. for trolley cars, an option is
+          provided in Dispatcher to automatically reverse the direction of running through a Transit
+          when the Train reaches the end of its Transit, and have the Train run in reverse to the
+          beginning of its Transit.</p>
+        </div>
+        <div class="card" id="actions">
+          <h3><i class="fa fa-bolt" aria-hidden="true"></i> Actions</h3>
+          <p>Transits support both Manual and Automatic operation of Trains. When a Train is running in
+          automatic mode, Transits provide for <strong>Actions</strong> to be activated when the Train
+          reaches a designated Section in the Transit. An Action may be initiated by a number of
+          events, for example, when the Train enters a Section, or when the Train stops. A variety of
+          actions are possible, such as pausing the Train for a user-designated number of fast clock
+          minutes (a station stop), reverting to manual mode for local manual operation, or sounding
+          the horn on a sound decoder.</p>
+        </div>
+      </div>
+
+      <h2 id="activated">How are Transits Activated and Used?</h2>
+
+      <div class="flow" aria-hidden="true">
+        <div class="flow-box"><span><i class="fa fa-map-signs"></i>Transit</span><small>static, saved, reusable</small></div>
+        <div class="flow-arrow">+</div>
+        <div class="flow-box"><span><i class="fa fa-train"></i>Train</span><small>plus start &amp; end Blocks</small></div>
+        <div class="flow-arrow"><i class="fa fa-long-arrow-right"></i></div>
+        <div class="flow-box hot"><span><i class="fa fa-play-circle"></i>Active Train</span><small>dynamic, not saved</small></div>
+        <div class="flow-arrow"><i class="fa fa-long-arrow-right"></i></div>
+        <div class="flow-box"><span><i class="fa fa-object-ungroup"></i>Sections allocated</span><small>one by one</small></div>
+        <div class="flow-arrow"><i class="fa fa-long-arrow-right"></i></div>
+        <div class="flow-box"><span><i class="fa fa-flag-checkered"></i>Done</span><small>Transit deactivated</small></div>
+      </div>
 
       <p>Transits are static objects. They specify itineraries for Trains to follow around the
       layout. Transits do not <em>run</em> trains, or <em>keep track</em> of running trains. A
@@ -97,15 +354,18 @@
 
       <p>A Train may start from a Block outside of the Transit, but connected to a Block within the
       Transit, or a train may start from a Block within a Section in the Transit. A train moves
-      through a Transit in only one direction--defined by the order in which Sections are included
+      through a Transit in only one direction&mdash;defined by the order in which Sections are included
       in the Transit. Trains move from lower sequence number Sections toward higher sequence number
       Sections. The only exception to this is the back-and-forth option that allows a train to run
       in reverse through its Transit back to the beginning of the Transit.</p>
 
-      <p>When an Active Train is initiated, an <em>allocation</em> request is placed for a starting
-      Section. If the Section is free, the Section will be <em>allocated</em> to the train.
-      <em>Allocation</em> means that the Section is assigned the Active Train, and the train is
-      authorized by the dispatcher to proceed to the end of that Section.</p>
+      <div class="callout">
+        <i class="fa fa-lock" aria-hidden="true"></i>
+        <p>When an Active Train is initiated, an <em>allocation</em> request is placed for a starting
+        Section. If the Section is free, the Section will be <em>allocated</em> to the train.
+        <em>Allocation</em> means that the Section is assigned the Active Train, and the train is
+        authorized by the dispatcher to proceed to the end of that Section.</p>
+      </div>
 
       <p>When an Active Train is created, it may be activated for running by an engineer using a
       throttle, or automatically by a <em>virtual engineer</em>. Dispatching consists of
@@ -115,7 +375,7 @@
       the dispatcher's queue. When a Section is freed, the queue is scanned for the highest
       priority train requesting it.</p>
 
-      <h2>Requirements</h2>
+      <h2 id="requirements">Requirements</h2>
 
       <p>Transits contain 2 or more Sections which contain one or more blocks with connectivity
       supplied by paths. The paths are derived from a Layout Editor panel. Therefore a Layout
@@ -123,7 +383,7 @@
       information. See <a href="../../package/jmri/jmrit/display/LayoutEditor.shtml">Layout
       Editor</a> for details on creating a Layout Editor panel.</p>
 
-      <h2>How to setup Transits</h2>
+      <h2 id="setup">How to set up Transits</h2>
 
       <h3>Displaying and creating Transits</h3>
 
@@ -132,29 +392,33 @@
       <strong>Transits</strong> in the <strong>Tables</strong> submenu of the
       <strong>Tools</strong> menu of the main JMRI program window.</p>
 
-      <h3>Transit Table Controls</h3>
+      <div class="card-grid" style="align-items: start;">
+        <div class="card">
+          <h3><i class="fa fa-sliders" aria-hidden="true"></i> Transit Table Controls</h3>
+          <p>Below the Transit Table there's an <a href="../../package/jmri/jmrit/beantable/TransitAddEdit.shtml">Add...</a> button.</p>
+        </div>
+        <div class="card">
+          <h3><i class="fa fa-plus-circle" aria-hidden="true"></i> Creating a new Transit</h3>
+          <p>To Create a new Transit, click the "<a href="../../package/jmri/jmrit/beantable/TransitAddEdit.shtml">Add...</a>" button at the bottom of
+          the Transit Table pane.</p>
+        </div>
+      </div>
 
-      <p>Below the Transit Table there's an <a href=
-      "../../package/jmri/jmrit/beantable/TransitAddEdit.shtml">Add...</a> button.</p>
+      <h2 id="saving">Saving Transits to disk</h2>
 
-      <h3>Creating a new Transit</h3>
+      <div class="callout">
+        <i class="fa fa-floppy-o" aria-hidden="true"></i>
+        <p>Transits are kept in your <em>layout configuration</em>, along with Turnouts, Sensors,
+        Signal Heads, Lights, control panel setup etc. To store this information on disk, allowing
+        you to <a href="../../package/jmri/jmrit/display/PanelMenuHelp.shtml">reload it</a> next time
+        you run JMRI, see <a href="../apps/LoadStoreWork.shtml">Loading and Storing Your
+        Work</a>.</p>
+      </div>
 
-      <p>To Create a new Transit, click the "<a href=
-      "../../package/jmri/jmrit/beantable/TransitAddEdit.shtml">Add..."</a> button at the bottom of
-      the Transit Table pane.</p>
-
-      <h3>Saving Transits to disk</h3>
-
-      <p>Transits are kept in your <em>layout configuration</em>, along with Turnouts, Sensors,
-      Signal Heads, Lights, control panel setup etc. To store this information on disk, allowing
-      you to <a href="../../package/jmri/jmrit/display/PanelMenuHelp.shtml">reload it</a> next time
-      you run JMRI, see <a href="../apps/LoadStoreWork.shtml">Loading and Storing Your
-      Work</a>.</p>
       <!--#include virtual="/help/en/parts/Footer.shtml" -->
-    </div>
-    <!-- closes #mainContent-->
+    </main>
+    <!-- closes main -->
   </div>
-  <!-- closes #mBody-->
-  <script src="/js/help.js"></script>
+  <!-- closes layout -->
 </body>
 </html>
