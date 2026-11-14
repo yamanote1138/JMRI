@@ -1,247 +1,334 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta name="generator" content="HTML Tidy for HTML5 for Apple macOS version 5.8.0">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>JMRI: Timetable Tool</title>
   <!-- Copyright ($Author$) 2016 -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+  <link rel="icon" href="/images/jmri.ico" type="image/png">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="/js/help.js"></script>
+  <style>
+    /* Base */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; font-family: Verdana, sans-serif; font-size: 90%; color: #1e293b; }
+    a:link { color: #554FA0; }
+    a:visited { color: #090051; }
+    a:hover { color: #7b74c8; }
+    .skipLink { position: absolute; left: -999px; width: 990px; }
 
-  <title>JMRI: Timetable Tool</title><!--#include virtual="/help/en/parts/Style.shtml" -->
+    /* Fixed nav bar — styles Header.shtml's markup */
+    #mainNav {
+      background: #554FA0;
+      color: white;
+      width: 100%;
+      position: fixed;
+      top: 0;
+      height: 64px;
+      z-index: 50;
+      display: flex;
+      align-items: center;
+      padding: 0 8px;
+      overflow: visible;
+    }
+    .button {
+      color: white;
+      background: transparent;
+      border: none;
+      padding: 8px 14px;
+      cursor: pointer;
+      text-decoration: none;
+      white-space: nowrap;
+      font-family: inherit;
+      font-size: 0.85rem;
+      vertical-align: middle;
+    }
+    #mainNav a:link, #mainNav a:visited { color: white; text-decoration: none; }
+    .button:hover { background: rgba(255,255,255,0.12); border-radius: 6px; }
+    .inline { display: inline-flex; align-items: center; }
+    .xlarge { font-size: 1.3rem; }
+    #mainNav .floatRight { margin-left: auto; }
+    .dropdown { position: relative; }
+    .dropdown-content {
+      position: absolute;
+      top: 100%;
+      right: 0;
+      background: #3c3880;
+      min-width: 170px;
+      z-index: 100;
+      box-shadow: 0 4px 12px rgba(0,0,0,.3);
+      border-radius: 0 0 8px 8px;
+    }
+    .dropdown-menuitem {
+      display: block;
+      padding: 9px 16px;
+      color: white;
+      text-decoration: none;
+      white-space: nowrap;
+      font-size: 0.82rem;
+    }
+    .dropdown-menuitem:hover { background: rgba(255,255,255,0.12); }
+    @media (max-width: 1024px) { #hor-nav { display: none; } }
+    @media (min-width: 1025px) { #drop-nav, #show-side { display: none; } }
 
-  <style type="text/css">
-    td,
-    th {
-        border: 1px solid rgb(190, 190, 190);
-        padding: 2px, 10px;
+    /* Sidebar — matches homepage and Acknowledgements page */
+    #side {
+      position: sticky;
+      top: 64px;
+      width: 220px;
+      flex-shrink: 0;
+      align-self: flex-start;
+      max-height: calc(100vh - 64px);
+      overflow-y: auto;
+      background: #fff;
+      border-right: 1px solid rgba(119,136,153,0.15);
+      box-shadow: 2px 0 12px rgba(0,0,0,0.04);
+      padding: 0 0 2rem 0;
     }
+    #side > div[style*="text-align: center"],
+    #side > div#manual {
+      background: #554FA0;
+      color: white !important;
+      font-weight: 600;
+      font-size: 0.78rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 0.65rem 1rem;
+      margin: 0;
+    }
+    #side dl { padding: 0.25rem 0.75rem 0 0.75rem; margin: 0; }
+    #side dt {
+      font-size: 0.82rem;
+      font-weight: 700;
+      margin: 0.65rem 0 0.1rem 0;
+      padding: 0;
+      color: #554FA0;
+      border: none;
+    }
+    #side dt a, #side dt a:visited { color: #554FA0 !important; font-weight: 700; }
+    #side dd {
+      font-size: 0.72rem;
+      color: #555;
+      line-height: 1.45;
+      margin: 0 0 0.35rem 0;
+      padding: 0 0 0.45rem 0;
+      border-bottom: 1px solid rgba(119,136,153,0.1);
+    }
+    #side dd a, #side dd a:visited { color: #554FA0 !important; font-weight: normal; }
+    #side h3 {
+      font-size: 0.72rem !important;
+      font-weight: 700 !important;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: #778899 !important;
+      padding: 0.85rem 0.75rem 0.25rem 0.75rem !important;
+      margin: 0 !important;
+      border: none !important;
+      background: none;
+    }
+    #side h4 {
+      font-size: 0.72rem !important;
+      color: #778899 !important;
+      font-weight: 600 !important;
+      padding: 0.35rem 0 0.1rem 0.4rem !important;
+      margin: 0 !important;
+      border: none !important;
+    }
+    #side ul { padding: 0 0 0 0.4rem; margin: 0; }
+    #side li { font-size: 0.74rem; padding: 0.12rem 0 0.12rem 0.3rem; border: none; color: #444; list-style: none; }
+    #side li a, #side li a:visited { color: #554FA0 !important; font-weight: normal; }
+    #side p { font-size: 0.72rem; color: #555; margin: 0.1rem 0 0.25rem 0; line-height: 1.4; }
 
-    td {
-        text-align: center;
+    /* Facelift content styles */
+    html { scroll-behavior: smooth; }
+    main h2 {
+      font-size: 1.15rem; font-weight: 800; color: #3c3880;
+      margin: 36px 0 12px; padding-bottom: 8px; border-bottom: 2px solid #e2e8f0;
+      scroll-margin-top: 80px;
     }
-
-    tr:nth-child(even) {
-        background-color: #eee;
+    main h3 { font-size: 0.95rem; font-weight: 800; color: #554FA0; margin: 20px 0 8px; scroll-margin-top: 80px; }
+    main p, main li { font-size: 0.85rem; color: #374151; line-height: 1.7; }
+    main p { margin: 0 0 12px; }
+    main ul.prose, main ol.prose { margin: 0 0 12px; padding-left: 1.4rem; }
+    main ul.prose { list-style: disc; }
+    main ol.prose { list-style: decimal; }
+    main code { font-size: 0.8em; background: #f1f0fa; color: #3c3880; padding: 1px 5px; border-radius: 4px; }
+    .hero { background: linear-gradient(135deg, #554FA0 0%, #3c3880 100%); border-radius: 12px; padding: 32px 36px; margin-bottom: 28px; }
+    .hero h1 { color: white; font-size: 1.75rem; font-weight: 800; margin: 0 0 10px; line-height: 1.2; border: none; text-align: left; }
+    .hero h1 .fa { color: #FFD700; margin-right: 10px; }
+    .hero p { color: rgba(255,255,255,0.88); font-size: 0.88rem; margin: 0 0 20px; line-height: 1.65; max-width: 560px; }
+    .hero p a { color: #FFD700; }
+    .hero-pills { display: flex; gap: 8px; flex-wrap: wrap; }
+    .hero-pill {
+      border: 1.5px solid rgba(255,255,255,0.55); color: white !important; font-size: 0.78rem;
+      padding: 6px 14px; border-radius: 8px; text-decoration: none; font-weight: 500;
+      background: rgba(255,255,255,0.1);
     }
-    /*
-    th[scope="col"] {
-        background-color: #696969;
-        color: #fff;
+    .hero-pill:hover { background: rgba(255,255,255,0.22); }
+    .hero-pill.primary { background: #FFD700; color: #3c3880 !important; font-weight: 700; border-color: #FFD700; }
+    .callout {
+      display: flex; gap: 14px; align-items: flex-start; background: #f1f0fa;
+      border-left: 4px solid #554FA0; border-radius: 8px; padding: 16px 18px; margin-bottom: 14px;
     }
-
-    th[scope="row"] {
-        background-color: #d7d9f2;
+    .callout > .fa { color: #554FA0; font-size: 1.4rem; margin-top: 2px; }
+    .callout h2 { margin: 0 0 6px; padding: 0; border: none; font-size: 1rem; }
+    .callout p:last-child { margin-bottom: 0; }
+    .note {
+      display: flex; gap: 12px; align-items: flex-start; background: #fff8db;
+      border-left: 4px solid #e0b100; border-radius: 8px; padding: 12px 16px; font-size: 0.82rem !important;
     }
-
-    caption {
-        padding: 10px;
-        caption-side: bottom;
+    .note > .fa { color: #b38b00; font-size: 1.1rem; margin-top: 3px; }
+    .card-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 12px; margin-bottom: 14px; }
+    .card {
+      border: 1px solid #e2e8f0; border-top: 4px solid #554FA0; border-radius: 10px;
+      background: #fff; padding: 14px 16px; scroll-margin-top: 80px;
     }
-    */
-    table {
-        border-collapse: collapse;
-        border: 2px solid rgb(200, 200, 200);
-        letter-spacing: 1px;
-        font-family: sans-serif;
-        font-size: .8rem;
+    .card h3 { margin: 0 0 8px; display: flex; align-items: center; gap: 8px; }
+    .card p, .card li { font-size: 0.8rem; }
+    .card > :last-child { margin-bottom: 0; }
+    .chip-row { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 14px; padding: 0; list-style: none; }
+    .chip-row li, a.chip {
+      display: inline-flex; align-items: center; gap: 7px; font-size: 0.78rem; color: #3c3880 !important;
+      padding: 5px 12px; border: 1px solid #e2e8f0; border-radius: 999px; background: #f8f7fd; text-decoration: none;
     }
+    a.chip:hover { background: #f1f0fa; }
+    .chip-row .fa { color: #554FA0; }
+    .col-table { width: 100%; max-width: 680px; border-collapse: collapse; font-size: 0.8rem; margin: 4px 0 14px; }
+    .col-table th { background: #f1f0fa; color: #554FA0; font-weight: 700; padding: 7px 12px; text-align: left; border: 1px solid #e2e8f0; }
+    .col-table td { padding: 6px 12px; border: 1px solid #e2e8f0; color: #374151; vertical-align: top; }
+    .col-table td:first-child { font-weight: 700; color: #3c3880; white-space: nowrap; }
+    .col-table tr:nth-child(even) td { background: #fafafa; }
+    .steps-wrap { display: flex; gap: 24px; align-items: flex-start; flex-wrap: wrap; }
+    .steps { counter-reset: step; list-style: none; margin: 0 0 12px; padding: 0; flex: 1 1 380px; min-width: 0; }
+    .steps > li { counter-increment: step; position: relative; padding: 4px 0 14px 46px; }
+    .steps > li::before {
+      content: counter(step); position: absolute; left: 0; top: 0; width: 30px; height: 30px; border-radius: 50%;
+      background: #554FA0; color: white; font-weight: 800; font-size: 0.85rem;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .steps > li::after { content: ""; position: absolute; left: 14px; top: 34px; bottom: 4px; width: 2px; background: #e2e8f0; }
+    .steps > li:last-child::after { display: none; }
+    .shot { flex: 0 1 380px; margin: 0; }
+    .shot.sticky { position: sticky; top: 84px; }
+    .shot img { width: 100%; height: auto; border-radius: 8px; border: 1px solid #e2e8f0; box-shadow: 0 4px 18px rgba(0,0,0,0.08); display: block; }
+    .shot figcaption { font-size: 0.72rem; color: #778899; text-align: center; margin-top: 8px; }
+    @media (max-width: 900px) { .shot.sticky { position: static; } }
+    .split { display: flex; gap: 24px; align-items: flex-start; flex-wrap: wrap; }
+    .split > .split-main { flex: 1 1 380px; min-width: 0; }
+    .link-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 10px; margin-bottom: 14px; }
+    .link-card {
+      display: flex; align-items: center; gap: 10px; padding: 12px 14px; font-size: 0.82rem; font-weight: 700;
+      border: 1px solid #e2e8f0; border-left: 4px solid #554FA0; border-radius: 8px; background: #fff;
+      color: #554FA0 !important; text-decoration: none;
+    }
+    .link-card:hover { box-shadow: 0 2px 12px rgba(85,79,160,0.12); }
+    .link-card small { display: block; font-weight: 400; color: #4b5563; font-size: 0.74rem; margin-top: 2px; }
+    .topic-card {
+      display: flex; gap: 14px; align-items: flex-start; padding: 14px 16px;
+      border: 1px solid #e2e8f0; border-left: 4px solid #554FA0; border-radius: 10px;
+      background: #fff; text-decoration: none; color: inherit !important;
+    }
+    a.topic-card:hover { box-shadow: 0 2px 14px rgba(85,79,160,0.14); border-left-color: #3c3880; }
+    .topic-icon {
+      width: 40px; height: 40px; flex-shrink: 0; border-radius: 10px; display: flex; align-items: center; justify-content: center;
+      background: linear-gradient(135deg, #554FA0 0%, #3c3880 100%); color: white; font-size: 1.1rem;
+    }
+    .topic-name { font-weight: 800; color: #554FA0; font-size: 0.88rem; margin: 1px 0 4px; }
+    .topic-desc { font-size: 0.77rem !important; color: #4b5563 !important; line-height: 1.5 !important; margin: 0 !important; }
+    .diagram { background: #fff; border: 1px solid #e2e8f0; border-radius: 10px; padding: 14px 16px; margin: 0; }
+    .diagram svg { width: 100%; height: auto; display: block; }
+    .diagram figcaption { font-size: 0.72rem; color: #778899; text-align: center; margin-top: 6px; }
+    main .since { display: inline-block; font-size: 0.66rem; font-weight: 700; color: #554FA0; background: #f1f0fa; border: 1px solid #d9d6f0;
+      border-radius: 999px; padding: 0 8px; margin: 0 4px; vertical-align: middle; line-height: 1.6; }
+    .hero h1 .since { font-size: 0.7rem; margin-left: 10px; }
+    .col-table.actions td.lvl { text-align: center; font-weight: 400; color: #64748b; width: 1%; }
+    .btn { display: inline-block; font-size: 0.72rem; padding: 1px 8px; margin: 2px 2px 2px 0; border: 1px solid #cbd5e1; border-radius: 5px; background: #f8fafc; color: #334155; white-space: nowrap; }
+    .rec-grid .card code { font-size: 0.72rem; display: block; white-space: normal; padding: 6px 8px; }
+    .rec-grid .card li { font-size: 0.76rem; }
+    pre.code { font-size: 0.78rem; background: #f1f0fa; color: #3c3880; border-radius: 8px; padding: 10px 14px; overflow-x: auto; margin: 0 0 12px; max-width: 680px; }
   </style>
-  <style type="text/css">
-    span.since {
-        color: #fff;
-        float: right;
-        background: #222696;
-        background-size: 100% 100%;
-        border-radius: 4px;
-        margin: 2px 2px 2px 2px;
-        padding: .2em .3em;
-    }
-  </style>
+  <!--#include virtual="/help/en/parts/FaceliftSidebar.shtml" -->
 </head>
 <body>
   <!--#include virtual="/help/en/parts/Header.shtml" -->
 
-  <div id="mBody">
+  <div style="display: flex; padding-top: 64px; min-height: calc(100vh - 64px);">
     <!--#include virtual="Sidebar.shtml" -->
 
-    <div id="mainContent">
-      <span class="since">since 4.13.4</span>
-      <h1>Timetable</h1>
+    <main style="flex: 1; min-width: 0; padding: 32px 24px 48px;">
+      <div class="hero">
+        <h1 id="TopOfPage"><i class="fa fa-calendar" aria-hidden="true"></i>JMRI&reg; Timetable <span class="since">since 4.13.4</span></h1>
+        <p>A timetable describes the timing of trains running on a railroad. This information is used by train crews and dispatchers to prevent collisions. This also applies to model railroads, especially those using timetable and train order dispatching.</p>
+        <div class="hero-pills">
+          <a class="hero-pill primary" href="#data">Manage data &rarr;</a>
+          <a class="hero-pill" href="#details">Detail descriptions</a>
+          <a class="hero-pill" href="#graph">Timetable Graph</a>
+          <a class="hero-pill" href="#csvimport">CSV Import</a>
+        </div>
+      </div>
 
-      <p>A timetable describes the timing of trains running on a railroad. This information is used
-      by train crews and dispatchers to prevent collisions. This also applies to model railroads,
-      especially those using timetable and train order dispatching.</p>
-      This tool provides the ability to collect the required data and generate a timetable graph
-      that can be used to optimize train timing, such scheduling meets.
-      <ul>
-        <li>
-          <a href="#data">Timetable Data Management</a>
-        </li>
+      <p>This tool provides the ability to collect the required data and generate a timetable graph
+      that can be used to optimize train timing, such as scheduling meets.</p>
 
-        <li>
-          <a href="#details">Detail descriptions</a>
-          <ul>
-            <li>
-              <a href="#layout">Layout</a>
-            </li>
-
-            <li>
-              <a href="#type">Train Type</a>
-            </li>
-
-            <li>
-              <a href="#segment">Segment</a>
-            </li>
-
-            <li>
-              <a href="#station">Station</a>
-            </li>
-
-            <li>
-              <a href="#schedule">Schedule</a>
-            </li>
-
-            <li>
-              <a href="#train">Train</a>
-            </li>
-
-            <li>
-              <a href="#stop">Stop</a>
-            </li>
-          </ul>
-        </li>
-
-        <li>
-          <a href="#graph">Timetable Graph</a>
-        </li>
-
-        <li>
-          <a href="#csvimport">CSV Import</a>
-        </li>
-
-        <li>
-          <a href="#opsimport">Operations Import</a>
-        </li>
-
-        <li>
-          <a href="#csvexport">CSV Export</a>
-        </li>
-
-        <li>
-          <a href="#structure">Data Structure</a>
-        </li>
-
-        <li>
-          <a href="#technical">Technical</a>
-        </li>
-      </ul>
+      <div class="chip-row">
+        <a class="chip" href="#data"><i class="fa fa-pencil-square-o" aria-hidden="true"></i> Timetable Data Management</a>
+        <a class="chip" href="#details"><i class="fa fa-list" aria-hidden="true"></i> Detail descriptions</a>
+        <a class="chip" href="#graph"><i class="fa fa-line-chart" aria-hidden="true"></i> Timetable Graph</a>
+        <a class="chip" href="#csvimport"><i class="fa fa-upload" aria-hidden="true"></i> CSV Import</a>
+        <a class="chip" href="#opsimport"><i class="fa fa-train" aria-hidden="true"></i> Operations Import</a>
+        <a class="chip" href="#csvexport"><i class="fa fa-download" aria-hidden="true"></i> CSV Export</a>
+        <a class="chip" href="#structure"><i class="fa fa-sitemap" aria-hidden="true"></i> Data Structure</a>
+        <a class="chip" href="#technical"><i class="fa fa-code" aria-hidden="true"></i> Technical</a>
+      </div>
 
       <h2 id="data">Manage Timetable Data</h2>
 
       <p>The data for a Timetable is represented in a tree structure.</p>
 
-      <div style="margin-left: 2em">
-        <a href="images/TimeTable.png"><img src="images/TimeTable.png" alt="Timetable Editor"
-        height="406" width="856"></a>
-      </div>
+      <figure class="shot" style="max-width: 856px; margin-bottom: 16px;">
+        <a href="images/TimeTable.png"><img src="images/TimeTable.png" alt="Timetable Editor"></a>
+      </figure>
 
       <p>The window is divided into 3 sections.</p>
 
-      <ul>
-        <li>The left side of the main section contains the tree structure for all of the layouts
-        and the related data. The tree can expand and collapse to control the amount of detail
-        being displayed.</li>
-
-        <li>The right side of the main section contains the detail information, if any, about the
-        currently selected tree row.</li>
-
-        <li>The right side of bottom section contains the <strong>Save</strong> and
-        <strong>Done</strong> buttons. The left side contains the <strong>Action</strong> buttons.
-        These buttons vary depending on the selected tree row.</li>
-      </ul>
+      <div class="card-grid">
+        <div class="card">
+          <h3><i class="fa fa-sitemap" aria-hidden="true"></i> Tree</h3>
+          <p>The left side of the main section contains the tree structure for all of the layouts
+          and the related data. The tree can expand and collapse to control the amount of detail
+          being displayed.</p>
+        </div>
+        <div class="card">
+          <h3><i class="fa fa-list-alt" aria-hidden="true"></i> Details</h3>
+          <p>The right side of the main section contains the detail information, if any, about the
+          currently selected tree row.</p>
+        </div>
+        <div class="card">
+          <h3><i class="fa fa-hand-pointer-o" aria-hidden="true"></i> Buttons</h3>
+          <p>The right side of bottom section contains the <strong>Save</strong> and
+          <strong>Done</strong> buttons. The left side contains the <strong>Action</strong> buttons.
+          These buttons vary depending on the selected tree row.</p>
+        </div>
+      </div>
 
       <h3>Action Buttons</h3>
 
-      <div style="margin-left: 2em;">
-        <table style="display: inline-block; border: thin solid; border-collapse: collapse;">
-          <tr>
-            <th>Item</th>
-            <th>Level</th>
-          </tr>
-
-          <tr>
-            <th>Layout</th>
-            <td>1</td>
-            <td>New Layout</td>
-            <td>Duplicate Layout</td>
-            <td>Delete Layout</td>
-          </tr>
-
-          <tr>
-            <th>Train Types</th>
-            <td>2</td>
-            <td>Add Train Type</td>
-          </tr>
-
-          <tr>
-            <th>Train Type</th>
-            <td>3</td>
-            <td>Duplicate Train Type</td>
-            <td>Delete Train Type</td>
-          </tr>
-
-          <tr>
-            <th>Segments</th>
-            <td>2</td>
-            <td>Add Segment</td>
-          </tr>
-
-          <tr>
-            <th>Segment</th>
-            <td>3</td>
-            <td>Add Station</td>
-            <td>Duplicate Segment</td>
-            <td>Delete Segment</td>
-            <td>Graph: Display | Print</td>
-          </tr>
-
-          <tr>
-            <th>Station</th>
-            <td>4</td>
-            <td>Duplicate Station</td>
-            <td>Delete Station</td>
-          </tr>
-
-          <tr>
-            <th>Schedules</th>
-            <td>2</td>
-            <td>Add Schedule</td>
-          </tr>
-
-          <tr>
-            <th>Schedule</th>
-            <td>3</td>
-            <td>Add Train</td>
-            <td>Duplicate Schedule</td>
-            <td>Delete Schedule</td>
-          </tr>
-
-          <tr>
-            <th>Train</th>
-            <td>4</td>
-            <td>Add Stop</td>
-            <td>Duplicate Train</td>
-            <td>Copy Stops</td>
-            <td>Delete Train</td>
-          </tr>
-
-          <tr>
-            <th>Stop</th>
-            <td>5</td>
-            <td>Duplicate Stop</td>
-            <td>Delete Stop</td>
-            <td>Up</td>
-            <td>Down</td>
-          </tr>
-        </table>
-      </div>
+      <table class="col-table actions">
+        <thead><tr><th>Item</th><th>Level</th><th>Buttons</th></tr></thead>
+        <tbody>
+          <tr><td>Layout</td><td class="lvl">1</td><td><span class="btn">New Layout</span> <span class="btn">Duplicate Layout</span> <span class="btn">Delete Layout</span></td></tr>
+          <tr><td>Train Types</td><td class="lvl">2</td><td><span class="btn">Add Train Type</span></td></tr>
+          <tr><td>Train Type</td><td class="lvl">3</td><td><span class="btn">Duplicate Train Type</span> <span class="btn">Delete Train Type</span></td></tr>
+          <tr><td>Segments</td><td class="lvl">2</td><td><span class="btn">Add Segment</span></td></tr>
+          <tr><td>Segment</td><td class="lvl">3</td><td><span class="btn">Add Station</span> <span class="btn">Duplicate Segment</span> <span class="btn">Delete Segment</span> <span class="btn">Graph: Display | Print</span></td></tr>
+          <tr><td>Station</td><td class="lvl">4</td><td><span class="btn">Duplicate Station</span> <span class="btn">Delete Station</span></td></tr>
+          <tr><td>Schedules</td><td class="lvl">2</td><td><span class="btn">Add Schedule</span></td></tr>
+          <tr><td>Schedule</td><td class="lvl">3</td><td><span class="btn">Add Train</span> <span class="btn">Duplicate Schedule</span> <span class="btn">Delete Schedule</span></td></tr>
+          <tr><td>Train</td><td class="lvl">4</td><td><span class="btn">Add Stop</span> <span class="btn">Duplicate Train</span> <span class="btn">Copy Stops</span> <span class="btn">Delete Train</span></td></tr>
+          <tr><td>Stop</td><td class="lvl">5</td><td><span class="btn">Duplicate Stop</span> <span class="btn">Delete Stop</span> <span class="btn">Up</span> <span class="btn">Down</span></td></tr>
+        </tbody>
+      </table>
 
       <h3>The Edit Process</h3>
 
@@ -260,10 +347,9 @@
       buttons become inactive. When edit mode is enabled, selecting a different tree node is
       disabled until Cancel or Update is selected. A dialog will be displayed as a reminder.</p>
 
-      <div style="margin-left: 2em">
-        <a href="images/TimeTableNodeEditMsg.png"><img src="images/TimeTableNodeEditMsg.png" alt=
-        "Timetable Editor" height="167" width="768"></a>
-      </div>
+      <figure class="shot" style="max-width: 768px; margin-bottom: 16px;">
+        <a href="images/TimeTableNodeEditMsg.png"><img src="images/TimeTableNodeEditMsg.png" alt="Timetable Editor"></a>
+      </figure>
 
       <p>If the <strong>Save</strong> button is active, there are changes that have not been saved.
       Select the button to save the changes. Four backup files are retained in the timetable
@@ -272,66 +358,52 @@
       <p>Select the <strong>Done</strong> button to close the Timetable window. If there are
       pending changes to be saved, a dialog will be displayed.</p>
 
-      <div style="margin-left: 2em">
-        <a href="images/TimeTableSaveWarning.png"><img src="images/TimeTableSaveWarning.png" alt=
-        "Timetable Editor" height="167" width="393"></a>
-      </div>
+      <figure class="shot" style="max-width: 393px; margin-bottom: 16px;">
+        <a href="images/TimeTableSaveWarning.png"><img src="images/TimeTableSaveWarning.png" alt="Timetable Editor"></a>
+      </figure>
 
       <h3>Timetable Menu</h3>
 
-      <div style="margin-left: 2em">
-        <dl>
-          <dt><strong>Display train times</strong>
-          </dt>
-
-          <dd>When enabled, the minutes portion of the train time is included in the graph.</dd>
-
-          <dt><strong>Print train graph using two pages</strong>
-          </dt>
-
-          <dd>When enabled, the graph will use two pages instead of one.</dd>
-
-          <dt><strong>Import SGN file...</strong>
-          </dt>
-
-          <dd>Import a legacy SGN (SchedGen) file.</dd>
-
-          <dt><strong>Import CSV file...</strong>
-          </dt>
-
-          <dd>Import a CSV file that contains data to create or extend timetable data.</dd>
-
-          <dt><strong>Import from OperationsPro...</strong>
-          </dt>
-
-          <dd>Import the locations and trains from the current Operations configuration.</dd>
-
-          <dt><strong>Export CSV file...</strong>
-          </dt>
-
-          <dd>Export a CSV file that can be imported into a spreadsheet to produce a
-          timetable.</dd>
-        </dl>
-      </div>
+      <table class="col-table">
+        <thead><tr><th>Menu item</th><th>Description</th></tr></thead>
+        <tbody>
+          <tr><td>Display train times</td><td>When enabled, the minutes portion of the train time is included in the graph.</td></tr>
+          <tr><td>Print train graph using two pages</td><td>When enabled, the graph will use two pages instead of one.</td></tr>
+          <tr><td>Import SGN file...</td><td>Import a legacy SGN (SchedGen) file.</td></tr>
+          <tr><td>Import CSV file...</td><td>Import a CSV file that contains data to create or extend timetable data.</td></tr>
+          <tr><td>Import from OperationsPro...</td><td>Import the locations and trains from the current Operations configuration.</td></tr>
+          <tr><td>Export CSV file...</td><td>Export a CSV file that can be imported into a spreadsheet to produce a
+          timetable.</td></tr>
+        </tbody>
+      </table>
 
       <h2 id="details">Detail descriptions</h2>
+
+      <div class="chip-row">
+        <a class="chip" href="#layout">Layout</a>
+        <a class="chip" href="#type">Train Type</a>
+        <a class="chip" href="#segment">Segment</a>
+        <a class="chip" href="#station">Station</a>
+        <a class="chip" href="#schedule">Schedule</a>
+        <a class="chip" href="#train">Train</a>
+        <a class="chip" href="#stop">Stop</a>
+      </div>
 
       <h3 id="layout">Layout</h3>
 
       <p>The Layout item contains global information.</p>
 
-      <ul>
-        <li>Layout name &mdash; The layout name.</li>
-
-        <li>Scale &mdash; The layout scale. The default is HO</li>
-
-        <li>Fast clock speed &mdash; The speed of the fast clock, e.g. 4:1, is entered as 4.</li>
-
-        <li>Throttles &mdash; The number of the throttles for the throttle section of the graph.
-        Optional.</li>
-
-        <li>Metric &mdash; Indicate if distances are metric based.</li>
-      </ul>
+      <table class="col-table">
+        <thead><tr><th>Field</th><th>Description</th></tr></thead>
+        <tbody>
+          <tr><td>Layout name</td><td>The layout name.</td></tr>
+          <tr><td>Scale</td><td>The layout scale. The default is HO.</td></tr>
+          <tr><td>Fast clock speed</td><td>The speed of the fast clock, e.g. 4:1, is entered as 4.</td></tr>
+          <tr><td>Throttles</td><td>The number of the throttles for the throttle section of the graph.
+          Optional.</td></tr>
+          <tr><td>Metric</td><td>Indicate if distances are metric based.</td></tr>
+        </tbody>
+      </table>
 
       <p>The scale is combined with the fast clock speed and the metric indication to calculate the
       scale mile or scale kilometer. The resulting "smile/skm" is displayed at the bottom.</p>
@@ -340,12 +412,14 @@
 
       <p>The train type contains a color that will be used for the train graph.</p>
 
-      <ul>
-        <li>Type name &mdash; The train type name, such as Passenger, Thru Freight, etc.</li>
-
-        <li>Color &mdash; The color is selected using a split selector. Click on the color swatch to get
-        the full color chooser or the arrow to get a list of current and standard colors.</li>
-      </ul>
+      <table class="col-table">
+        <thead><tr><th>Field</th><th>Description</th></tr></thead>
+        <tbody>
+          <tr><td>Type name</td><td>The train type name, such as Passenger, Thru Freight, etc.</td></tr>
+          <tr><td>Color</td><td>The color is selected using a split selector. Click on the color swatch to get
+          the full color chooser or the arrow to get a list of current and standard colors.</td></tr>
+        </tbody>
+      </table>
 
       <p>The colors help differentiate types or classes of trains.</p>
 
@@ -367,37 +441,36 @@
       metric setting. When multiple segments are being used, the first station of a secondary
       segment will have the <strong>SAME</strong> station name as the mainline station.</p>
 
-      <ul>
-        <li>Station name &mdash; The name of the station.</li>
-
-        <li>Distance &mdash; The cumulative distance in feet or meters from the beginning of the
-        segment.</li>
-
-        <li>Double track &mdash; Set if a double (or more) track line.</li>
-
-        <li>Sidings &mdash; The number of siding tracks at this station.</li>
-
-        <li>Staging &mdash; The number of staging tracks when the station is a staging yard.</li>
-      </ul>
+      <table class="col-table">
+        <thead><tr><th>Field</th><th>Description</th></tr></thead>
+        <tbody>
+          <tr><td>Station name</td><td>The name of the station.</td></tr>
+          <tr><td>Distance</td><td>The cumulative distance in feet or meters from the beginning of the
+          segment.</td></tr>
+          <tr><td>Double track</td><td>Set if a double (or more) track line.</td></tr>
+          <tr><td>Sidings</td><td>The number of siding tracks at this station.</td></tr>
+          <tr><td>Staging</td><td>The number of staging tracks when the station is a staging yard.</td></tr>
+        </tbody>
+      </table>
 
       <p>The double track, sidings and staging fields provide documentation that may be useful.</p>
 
       <h3 id="schedule">Schedule</h3>
 
-      <p>The schedule defines time frame for the timetable.</p>
+      <p>The schedule defines the time frame for the timetable.</p>
 
-      <ul>
-        <li>Schedule name &mdash; The name of the schedule, such as #28.</li>
+      <table class="col-table">
+        <thead><tr><th>Field</th><th>Description</th></tr></thead>
+        <tbody>
+          <tr><td>Schedule name</td><td>The name of the schedule, such as #28.</td></tr>
+          <tr><td>Effective date</td><td>The date the schedule takes effect. This is a free format field and is
+          only used on the graph.</td></tr>
+          <tr><td>Start hour</td><td>The start hour is limited to 0 thru 23.</td></tr>
+          <tr><td>Duration</td><td>The duration can be from 1 to 24 hours.</td></tr>
+        </tbody>
+      </table>
 
-        <li>Effective date &mdash; The date the schedule takes effect. This is a free format field and is
-        only used on the graph.</li>
-
-        <li>Start hour &mdash; The start hour is limited to 0 thru 23.</li>
-
-        <li>Duration &mdash; The duration can be from 1 to 24 hours.</li>
-      </ul>
-
-      <p>if the duration is less than 24 hours, then trains will be restricted to running within
+      <p>If the duration is less than 24 hours, then trains will be restricted to running within
       the specified time frame.</p>
 
       <h3 id="train">Train</h3>
@@ -405,49 +478,44 @@
       <p>The train item provides required information for the timetable and optional descriptive
       data.</p>
 
-      <ul>
-        <li>Train Name &mdash; This is usually a short name, or symbol, for the train.</li>
-
-        <li>Description &mdash; This is a more descriptive name for the train.</li>
-
-        <li>Type &mdash; The train type is selected from the train type list defined earlier.</li>
-
-        <li>Default Speed &mdash; The default speed is used when the next speed for a stop is set to
-        zero.</li>
-
-        <li>Start Time &mdash; The start time using hh:mm.</li>
-
-        <li>Throttle &mdash; The assigned throttle if using the throttles feature.</li>
-
-        <li>Notes &mdash; Additional information about the train, such as special handling.</li>
-      </ul>
+      <table class="col-table">
+        <thead><tr><th>Field</th><th>Description</th></tr></thead>
+        <tbody>
+          <tr><td>Train Name</td><td>This is usually a short name, or symbol, for the train.</td></tr>
+          <tr><td>Description</td><td>This is a more descriptive name for the train.</td></tr>
+          <tr><td>Type</td><td>The train type is selected from the train type list defined earlier.</td></tr>
+          <tr><td>Default Speed</td><td>The default speed is used when the next speed for a stop is set to
+          zero.</td></tr>
+          <tr><td>Start Time</td><td>The start time using hh:mm.</td></tr>
+          <tr><td>Throttle</td><td>The assigned throttle if using the throttles feature.</td></tr>
+          <tr><td>Notes</td><td>Additional information about the train, such as special handling.</td></tr>
+        </tbody>
+      </table>
 
       <p>The calculated duration for the train is also displayed as hh:mm.</p>
 
-      <p><span class="since">since 4.99.4</span>When a new train is added and before any stops have
+      <p><span class="since">since 4.99.4</span> When a new train is added and before any stops have
       been added, the <strong>Copy Stops</strong> action button can be used to copy the stops from
       another train.</p>
-
 
       <h3 id="stop">Stop</h3>
 
       <p>A stop occurs whenever a train has to perform some action or the timetable needs to
       display the time a train passes a location.</p>
 
-      <ul>
-        <li>Station &mdash; The selected station for this Stop. The station selection drop down displays
-        both the segment name and the station name.</li>
-
-        <li>Duration &mdash; The number of minutes that the train will be at the station. When set to
-        zero, the arrival and departure times are the same.</li>
-
-        <li>Next speed &mdash; When set to zero, the train's default speed will be used. If not zero, the
-        next speed will be used to calculate the time to the next station.</li>
-
-        <li>Staging track &mdash; The assigned staging track.</li>
-
-        <li>Notes &mdash; Additional information about the stop for train.</li>
-      </ul>
+      <table class="col-table">
+        <thead><tr><th>Field</th><th>Description</th></tr></thead>
+        <tbody>
+          <tr><td>Station</td><td>The selected station for this Stop. The station selection drop down displays
+          both the segment name and the station name.</td></tr>
+          <tr><td>Duration</td><td>The number of minutes that the train will be at the station. When set to
+          zero, the arrival and departure times are the same.</td></tr>
+          <tr><td>Next speed</td><td>When set to zero, the train's default speed will be used. If not zero, the
+          next speed will be used to calculate the time to the next station.</td></tr>
+          <tr><td>Staging track</td><td>The assigned staging track.</td></tr>
+          <tr><td>Notes</td><td>Additional information about the stop for train.</td></tr>
+        </tbody>
+      </table>
 
       <p>The series of stops define the route for the train. The assigned sequence number and the
       calculated arrival and departure times are displayed.</p>
@@ -463,20 +531,44 @@
       first station on the next segment is not a Stop. Z to A would be Branch Z, Y, X and C and
       Mainline would be B and A.</p>
 
+      <figure class="diagram" style="max-width: 640px; margin-bottom: 16px;">
+          <svg viewBox="0 0 560 150" role="img" aria-label="Mainline stations A to E with a Branch from junction C through X, Y and Z">
+            <g stroke="#554FA0" stroke-width="4" fill="none" stroke-linecap="round">
+              <path d="M40,50 H520"/>
+            </g>
+            <g stroke="#94a3b8" stroke-width="4" fill="none" stroke-linecap="round">
+              <path d="M280,50 C310,50 320,112 360,112 H520"/>
+            </g>
+            <g font-family="Verdana, sans-serif" font-size="11" text-anchor="middle">
+              <circle cx="40" cy="50" r="10" fill="#554FA0"/><text x="40" y="54" fill="#fff" font-weight="bold">A</text>
+              <circle cx="160" cy="50" r="10" fill="#554FA0"/><text x="160" y="54" fill="#fff" font-weight="bold">B</text>
+              <circle cx="280" cy="50" r="12" fill="#FFD700" stroke="#3c3880" stroke-width="2"/><text x="280" y="54" fill="#3c3880" font-weight="bold">C</text>
+              <circle cx="400" cy="50" r="10" fill="#554FA0"/><text x="400" y="54" fill="#fff" font-weight="bold">D</text>
+              <circle cx="520" cy="50" r="10" fill="#554FA0"/><text x="520" y="54" fill="#fff" font-weight="bold">E</text>
+              <circle cx="400" cy="112" r="10" fill="#64748b"/><text x="400" y="116" fill="#fff" font-weight="bold">X</text>
+              <circle cx="460" cy="112" r="10" fill="#64748b"/><text x="460" y="116" fill="#fff" font-weight="bold">Y</text>
+              <circle cx="520" cy="112" r="10" fill="#64748b"/><text x="520" y="116" fill="#fff" font-weight="bold">Z</text>
+              <text x="40" y="22" fill="#3c3880" text-anchor="start" font-weight="bold">Mainline segment</text>
+              <text x="400" y="142" fill="#475569" font-weight="bold">Branch segment</text>
+              <text x="280" y="24" fill="#3c3880" font-size="10">junction</text>
+            </g>
+          </svg>
+        <figcaption>Station C is in both segments; it's a Stop only on the first one the train uses</figcaption>
+      </figure>
+
       <h2 id="graph">Timetable Graph</h2>
 
       <p>The graph provides a graphical view of the data for a Timetable segment and schedule.</p>
 
       <p>Select which <a href="#segment">Segment</a> you want to graph from the Segments list.</p>
 
-      <div style="margin-left: 2em">
-        <a href="images/TimeTableGraph.png"><img src="images/TimeTableGraph.png" alt=
-        "Timetable Editor" height="357" width="809"></a>
-      </div>
+      <figure class="shot" style="max-width: 809px; margin-bottom: 16px;">
+        <a href="images/TimeTableGraph.png"><img src="images/TimeTableGraph.png" alt="Timetable Editor"></a>
+      </figure>
 
       <p>The window is divided into 4 sections.</p>
 
-      <ul>
+      <ol class="prose">
         <li>The upper left section displays the layout, segment and schedule information.</li>
 
         <li>The station names are listed along the left side. They are positioned relative to the
@@ -490,13 +582,16 @@
         by colored lines based on the assigned train type. The train name (symbol) is printed at
         the beginning and end points. The minute values are included based on the main timetable
         menu selection.</li>
-      </ul>
+      </ol>
 
-      <p>If the schedule duration is 24 hours, a train can wrap around the end of the day as long
-      as the wrap occurs during a station stop duration period. If it occurs while the train is
-      "running", the train diagram gets really goofy.</p>
+      <div class="note">
+        <i class="fa fa-exclamation-triangle" aria-hidden="true"></i>
+        <p>If the schedule duration is 24 hours, a train can wrap around the end of the day as long
+        as the wrap occurs during a station stop duration period. If it occurs while the train is
+        "running", the train diagram gets really goofy.</p>
+      </div>
 
-      <p>For trains that span segments, only the activity in the active segment is displayed.</p>
+      <p style="margin-top: 12px;">For trains that span segments, only the activity in the active segment is displayed.</p>
 
       <h2 id="csvimport">CSV Import</h2>
 
@@ -506,90 +601,82 @@
       <p>CSV Record Types. The first field is the record type keyword (not I18N). Most fields are
       optional.</p>
 
-      <ul>
-        <li>"Layout", "layout name", "scale", fastClock, throttles, "metric"
-          <ul>
+      <div class="card-grid rec-grid">
+        <div class="card">
+          <h3>Layout</h3>
+          <p><code>"Layout", "layout name", "scale", fastClock, throttles, "metric"</code></p>
+          <ul class="prose">
             <li>Defaults: "New Layout", "HO", 4, 0, "No"</li>
-
             <li>Occurs: Must be first record, occurs once</li>
           </ul>
-        </li>
-
-        <li>"TrainType", "type name", color number
-          <ul>
+        </div>
+        <div class="card">
+          <h3>TrainType</h3>
+          <p><code>"TrainType", "type name", color number</code></p>
+          <ul class="prose">
             <li>Defaults: "New Type", #000000</li>
-
             <li>Occurs: Follows Layout record, occurs 0 to n times. If none, a default train type
             is created which will be used for all trains.</li>
-
             <li>Note 1: #000000 is black.</li>
-
             <li>Note 2: If the type name is <strong>UseLayoutTypes</strong>, the train types for
             the current layout will be used.</li>
           </ul>
-        </li>
-
-        <li>"Segment", "segment name"
-          <ul>
+        </div>
+        <div class="card">
+          <h3>Segment</h3>
+          <p><code>"Segment", "segment name"</code></p>
+          <ul class="prose">
             <li>Default: "New Segment"</li>
-
             <li>Occurs: Follows last TrainType, if any. Occurs 1 to n times.</li>
           </ul>
-        </li>
-
-        <li>"Station", "station name", distance, doubleTrack, sidings, staging
-          <ul>
+        </div>
+        <div class="card">
+          <h3>Station</h3>
+          <p><code>"Station", "station name", distance, doubleTrack, sidings, staging</code></p>
+          <ul class="prose">
             <li>Defaults: "New Station", 1.0, No, 0, 0</li>
-
             <li>Occurs: Follows parent segment, occurs 1 to n times.</li>
-
             <li>Note: If the station name is <strong>UseSegmentStations</strong>, the stations for
             the current segment will be used.</li>
           </ul>
-        </li>
-
-        <li>"Schedule", "schedule name", "effective date", startHour, duration
-          <ul>
+        </div>
+        <div class="card">
+          <h3>Schedule</h3>
+          <p><code>"Schedule", "schedule name", "effective date", startHour, duration</code></p>
+          <ul class="prose">
             <li>Defaults: "New Schedule", "Today", 0, 24</li>
-
             <li>Occurs: Follows last station, occurs 1 to n times.</li>
           </ul>
-        </li>
-
-        <li>"Train", "train name", "train description", type, defaultSpeed, starttime, throttle,
-        notes
-          <ul>
+        </div>
+        <div class="card">
+          <h3>Train</h3>
+          <p><code>"Train", "train name", "train description", type, defaultSpeed, starttime, throttle, notes</code></p>
+          <ul class="prose">
             <li>Defaults: "NT", "New Train", 0, 1, 0, 0, ""</li>
-
             <li>Occurs: Follows parent schedule, occurs 1 to n times.</li>
-
-            <li>Note1: The type is the relative number of the train type listed above starting with
+            <li>Note 1: The type is the relative number of the train type listed above starting with
             1 for the first train type.</li>
-
-            <li>Note2: The start time is an integer between 0 and 1439, subject to the schedule
+            <li>Note 2: The start time is an integer between 0 and 1439, subject to the schedule
             start time and duration.</li>
           </ul>
-        </li>
-
-        <li>"Stop", station, duration, nextSpeed, stagingTrack, notes
-          <ul>
+        </div>
+        <div class="card">
+          <h3>Stop</h3>
+          <p><code>"Stop", station, duration, nextSpeed, stagingTrack, notes</code></p>
+          <ul class="prose">
             <li>Defaults: 0, 0, 0, 0, ""</li>
-
             <li>Required: station number.</li>
-
             <li>Occurs: Follows parent train in the proper sequence. Occurs 1 to n times.</li>
-
             <li>Note 1: The station is the relative number of the station listed above starting
             with 1 for the first station.</li>
-
-            <li>Note 2: If more that one segment is used, the station number is cumulative.</li>
+            <li>Note 2: If more than one segment is used, the station number is cumulative.</li>
           </ul>
-        </li>
-      </ul>
+        </div>
+      </div>
 
       <p>Except for Stops, each record can have one of three actions:</p>
 
-      <ol>
+      <ol class="prose">
         <li>If no name is supplied, a default object will be created.</li>
 
         <li>If the name matches an existing name, the existing object will be used.</li>
@@ -600,16 +687,15 @@
 
       <p>Minimal file using defaults except for station names and distances:</p>
 
-      <pre>
-  "Layout"
-  "Segment"
-  "Station", "Station 1", 0.0
-  "Station", "Station 2", 25.0
-  "Schedule"
-  "Train"
-  "Stop", 1
-  "Stop", 2
-        </pre>
+      <pre class="code">"Layout"
+"Segment"
+"Station", "Station 1", 0.0
+"Station", "Station 2", 25.0
+"Schedule"
+"Train"
+"Stop", 1
+"Stop", 2</pre>
+
       <p>The import applies the changes to the data in memory. At the end of the import a dialog is
       displayed with the option to save the changes to the timetable data file.</p>
 
@@ -622,31 +708,29 @@
       <p>Due to the differences in data between the two systems, the resulting data will need to be
       reviewed and changed as necessary.</p>
 
-      <ul>
-        <li>Train types &mdash; Four train types are created with different colors.</li>
-
-        <li>Segment &mdash; A single segment is created with the name <strong>Locations</strong>.</li>
-
-        <li>Stations &mdash; If an Operations route with the name <strong>Timetable</strong> exists it
-        will be used to build the station list. Otherwise the station list will be the Operations'
-        locations sorted by name. In either case, the distance between stations will be one foot.
-        The distances will need to be changed to the actual values which will also get the station
-        names in the correct sequence.</li>
-
-        <li>Schedules &mdash; A schedule is created with the current date and time as the name. The
-        schedule starts at midnight and runs for 24 hours.</li>
-
-        <li>Trains &mdash; Each train has a default speed of 4 and will be assigned to one of the 4 train
-        types.</li>
-
-        <li>Stops &mdash; The duration of each stop is based on the route move counts and the
+      <table class="col-table">
+        <thead><tr><th>Item</th><th>What the import does</th></tr></thead>
+        <tbody>
+          <tr><td>Train types</td><td>Four train types are created with different colors.</td></tr>
+          <tr><td>Segment</td><td>A single segment is created with the name <strong>Locations</strong>.</td></tr>
+          <tr><td>Stations</td><td>If an Operations route with the name <strong>Timetable</strong> exists it
+          will be used to build the station list. Otherwise the station list will be the Operations'
+          locations sorted by name. In either case, the distance between stations will be one foot.
+          The distances will need to be changed to the actual values which will also get the station
+          names in the correct sequence.</td></tr>
+          <tr><td>Schedules</td><td>A schedule is created with the current date and time as the name. The
+          schedule starts at midnight and runs for 24 hours.</td></tr>
+          <tr><td>Trains</td><td>Each train has a default speed of 4 and will be assigned to one of the 4 train
+          types.</td></tr>
+          <tr><td>Stops</td><td>The duration of each stop is based on the route move counts and the
           Settings switch time in OperationsPro when the train isn't built. And if the train is
-          built, duration is the estimated time to work a location provided by OperationsPro.</li>
-      </ul>
+          built, duration is the estimated time to work a location provided by OperationsPro.</td></tr>
+        </tbody>
+      </table>
 
       <h2 id="csvexport">CSV Export</h2>
 
-      <p>The CSV Export menu item is used to create a CSV file that can imported into a spreadsheet
+      <p>The CSV Export menu item is used to create a CSV file that can be imported into a spreadsheet
       program. The timetable data will be for the selected layout, segment and schedule. The train
       names will be sorted by name and grouped by direction of travel. The stations will be in
       order based on distance.</p>
@@ -658,29 +742,28 @@
 
       <p>CSV Content:</p>
 
-      <ul>
-        <li>Line 1 - Layout name, segment name and schedule name.</li>
-
-        <li>Line 2 - Train names sorted by name and grouped by down or up direction.</li>
-
-        <li>Line 3 to end - Station row with the arrival and departure times for each train.</li>
-      </ul>
+      <table class="col-table">
+        <thead><tr><th>Line</th><th>Content</th></tr></thead>
+        <tbody>
+          <tr><td>Line 1</td><td>Layout name, segment name and schedule name.</td></tr>
+          <tr><td>Line 2</td><td>Train names sorted by name and grouped by down or up direction.</td></tr>
+          <tr><td>Line 3 to end</td><td>Station row with the arrival and departure times for each train.</td></tr>
+        </tbody>
+      </table>
 
       <p>Sample spreadsheet using the CSV export file:</p>
 
-      <div style="margin-left: 2em">
-        <a href="images/SampleTimetable.png"><img src="images/SampleTimetable.png" alt=
-        "Sample Spreadsheet Timetable" height="224" width="873"></a>
-      </div>
+      <figure class="shot" style="max-width: 873px; margin-bottom: 16px;">
+        <a href="images/SampleTimetable.png"><img src="images/SampleTimetable.png" alt="Sample Spreadsheet Timetable"></a>
+      </figure>
 
       <h2 id="structure">Data Structure</h2>
 
       <p>The following diagram shows the data relationships.</p>
 
-      <div style="margin-left: 2em">
-        <a href="images/TimeTableSchema.png"><img src="images/TimeTableSchema.png" alt=
-        "Timetable Editor" height="213" width="383"></a>
-      </div>
+      <figure class="shot" style="max-width: 383px; margin-bottom: 16px;">
+        <a href="images/TimeTableSchema.png"><img src="images/TimeTableSchema.png" alt="Timetable Editor"></a>
+      </figure>
 
       <p>Each record (Java class) has a primary key. This is assigned by the timetable data
       manager. Foreign keys create the data structure.</p>
@@ -688,30 +771,30 @@
       <h2 id="technical">Technical</h2>
 
       <p>The Timetable data is stored in a fixed xml file located at
-      <strong>preference:timetable/TimeTableData.xml</strong>. The first time the tool is used, the
+      <code>preference:timetable/TimeTableData.xml</code>. The first time the tool is used, the
       directory is created and a sample data file is copied from
-      <strong>program:xml/demoTimeTable/TimeTableData.xml</strong>.</p>
+      <code>program:xml/demoTimeTable/TimeTableData.xml</code>.</p>
 
       <p>Access to the data is handled by the TimeTableDataManager. The data manager is obtained by
-      calling <strong>TimeTableDataManager.getDataManager()</strong>. This is a static method that
+      calling <code>TimeTableDataManager.getDataManager()</code>. This is a static method that
       returns the current manager or creates a new one. If a new data manager is created, the data
-      is loaded from the data file. The can only be one occurance, and therefore data, at the same
+      is loaded from the data file. There can only be one occurrence, and therefore data, at the same
       time.</p>
 
       <p>The data manager provides data access methods for the TimeTable application as well as any
       other JMRI components, such as Jython. The data manager and the data classes perform
-      extensive integrity checking. The <strong>IllegalArgumentException</strong> will the thrown
+      extensive integrity checking. The <code>IllegalArgumentException</code> will be thrown
       for any errors. The exception includes a keyword describing the problem. Some exceptions have
       additional supporting data.</p>
 
-      <p>A sample Jython program, <strong>TimeTable.py</strong>, is included in the JMRI
+      <p>A sample Jython program, <code>TimeTable.py</code>, is included in the JMRI
       distribution. The program shows how to establish the data manager connection and navigate the
       timetable data structure.</p>
+
       <!--#include virtual="/help/en/parts/Footer.shtml" -->
-    </div>
-    <!-- closes #mainContent-->
+    </main>
+    <!-- closes main -->
   </div>
-  <!-- closes #mBody-->
-  <script src="/js/help.js"></script>
+  <!-- closes layout -->
 </body>
 </html>
