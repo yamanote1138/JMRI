@@ -1,22 +1,266 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta name="generator" content="HTML Tidy for HTML5 for Apple macOS version 5.8.0">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>JMRI: Blocks Documentation</title>
   <meta name="author" content="Bob Jacobsen">
   <meta name="keywords" content="layout java model railroad JMRI tools dcc">
-  <!--#include virtual="/help/en/parts/Style.shtml" -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+  <link rel="icon" href="/images/jmri.ico" type="image/png">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="/js/help.js"></script>
+  <style>
+    /* Base */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; font-family: Verdana, sans-serif; font-size: 90%; color: #1e293b; }
+    a:link { color: #554FA0; }
+    a:visited { color: #090051; }
+    a:hover { color: #7b74c8; }
+    .skipLink { position: absolute; left: -999px; width: 990px; }
+
+    /* Fixed nav bar — styles Header.shtml's markup */
+    #mainNav {
+      background: #554FA0;
+      color: white;
+      width: 100%;
+      position: fixed;
+      top: 0;
+      height: 64px;
+      z-index: 50;
+      display: flex;
+      align-items: center;
+      padding: 0 8px;
+      overflow: visible;
+    }
+    .button {
+      color: white;
+      background: transparent;
+      border: none;
+      padding: 8px 14px;
+      cursor: pointer;
+      text-decoration: none;
+      white-space: nowrap;
+      font-family: inherit;
+      font-size: 0.85rem;
+      vertical-align: middle;
+    }
+    #mainNav a:link, #mainNav a:visited { color: white; text-decoration: none; }
+    .button:hover { background: rgba(255,255,255,0.12); border-radius: 6px; }
+    .inline { display: inline-flex; align-items: center; }
+    .xlarge { font-size: 1.3rem; }
+    #mainNav .floatRight { margin-left: auto; }
+    .dropdown { position: relative; }
+    .dropdown-content {
+      position: absolute;
+      top: 100%;
+      right: 0;
+      background: #3c3880;
+      min-width: 170px;
+      z-index: 100;
+      box-shadow: 0 4px 12px rgba(0,0,0,.3);
+      border-radius: 0 0 8px 8px;
+    }
+    .dropdown-menuitem {
+      display: block;
+      padding: 9px 16px;
+      color: white;
+      text-decoration: none;
+      white-space: nowrap;
+      font-size: 0.82rem;
+    }
+    .dropdown-menuitem:hover { background: rgba(255,255,255,0.12); }
+    @media (max-width: 1024px) { #hor-nav { display: none; } }
+    @media (min-width: 1025px) { #drop-nav, #show-side { display: none; } }
+
+    /* Sidebar — matches homepage and Acknowledgements page */
+    #side {
+      position: sticky;
+      top: 64px;
+      width: 220px;
+      flex-shrink: 0;
+      align-self: flex-start;
+      max-height: calc(100vh - 64px);
+      overflow-y: auto;
+      background: #fff;
+      border-right: 1px solid rgba(119,136,153,0.15);
+      box-shadow: 2px 0 12px rgba(0,0,0,0.04);
+      padding: 0 0 2rem 0;
+    }
+    #side > div[style*="text-align: center"],
+    #side > div#manual {
+      background: #554FA0;
+      color: white !important;
+      font-weight: 600;
+      font-size: 0.78rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 0.65rem 1rem;
+      margin: 0;
+    }
+    #side dl { padding: 0.25rem 0.75rem 0 0.75rem; margin: 0; }
+    #side dt {
+      font-size: 0.82rem;
+      font-weight: 700;
+      margin: 0.65rem 0 0.1rem 0;
+      padding: 0;
+      color: #554FA0;
+      border: none;
+    }
+    #side dt a, #side dt a:visited { color: #554FA0 !important; font-weight: 700; }
+    #side dd {
+      font-size: 0.72rem;
+      color: #555;
+      line-height: 1.45;
+      margin: 0 0 0.35rem 0;
+      padding: 0 0 0.45rem 0;
+      border-bottom: 1px solid rgba(119,136,153,0.1);
+    }
+    #side dd a, #side dd a:visited { color: #554FA0 !important; font-weight: normal; }
+    #side h3 {
+      font-size: 0.72rem !important;
+      font-weight: 700 !important;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: #778899 !important;
+      padding: 0.85rem 0.75rem 0.25rem 0.75rem !important;
+      margin: 0 !important;
+      border: none !important;
+      background: none;
+    }
+    #side h4 {
+      font-size: 0.72rem !important;
+      color: #778899 !important;
+      font-weight: 600 !important;
+      padding: 0.35rem 0 0.1rem 0.4rem !important;
+      margin: 0 !important;
+      border: none !important;
+    }
+    #side ul { padding: 0 0 0 0.4rem; margin: 0; }
+    #side li { font-size: 0.74rem; padding: 0.12rem 0 0.12rem 0.3rem; border: none; color: #444; list-style: none; }
+    #side li a, #side li a:visited { color: #554FA0 !important; font-weight: normal; }
+    #side p { font-size: 0.72rem; color: #555; margin: 0.1rem 0 0.25rem 0; line-height: 1.4; }
+
+    /* Facelift content styles */
+    html { scroll-behavior: smooth; }
+    main h2 {
+      font-size: 1.15rem; font-weight: 800; color: #3c3880;
+      margin: 36px 0 12px; padding-bottom: 8px; border-bottom: 2px solid #e2e8f0;
+      scroll-margin-top: 80px;
+    }
+    main h3 { font-size: 0.95rem; font-weight: 800; color: #554FA0; margin: 20px 0 8px; scroll-margin-top: 80px; }
+    main p, main li { font-size: 0.85rem; color: #374151; line-height: 1.7; }
+    main p { margin: 0 0 12px; }
+    main ul.prose, main ol.prose { margin: 0 0 12px; padding-left: 1.4rem; }
+    main ul.prose { list-style: disc; }
+    main ol.prose { list-style: decimal; }
+    main code { font-size: 0.8em; background: #f1f0fa; color: #3c3880; padding: 1px 5px; border-radius: 4px; }
+    .hero { background: linear-gradient(135deg, #554FA0 0%, #3c3880 100%); border-radius: 12px; padding: 32px 36px; margin-bottom: 28px; }
+    .hero h1 { color: white; font-size: 1.75rem; font-weight: 800; margin: 0 0 10px; line-height: 1.2; border: none; text-align: left; }
+    .hero h1 .fa { color: #FFD700; margin-right: 10px; }
+    .hero p { color: rgba(255,255,255,0.88); font-size: 0.88rem; margin: 0 0 20px; line-height: 1.65; max-width: 560px; }
+    .hero p a { color: #FFD700; }
+    .hero-pills { display: flex; gap: 8px; flex-wrap: wrap; }
+    .hero-pill {
+      border: 1.5px solid rgba(255,255,255,0.55); color: white !important; font-size: 0.78rem;
+      padding: 6px 14px; border-radius: 8px; text-decoration: none; font-weight: 500;
+      background: rgba(255,255,255,0.1);
+    }
+    .hero-pill:hover { background: rgba(255,255,255,0.22); }
+    .hero-pill.primary { background: #FFD700; color: #3c3880 !important; font-weight: 700; border-color: #FFD700; }
+    .callout {
+      display: flex; gap: 14px; align-items: flex-start; background: #f1f0fa;
+      border-left: 4px solid #554FA0; border-radius: 8px; padding: 16px 18px; margin-bottom: 14px;
+    }
+    .callout > .fa { color: #554FA0; font-size: 1.4rem; margin-top: 2px; }
+    .callout h2 { margin: 0 0 6px; padding: 0; border: none; font-size: 1rem; }
+    .callout p:last-child { margin-bottom: 0; }
+    .note {
+      display: flex; gap: 12px; align-items: flex-start; background: #fff8db;
+      border-left: 4px solid #e0b100; border-radius: 8px; padding: 12px 16px; font-size: 0.82rem !important;
+    }
+    .note > .fa { color: #b38b00; font-size: 1.1rem; margin-top: 3px; }
+    .card-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 12px; margin-bottom: 14px; }
+    .card {
+      border: 1px solid #e2e8f0; border-top: 4px solid #554FA0; border-radius: 10px;
+      background: #fff; padding: 14px 16px; scroll-margin-top: 80px;
+    }
+    .card h3 { margin: 0 0 8px; display: flex; align-items: center; gap: 8px; }
+    .card p, .card li { font-size: 0.8rem; }
+    .card > :last-child { margin-bottom: 0; }
+    .chip-row { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 14px; padding: 0; list-style: none; }
+    .chip-row li, a.chip {
+      display: inline-flex; align-items: center; gap: 7px; font-size: 0.78rem; color: #3c3880 !important;
+      padding: 5px 12px; border: 1px solid #e2e8f0; border-radius: 999px; background: #f8f7fd; text-decoration: none;
+    }
+    a.chip:hover { background: #f1f0fa; }
+    .chip-row .fa { color: #554FA0; }
+    .col-table { width: 100%; max-width: 680px; border-collapse: collapse; font-size: 0.8rem; margin: 4px 0 14px; }
+    .col-table th { background: #f1f0fa; color: #554FA0; font-weight: 700; padding: 7px 12px; text-align: left; border: 1px solid #e2e8f0; }
+    .col-table td { padding: 6px 12px; border: 1px solid #e2e8f0; color: #374151; vertical-align: top; }
+    .col-table td:first-child { font-weight: 700; color: #3c3880; white-space: nowrap; }
+    .col-table tr:nth-child(even) td { background: #fafafa; }
+    .steps-wrap { display: flex; gap: 24px; align-items: flex-start; flex-wrap: wrap; }
+    .steps { counter-reset: step; list-style: none; margin: 0 0 12px; padding: 0; flex: 1 1 380px; min-width: 0; }
+    .steps > li { counter-increment: step; position: relative; padding: 4px 0 14px 46px; }
+    .steps > li::before {
+      content: counter(step); position: absolute; left: 0; top: 0; width: 30px; height: 30px; border-radius: 50%;
+      background: #554FA0; color: white; font-weight: 800; font-size: 0.85rem;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .steps > li::after { content: ""; position: absolute; left: 14px; top: 34px; bottom: 4px; width: 2px; background: #e2e8f0; }
+    .steps > li:last-child::after { display: none; }
+    .shot { flex: 0 1 380px; margin: 0; }
+    .shot.sticky { position: sticky; top: 84px; }
+    .shot img { width: 100%; height: auto; border-radius: 8px; border: 1px solid #e2e8f0; box-shadow: 0 4px 18px rgba(0,0,0,0.08); display: block; }
+    .shot figcaption { font-size: 0.72rem; color: #778899; text-align: center; margin-top: 8px; }
+    @media (max-width: 900px) { .shot.sticky { position: static; } }
+    .split { display: flex; gap: 24px; align-items: flex-start; flex-wrap: wrap; }
+    .split > .split-main { flex: 1 1 380px; min-width: 0; }
+    .link-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 10px; margin-bottom: 14px; }
+    .link-card {
+      display: flex; align-items: center; gap: 10px; padding: 12px 14px; font-size: 0.82rem; font-weight: 700;
+      border: 1px solid #e2e8f0; border-left: 4px solid #554FA0; border-radius: 8px; background: #fff;
+      color: #554FA0 !important; text-decoration: none;
+    }
+    .link-card:hover { box-shadow: 0 2px 12px rgba(85,79,160,0.12); }
+    .link-card small { display: block; font-weight: 400; color: #4b5563; font-size: 0.74rem; margin-top: 2px; }
+    .topic-card {
+      display: flex; gap: 14px; align-items: flex-start; padding: 14px 16px;
+      border: 1px solid #e2e8f0; border-left: 4px solid #554FA0; border-radius: 10px;
+      background: #fff; text-decoration: none; color: inherit !important;
+    }
+    a.topic-card:hover { box-shadow: 0 2px 14px rgba(85,79,160,0.14); border-left-color: #3c3880; }
+    .topic-icon {
+      width: 40px; height: 40px; flex-shrink: 0; border-radius: 10px; display: flex; align-items: center; justify-content: center;
+      background: linear-gradient(135deg, #554FA0 0%, #3c3880 100%); color: white; font-size: 1.1rem;
+    }
+    .topic-name { font-weight: 800; color: #554FA0; font-size: 0.88rem; margin: 1px 0 4px; }
+    .topic-desc { font-size: 0.77rem !important; color: #4b5563 !important; line-height: 1.5 !important; margin: 0 !important; }
+    .diagram { background: #fff; border: 1px solid #e2e8f0; border-radius: 10px; padding: 14px 16px; margin: 0; }
+    .diagram svg { width: 100%; height: auto; display: block; }
+    .diagram figcaption { font-size: 0.72rem; color: #778899; text-align: center; margin-top: 6px; }
+  </style>
 </head>
 <body>
   <!--#include virtual="/help/en/parts/Header.shtml" -->
 
-  <div id="mBody">
+  <div style="display: flex; padding-top: 64px; min-height: calc(100vh - 64px);">
     <!--#include virtual="Sidebar.shtml" -->
 
-    <div id="mainContent">
-      <h1>JMRI: Blocks Documentation</h1>
+    <main style="flex: 1; min-width: 0; padding: 32px 24px 48px;">
+      <div class="hero">
+        <h1 id="TopOfPage"><i class="fa fa-th-large" aria-hidden="true"></i>JMRI&reg; Blocks</h1>
+        <p>Blocks are sections of track whose occupancy may be individually monitored.</p>
+        <div class="hero-pills">
+          <a class="hero-pill primary" href="../../package/jmri/jmrit/beantable/BlockTable.shtml">Block Table &rarr;</a>
+          <a class="hero-pill" href="#setup">Setting up Blocks</a>
+          <a class="hero-pill" href="#paths">Paths &amp; Bean Settings</a>
+          <a class="hero-pill" href="#addBlock">Saving</a>
+        </div>
+      </div>
 
-      <h2>What are Blocks?</h2>
+      <h2 id="what">What are Blocks?</h2>
 
       <p>Blocks are sections of track whose occupancy may be individually monitored. Dividing track
       into Blocks is optional. Blocks set up in a track diagram normally correspond to physical
@@ -26,7 +270,34 @@
       track almost always would be divided into Blocks. The main use of Blocks is to facilitate
       Signaling, but Blocks may be used for other layout control and animation functions.</p>
 
-      <h2>How to setup Blocks</h2>
+      <figure class="diagram" style="max-width: 680px; margin-bottom: 16px;">
+          <svg viewBox="0 0 640 152" role="img" aria-label="A mainline split into three Blocks, each watched by its own occupancy Sensor; Block 2 is occupied; a yard spur is not in any Block">
+            <g font-family="Verdana, sans-serif" font-size="11" text-anchor="middle">
+              <text x="115" y="22" fill="#554FA0" font-weight="bold">Block 1</text>
+              <text x="310" y="22" fill="#b42318" font-weight="bold">Block 2 &#8226; occupied</text>
+              <text x="515" y="22" fill="#554FA0" font-weight="bold">Block 3</text>
+            </g>
+            <path d="M40,46 L72,124 H280" fill="none" stroke="#cbd5e1" stroke-width="5" stroke-dasharray="8 5"/>
+            <text x="176" y="142" font-family="Verdana, sans-serif" font-size="10" fill="#94a3b8" text-anchor="middle">yard track: not in a Block</text>
+            <line x1="20" y1="46" x2="207" y2="46" stroke="#554FA0" stroke-width="6" stroke-linecap="round"/>
+            <line x1="215" y1="46" x2="405" y2="46" stroke="#d92d20" stroke-width="6" stroke-linecap="round"/>
+            <line x1="413" y1="46" x2="620" y2="46" stroke="#554FA0" stroke-width="6" stroke-linecap="round"/>
+            <g stroke="#1f2937" stroke-width="2"><line x1="211" y1="36" x2="211" y2="56"/><line x1="409" y1="36" x2="409" y2="56"/></g>
+            <rect x="282" y="36" width="56" height="20" rx="4" fill="#3c3880"/><rect x="324" y="40" width="10" height="7" rx="1" fill="#FFD700"/>
+            <g font-family="Verdana, sans-serif" font-size="10" text-anchor="middle">
+              <circle cx="150" cy="80" r="7" fill="#e2e8f0" stroke="#94a3b8"/>
+              <circle cx="460" cy="80" r="7" fill="#e2e8f0" stroke="#94a3b8"/>
+              <circle cx="360" cy="80" r="7" fill="#43d17a" stroke="#16a34a"/>
+              <text x="150" y="100" fill="#475569" text-anchor="middle">Sensor INACTIVE</text>
+              <text x="360" y="100" fill="#146c3a">Sensor ACTIVE</text>
+              <text x="460" y="100" fill="#475569">Sensor INACTIVE</text>
+            </g>
+            <g stroke="#94a3b8" stroke-width="1" stroke-dasharray="2 3"><line x1="150" y1="73" x2="150" y2="52"/><line x1="360" y1="73" x2="360" y2="52"/><line x1="460" y1="73" x2="460" y2="52"/></g>
+          </svg>
+        <figcaption>Each Block follows its own occupancy Sensor; track outside the Blocks is simply not watched</figcaption>
+      </figure>
+
+      <h2 id="setup">How to set up Blocks</h2>
 
       <h3>Block Properties</h3>
 
@@ -37,51 +308,68 @@
       used by a Layout Editor panel.  If so, a warning is displayed.  For renames, if <strong>Yes</strong>
       is selected, the panel references will also be renamed.</p>
 
-      <p>To complete the definition of a Block, Paths and Bean Settings must be attached to each
-      Block. Paths describe entry points to the Block. Each Block has one or more Paths associated
-      with it. Sometimes a Turnout must be set a certain way to use a Path; Bean Settings carry
-      that information. Paths and Bean Settings are set up automatically for Blocks defined in a
+      <p id="paths">To complete the definition of a Block, Paths and Bean Settings must be attached to each
+      Block.</p>
+
+      <div class="card-grid" style="align-items: start;">
+        <div class="card">
+          <h3><i class="fa fa-random" aria-hidden="true"></i> Paths</h3>
+          <p>Paths describe entry points to the Block. Each Block has one or more Paths associated
+          with it.</p>
+        </div>
+        <div class="card">
+          <h3><i class="fa fa-code-fork" aria-hidden="true"></i> Bean Settings</h3>
+          <p>Sometimes a Turnout must be set a certain way to use a Path; Bean Settings carry
+          that information.</p>
+        </div>
+      </div>
+
+      <p>Paths and Bean Settings are set up automatically for Blocks defined in a
       Layout Editor Panel. They can also be set up in a script. There is currently no way to
       manually enter Paths or Bean Settings. Paths and Bean Settings are not shown in the Block
       Table, and are described here only for completeness. Paths may however be deleted using the
       <strong><a href="../../package/jmri/jmrit/beantable/BlockTable.shtml#block_path_menu">Paths</a></strong> menu.</p>
 
-      <h3>The Block Table</h3>
+      <h3 id="table">The Block Table</h3>
 
       <p>Blocks are created and edited in the <a href=
       "../../package/jmri/jmrit/beantable/BlockTable.shtml">Block Table</a>.</p>
 
-      <p>For use in automatically running Trains, a Length attribute and a Curvature attribute may
-      optionally be assigned to a Block. These optional attributes are entered manually in this
-      table. If Trains will not be run automatically through a Block, there is no need to add these
-      attributes.</p>
+      <div class="callout">
+        <i class="fa fa-train" aria-hidden="true"></i>
+        <p>For use in automatically running Trains, a Length attribute and a Curvature attribute may
+        optionally be assigned to a Block. These optional attributes are entered manually in this
+        table. If Trains will not be run automatically through a Block, there is no need to add these
+        attributes.</p>
+      </div>
 
-      <h4>Block Table controls</h4>
+      <h3>Block Table controls</h3>
 
-      <ul>
-        <li>Below the Block Table you'll find the <a href=
-        "../../package/jmri/jmrit/beantable/BlockAddEdit.shtml">Add...</a> button to add new
-        Blocks.
-        </li>
+      <div class="link-grid">
+        <a class="link-card" href="../../package/jmri/jmrit/beantable/BlockAddEdit.shtml"><i class="fa fa-plus-circle" aria-hidden="true"></i>
+          <span>Add...<small>Below the Block Table you'll find the Add... button to add new Blocks.</small></span></a>
+        <a class="link-card" href="../../package/jmri/jmrit/beantable/BlockTable.shtml#block_table_menus"><i class="fa fa-bars" aria-hidden="true"></i>
+          <span>Block Table Menus</span></a>
+      </div>
 
-        <li><a href="../../package/jmri/jmrit/beantable/BlockTable.shtml#block_table_menus">Block
-        Table Menus</a>.
-        </li>
-      </ul>
+      <h2 id="addBlock">Saving Blocks to disk</h2>
 
-      <h3 id="addBlock">Saving Blocks to disk</h3>
+      <div class="callout">
+        <i class="fa fa-floppy-o" aria-hidden="true"></i>
+        <div>
+          <p>Blocks are kept in your <em>layout configuration</em>, along with Turnouts, Sensors,
+          Signal Heads, control panel setup etc. To store this information on disk, allowing you to
+          <a href="../../package/jmri/jmrit/display/PanelMenuHelp.shtml">reload it</a> next time you
+          run JMRI, see <a href="../apps/LoadStoreWork.shtml">Loading and Storing Your Work</a>.</p>
+          <p>Note that the occupied/unoccupied state of each Block is not saved in the configuration file. When
+          Blocks are loaded from a configuration file, their status is read from the Sensors.</p>
+        </div>
+      </div>
 
-      <p>Blocks are kept in your <em>layout configuration</em>, along with Turnouts, Sensors,
-      Signal Heads, control panel setup etc. To store this information on disk, allowing you to
-      <a href="../../package/jmri/jmrit/display/PanelMenuHelp.shtml">reload it</a> next time you
-      run JMRI, see <a href="../apps/LoadStoreWork.shtml">Loading and Storing Your Work</a>. Note
-      that the occupied/unoccupied state of each Block is not saved in the configuration file. When
-      Blocks are loaded from a configuration file, their status is read from the Sensors.</p>
       <!--#include virtual="/help/en/parts/Footer.shtml" -->
-    </div>
-    <!-- closes #mainContent-->
+    </main>
+    <!-- closes main -->
   </div>
-  <!-- closes #mBody-->
-  <script src="/js/help.js"></script>
+  <!-- closes layout -->
 </body>
 </html>
