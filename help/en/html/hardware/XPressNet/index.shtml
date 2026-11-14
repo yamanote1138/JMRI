@@ -1,113 +1,316 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta name="generator" content="HTML Tidy for HTML5 for Apple macOS version 5.8.0">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>JMRI Hardware Support - XpressNet</title>
   <meta name="author" content="Paul Bender, Egbert Broerse">
   <meta name="keywords" content="XpressNet java model railroad JMRI install">
-  <!--#include virtual="/help/en/parts/Style.shtml" -->
 
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+  <link rel="icon" href="/images/jmri.ico" type="image/png">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="/js/help.js"></script>
   <style>
-    h4 span {
-        color: red;
+    /* Base */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; font-family: Verdana, sans-serif; font-size: 90%; color: #1e293b; }
+    a:link { color: #554FA0; }
+    a:visited { color: #090051; }
+    a:hover { color: #7b74c8; }
+    .skipLink { position: absolute; left: -999px; width: 990px; }
+
+    /* Fixed nav bar — styles Header.shtml's markup */
+    #mainNav {
+      background: #554FA0;
+      color: white;
+      width: 100%;
+      position: fixed;
+      top: 0;
+      height: 64px;
+      z-index: 50;
+      display: flex;
+      align-items: center;
+      padding: 0 8px;
+      overflow: visible;
     }
+    .button {
+      color: white;
+      background: transparent;
+      border: none;
+      padding: 8px 14px;
+      cursor: pointer;
+      text-decoration: none;
+      white-space: nowrap;
+      font-family: inherit;
+      font-size: 0.85rem;
+      vertical-align: middle;
+    }
+    #mainNav a:link, #mainNav a:visited { color: white; text-decoration: none; }
+    .button:hover { background: rgba(255,255,255,0.12); border-radius: 6px; }
+    .inline { display: inline-flex; align-items: center; }
+    .xlarge { font-size: 1.3rem; }
+    #mainNav .floatRight { margin-left: auto; }
+    .dropdown { position: relative; }
+    .dropdown-content {
+      position: absolute;
+      top: 100%;
+      right: 0;
+      background: #3c3880;
+      min-width: 170px;
+      z-index: 100;
+      box-shadow: 0 4px 12px rgba(0,0,0,.3);
+      border-radius: 0 0 8px 8px;
+    }
+    .dropdown-menuitem {
+      display: block;
+      padding: 9px 16px;
+      color: white;
+      text-decoration: none;
+      white-space: nowrap;
+      font-size: 0.82rem;
+    }
+    .dropdown-menuitem:hover { background: rgba(255,255,255,0.12); }
+    @media (max-width: 1024px) { #hor-nav { display: none; } }
+    @media (min-width: 1025px) { #drop-nav, #show-side { display: none; } }
+
+    /* Sidebar — matches homepage and Acknowledgements page */
+    #side {
+      position: sticky;
+      top: 64px;
+      width: 220px;
+      flex-shrink: 0;
+      align-self: flex-start;
+      max-height: calc(100vh - 64px);
+      overflow-y: auto;
+      background: #fff;
+      border-right: 1px solid rgba(119,136,153,0.15);
+      box-shadow: 2px 0 12px rgba(0,0,0,0.04);
+      padding: 0 0 2rem 0;
+    }
+    #side > div[style*="text-align: center"],
+    #side > div#manual {
+      background: #554FA0;
+      color: white !important;
+      font-weight: 600;
+      font-size: 0.78rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 0.65rem 1rem;
+      margin: 0;
+    }
+    #side dl { padding: 0.25rem 0.75rem 0 0.75rem; margin: 0; }
+    #side dt {
+      font-size: 0.82rem;
+      font-weight: 700;
+      margin: 0.65rem 0 0.1rem 0;
+      padding: 0;
+      color: #554FA0;
+      border: none;
+    }
+    #side dt a, #side dt a:visited { color: #554FA0 !important; font-weight: 700; }
+    #side dd {
+      font-size: 0.72rem;
+      color: #555;
+      line-height: 1.45;
+      margin: 0 0 0.35rem 0;
+      padding: 0 0 0.45rem 0;
+      border-bottom: 1px solid rgba(119,136,153,0.1);
+    }
+    #side dd a, #side dd a:visited { color: #554FA0 !important; font-weight: normal; }
+    #side h3 {
+      font-size: 0.72rem !important;
+      font-weight: 700 !important;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: #778899 !important;
+      padding: 0.85rem 0.75rem 0.25rem 0.75rem !important;
+      margin: 0 !important;
+      border: none !important;
+      background: none;
+    }
+    #side h4 {
+      font-size: 0.72rem !important;
+      color: #778899 !important;
+      font-weight: 600 !important;
+      padding: 0.35rem 0 0.1rem 0.4rem !important;
+      margin: 0 !important;
+      border: none !important;
+    }
+    #side ul { padding: 0 0 0 0.4rem; margin: 0; }
+    #side li { font-size: 0.74rem; padding: 0.12rem 0 0.12rem 0.3rem; border: none; color: #444; list-style: none; }
+    #side li a, #side li a:visited { color: #554FA0 !important; font-weight: normal; }
+    #side p { font-size: 0.72rem; color: #555; margin: 0.1rem 0 0.25rem 0; line-height: 1.4; }
+
+    /* Facelift content styles */
+    html { scroll-behavior: smooth; }
+    main h2 {
+      font-size: 1.15rem; font-weight: 800; color: #3c3880;
+      margin: 36px 0 12px; padding-bottom: 8px; border-bottom: 2px solid #e2e8f0;
+      scroll-margin-top: 80px;
+    }
+    main h3 { font-size: 0.95rem; font-weight: 800; color: #554FA0; margin: 20px 0 8px; scroll-margin-top: 80px; }
+    main p, main li { font-size: 0.85rem; color: #374151; line-height: 1.7; }
+    main p { margin: 0 0 12px; }
+    main ul.prose, main ol.prose { margin: 0 0 12px; padding-left: 1.4rem; }
+    main ul.prose { list-style: disc; }
+    main ol.prose { list-style: decimal; }
+    main code { font-size: 0.8em; background: #f1f0fa; color: #3c3880; padding: 1px 5px; border-radius: 4px; }
+    .hero { background: linear-gradient(135deg, #554FA0 0%, #3c3880 100%); border-radius: 12px; padding: 32px 36px; margin-bottom: 28px; }
+    .hero h1 { color: white; font-size: 1.75rem; font-weight: 800; margin: 0 0 10px; line-height: 1.2; border: none; text-align: left; }
+    .hero h1 .fa { color: #FFD700; margin-right: 10px; }
+    .hero p { color: rgba(255,255,255,0.88); font-size: 0.88rem; margin: 0 0 20px; line-height: 1.65; max-width: 560px; }
+    .hero p a { color: #FFD700; }
+    .hero-pills { display: flex; gap: 8px; flex-wrap: wrap; }
+    .hero-pill {
+      border: 1.5px solid rgba(255,255,255,0.55); color: white !important; font-size: 0.78rem;
+      padding: 6px 14px; border-radius: 8px; text-decoration: none; font-weight: 500;
+      background: rgba(255,255,255,0.1);
+    }
+    .hero-pill:hover { background: rgba(255,255,255,0.22); }
+    .hero-pill.primary { background: #FFD700; color: #3c3880 !important; font-weight: 700; border-color: #FFD700; }
+    .callout {
+      display: flex; gap: 14px; align-items: flex-start; background: #f1f0fa;
+      border-left: 4px solid #554FA0; border-radius: 8px; padding: 16px 18px; margin-bottom: 14px;
+    }
+    .callout > .fa { color: #554FA0; font-size: 1.4rem; margin-top: 2px; }
+    .callout h2 { margin: 0 0 6px; padding: 0; border: none; font-size: 1rem; }
+    .callout p:last-child { margin-bottom: 0; }
+    .note {
+      display: flex; gap: 12px; align-items: flex-start; background: #fff8db;
+      border-left: 4px solid #e0b100; border-radius: 8px; padding: 12px 16px; font-size: 0.82rem !important;
+    }
+    .note > .fa { color: #b38b00; font-size: 1.1rem; margin-top: 3px; }
+    .card-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 12px; margin-bottom: 14px; }
+    .card {
+      border: 1px solid #e2e8f0; border-top: 4px solid #554FA0; border-radius: 10px;
+      background: #fff; padding: 14px 16px; scroll-margin-top: 80px;
+    }
+    .card h3 { margin: 0 0 8px; display: flex; align-items: center; gap: 8px; }
+    .card p, .card li { font-size: 0.8rem; }
+    .card > :last-child { margin-bottom: 0; }
+    .chip-row { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 14px; padding: 0; list-style: none; }
+    .chip-row li, a.chip {
+      display: inline-flex; align-items: center; gap: 7px; font-size: 0.78rem; color: #3c3880 !important;
+      padding: 5px 12px; border: 1px solid #e2e8f0; border-radius: 999px; background: #f8f7fd; text-decoration: none;
+    }
+    a.chip:hover { background: #f1f0fa; }
+    .chip-row .fa { color: #554FA0; }
+    .col-table { width: 100%; max-width: 680px; border-collapse: collapse; font-size: 0.8rem; margin: 4px 0 14px; }
+    .col-table th { background: #f1f0fa; color: #554FA0; font-weight: 700; padding: 7px 12px; text-align: left; border: 1px solid #e2e8f0; }
+    .col-table td { padding: 6px 12px; border: 1px solid #e2e8f0; color: #374151; vertical-align: top; }
+    .col-table td:first-child { font-weight: 700; color: #3c3880; white-space: nowrap; }
+    .col-table tr:nth-child(even) td { background: #fafafa; }
+    .steps-wrap { display: flex; gap: 24px; align-items: flex-start; flex-wrap: wrap; }
+    .steps { counter-reset: step; list-style: none; margin: 0 0 12px; padding: 0; flex: 1 1 380px; min-width: 0; }
+    .steps > li { counter-increment: step; position: relative; padding: 4px 0 14px 46px; }
+    .steps > li::before {
+      content: counter(step); position: absolute; left: 0; top: 0; width: 30px; height: 30px; border-radius: 50%;
+      background: #554FA0; color: white; font-weight: 800; font-size: 0.85rem;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .steps > li::after { content: ""; position: absolute; left: 14px; top: 34px; bottom: 4px; width: 2px; background: #e2e8f0; }
+    .steps > li:last-child::after { display: none; }
+    .shot { flex: 0 1 380px; margin: 0; }
+    .shot.sticky { position: sticky; top: 84px; }
+    .shot img { width: 100%; height: auto; border-radius: 8px; border: 1px solid #e2e8f0; box-shadow: 0 4px 18px rgba(0,0,0,0.08); display: block; }
+    .shot figcaption { font-size: 0.72rem; color: #778899; text-align: center; margin-top: 8px; }
+    @media (max-width: 900px) { .shot.sticky { position: static; } }
+    .split { display: flex; gap: 24px; align-items: flex-start; flex-wrap: wrap; }
+    .split > .split-main { flex: 1 1 380px; min-width: 0; }
+    .link-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 10px; margin-bottom: 14px; }
+    .link-card {
+      display: flex; align-items: center; gap: 10px; padding: 12px 14px; font-size: 0.82rem; font-weight: 700;
+      border: 1px solid #e2e8f0; border-left: 4px solid #554FA0; border-radius: 8px; background: #fff;
+      color: #554FA0 !important; text-decoration: none;
+    }
+    .link-card:hover { box-shadow: 0 2px 12px rgba(85,79,160,0.12); }
+    .link-card small { display: block; font-weight: 400; color: #4b5563; font-size: 0.74rem; margin-top: 2px; }
+    .topic-card {
+      display: flex; gap: 14px; align-items: flex-start; padding: 14px 16px;
+      border: 1px solid #e2e8f0; border-left: 4px solid #554FA0; border-radius: 10px;
+      background: #fff; text-decoration: none; color: inherit !important;
+    }
+    a.topic-card:hover { box-shadow: 0 2px 14px rgba(85,79,160,0.14); border-left-color: #3c3880; }
+    .topic-icon {
+      width: 40px; height: 40px; flex-shrink: 0; border-radius: 10px; display: flex; align-items: center; justify-content: center;
+      background: linear-gradient(135deg, #554FA0 0%, #3c3880 100%); color: white; font-size: 1.1rem;
+    }
+    .topic-name { font-weight: 800; color: #554FA0; font-size: 0.88rem; margin: 1px 0 4px; }
+    .topic-desc { font-size: 0.77rem !important; color: #4b5563 !important; line-height: 1.5 !important; margin: 0 !important; }
+    .diagram { background: #fff; border: 1px solid #e2e8f0; border-radius: 10px; padding: 14px 16px; margin: 0; }
+    .diagram svg { width: 100%; height: auto; display: block; }
+    .diagram figcaption { font-size: 0.72rem; color: #778899; text-align: center; margin-top: 6px; }
+    main ul.prose { margin: 4px 0 14px 20px; padding: 0 0 0 4px; }
+    main ul.prose > li { display: list-item; list-style: disc; padding: 2px 0; }
+    main ul.prose ul { margin: 4px 0 4px 18px; }
+    main ul.prose ul > li { display: list-item; list-style: circle; }
+    .ext-links { display: flex; flex-direction: column; gap: 8px; margin: 0 0 14px; }
+    .ext-link { display: flex; gap: 12px; align-items: center; padding: 10px 14px; border: 1px solid #e2e8f0; border-radius: 10px; background: #fff; font-size: 0.82rem; }
+    .ext-link > .fa { color: #554FA0; font-size: 1.05rem; width: 20px; text-align: center; flex: none; }
+    .ext-link p { margin: 0 !important; }
+    .empty { color: #94a3b8; font-style: italic; }
+    .chip-label { font-size: 0.72rem; font-weight: 700; color: #64748b; align-self: center; }
+    .tiers { display: flex; flex-direction: column; gap: 10px; margin: 6px 0 16px; }
+    .tier { display: grid; grid-template-columns: 110px 1fr; gap: 4px 16px; align-items: start; border: 1px solid #e2e8f0; border-left: 4px solid #554FA0; border-radius: 10px; padding: 12px 16px; background: #fff; }
+    .tier-body { display: flex; flex-direction: column; gap: 4px; }
+    .tier-name { font-weight: 800; color: #3c3880; font-size: 0.9rem; }
+    .tier ul.prose { margin: 2px 0 8px 18px; }
+    .tier ul.prose:last-child { margin-bottom: 0; }
+    .tier p { margin: 0 !important; }
+    .feats { display: flex; gap: 6px; flex-wrap: wrap; }
+    .feat { font-size: 0.68rem; font-weight: 700; border-radius: 999px; padding: 1px 9px; }
+    .feat.yes { background: #e7f6ec; color: #1e7a3c; border: 1px solid #b7e2c4; }
+    .feat.no { background: #f8f8fa; color: #a0a6b2; border: 1px solid #e5e7eb; text-decoration: line-through; }
+    @media (max-width: 640px) { .tier { grid-template-columns: 1fr; } }
+    ol.sub { margin: 6px 0 4px 20px; padding: 0 0 0 4px; }
+    ol.sub > li { display: list-item; list-style: lower-alpha; padding: 2px 0; }
+    .steps figure.shot { margin: 8px 0 4px; }
+    .note { margin: 0 0 12px; }
+    .note p { margin: 0 !important; }
+    .credits { font-size: 0.78rem !important; color: #64748b !important; }
   </style>
+  <!--#include virtual="/help/en/parts/FaceliftSidebar.shtml" -->
 </head>
 <body>
   <!--#include virtual="/help/en/parts/Header.shtml" -->
 
-  <div id="mBody">
+  <div style="display: flex; padding-top: 64px; min-height: calc(100vh - 64px);">
     <!--#include virtual="Sidebar.shtml" -->
 
-    <div id="mainContent">
-      <h1>Hardware Support: XpressNet</h1>
-
-      <p>XpressNet is a Command Bus developed by Lenz and used by: <a href=
+    <main style="flex: 1; min-width: 0; padding: 32px 24px 48px;">
+      <div class="hero">
+        <h1 id="TopOfPage"><i class="fa fa-exchange" aria-hidden="true"></i>XpressNet</h1>
+        <p>XpressNet is a Command Bus developed by Lenz and used by: <a href=
       "https://shop.atlasrr.com/">Atlas</a>, <a href="https://uk.hornby.com">Hornby</a>, <a href=
       "https://www.lenz-elektronik.de/index.php">Lenz</a>, <a href="https://www.opendcc.de/index_e.html">OpenDCC
       (DIY)</a>, <a href="https://usuaris.tinet.cat/fmco/home_en.htm">Paco Canada (DIY)</a>,
       <a href="https://www.roco.cc/ren/">Roco</a> (some models), <a href=
       "https://viessmann-modell.com/">Viessmann</a> and ZTC Controls.</p>
+        <div class="hero-pills">
+          <a class="hero-pill primary" href="#hardware">Hardware &rarr;</a>
+          <a class="hero-pill" href="#limitations">Limitations</a>
+          <a class="hero-pill" href="#connecting">Connecting</a>
+          <a class="hero-pill" href="#tools">JMRI XpressNet Tools</a>
+          <a class="hero-pill" href="#documentation">Documentation</a>
+          <a class="hero-pill" href="../index.shtml">All hardware</a>
+        </div>
+      </div>
+
       <!-- https://www.roco.cc/en/home/index.html -->
       <!-- http://www.roco.com -->
-      https://dccwiki.com/XpressNet_Protocol https://uk.hornby.com
       <p>The XpressNet specification ( available from <a href=
       "https://wiki.rocrail.net/lib/exe/fetch.php?media=xpressnet:xpressnet-v2.pdf"
       >https://wiki.rocrail.net/lib/exe/fetch.php?media=xpressnet:xpressnet-v2.pdf</a>
       ) specifies the electrical communications standards and command set for devices
-      to communicate with the command station.
-
-      <ul>
-        <!-- TOC -->
-
-        <li>
-          <a href="#hardware">Hardware</a>
-          <ul>
-            <li>
-              <a href="#commandstation">Command Stations</a>
-            </li>
-
-            <li>
-              <a href="#interfaces">Computer Interfaces</a>
-            </li>
-          </ul>
-        </li>
-
-        <li>
-          <a href="#connecting">Connecting with:</a>
-          <ul>
-            <li>
-              <a href="#connectLi100">LI100, LI100, LI101 or LI101F</a>
-            </li>
-
-            <li>
-              <a href="#connectLiusb">LI-USB</a>
-            </li>
-
-            <li>
-              <a href="#connectLzv200">LZV200</a>
-            </li>
-
-            <li>
-              <a href="#connectLiusbServer">LI-USB Server</a>
-            </li>
-
-            <li>
-              <a href="#connectLiusbEthernet">LI-USB Ethernet</a>
-            </li>
-
-            <li>
-              <a href="#connectSim">XpressNet Simulator</a>
-            </li>
-
-            <li>
-              <a href="#connectZtc">ZTC 640</a>
-            </li>
-
-            <li>
-              <a href="#connectElite">Hornby Elite USB</a>
-            </li>
-
-            <li>
-              <a href="#connectXntcp">XnTcp adapter</a>
-            </li>
-
-            <li>
-              <a href="#connectXpa">XPA and a modem</a>
-            </li>
-          </ul>
-        </li>
-
-        <li>
-          <a href="#tools">JMRI XpressNet Tools</a>
-        </li>
-
-        <li>
-          <a href="#documentation">Documentation</a>
-        </li>
-      </ul>
+      to communicate with the command station.</p>
 
       <h2 id="hardware">Supported Hardware</h2>
+
+      <div class="chip-row">
+        <a class="chip" href="#commandstation">Command Stations</a>
+        <a class="chip" href="#interfaces">Computer Interfaces</a>
+      </div>
 
       <h3 id="commandstation">Command Station</h3>
 
@@ -119,7 +322,7 @@
 
       <p>In general, the features that JMRI cares about can be grouped into three areas:</p>
 
-      <ul>
+      <ul class="prose">
         <li><strong>Operating</strong> Locomotives and Turnouts on the layout</li>
 
         <li><strong>Programming</strong> decoders on a programming track or in ops mode</li>
@@ -127,99 +330,73 @@
         <li>Getting <strong>Feedback</strong> from the layout (the state of turnouts, ops-mode
         feedback, etc.)</li>
       </ul>
-      The following table tries to show which systems support these three feature groups. System
+
+      <p>The following table tries to show which systems support these three feature groups. System
       specific limitations are also expressed in the <a href="#limitations">Limitations</a> section
-      of each system below.
-      <div class="list">
-        <dl>
-          <dt class="left">Full</dt>
-
-          <dd class="first">
-            <h4>Operating Programming Feedback</h4>
-
-            <ul>
-              <li>Lenz LZ100 based systems (software version 3.x)</li>
-
-              <li>Lenz LZV100 based systems (software version 3.x)</li>
-
-              <li>Lenz LZV200 based systems (software version 3.x)</li>
-
-              <li>OpenDCC's Command Center</li>
-
-              <li>Paco Canada's NanoX-S88</li>
-            </ul>
-          </dd>
-
-          <dt class="left">Partial</dt>
-
-          <dd>
-            <h4>Operating Programming <span><s>Feedback</s></span></h4>
-
-            <ul>
-              <li>Roco LocoMaus 2 (Roco Part number 10760)</li>
-
-              <li>Roco MultiMouse (Roco Part number 10810)</li>
-
-              <li>Hornby Elite</li>
-
-              <li>Paco Canada's NanoX</li>
-            </ul>
-          </dd>
-
-          <dt class="left">Minimal</dt>
-
-          <dd>
-            <h4>Operating <span><s>Programming</s></span> <span><s>Feedback</s></span></h4>
-
-            <ul>
-              <li>Atlas Commander</li>
-
-              <li>Lenz Compact</li>
-
-              <li>Lenz LH200</li>
-
-              <li>ZTC Controls ZTC511 (with Command Station Software version 4.0)</li>
-            </ul>
-
-            <h4><span><s>Operating</s></span> Programming <span><s>Feedback</s></span></h4>
-
-            <ul>
-              <li>Lenz BlackBox</li>
-            </ul>
-
-            <h4><span><s>Operating</s></span> <span><s>Programming</s></span> Feedback</h4>
-
-            <ul>
-              <li>Paco Canada's GenLI-S88 (adds Feedback to existing XpressNet System)</li>
-
-              <li>Paco Canada's RS2PC (adds RS-Bus based Feedback without XpressNet)</li>
-            </ul>
-          </dd>
-
-          <dt class="left">Unknown</dt>
-
-          <dd>
-            <h4>The following systems are untested, but should be at least partially
-            supported:</h4>
-
-            <ul>
-              <li>ZTC Controls ZTC521 (with XpressNet (aka X-Bus V3.0) software)</li>
-
-              <li>Hornby Select</li>
-
-              <li>Viessmann Commander</li>
-
-              <li>Roco 10830 multiZENTRAl-PRO</li>
-            </ul>
-          </dd>
-        </dl>
+      of each system below.</p>
+      <div class="tiers">
+        <div class="tier"><div class="tier-name">Full</div>
+          <div class="tier-body">
+          <div class="feats"><span class="feat yes">Operating</span><span class="feat yes">Programming</span><span class="feat yes">Feedback</span></div>
+          <ul class="prose">
+            <li>Lenz LZ100 based systems (software version 3.x)</li>
+            <li>Lenz LZV100 based systems (software version 3.x)</li>
+            <li>Lenz LZV200 based systems (software version 3.x)</li>
+            <li>OpenDCC's Command Center</li>
+            <li>Paco Canada's NanoX-S88</li>
+          </ul>
+          </div>
+        </div>
+        <div class="tier"><div class="tier-name">Partial</div>
+          <div class="tier-body">
+          <div class="feats"><span class="feat yes">Operating</span><span class="feat yes">Programming</span><span class="feat no">Feedback</span></div>
+          <ul class="prose">
+            <li>Roco LocoMaus 2 (Roco Part number 10760)</li>
+            <li>Roco MultiMaus (Roco Part number 10810)</li>
+            <li>Hornby Elite</li>
+            <li>Paco Canada's NanoX</li>
+          </ul>
+          </div>
+        </div>
+        <div class="tier"><div class="tier-name">Minimal</div>
+          <div class="tier-body">
+          <div class="feats"><span class="feat yes">Operating</span><span class="feat no">Programming</span><span class="feat no">Feedback</span></div>
+          <ul class="prose">
+            <li>Atlas Commander</li>
+            <li>Lenz Compact</li>
+            <li>Lenz LH200</li>
+            <li>ZTC Controls ZTC511 (with Command Station Software version 4.0)</li>
+          </ul>
+          <div class="feats"><span class="feat no">Operating</span><span class="feat yes">Programming</span><span class="feat no">Feedback</span></div>
+          <ul class="prose">
+            <li>Lenz BlackBox</li>
+          </ul>
+          <div class="feats"><span class="feat no">Operating</span><span class="feat no">Programming</span><span class="feat yes">Feedback</span></div>
+          <ul class="prose">
+            <li>Paco Canada's GenLI-S88 (adds Feedback to existing XpressNet System)</li>
+            <li>Paco Canada's RS2PC (adds RS-Bus based Feedback without XpressNet)</li>
+          </ul>
+          </div>
+        </div>
+        <div class="tier"><div class="tier-name">Unknown</div>
+          <div class="tier-body">
+          <p>The following systems are untested, but should be at least partially
+          supported:</p>
+          <ul class="prose">
+            <li>ZTC Controls ZTC521 (with XpressNet (aka X-Bus V3.0) software)</li>
+            <li>Hornby Select</li>
+            <li>Viessmann Commander</li>
+            <li>Roco 10830 multiZENTRAL-PRO</li>
+          </ul>
+          </div>
+        </div>
       </div>
 
       <h3 id="interfaces">Computer Interfaces</h3>
 
       <p>Currently the following XpressNet computer interfaces are supported by JMRI:</p>
 
-      <ul>
+      <ul class="prose">
         <li>The Lenz LI100 is Lenz's original computer interface. It is limited to a serial port
         speed of 9,600 baud.</li>
 
@@ -263,12 +440,12 @@
         type, which was first made available in JMRI version 2.13.7.</li>
 
         <li>The Lenz LZV200 is Lenz's command station with a built in computer interface. The
-        computer interface is very similar to the LI-USB and can ve configured using the JMRI tool
+        computer interface is very similar to the LI-USB and can be configured using the JMRI tool
         for configuring the LI-USB. The LZV200 connection option was added in version 4.15.7,
-        though thr LZV200 can also be configured using the LI-USB or LI-USB Server options.</li>
+        though the LZV200 can also be configured using the LI-USB or LI-USB Server options.</li>
 
         <li>In addition to the Lenz purpose built computer interfaces, we have also included
-        support for using an XpressNet Phone Adapter (XPA) as an interface to the an XpressNet
+        support for using an XpressNet Phone Adapter (XPA) as an interface to an XpressNet
         based DCC system. This interface is relatively slow, and it only allows controlling mobile
         and stationary decoders, but it may be perfect for someone who is interested in trying out
         the control functions of a computer before deciding to go with a full fledged interface.
@@ -280,7 +457,7 @@
 
         <li>The Hornby Elite's built-in USB interface can also be used. Hornby has provided limited
         information about how the device works, and currently only provides a USB driver for
-        Windows, so we are unsure of it's usability with other operating systems. As with the
+        Windows, so we are unsure of its usability with other operating systems. As with the
         ZTC640, we have had limited experience with this device, though the current JMRI drivers
         are believed to be stable. <strong>Note: The first JMRI release supporting the Hornby Elite
         USB connection is version 2.1.2</strong></li>
@@ -291,7 +468,7 @@
         </li>
 
         <li>Paco Canada's <a href="https://usuaris.tinet.cat/fmco/lokmaus_en.html#genli">GenLi</a>
-        is a do-it-yourself XpressNet interfaces that emulate an LI100. There is also a USB version
+        is a do-it-yourself XpressNet interface that emulates an LI100. There is also a USB version
         of this device. To configure these devices in JMRI, please see the instructions for
         configuring the Lenz LI100.
         </li>
@@ -299,13 +476,13 @@
         <li>Paco Canada's <a href=
         "https://usuaris.tinet.cat/fmco/lokmaus_en.html#genlis88">Gen-LI-S88</a> has the same
         functionality as a GenLI, plus adds an S88 feedback module. It can be used to add feedback
-        to an existing XpressNet equipped layout. To configure this devices in JMRI, please see the
+        to an existing XpressNet equipped layout. To configure this device in JMRI, please see the
         instructions for configuring the Lenz LI100.
         </li>
 
         <li>Paco Canada's <a href="https://usuaris.tinet.cat/fmco/rs_en.html#RS2PC">RS2PC</a>
         Interface allows adding Lenz (and compatible) RS Feedback Bus modules to a system that does
-        not support the RS Feedback Bus. To configure this devices in JMRI, please see the
+        not support the RS Feedback Bus. To configure this device in JMRI, please see the
         instructions for configuring the Lenz LI100.
         </li>
 
@@ -327,182 +504,172 @@
 
       <h2 id="limitations">Limitations</h2>
 
-      <div class="list">
-        <dl>
-          <dt class="left">JMRI</dt>
+      <h3>JMRI</h3>
 
-          <dd class="first">
-            <p>JMRI supports the current version (XBus/XpressNet Version 3.0). We may add XBus
-            Version 1.0 and 2.0 support in the future, which will allow all XBus based systems to
-            work with JMRI.</p>
-          </dd>
+      <p>JMRI supports the current version (XBus/XpressNet Version 3.0). We may add XBus
+      Version 1.0 and 2.0 support in the future, which will allow all XBus based systems to
+      work with JMRI.</p>
 
-          <dt class="left">Atlas</dt>
+      <h3>Atlas</h3>
 
-          <dd>
-            <p>The Atlas Commander provides support only for operation of equipment on a layout
-            (running trains and throwing switches) from JMRI. You cannot program decoders from a
-            computer with the Commander.</p>
+      <p>The Atlas Commander provides support only for operation of equipment on a layout
+      (running trains and throwing switches) from JMRI. You cannot program decoders from a
+      computer with the Commander.</p>
 
-            <p>If you have an Atlas Commander, and would like to use it to control your layout from
-            the computer, an XPA and Hayes Compatible Modem may be a more cost effective solution
-            than the LI100, LI100F, LI101F or LI-USB</p>
-          </dd>
+      <p>If you have an Atlas Commander, and would like to use it to control your layout from
+      the computer, an XPA and Hayes Compatible Modem may be a more cost effective solution
+      than the LI100, LI100F, LI101F or LI-USB</p>
 
-          <dt class="left">Hornby</dt>
+      <h3>Hornby</h3>
 
-          <dd>
-            <p>We provide support for the Hornby Elite using it's built in USB connection. The
-            Elite can be used for operating equipment on a layout (running trains and throwing
-            switches) and for programming from JMRI.</p>
+      <p>We provide support for the Hornby Elite using its built in USB connection. The
+      Elite can be used for operating equipment on a layout (running trains and throwing
+      switches) and for programming from JMRI.</p>
 
-            <p>It is unknown at this point in time if we can control either an Elite or a Select
-            using one of the other interfaces. Hornby's manuals warn against using their equipment
-            with that of other manufacturers, so we expect some incompatibilities in this area.</p>
-          </dd>
+      <p>It is unknown at this point in time if we can control either an Elite or a Select
+      using one of the other interfaces. Hornby's manuals warn against using their equipment
+      with that of other manufacturers, so we expect some incompatibilities in this area.</p>
 
-          <dt class="left">Lenz</dt>
+      <h3>Lenz</h3>
 
-          <dd>
-            <p>We have a pretty good handle on what instructions each Lenz Command station should
-            support. If you find that you cannot perform a function you think you should be able to
-            using a Lenz system and the LI100, LI101F or LI-USB, please let us know.</p>
+      <p>We have a pretty good handle on what instructions each Lenz Command station should
+      support. If you find that you cannot perform a function you think you should be able to
+      using a Lenz system and the LI100, LI101F or LI-USB, please let us know.</p>
 
-            <p>LZ100, LZV100, and LZV200 based systems support the full range of JMRI
-            functionality. The LZ100 is the command station used in the Set-01. The LZV100 is the
-            command station used in the Set-90, Set-100, and Set-LI.</p>
+      <p>LZ100, LZV100, and LZV200 based systems support the full range of JMRI
+      functionality. The LZ100 is the command station used in the Set-01. The LZV100 is the
+      command station used in the Set-90, Set-100, and Set-LI.</p>
 
-            <p>The LH200 provides support only for operating equipment on a layout (running trains
-            and throwing switches) from JMRI. The LH200 is the command station used in the Set-02.
-            You can't program decoders from a computer with Set-02.</p>
+      <p>The LH200 provides support only for operating equipment on a layout (running trains
+      and throwing switches) from JMRI. The LH200 is the command station used in the Set-02.
+      You can't program decoders from a computer with Set-02.</p>
 
-            <p>The Compact is the same device as the Atlas Commander, and has the same restrictions
-            as the commander. The Compact is not available in North America.</p>
+      <p>The Compact is the same device as the Atlas Commander, and has the same restrictions
+      as the commander. The Compact is not available in North America.</p>
 
-            <p>If you have either an LH200 or a Compact, and wish to add computer control to your
-            layout, an XPA and Hayes Compatible Modem may be a more cost effective solution than
-            the LI100, LI100F, LI101F, or LI-USB.</p>
+      <p>If you have either an LH200 or a Compact, and wish to add computer control to your
+      layout, an XPA and Hayes Compatible Modem may be a more cost effective solution than
+      the LI100, LI100F, LI101F, or LI-USB.</p>
 
-            <p>The BlackBox is a standalone decoder programmer. It can be connected through an
-            XpressNet interface (such as the LI101F, etc) with a suitable cable. There are some
-            instructions for creating that cable in the LZV100 manual. The BlackBox only does
-            programming, and cannot operate either locomotives or accessory decoders (turnouts) on
-            the layout.</p>
-          </dd>
+      <p>The BlackBox is a standalone decoder programmer. It can be connected through an
+      XpressNet interface (such as the LI101F, etc) with a suitable cable. There are some
+      instructions for creating that cable in the LZV100 manual. The BlackBox only does
+      programming, and cannot operate either locomotives or accessory decoders (turnouts) on
+      the layout.</p>
 
-          <dt class="left">Roco</dt>
+      <h3>Roco</h3>
 
-          <dd>
-            <p>Note: Roco calls their XpressNet implementation "RocoNet".</p>
+      <p>Note: Roco calls their XpressNet implementation "RocoNet".</p>
 
-            <p>The Roco LocoMaus 2 (Roco Part number 10760) has been shown to support operating
-            equipment on a layout (running trains and throwing switches) as well as programming
-            locomotives on the programming track.</p>
+      <p>The Roco LocoMaus 2 (Roco Part number 10760) has been shown to support operating
+      equipment on a layout (running trains and throwing switches) as well as programming
+      locomotives on the programming track.</p>
 
-            <p>For programming in service mode, the LocoMaus 2 appears to only be able to write to
-            CV's.</p>
+      <p>For programming in service mode, the LocoMaus 2 appears to only be able to write to
+      CV's.</p>
 
-            <p>It is not known at this point in time if the LocoMaus 2 supports Operations Mode
-            Programming.</p>
+      <p>It is not known at this point in time if the LocoMaus 2 supports Operations Mode
+      Programming.</p>
 
-            <p>The LocoMaus 2 does not support feedback.</p>
+      <p>The LocoMaus 2 does not support feedback.</p>
 
-            <p>The Roco MultiMaus (Roco Part number 10810) has been shown to support operating
-            equipment on a layout (running trains and throwing switches) and programming
-            locomotives in both service and operations mode.</p>
+      <p>The Roco MultiMaus (Roco Part number 10810) has been shown to support operating
+      equipment on a layout (running trains and throwing switches) and programming
+      locomotives in both service and operations mode.</p>
 
-            <p>The Roco multiZENTRAL-PRO (Roco Part number 10830) is the new command station for
-            use with Roco's MultiMaus-PRO wireless throttles. The unit features a built in USB
-            port, but it is unknown at this time how we can utilize it.</p>
+      <p>The Roco multiZENTRAL-PRO (Roco Part number 10830) is the new command station for
+      use with Roco's MultiMaus-PRO wireless throttles. The unit features a built in USB
+      port, but it is unknown at this time how we can utilize it.</p>
 
-            <p>The multiZENTRAL-PRO also provides ports for connecting a RocoNet device (MultiMaus,
-            LocoMaus 2, etc). These ports can be used to connect one of the supported XpressNet
-            computer interfaces, but it is unknown at this point what, if any, limitations exist
-            when using this connection.</p>
+      <p>The multiZENTRAL-PRO also provides ports for connecting a RocoNet device (MultiMaus,
+      LocoMaus 2, etc). These ports can be used to connect one of the supported XpressNet
+      computer interfaces, but it is unknown at this point what, if any, limitations exist
+      when using this connection.</p>
 
-            <p>The Roco Z21 Command Station is covered <a href=
-            "../roco/z21/index.shtml">here</a>.</p>
-          </dd>
+      <p>The Roco Z21 Command Station is covered <a href=
+      "../roco/z21/index.shtml">here</a>.</p>
 
-          <dt class="left">OpenDCC</dt>
+      <h3>OpenDCC</h3>
 
-          <dd>
-            <p>The <a href="https://www.opendcc.de/elektronik/opendcc/opendcc_e.html">OpenDCC
-            Command Station</a> should be supported by JMRI through either the RS232 port or the
-            built in USB port.</p>
+      <p>The <a href="https://www.opendcc.de/elektronik/opendcc/opendcc_e.html">OpenDCC
+      Command Station</a> should be supported by JMRI through either the RS232 port or the
+      built in USB port.</p>
 
-            <p>This device should be configured as an LI100F device with the port speed set to
-            19,200 bps.</p>
-          </dd>
+      <p>This device should be configured as an LI100F device with the port speed set to
+      19,200 bps.</p>
 
-          <dt class="left">Paco Canada</dt>
+      <h3>Paco Canada</h3>
 
-          <dd>
-            <p>Paco Canada has two versions of his do-it-yourself Nanox DCC system available, both
-            are compatible with JMRI.</p>
+      <p>Paco Canada has two versions of his do-it-yourself Nanox DCC system available, both
+      are compatible with JMRI.</p>
 
-            <p>The original NanoX DCC system supports operating equipment on a layout (running
-            trains and throwing switches) and programming locomotives.</p>
+      <p>The original NanoX DCC system supports operating equipment on a layout (running
+      trains and throwing switches) and programming locomotives.</p>
 
-            <p>The NanoX-S88 adds feedback capabilities to the NanoX system. This feedback comes
-            through the use of S88 compatible feedback modules.</p>
+      <p>The NanoX-S88 adds feedback capabilities to the NanoX system. This feedback comes
+      through the use of S88 compatible feedback modules.</p>
 
-            <p>Paco Canada also provides two methods for adding feedback to non-feedback equipped
-            systems.</p>
+      <p>Paco Canada also provides two methods for adding feedback to non-feedback equipped
+      systems.</p>
 
-            <p>The Gen-LI-S88is an XpressNet interface that includes an S88 feedback module, so it
-            can be used to add feedback to an existing XpressNet equipped layout.</p>
+      <p>The Gen-LI-S88 is an XpressNet interface that includes an S88 feedback module, so it
+      can be used to add feedback to an existing XpressNet equipped layout.</p>
 
-            <p>The RS2PC interface allows adding Lenz (and compatible) RS Feedback Bus modules to a
-            system that does not support the RS Feedback Bus. This device does not require an
-            XpressNet connection.</p>
-          </dd>
+      <p>The RS2PC interface allows adding Lenz (and compatible) RS Feedback Bus modules to a
+      system that does not support the RS Feedback Bus. This device does not require an
+      XpressNet connection.</p>
 
-          <dt class="left">Viessmann</dt>
+      <h3>Viessmann</h3>
 
-          <dd>
-            <p>The Viessmann Commander's Low Speed Bus port supports the XpressNet protocol. We
-            should be able to use this to connect using one of the supported XpressNet computer
-            interfaces, but the limitations of this port have not been determined.</p>
+      <p>The Viessmann Commander's Low Speed Bus port supports the XpressNet protocol. We
+      should be able to use this to connect using one of the supported XpressNet computer
+      interfaces, but the limitations of this port have not been determined.</p>
 
-            <p>Viessmann has indicated the Commander's built in USB port can only be used for
-            updating the firmware and sending data to the commander, not for operating the
-            device.</p>
-          </dd>
+      <p>Viessmann has indicated the Commander's built in USB port can only be used for
+      updating the firmware and sending data to the commander, not for operating the
+      device.</p>
 
-          <dt class="left">ZTC</dt>
+      <h3>ZTC</h3>
 
-          <dd>
-            <p>The ZTC Controls ZTC511 (with Command Station software version 4.0) has been shown
-            to support operating equipment on a layout (running trains and throwing switches). The
-            ZTC511 does not support any programming operations from XpressNet devices.</p>
+      <p>The ZTC Controls ZTC511 (with Command Station software version 4.0) has been shown
+      to support operating equipment on a layout (running trains and throwing switches). The
+      ZTC511 does not support any programming operations from XpressNet devices.</p>
 
-            <p>The onboard serial interface of the ZTC511 is not supported at this point in
-            time.</p>
+      <p>The onboard serial interface of the ZTC511 is not supported at this point in
+      time.</p>
 
-            <p>The ZTC521 (with XBus V3.0 software) has yet to be tested, so the full extent of
-            what is supported is not known at this time.</p>
+      <p>The ZTC521 (with XBus V3.0 software) has yet to be tested, so the full extent of
+      what is supported is not known at this time.</p>
 
-            <p>You can use any of the Lenz or ZTC interfaces listed above to connect to a ZTC
-            system that supports the XpressNet (aka X-Bus V3.0) protocol.</p>
+      <p>You can use any of the Lenz or ZTC interfaces listed above to connect to a ZTC
+      system that supports the XpressNet (aka X-Bus V3.0) protocol.</p>
 
-            <p>If you have either ZTC system and wish to add computer control to your layout, an
-            XPA and Hayes Compatible Modem may be a more cost effective solution than one of the
-            purpose built interfaces.</p>
-          </dd>
+      <p>If you have either ZTC system and wish to add computer control to your layout, an
+      XPA and Hayes Compatible Modem may be a more cost effective solution than one of the
+      purpose built interfaces.</p>
 
-          <dt class="left">XPA and Hayes Compatible Modem</dt>
+      <h3>XPA and Hayes Compatible Modem</h3>
 
-          <dd>
-            <p>If you choose to use an XPA and a Hayes Compatible Modem to control your XpressNet
-            based system, you will be limited to control of locomotives and accessory decoders. You
-            cannot program decoders from a computer using the XPA, regardless of which system you
-            have.</p>
-          </dd>
-        </dl>
-      </div>
+      <p>If you choose to use an XPA and a Hayes Compatible Modem to control your XpressNet
+      based system, you will be limited to control of locomotives and accessory decoders. You
+      cannot program decoders from a computer using the XPA, regardless of which system you
+      have.</p>
 
       <h2 id="connecting">Connecting</h2>
+
+      <div class="chip-row">
+        <span class="chip-label">Connecting with:</span>
+        <a class="chip" href="#connectLi100">LI100, LI100F or LI101F</a>
+        <a class="chip" href="#connectLiusb">LI-USB</a>
+        <a class="chip" href="#connectLzv200">LZV200</a>
+        <a class="chip" href="#connectLiusbServer">LI-USB Server</a>
+        <a class="chip" href="#connectLiusbEthernet">LI-USB Ethernet</a>
+        <a class="chip" href="#connectSim">XpressNet Simulator</a>
+        <a class="chip" href="#connectZtc">ZTC 640</a>
+        <a class="chip" href="#connectElite">Hornby Elite USB</a>
+        <a class="chip" href="#connectXntcp">XnTcp adapter</a>
+        <a class="chip" href="#connectXpa">XPA and a modem</a>
+      </div>
 
       <h3>Wiring</h3>
 
@@ -511,9 +678,9 @@
       to build an adapter to plug an XpressNet accessory into a Command Station from another
       manufacturer.</p>
 
-      <h3 id="connectLi100">Connecting using a Lenz LI100, LI101F, or LI101F</h3>
+      <h3 id="connectLi100">Connecting using a Lenz LI100, LI100F, or LI101F</h3>
 
-      <ol>
+      <ol class="steps">
         <li>Connect your Lenz LI100, LI100F or LI101F to your DCC Command station via their
         XpressNet connections. Then connect the LI100/LI100F/LI101F to the computer's serial port
         using a 9-pin serial cable.</li>
@@ -542,14 +709,14 @@
 
       <h3 id="connectLiusb">Connecting using a Lenz LI-USB</h3>
 
-      <ol>
+      <ol class="steps">
         <li>To connect your computer to one of these XpressNet based DCC systems, you can use a
         Lenz LI-USB interface unit. Connect the LI-USB to your DCC command station via their
         XpressNet connections. Then connect the LI-USB to your computer's USB port using the
         supplied cable.</li>
 
         <li>Install the appropriate drivers.
-          <ul>
+          <ul class="prose">
             <li>For the LI-USB (Lenz part Number 23150) with JMRI, you must first install a
             software driver on your computer. Internally, the device contains a FTDI FT232BM USB to
             Serial converter. There are two drivers available for this device, make sure you obtain
@@ -564,7 +731,7 @@
             </li>
 
             <li>For the LI-USB-Ethernet (Lenz part Number 23151) in USB mode with JMRI, you must
-            first install a software driver on your computer. Internally, the device contains a The
+            first install a software driver on your computer. Internally, the
             USB connection on the device is provided by a Microchip chipset that registers itself
             as a USB CDC-ACM (Abstract Control Model) device. Functionally, the device acts like a
             serial port. The Lenz documentation indicates the drivers for Windows 7 and MacOS are
@@ -582,7 +749,7 @@
         </li>
 
         <li>Once the drivers are installed, you are ready to configure JMRI. Start one of the
-        JMRI-based programs, Then go to the preferences panel. This opens automatically the first
+        JMRI-based programs, then go to the preferences panel. This opens automatically the first
         time a program is run, or you can select it from the "Edit" menu.</li>
 
         <li>Select "Lenz LI-USB" from the top selection box. You can then select the proper serial
@@ -591,7 +758,7 @@
         <li>The baud rate selection box should be set to 57,600 baud.</li>
 
         <li>The fourth box should be
-          <ol>
+          <ol class="sub">
             <li>(<strong>for the Lenz LI-USB, Lenz Part 23150</strong>) left on "hardware flow
             control" unless you later consistently get a message about the LI-USB control leads
             being improperly set up, in which case you might want to try to bypass that by
@@ -611,9 +778,11 @@
 
       <h3 id="connectLiusbServer">Connecting using a Lenz LI-USB and the Lenz LI-USB Server
       (Windows Only)</h3>
-      <strong>Note: The first JMRI release supporting the Lenz LI-USB Server connection is
-      2.7.2</strong>
-      <ol>
+
+      <div class="note"><i class="fa fa-info-circle" aria-hidden="true"></i><p>Note: The first JMRI release supporting the Lenz LI-USB Server connection is
+      2.7.2</p></div>
+
+      <ol class="steps">
         <li>To connect your computer to one of these XpressNet based DCC systems, you can use a
         Lenz LI-USB interface unit and the Lenz LI-USB Server software. Connect the LI-USB to your
         DCC command station via their XpressNet connections. Then connect the LI-USB to your
@@ -631,7 +800,7 @@
         </li>
 
         <li>Once the drivers are installed, you are ready to configure JMRI. Start one of the
-        JMRI-based programs, Then go to the preferences panel. This opens automatically the first
+        JMRI-based programs, then go to the preferences panel. This opens automatically the first
         time a program is run, or you can select it from the "Edit" menu.</li>
 
         <li>Select "Lenz LI-USB Server" from the top selection box. There are no additional
@@ -646,9 +815,11 @@
 
       <h3 id="connectLiusbEthernet">Connecting using a Lenz LI-USB Ethernet (Lenz Part Number
       23151) via the Ethernet connection</h3>
-      <strong>Note: The first JMRI release supporting the Lenz LI-USB Ethernet connection was v
-      2.13.7.</strong>
-      <ol>
+
+      <div class="note"><i class="fa fa-info-circle" aria-hidden="true"></i><p>Note: The first JMRI release supporting the Lenz LI-USB Ethernet connection was v
+      2.13.7.</p></div>
+
+      <ol class="steps">
         <li>To connect your computer to one of these XpressNet based DCC systems, you can use a
         Lenz LI-USB Ethernet interface unit in Ethernet mode.<br>
         Connect the LI-USB to your DCC Command Station via their XpressNet connection, then connect
@@ -665,26 +836,25 @@
         supports auto-configuration via the MDNS protocol (also known as Bonjour), you can open a
         web browser to <a href="http://XPressNet.local./">http://XPressNet.local./</a>.<br>
           In the LI-USB-Ethernet Configuration interface, the IP address appears in the field
-          circled in the image below:<br>
-          <a href="images/LIUSBEthernetIPAddressField.PNG"><img src=
-          "images/LIUSBEthernetIPAddressField.PNG" width="400" height="427" alt=
-          "LI-USB-Ethernet Configuration web interface with IP Address circled."></a>
+          circled in the image below:
+          <figure class="shot" style="max-width: 400px"><a href="images/LIUSBEthernetIPAddressField.PNG"><img src=
+          "images/LIUSBEthernetIPAddressField.PNG" alt=
+          "LI-USB-Ethernet Configuration web interface with IP Address circled."></a></figure>
         </li>
 
-        <li>Start one of the JMRI-based programs, Then go to the preferences panel. This opens
+        <li>Start one of the JMRI-based programs, then go to the preferences panel. This opens
         automatically the first time a program is run, or you can select it from the "Edit"
         menu.</li>
 
         <li>Select "Lenz LI-USB Ethernet" from the top selection box. There are two configuration
         options available for the LI-USB-Ethernet. You may choose to use Manual configuration (the
         default) or Automatic configuration:
-          <ul>
+          <ul class="prose">
             <li>To use <strong>Manual configuration</strong>, enter the IP address you saved
-            earlier into the box labeled "IP Address", as shown in the image below:<br>
-              <a href="images/ConfigurationIPFields.PNG"><img src=
-              "images/ConfigurationIPFields.PNG" width="606" height="210" alt=
-              "JMRI Configuration screen and LI-USB-Ethernet Configuration screen demonstrating the IP address to be copied.">
-              </a>
+            earlier into the box labeled "IP Address", as shown in the image below:
+              <figure class="shot" style="max-width: 606px"><a href="images/ConfigurationIPFields.PNG"><img src=
+              "images/ConfigurationIPFields.PNG" alt=
+              "JMRI Configuration screen and LI-USB-Ethernet Configuration screen demonstrating the IP address to be copied."></a></figure>
             </li>
 
             <li>
@@ -693,11 +863,10 @@
               LI-USB-Ethernet's IP address, it is highly recommended that you use Automatic
               Configuration.<br>
               To use Automatic Configuration, check the Automatic Configuration checkbox. as shown
-              in the image below:<br>
-              <a href="images/LIUSBEthernetAutoConfigureCheckboxes.PNG"><img src=
-              "images/LIUSBEthernetAutoConfigureCheckboxes.PNG" width="595" height="216" alt=
-              "JMRI Configuration screen and LI-USB-Ethernet Configuration screen demonstrating automatic configuration.">
-              </a>
+              in the image below:
+              <figure class="shot" style="max-width: 595px"><a href="images/LIUSBEthernetAutoConfigureCheckboxes.PNG"><img src=
+              "images/LIUSBEthernetAutoConfigureCheckboxes.PNG" alt=
+              "JMRI Configuration screen and LI-USB-Ethernet Configuration screen demonstrating automatic configuration."></a></figure>
             </li>
           </ul>
         </li>
@@ -709,8 +878,8 @@
 
       <h3 id="connectLzv200">Connecting using a Lenz LZV200</h3>
 
-      <ol>
-        <li>To connect your computer to Lenz LZV200using the built in USb port, connect the LZV200
+      <ol class="steps">
+        <li>To connect your computer to Lenz LZV200 using the built in USB port, connect the LZV200
         to your computer's USB port using a standard USB A to USB B cable.</li>
 
         <li>Install the appropriate drivers.
@@ -734,7 +903,7 @@
         </li>
 
         <li>Once the drivers are installed, you are ready to configure JMRI. Start one of the
-        JMRI-based programs, Then go to the preferences panel. This opens automatically the first
+        JMRI-based programs, then go to the preferences panel. This opens automatically the first
         time a program is run, or you can select it from the "Edit" menu.</li>
 
         <li>Select "Lenz LZV200" from the top selection box. You can then select the proper serial
@@ -753,11 +922,12 @@
       </ol>
 
       <h3 id="connectSim">Connecting to the XpressNet Simulator</h3>
-      Use the XpressNet Simulator connection when you don't have hardware connected. This will let
+
+      <p>Use the XpressNet Simulator connection when you don't have hardware connected. This will let
       JMRI still use XPressNet sensors, turnouts and other objects so you can develop your panels
-      and scripts without access to real devices.
-      <ol>
-        <li>Start one of the JMRI-based programs, Then go to the preferences panel. This opens
+      and scripts without access to real devices.</p>
+      <ol class="steps">
+        <li>Start one of the JMRI-based programs, then go to the preferences panel. This opens
         automatically the first time a program is run, or you can select it from the "Edit"
         menu.</li>
 
@@ -771,7 +941,7 @@
 
       <h3 id="connectZtc">Connecting using a ZTC ZTC640</h3>
 
-      <ol>
+      <ol class="steps">
         <li>To connect your computer to one of these XpressNet based DCC systems, you can use a ZTC
         ZTC640 interface unit. Connect the ZTC640 to your DCC command station via their XpressNet
         connections. Then connect the ZTC640 to your computer's USB port using the supplied
@@ -796,7 +966,7 @@
         </li>
 
         <li>Once the drivers are installed, you are ready to configure JMRI. Start one of the
-        JMRI-based programs, Then go to the preferences panel. This opens automatically the first
+        JMRI-based programs, then go to the preferences panel. This opens automatically the first
         time a program is run, or you can select it from the "Edit" menu.</li>
 
         <li>Select "ZTC Controls ZTC640" from the top selection box. You can then select the proper
@@ -816,10 +986,12 @@
       </ol>
 
       <h3 id="connectElite">Connecting using the Hornby Elite's built in USB connection</h3>
-      <strong>Note: The first JMRI release supporting the Hornby Elite's built-in USB connection is
-      2.1.2</strong>
-      <ol>
-        <li>To connect your computer to the Hornby Elite using it's built in USB connection,
+
+      <div class="note"><i class="fa fa-info-circle" aria-hidden="true"></i><p>Note: The first JMRI release supporting the Hornby Elite's built-in USB connection is
+      2.1.2</p></div>
+
+      <ol class="steps">
+        <li>To connect your computer to the Hornby Elite using its built in USB connection,
         connect your Hornby Elite's USB port and the computer's USB port using the supplied
         cable.</li>
 
@@ -828,7 +1000,7 @@
           <p>The device drivers for Windows are included on the CD that comes with the device and
           were previously available from the
           http://www.hornby.com/customer-support/downloads/elite-driver-download-and-installation,110,HAR.html
-          Hornby Website</a>.</p>
+          Hornby Website.</p>
 
           <p>It is unknown at this point if there are device drivers available for MacOS or
           Linux.</p>
@@ -838,7 +1010,7 @@
         </li>
 
         <li>Once the drivers are installed, you are ready to configure JMRI. Start one of the
-        JMRI-based programs, Then go to the preferences panel. This opens automatically the first
+        JMRI-based programs, then go to the preferences panel. This opens automatically the first
         time a program is run, or you can select it from the "Edit" menu.</li>
 
         <li>Select "Hornby" as Manufacturer, and "Hornby Elite USB port" from the System Connection
@@ -864,12 +1036,12 @@
       "http://www.terdina.net/rails/">home page</a>.</p>
 
       <p>Instructions for configuring JMRI to connect to an XnTcp adapter can be found on the
-      adapters <a href="http://www.terdina.net/rails/jmriSetup.htm">configuration page</a>.</p>
+      adapter's <a href="http://www.terdina.net/rails/jmriSetup.htm">configuration page</a>.</p>
 
       <p>During configuration, the program tries to find all interfaces available on the LAN by
       broadcasting a UDP request. Any adapter(s) present will reply with their NetBios name, which
       can then be selected. The preferences store the NetBios name of the interface, rather than
-      the storing the IP address digits, since the IP address can change due to DHCP
+      storing the IP address digits, since the IP address can change due to DHCP
       addressing.</p>
 
       <h3 id="connectXpa">Connecting using the XPA and a modem</h3>
@@ -883,7 +1055,7 @@
       <p>This system uses the Lenz XpressNet Phone Adapter and a Hayes Compatible modem to provide
       control of locomotives and stationary decoders.</p>
 
-      <ol>
+      <ol class="steps">
         <li>Connect your computer to a Hayes Compatible modem - either a built-in modem card or an
         external serial modem.</li>
 
@@ -906,11 +1078,12 @@
       </ol>
 
       <h2 id="tools">JMRI XpressNet Tools</h2>
-      <img src="images/XpressNetMenu.png" width="236" height="224" class="floatRight" alt="Menu">
       <p>The following tools are available from the XpressNet menu when this connection is active
       (click on the name to read more on each tool):</p>
 
-      <ul>
+      <figure class="shot" style="max-width: 236px"><img src="images/XpressNetMenu.png" alt="Menu"></figure>
+
+      <ul class="prose">
         <li>
           <a href="CreateXNetLogFile.shtml">XpressNet Traffic (Monitor)</a>
         </li>
@@ -946,7 +1119,7 @@
 
       <h3>JMRI Help</h3>
 
-      <ul>
+      <ul class="prose">
         <li>
           <a href="XNetAddressing.shtml">Lenz Feedback bus Address Names</a>
         </li>
@@ -958,7 +1131,7 @@
 
       <h3>Third Party info</h3>
 
-      <ul>
+      <ul class="prose">
         <li>
           <a href="http://download.atlasrr.com/DCC/Commandermanual1.pdf">Atlas Commander Manual</a> (pdf
           file; 363 kb)
@@ -984,12 +1157,13 @@
 
       <h3>Credits</h3>
 
-      <p>Thanks to Paul Bender and others for implementing XpressNet</p>
+      <p class="credits">Thanks to Paul Bender and others for implementing XpressNet</p>
+      
+
       <!--#include virtual="/help/en/parts/Footer.shtml" -->
-    </div>
-    <!-- closes #mainContent-->
+    </main>
+    <!-- closes main -->
   </div>
-  <!-- closes #mBody-->
-  <script src="/js/help.js"></script>
+  <!-- closes layout -->
 </body>
 </html>
