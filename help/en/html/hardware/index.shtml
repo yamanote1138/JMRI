@@ -1,69 +1,216 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>JMRI: Hardware Support</title>
   <meta name="Author" content="Bob Jacobsen, Egbert Broerse, Jerry Grochow">
-  <!--#include virtual="/help/en/parts/Style.shtml" -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+  <link rel="icon" href="/images/jmri.ico" type="image/png">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="/js/help.js"></script>
+  <style>
+    /* Base */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; font-family: Verdana, sans-serif; font-size: 90%; color: #1e293b; }
+    a:link { color: #554FA0; }
+    a:visited { color: #090051; }
+    a:hover { color: #7b74c8; }
+    .skipLink { position: absolute; left: -999px; width: 990px; }
+
+    /* Fixed nav bar — styles Header.shtml's markup */
+    #mainNav {
+      background: #554FA0;
+      color: white;
+      width: 100%;
+      position: fixed;
+      top: 0;
+      height: 64px;
+      z-index: 50;
+      display: flex;
+      align-items: center;
+      padding: 0 8px;
+      overflow: visible;
+    }
+    .button {
+      color: white;
+      background: transparent;
+      border: none;
+      padding: 8px 14px;
+      cursor: pointer;
+      text-decoration: none;
+      white-space: nowrap;
+      font-family: inherit;
+      font-size: 0.85rem;
+      vertical-align: middle;
+    }
+    #mainNav a:link, #mainNav a:visited { color: white; text-decoration: none; }
+    .button:hover { background: rgba(255,255,255,0.12); border-radius: 6px; }
+    .inline { display: inline-flex; align-items: center; }
+    .xlarge { font-size: 1.3rem; }
+    #mainNav .floatRight { margin-left: auto; }
+    .dropdown { position: relative; }
+    .dropdown-content {
+      position: absolute;
+      top: 100%;
+      right: 0;
+      background: #3c3880;
+      min-width: 170px;
+      z-index: 100;
+      box-shadow: 0 4px 12px rgba(0,0,0,.3);
+      border-radius: 0 0 8px 8px;
+    }
+    .dropdown-menuitem {
+      display: block;
+      padding: 9px 16px;
+      color: white;
+      text-decoration: none;
+      white-space: nowrap;
+      font-size: 0.82rem;
+    }
+    .dropdown-menuitem:hover { background: rgba(255,255,255,0.12); }
+    @media (max-width: 1024px) { #hor-nav { display: none; } }
+    @media (min-width: 1025px) { #drop-nav, #show-side { display: none; } }
+
+    /* Sidebar — matches homepage and Acknowledgements page */
+    #side {
+      position: sticky;
+      top: 64px;
+      width: 220px;
+      flex-shrink: 0;
+      align-self: flex-start;
+      max-height: calc(100vh - 64px);
+      overflow-y: auto;
+      background: #fff;
+      border-right: 1px solid rgba(119,136,153,0.15);
+      box-shadow: 2px 0 12px rgba(0,0,0,0.04);
+      padding: 0 0 2rem 0;
+    }
+    #side > div[style*="text-align: center"],
+    #side > div#manual {
+      background: #554FA0;
+      color: white !important;
+      font-weight: 600;
+      font-size: 0.78rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 0.65rem 1rem;
+      margin: 0;
+    }
+    #side dl { padding: 0.25rem 0.75rem 0 0.75rem; margin: 0; }
+    #side dt {
+      font-size: 0.82rem;
+      font-weight: 700;
+      margin: 0.65rem 0 0.1rem 0;
+      padding: 0;
+      color: #554FA0;
+      border: none;
+    }
+    #side dt a, #side dt a:visited { color: #554FA0 !important; font-weight: 700; }
+    #side dd {
+      font-size: 0.72rem;
+      color: #555;
+      line-height: 1.45;
+      margin: 0 0 0.35rem 0;
+      padding: 0 0 0.45rem 0;
+      border-bottom: 1px solid rgba(119,136,153,0.1);
+    }
+    #side dd a, #side dd a:visited { color: #554FA0 !important; font-weight: normal; }
+    #side h3 {
+      font-size: 0.72rem !important;
+      font-weight: 700 !important;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: #778899 !important;
+      padding: 0.85rem 0.75rem 0.25rem 0.75rem !important;
+      margin: 0 !important;
+      border: none !important;
+      background: none;
+    }
+    #side h4 {
+      font-size: 0.72rem !important;
+      color: #778899 !important;
+      font-weight: 600 !important;
+      padding: 0.35rem 0 0.1rem 0.4rem !important;
+      margin: 0 !important;
+      border: none !important;
+    }
+    #side ul { padding: 0 0 0 0.4rem; margin: 0; }
+    #side li { font-size: 0.74rem; padding: 0.12rem 0 0.12rem 0.3rem; border: none; color: #444; list-style: none; }
+    #side li a, #side li a:visited { color: #554FA0 !important; font-weight: normal; }
+    #side p { font-size: 0.72rem; color: #555; margin: 0.1rem 0 0.25rem 0; line-height: 1.4; }
+
+    /* Hardware page styles */
+    html { scroll-behavior: smooth; }
+    main h2 {
+      font-size: 1.15rem; font-weight: 800; color: #3c3880;
+      margin: 36px 0 12px; padding-bottom: 8px; border-bottom: 2px solid #e2e8f0;
+      scroll-margin-top: 80px;
+    }
+    main p { font-size: 0.85rem; color: #374151; line-height: 1.7; margin: 0 0 12px; }
+    main .note {
+      background: #f1f0fa; border-left: 4px solid #554FA0; border-radius: 6px;
+      padding: 10px 14px; font-size: 0.8rem;
+    }
+    .hero-pill {
+      border: 1.5px solid rgba(255,255,255,0.55); color: white !important; font-size: 0.78rem;
+      padding: 6px 14px; border-radius: 8px; text-decoration: none; font-weight: 500;
+      background: rgba(255,255,255,0.1);
+    }
+    .hero-pill:hover { background: rgba(255,255,255,0.22); }
+    .hero-pill.primary { background: #FFD700; color: #3c3880 !important; font-weight: 700; border-color: #FFD700; }
+    .cat-grid { columns: 220px; column-gap: 12px; }
+    .cat-box { break-inside: avoid; margin-bottom: 12px; border: 1px solid #e2e8f0; border-top: 4px solid #554FA0; border-radius: 8px; background: #fff; padding: 12px 14px; }
+    .cat-title { font-size: 0.72rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 6px; }
+    .cat-title a, .cat-title a:visited { color: #554FA0; text-decoration: none; }
+    .cat-box ul { list-style: none; margin: 0; padding: 0; }
+    .cat-box li { font-size: 0.78rem; line-height: 1.5; padding: 2px 0; }
+    .cat-box li a { text-decoration: none; }
+    .cat-box li a:hover { text-decoration: underline; }
+    .hw-grid { columns: 300px; column-gap: 12px; margin-bottom: 8px; }
+    .hw-card {
+      border: 1px solid #e2e8f0; border-left: 4px solid #554FA0; border-radius: 8px;
+      background: #fff; padding: 14px 16px; scroll-margin-top: 80px;
+      break-inside: avoid; margin-bottom: 12px;
+    }
+    .hw-card:hover { box-shadow: 0 2px 12px rgba(85,79,160,0.12); }
+    .hw-logo { height: 44px; display: flex; align-items: center; margin-bottom: 10px; }
+    .hw-logo img { max-height: 44px; max-width: 170px; width: auto; height: auto; object-fit: contain; }
+    .hw-name { font-weight: 700; font-size: 0.9rem; margin: 0 0 6px; }
+    .hw-name a, .hw-name a:visited { color: #554FA0; text-decoration: none; }
+    .hw-name a:hover { text-decoration: underline; }
+    .hw-name + .hw-desc { margin-bottom: 4px; }
+    .hw-desc + .hw-name { margin-top: 12px; padding-top: 10px; border-top: 1px dashed #e2e8f0; }
+    .hw-desc p, .hw-desc li { font-size: 0.78rem; line-height: 1.55; color: #374151; margin: 0 0 6px; }
+    .hw-desc ul { margin: 0 0 6px; padding-left: 1.2rem; list-style: disc; }
+    .hw-desc li { margin: 0; }
+    .top-link { display: inline-block; font-size: 0.72rem; color: #778899 !important; text-decoration: none; margin: 4px 0 8px; }
+    .top-link:hover { color: #554FA0 !important; }
+  </style>
 </head><!-- Reorg and additions by @jerryg2003 2020-04-25 -->
 
 <body>
   <!--#include virtual="/help/en/parts/Header.shtml" -->
 
-  <div id="mBody">
+  <div style="display: flex; padding-top: 64px; min-height: calc(100vh - 64px);">
     <!--#include virtual="Sidebar.shtml" -->
 
-    <div id="mainContent">
-      <h1 id="TopOfPage">JMRI: Hardware Support</h1>
-
-      <p>JMRI supports a wide range of DCC "command station"-style products from various model
-      railroad automation vendors. We also support non-DCC layout accessories and devices that
-      connect via a variety of networks and protocols. This page lists hardware and networks that
-      JMRI is known to work with, and provides links to information on how to configure JMRI to
-      work with each particular type.</p>
-
-      <ul>
-        <!-- TOC -->
-
-        <li>
-          <a href="#catalpha">Category/Alphabetical Index</a>
-        </li>
-
-        <li>Hardware Supported:
-          <ul>
-            <li>
-              <a href="#multi">Multi-purpose Hardware</a>
-            </li>
-
-            <li>
-              <a href="#commandstations">Command Stations</a>
-            </li>
-
-            <li>
-              <a href="#networks">Networks and Protocols</a>
-            </li>
-
-            <li>
-              <a href="#programmers">Programmers</a>
-            </li>
-
-            <li>
-              <a href="#other">Accessories and Other Devices</a>
-            </li>
-          </ul>
-        </li>
-
-        <li>Additional Topics:
-          <ul>
-            <li>
-              <a href="#connect">Connecting to Command Stations</a>
-            </li>
-
-            <li>
-              <a href="#general">General Hardware Info</a>
-            </li>
-          </ul>
-        </li>
-      </ul>
+    <main style="flex: 1; min-width: 0; padding: 32px 24px 48px;">
+      <!-- Purple hero -->
+      <div style="background: linear-gradient(135deg, #554FA0 0%, #3c3880 100%); border-radius: 12px; padding: 32px 36px; margin-bottom: 28px;">
+        <h1 id="TopOfPage" style="color: white; font-size: 1.75rem; font-weight: 800; margin: 0 0 10px; line-height: 1.2; border: none; text-align: left; scroll-margin-top: 80px;">JMRI&reg; Hardware Support</h1>
+        <p style="color: rgba(255,255,255,0.88); font-size: 0.88rem; margin: 0 0 20px; line-height: 1.65; max-width: 620px;">JMRI supports a wide range of DCC "command station"-style products from various model railroad automation vendors. We also support non-DCC layout accessories and devices that connect via a variety of networks and protocols. This page lists hardware and networks that JMRI is known to work with, and provides links to information on how to configure JMRI to work with each particular type.</p>
+        <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+          <a class="hero-pill primary" href="#catalpha">Index</a>
+          <a class="hero-pill" href="#multi">Multi-purpose</a>
+          <a class="hero-pill" href="#commandstations">Command Stations</a>
+          <a class="hero-pill" href="#networks">Networks &amp; Protocols</a>
+          <a class="hero-pill" href="#programmers">Programmers</a>
+          <a class="hero-pill" href="#other">Accessories</a>
+          <a class="hero-pill" href="#connect">Connecting</a>
+          <a class="hero-pill" href="#general">General Info</a>
+        </div>
+      </div>
 
       <p>If there is a way to make a computer communicate with a given piece of model railroad
       equipment, it is possible to connect it to JMRI. If you don't see your particular system
@@ -81,9 +228,9 @@
       hardware item to go to the JMRI Help page for that product or family. Note the sidebar provides a
       single alphabetical list.</p>
 
-      <div class="flex-container">
-        <div class="flex-item-30">
-          <em style="padding-left: 1em;"><a href="#commandstations">Command Stations:</a></em>
+      <div class="cat-grid">
+        <div class="cat-box">
+          <div class="cat-title"><a href="#commandstations">Command Stations</a></div>
           <ul>
             <li>
               <a href="XPressNet/index.shtml">Atlas Commander</a>
@@ -182,9 +329,8 @@
             </li>
           </ul>
         </div>
-
-        <div class="flex-item-30">
-          <em style="padding-left: 1em;"><a href="#multi">Multi-purpose:</a></em>
+        <div class="cat-box">
+          <div class="cat-title"><a href="#multi">Multi-purpose</a></div>
           <ul>
             <li>
               <a href="arduino/index.shtml">Arduinos</a>
@@ -222,8 +368,9 @@
               <a href="sproggen5/index.shtml">SPROG DCC Generation 5</a>
             </li>
           </ul>
-          <br>
-          <em style="padding-left: 1em;"><a href="#networks">Networks and Protocols:</a></em>
+        </div>
+        <div class="cat-box">
+          <div class="cat-title"><a href="#networks">Networks and Protocols</a></div>
           <ul>
             <li>
               <a href="bidib/index.shtml">BiDiB</a>
@@ -290,9 +437,8 @@
             </li>
           </ul>
         </div>
-
-        <div class="flex-item-30">
-          <em style="padding-left: 1em;"><a href="#other">Accessories/<wbr>Other Devices:</a></em>
+        <div class="cat-box">
+          <div class="cat-title"><a href="#other">Accessories/<wbr>Other Devices</a></div>
           <ul>
             <li>
               <a href="anyma/index.shtml">Anyma DMX</a>
@@ -355,8 +501,9 @@
               <a href="powerline/Compatibility.shtml">X10 (Powerline)</a>
             </li>
           </ul>
-          <br>
-          <em style="padding-left: 1em;"><a href="#programmers">Programmers:</a></em>
+        </div>
+        <div class="cat-box">
+          <div class="cat-title"><a href="#programmers">Programmers</a></div>
           <ul>
             <li>
               <a href="loconet/PR3.shtml">Digitrax PR3</a>
@@ -385,63 +532,32 @@
         </div>
       </div>
 
-      <p><a href="#TopOfPage">[Go to top of page]</a>
-      </p>
+      <a class="top-link" href="#TopOfPage">&uarr; Back to top</a>
       <!-- = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = -->
 
       <h2 id="multi">Multi-purpose Hardware</h2>
 
-      <div class="list">
-        <dl>
-          <dt class="im">Manufacturer <!-- header, link--></dt>
-
-          <dt>JMRI Support <!-- header, link--></dt>
-
-          <dd>&nbsp;</dd>
-
-          <dt class="im">
-            <a href="https://www.arduino.cc" target="_blank"><img src="arduino/images/arduinologo.png"
-            width="56" height="42" alt="Arduino (micro-controller)"></a>
-          </dt>
-
-          <dt>
-            <a href="arduino/index.shtml">Arduino (micro-controller)</a>
-          </dt>
-
-          <dd>
-            <p class="dl">Configure: See <a href="arduino/index.shtml">the JMRI arduino help
+      <div class="hw-grid">
+        <div class="hw-card">
+          <div class="hw-logo"><a href="https://www.arduino.cc" target="_blank"><img src="arduino/images/arduinologo.png"
+            width="56" height="42" alt="Arduino (micro-controller)"></a></div>
+          <div class="hw-name"><a href="arduino/index.shtml">Arduino (micro-controller)</a></div>
+          <div class="hw-desc"><p class="dl">Configure: See <a href="arduino/index.shtml">the JMRI arduino help
             page</a> for information on configuring for accessory control. See also <a href=
-            "dcc-ex/index.shtml">DCC-EX EX-CommandStation</a> for use as a DCC command station.</p>
-
-            <p>&nbsp;</p>
-          </dd>
-
-          <dt class="im"><img src="https://www.cti-electronics.com/banner.gif" width="122" height=
-          "27" alt="CTI">
-          </dt>
-
-          <dt>
-            <a href="acela/index.shtml">CTI Electronics Acela</a>
-          </dt>
-
-          <dd>
-            <p class="dl">Configure: CTI Electronics boards via <a href=
-            "acela/index.shtml">Acela</a> adapter.</p>
-
-            <p>&nbsp;</p>
-          </dd>
-
-          <dt class="im">
-            <a href="https://www.digitrax.com/" target="_blank"><img src="images/Digitrax-logo.jpg"
-            width="60" height="28" alt="Digitrax"></a>
-          </dt>
-
-          <dt>
-            <a href="loconet/Digitrax.shtml">Digitrax</a>
-          </dt>
-
-          <dd>
-            <p class="dl">General information on <a href="loconet/Digitrax.shtml">connecting JMRI
+            "dcc-ex/index.shtml">DCC-EX EX-CommandStation</a> for use as a DCC command station.</p></div>
+        </div>
+        <div class="hw-card">
+          <div class="hw-logo"><img src="https://www.cti-electronics.com/banner.gif" width="122" height=
+          "27" alt="CTI"></div>
+          <div class="hw-name"><a href="acela/index.shtml">CTI Electronics Acela</a></div>
+          <div class="hw-desc"><p class="dl">Configure: CTI Electronics boards via <a href=
+            "acela/index.shtml">Acela</a> adapter.</p></div>
+        </div>
+        <div class="hw-card">
+          <div class="hw-logo"><a href="https://www.digitrax.com/" target="_blank"><img src="images/Digitrax-logo.jpg"
+            width="60" height="28" alt="Digitrax"></a></div>
+          <div class="hw-name"><a href="loconet/Digitrax.shtml">Digitrax</a></div>
+          <div class="hw-desc"><p class="dl">General information on <a href="loconet/Digitrax.shtml">connecting JMRI
             to a Digitrax LocoNet</a></p>
 
             <p class="dl">Configure: Connections to a LocoNet via</p>
@@ -489,185 +605,97 @@
             "loconet/Uhlenbrock.shtml">Intellibox</a>.</p>
 
             <p class="dl">Configure: Connecting to a <a href=
-            "loconet/StandaloneLocoNet.shtml">Standalone LocoNet</a>.</p>
-
-            <p>&nbsp;</p>
-          </dd>
-
-          <dt class="im">
-            <a href="https://ipocsmr.github.io" target="_blank"><img src=
-            "ipocsmr/images/ipocsmrlogo.png" width="56" height="56" alt="IPOCSMR"></a>
-          </dt>
-
-          <dt>
-            <a href="ipocsmr/index.shtml">IPOCSMR</a>
-          </dt>
-
-          <dd>
-            IPOCSMR is an Open Source Software implementation of an IP based interface to control
+            "loconet/StandaloneLocoNet.shtml">Standalone LocoNet</a>.</p></div>
+        </div>
+        <div class="hw-card">
+          <div class="hw-logo"><a href="https://ipocsmr.github.io" target="_blank"><img src=
+            "ipocsmr/images/ipocsmrlogo.png" width="56" height="56" alt="IPOCSMR"></a></div>
+          <div class="hw-name"><a href="ipocsmr/index.shtml">IPOCSMR</a></div>
+          <div class="hw-desc">IPOCSMR is an Open Source Software implementation of an IP based interface to control
             Model Railway objects such as points/switch motors, lamps and detectors. IPOCSMR is
             designed using ESP8266 as the Wi-Fi link to the object controllers and Arduino UNO to
             realize the direct object control. IPOCS interfaces JMRI utilizing MQTT and comprises
             of an interface software running in the JMRI environment, an IP communication software
             running in an ESP8266 and an object control software running in Arduino. Additional
             information, system descriptions and software can be found on GitHub.
-            <p class="dl">Configure: Connecting to a <a href="ipocsmr/">IPOCSMR</a> system.</p>
-
-            <p>&nbsp;</p>
-          </dd>
-
-          <dt class="im">
-            <a href="http://www.lenz.com/" target="_blank"><img src="images/ico-lenz.gif" width=
-            "44" height="34" alt="Lenz"></a>
-          </dt>
-
-          <dt>
-            <a href="XPressNet/index.shtml">Lenz</a>
-          </dt>
-
-          <dd>
-            <p class="dl">Configure: <a href="XPressNet/index.shtml">Lenz LI100, LI101F, LIUSB or
+            <p class="dl">Configure: Connecting to a <a href="ipocsmr/">IPOCSMR</a> system.</p></div>
+        </div>
+        <div class="hw-card">
+          <div class="hw-logo"><a href="http://www.lenz.com/" target="_blank"><img src="images/ico-lenz.gif" width=
+            "44" height="34" alt="Lenz"></a></div>
+          <div class="hw-name"><a href="XPressNet/index.shtml">Lenz</a></div>
+          <div class="hw-desc"><p class="dl">Configure: <a href="XPressNet/index.shtml">Lenz LI100, LI101F, LIUSB or
             GenLi XPressNet interfaces, ZTC Controls ZTC640 interface, or an XPA and Hayes
             compatible modem</a>.</p>
 
             <p>Please check the notes above for system specific restrictions on what JMRI can
-            do.</p>
-
-            <p>&nbsp;</p>
-          </dd>
-
-          <dt class="im">
-            <a href="https://www.raspberrypi.org/" target="_blank"><img src=
+            do.</p></div>
+        </div>
+        <div class="hw-card">
+          <div class="hw-logo"><a href="https://www.raspberrypi.org/" target="_blank"><img src=
             "https://www.raspberrypi.org/app/uploads/2011/10/Raspi-PGB001-300x267.png"
-            width="60" height="58" alt="Raspberry Pi Foundation"></a>
-          </dt>
-
-          <dt>
-            <a href="pi/index.shtml">Raspberry Pi Foundation</a>
-          </dt>
-
-          <dd>
-            <p class="dl"><a href="pi/index.shtml">General information on connecting to the
+            width="60" height="58" alt="Raspberry Pi Foundation"></a></div>
+          <div class="hw-name"><a href="pi/index.shtml">Raspberry Pi Foundation</a></div>
+          <div class="hw-desc"><p class="dl"><a href="pi/index.shtml">General information on connecting to the
             Raspberry PI GPIO pins.</a>
-            </p>
-
-            <p>&nbsp;</p>
-
-            <p>&nbsp;</p>
-          </dd>
-
-          <dt class="im">
-            <a href="https://www.sprog-dcc.co.uk/"><img src="images/SprogDCCLarge.jpg" width="157"
-            height="40" alt="SPROG DCC Logo"></a>
-          </dt>
-
-          <dt>
-            <a href="sprog/SPROG.shtml">SPROG DCC</a>/ <a href="sproggen5/index.shtml">SPROG DCC
-            Generation 5</a>
-          </dt>
-
-          <dd>
-            <p class="dl">General information on <a href="sprog/SPROG.shtml">connecting JMRI to a
+            </p></div>
+        </div>
+        <div class="hw-card">
+          <div class="hw-logo"><a href="https://www.sprog-dcc.co.uk/"><img src="images/SprogDCCLarge.jpg" width="157"
+            height="40" alt="SPROG DCC Logo"></a></div>
+          <div class="hw-name"><a href="sprog/SPROG.shtml">SPROG DCC</a>/ <a href="sproggen5/index.shtml">SPROG DCC
+            Generation 5</a></div>
+          <div class="hw-desc"><p class="dl">General information on <a href="sprog/SPROG.shtml">connecting JMRI to a
             SPROG programmer/command station</a></p>
 
             <p class="dl">General information on <a href="sproggen5/index.shtml">connecting JMRI to
-            a SPROG Generation 5 programmer/command station</a></p>
-          </dd>
-        </dl>
+            a SPROG Generation 5 programmer/command station</a></p></div>
+        </div>
       </div>
       <!-- closes .list -->
 
-      <p><a href="#TopOfPage">[Go to top of page]</a>
-      </p>
+      <a class="top-link" href="#TopOfPage">&uarr; Back to top</a>
       <!-- = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = -->
 
       <h2 id="commandstations">Command Stations</h2>
 
-      <div class="list">
-        <dl>
-          <dt class="im">Manufacturer <!-- header, link--></dt>
-
-          <dt>JMRI Support <!-- header, link--></dt>
-
-          <dd>&nbsp;</dd>
-
-          <dt class="im">
-            <a href="https://shop.atlasrr.com/t-atlascommander.aspx" target="_blank"><img src=
-            "images/atlas_logo.gif" width="44" height="34" alt="Atlas"></a>
-          </dt>
-
-          <dt>
-            <a href="XPressNet/index.shtml">Atlas Commander</a>
-          </dt>
-
-          <dd>
-            <p class="dl">Configure: Atlas Commander via <a href="XPressNet/index.shtml">Lenz
+      <div class="hw-grid">
+        <div class="hw-card">
+          <div class="hw-logo"><a href="https://shop.atlasrr.com/t-atlascommander.aspx" target="_blank"><img src=
+            "images/atlas_logo.gif" width="44" height="34" alt="Atlas"></a></div>
+          <div class="hw-name"><a href="XPressNet/index.shtml">Atlas Commander</a></div>
+          <div class="hw-desc"><p class="dl">Configure: Atlas Commander via <a href="XPressNet/index.shtml">Lenz
             LI100</a>, <a href="XPressNet/LI101Configurationtool.shtml">LI101F</a>, LIUSB or GenLi
             XPressNet interfaces, ZTC Controls ZTC640 interface, or an XPA and Hayes compatible
             modem</p>
 
-            <p>Note: you can not program decoders with this configuration.</p>
-
-            <p>&nbsp;</p>
-          </dd>
-
-          <dt class="im">
-            <a href="http://www.cvpusa.com/" target="_blank"><img src="images/ico-cvp.gif" width=
-            "44" height="34" alt="CVP"></a>
-          </dt>
-
-          <dt>
-            <a href="easydcc/EasyDCC.shtml">CVP Products EasyDCC</a>
-          </dt>
-
-          <dd>
-            <p class="dl">Configure: EasyDCC command station via <a href=
+            <p>Note: you can not program decoders with this configuration.</p></div>
+        </div>
+        <div class="hw-card">
+          <div class="hw-logo"><a href="http://www.cvpusa.com/" target="_blank"><img src="images/ico-cvp.gif" width=
+            "44" height="34" alt="CVP"></a></div>
+          <div class="hw-name"><a href="easydcc/EasyDCC.shtml">CVP Products EasyDCC</a></div>
+          <div class="hw-desc"><p class="dl">Configure: EasyDCC command station via <a href=
             "easydcc/EasyDCC.shtml">Serial</a> or <a href="TerminalServer.shtml">Terminal
-            Server</a></p>
-
-            <p>&nbsp;</p>
-          </dd>
-
-          <dt class="im">
-            <a href="https://www.youtube.com/c/DCCEX" target=
-            "_blank"><img src="dcc-ex/images/DCC-EX-logo.png" width="60"  alt="DCC-EX"></a>
-          </dt>
-
-          <dt>
-            <a href="dcc-ex/index.shtml">DCC-EX</a>
-          </dt>
-
-          <dd>
-            <p class="dl">Configure: <a href="dcc-ex/index.shtml">DCC-EX EX-CommandStation</a>.</p>
-            <p>&nbsp;</p>
-          </dd>
-
-          <dt class="im">
-            <a href="https://www.digikeijs.com/en/" target="_blank"><img src=
-            "images/digikeijs-logo.png" width="50" height="14" alt="Digikeijs"></a>
-          </dt>
-
-          <dt>
-            <a href="digirails/index.shtml">Digikeijs (Digirails)</a>
-          </dt>
-
-          <dd>
-            <p class="dl">Configure: <a href="digirails/index.shtml">DR5000</a></p>
-
-            <p>&nbsp;</p>
-          </dd>
-
-          <dt class="im">
-            <a href="https://www.digitrax.com/" target="_blank"><img src="images/Digitrax-logo.jpg"
-            width="60" height="28" alt="Digitrax"></a>
-          </dt>
-
-          <dt>
-            <a href="loconet/Digitrax.shtml">Digitrax</a>
-          </dt>
-
-          <dd>
-            <p class="dl">General information on <a href="loconet/Digitrax.shtml">connecting JMRI
+            Server</a></p></div>
+        </div>
+        <div class="hw-card">
+          <div class="hw-logo"><a href="https://www.youtube.com/c/DCCEX" target=
+            "_blank"><img src="dcc-ex/images/DCC-EX-logo.png" width="60"  alt="DCC-EX"></a></div>
+          <div class="hw-name"><a href="dcc-ex/index.shtml">DCC-EX</a></div>
+          <div class="hw-desc"><p class="dl">Configure: <a href="dcc-ex/index.shtml">DCC-EX EX-CommandStation</a>.</p></div>
+        </div>
+        <div class="hw-card">
+          <div class="hw-logo"><a href="https://www.digikeijs.com/en/" target="_blank"><img src=
+            "images/digikeijs-logo.png" width="50" height="14" alt="Digikeijs"></a></div>
+          <div class="hw-name"><a href="digirails/index.shtml">Digikeijs (Digirails)</a></div>
+          <div class="hw-desc"><p class="dl">Configure: <a href="digirails/index.shtml">DR5000</a></p></div>
+        </div>
+        <div class="hw-card">
+          <div class="hw-logo"><a href="https://www.digitrax.com/" target="_blank"><img src="images/Digitrax-logo.jpg"
+            width="60" height="28" alt="Digitrax"></a></div>
+          <div class="hw-name"><a href="loconet/Digitrax.shtml">Digitrax</a></div>
+          <div class="hw-desc"><p class="dl">General information on <a href="loconet/Digitrax.shtml">connecting JMRI
             to a Digitrax LocoNet</a></p>
 
             <p class="dl">Configure: Connections to a LocoNet via</p>
@@ -716,57 +744,30 @@
             "loconet/Uhlenbrock.shtml">Intellibox</a>.</p>
 
             <p class="dl">Configure: Connecting to a <a href=
-            "loconet/StandaloneLocoNet.shtml">Standalone LocoNet</a>.</p>
-
-            <p>&nbsp;</p>
-          </dd>
-
-          <dt class="im">
-            <a href="https://www.esu.eu/en/products/digital-control/" target="_blank"><img src=
-            "https://www.esu.eu/esu_logo.jpg" width="70" height="50" alt="ESU"></a>
-          </dt>
-
-          <dt>
-            <a href="ecos/index.shtml">ESU</a>
-          </dt>
-
-          <dd>
-            <p class="dl">Configure connection to <a href="ecos/index.shtml">ECoS</a> command
-            station.</p>
-
-            <p>&nbsp;</p>
-          </dd>
-
-          <dt class="im">
-            <a href="https://www.fleischmann.de/fde/" target="_blank"><img src=
-            "images/ico-fl.gif" width="54" height="34" alt="Fleischmann"></a>
-          </dt>
-
-          <dt>
-            <a href="loconet/Fleischmann.shtml">Fleischmann Twin Centre</a>
-          </dt>
-
-          <dd>
-            <p class="dl">Configure: <a href="loconet/Fleischmann.shtml">Twin Centre
+            "loconet/StandaloneLocoNet.shtml">Standalone LocoNet</a>.</p></div>
+        </div>
+        <div class="hw-card">
+          <div class="hw-logo"><a href="https://www.esu.eu/en/products/digital-control/" target="_blank"><img src=
+            "https://www.esu.eu/esu_logo.jpg" width="70" height="50" alt="ESU"></a></div>
+          <div class="hw-name"><a href="ecos/index.shtml">ESU</a></div>
+          <div class="hw-desc"><p class="dl">Configure connection to <a href="ecos/index.shtml">ECoS</a> command
+            station.</p></div>
+        </div>
+        <div class="hw-card">
+          <div class="hw-logo"><a href="https://www.fleischmann.de/fde/" target="_blank"><img src=
+            "images/ico-fl.gif" width="54" height="34" alt="Fleischmann"></a></div>
+          <div class="hw-name"><a href="loconet/Fleischmann.shtml">Fleischmann Twin Centre</a></div>
+          <div class="hw-desc"><p class="dl">Configure: <a href="loconet/Fleischmann.shtml">Twin Centre
             communications</a> (LocoNet)</p>
 
             <p class="dl">Configure: Fleischmann Z21 and z21 via <a href=
-            "roco/z21/index.shtml">Ethernet</a>.</p>
-
-            <p>&nbsp;</p>
-          </dd>
-
-          <dt class="im">
-            <a href="https://uk.hornby.com/" target="_blank"><img src="images/hornby.png"
-            width="81" height="25" alt="Hornby"></a>
-          </dt>
-
-          <dt>
-            <a href="XPressNet/index.shtml">Hornby</a>
-          </dt>
-
-          <dd>
-            <p class="dl">Configure: Hornby Elite via <a href="XPressNet/index.shtml">built in USB
+            "roco/z21/index.shtml">Ethernet</a>.</p></div>
+        </div>
+        <div class="hw-card">
+          <div class="hw-logo"><a href="https://uk.hornby.com/" target="_blank"><img src="images/hornby.png"
+            width="81" height="25" alt="Hornby"></a></div>
+          <div class="hw-name"><a href="XPressNet/index.shtml">Hornby</a></div>
+          <div class="hw-desc"><p class="dl">Configure: Hornby Elite via <a href="XPressNet/index.shtml">built in USB
             Port</a></p>
 
             <p class="dl">Configure: Hornby Elite or Hornby Select via <a href=
@@ -776,100 +777,55 @@
             interface, or an XPA and Hayes compatible modem</a>.</p>
 
             <p>Please check the notes above for system specific restrictions on what JMRI can
-            do.</p>
-
-            <p>&nbsp;</p>
-          </dd>
-
-          <dt class="im">
-            <a href=
+            do.</p></div>
+        </div>
+        <div class="hw-card">
+          <div class="hw-logo"><a href=
             "https://www.lionel.com/getstarted"
             target="_blank"><img src="images/ico-lionel.gif" width="108" height="35" alt=
-            "Lionel TMCC"></a>
-          </dt>
+            "Lionel TMCC"></a></div>
+          <div class="hw-name"><a href="tmcc/index.shtml">Lionel TMCC</a></div>
+          <div class="hw-desc"><p>Connection: Serial cable</p>
 
-          <dt>
-            <a href="tmcc/index.shtml">Lionel TMCC</a>
-          </dt>
-
-          <dd>
-            <p>Connection: Serial cable</p>
-
-            <p class="dl">Configure: <a href="tmcc/index.shtml">TMCC Command Base</a></p>
-
-            <p>&nbsp;</p>
-          </dd>
-
-          <dt class="im">
-            <a href="https://www.marklin.com/" target="_blank"><img src=
-            "images/marklin_logo.gif" width="101" height="22" alt="Marklin"></a>
-          </dt>
-
-          <dt>
-            <a href="marklin/index.shtml#cs2">M&auml;rklin CS2</a>
-          </dt>
-          <dd>
-            <p class="dl">Configure connection to <a href="marklin/index.shtml">CS2</a> Command
-            Station 2.</p>
-          </dd>
-
-          <dt>
-            <a href="marklin/index.shtml#cdb">M&auml;rklin CdB CC-Schnitte</a>
-          </dt>
-          <dd>
-            <p class="dl">Configure connection to <a href="marklin/index.shtml">CdB CC-Schnitte</a> Command
-            Station 2.</p>
-          </dd>
-
-          <dt class="im">
-            <a href="https://www.modelrectifier.com" target="_blank"><img src=
+            <p class="dl">Configure: <a href="tmcc/index.shtml">TMCC Command Base</a></p></div>
+        </div>
+        <div class="hw-card">
+          <div class="hw-logo"><a href="https://www.marklin.com/" target="_blank"><img src=
+            "images/marklin_logo.gif" width="101" height="22" alt="Marklin"></a></div>
+          <div class="hw-name"><a href="marklin/index.shtml#cs2">M&auml;rklin CS2</a></div>
+          <div class="hw-desc"><p class="dl">Configure connection to <a href="marklin/index.shtml">CS2</a> Command
+            Station 2.</p></div>
+        </div>
+        <div class="hw-card">
+          <div class="hw-name"><a href="marklin/index.shtml#cdb">M&auml;rklin CdB CC-Schnitte</a></div>
+          <div class="hw-desc"><p class="dl">Configure connection to <a href="marklin/index.shtml">CdB CC-Schnitte</a> Command
+            Station 2.</p></div>
+        </div>
+        <div class="hw-card">
+          <div class="hw-logo"><a href="https://www.modelrectifier.com" target="_blank"><img src=
             "http://www.modelrectifier.com/v/vspfiles/templates/modelRecRes/images/template/desktop/client-logo.png"
-            alt="MRC logo" height="43" width="103"></a>
-          </dt>
-
-          <dt>
-            <a href="mrc/index.shtml">Model Rectifier Corp</a> (MRC)
-          </dt>
-
-          <dd>
-            <p class="dl">MRC decoders can be configured via DecoderPro using any supported DCC
+            alt="MRC logo" height="43" width="103"></a></div>
+          <div class="hw-name"><a href="mrc/index.shtml">Model Rectifier Corp</a> (MRC)</div>
+          <div class="hw-desc"><p class="dl">MRC decoders can be configured via DecoderPro using any supported DCC
             system.</p>
 
             <p>For more information on connecting JMRI to the MRC command station, see the <a href=
-            "mrc/index.shtml">MRC system page</a>.</p>
-
-            <p>&nbsp;</p>
-          </dd>
-
-          <dt class="im">
-            <a href="https://www.ncedcc.com/" target="_blank"><img src="images/ncelogo.jpg" width=
-            "44" height="34" alt="NCE"></a>
-          </dt>
-
-          <dt>
-            <a href="nce/NCE.shtml">NCE</a>
-          </dt>
-
-          <dd>
-            <p>Configure connection to a Powerhouse Pro via <a href="nce/NCE.shtml#phpro">serial
+            "mrc/index.shtml">MRC system page</a>.</p></div>
+        </div>
+        <div class="hw-card">
+          <div class="hw-logo"><a href="https://www.ncedcc.com/" target="_blank"><img src="images/ncelogo.jpg" width=
+            "44" height="34" alt="NCE"></a></div>
+          <div class="hw-name"><a href="nce/NCE.shtml">NCE</a></div>
+          <div class="hw-desc"><p>Configure connection to a Powerhouse Pro via <a href="nce/NCE.shtml#phpro">serial
             link</a> or <a href="nce/NCE.shtml#vianetwork">Terminal Server</a>.<br>
             Configure connection to a PowerCab via <a href="nce/NCE.shtml#powercab">NCE USB
-            adapter</a>.</p>
-
-            <p>&nbsp;</p>
-          </dd>
-
-          <dt class="im">
-            <a href="http://www.roco.com/" target="_blank"><img src="images/roco.gif" width="110"
-            height="40" alt="Roco"></a>
-          </dt>
-
-          <dt>
-            <a href="XPressNet/index.shtml">Roco</a>
-          </dt>
-
-          <dd>
-            <p class="dl">Configure: Roco LocoMaus 2 (Roco Part number 10760), Roco MultiMaus (Roco
+            adapter</a>.</p></div>
+        </div>
+        <div class="hw-card">
+          <div class="hw-logo"><a href="http://www.roco.com/" target="_blank"><img src="images/roco.gif" width="110"
+            height="40" alt="Roco"></a></div>
+          <div class="hw-name"><a href="XPressNet/index.shtml">Roco</a></div>
+          <div class="hw-desc"><p class="dl">Configure: Roco LocoMaus 2 (Roco Part number 10760), Roco MultiMaus (Roco
             Part number 10810), or Roco multiZENTRAL-Pro (Roco Part number 10830) via <a href=
             "XPressNet/index.shtml">Lenz LI100, LI101F, LIUSB or GenLi XPressNet interfaces, ZTC
             Controls ZTC640 interface, or an XPA and Hayes compatible modem</a>.</p>
@@ -878,75 +834,38 @@
             do.</p>
 
             <p class="dl">Configure: Roco Z21 and z21 via <a href=
-            "roco/z21/index.shtml">Ethernet</a>.</p>
-
-            <p>&nbsp;</p>
-          </dd>
-
-          <dt class="im">
-            <a href="https://www.sprog-dcc.co.uk/" target="_blank"><img src=
-            "images/SprogDCCLarge.jpg" width="157" height="40" alt="SPROG DCC Logo"></a>
-          </dt>
-
-          <dt>
-            <a href="sprog/SPROG.shtml">SPROG DCC</a>/<a href="sproggen5/index.shtml">SPROG DCC
-            Generation 5</a>
-          </dt>
-
-          <dd>
-            <p class="dl">Configure: <a href="sprog/SPROG.shtml">SPROG</a> as either a stand-alone
+            "roco/z21/index.shtml">Ethernet</a>.</p></div>
+        </div>
+        <div class="hw-card">
+          <div class="hw-logo"><a href="https://www.sprog-dcc.co.uk/" target="_blank"><img src=
+            "images/SprogDCCLarge.jpg" width="157" height="40" alt="SPROG DCC Logo"></a></div>
+          <div class="hw-name"><a href="sprog/SPROG.shtml">SPROG DCC</a>/<a href="sproggen5/index.shtml">SPROG DCC
+            Generation 5</a></div>
+          <div class="hw-desc"><p class="dl">Configure: <a href="sprog/SPROG.shtml">SPROG</a> as either a stand-alone
             DCC programmer or DCC command station</p>
 
             <p class="dl">Configure: <a href="sproggen5/index.shtml">SPROG Generation 5</a> as a
-            DCC command station and programmer</p>
-          </dd>
-
-          <dt class="im">
-            <a href="http://www.tams-online.de/" target="_blank"><img src="images/tams_logo.gif"
-            width="64" height="30" alt="TAMS"></a>
-          </dt>
-
-          <dt>
-            <a href="tams/index.shtml">TAMS</a>
-          </dt>
-
-          <dd>
-            <p class="dl">Configure connection to <a href="tams/index.shtml">TAMS</a> Master
-            Control command station.</p>
-
-            <p>&nbsp;</p>
-          </dd>
-
-
-          <dt class="im">
-            <a href="https://www.tcsdcc.com" target="_blank"><img src="https://static.wixstatic.com/media/8ed9df_bc9a6b6a34aa415591de2fe1bdb7248b~mv2.png/v1/fill/w_172,h_115,al_c,q_85,usm_0.66_1.00_0.01,enc_auto/Official_Clear.png"
-            width="64" height="30" alt="TAMS"></a>
-          </dt>
-
-          <dt>
-            <a href="openlcb/TCS.shtml">TCS</a>
-          </dt>
-
-          <dd>
-            <p class="dl">Configure 
-            <a href="openlcb/TCS.shtml">connection to the TCS CS-105 command station.</a></p>
-
-            <p>&nbsp;</p>
-          </dd>
-
-
-
-          <dt class="im">
-            <a href="https://www.uhlenbrock.de/de_DE/index.htm" target="_blank"><img src="images/ico-Ur.gif" width=
-            "66" height="52" alt="Uhlenbrock"></a>
-          </dt>
-
-          <dt>
-            <a href="loconet/Uhlenbrock.shtml">Uhlenbrock</a>
-          </dt>
-
-          <dd>
-            The Intellibox can be connected to JMRI programs either via a LocoNet connection, or
+            DCC command station and programmer</p></div>
+        </div>
+        <div class="hw-card">
+          <div class="hw-logo"><a href="http://www.tams-online.de/" target="_blank"><img src="images/tams_logo.gif"
+            width="64" height="30" alt="TAMS"></a></div>
+          <div class="hw-name"><a href="tams/index.shtml">TAMS</a></div>
+          <div class="hw-desc"><p class="dl">Configure connection to <a href="tams/index.shtml">TAMS</a> Master
+            Control command station.</p></div>
+        </div>
+        <div class="hw-card">
+          <div class="hw-logo"><a href="https://www.tcsdcc.com" target="_blank"><img src="https://static.wixstatic.com/media/8ed9df_bc9a6b6a34aa415591de2fe1bdb7248b~mv2.png/v1/fill/w_172,h_115,al_c,q_85,usm_0.66_1.00_0.01,enc_auto/Official_Clear.png"
+            width="64" height="30" alt="TAMS"></a></div>
+          <div class="hw-name"><a href="openlcb/TCS.shtml">TCS</a></div>
+          <div class="hw-desc"><p class="dl">Configure 
+            <a href="openlcb/TCS.shtml">connection to the TCS CS-105 command station.</a></p></div>
+        </div>
+        <div class="hw-card">
+          <div class="hw-logo"><a href="https://www.uhlenbrock.de/de_DE/index.htm" target="_blank"><img src="images/ico-Ur.gif" width=
+            "66" height="52" alt="Uhlenbrock"></a></div>
+          <div class="hw-name"><a href="loconet/Uhlenbrock.shtml">Uhlenbrock</a></div>
+          <div class="hw-desc">The Intellibox can be connected to JMRI programs either via a LocoNet connection, or
             via its own built-in serial (RS232) port or USB connection.
             <p class="dl">Configure: Uhlenbrock Intellibox-I or -II via <a href=
             "loconet/Uhlenbrock.shtml#loconet">LocoNet interface</a></p>
@@ -955,184 +874,90 @@
             "loconet/Uhlenbrock.shtml#serial">built-in serial port</a></p>
 
             <p class="dl">Configure: Uhlenbrock Intellibox-II via <a href=
-            "loconet/Uhlenbrock.shtml#usb">built-in USB connection</a></p>
-
-            <p>&nbsp;</p>
-          </dd>
-
-          <dt class="im">
-            <a href="https://viessmann-modell.com/" target="_blank"><img src=
-            "images/viessmann.png" width="75" height="74" alt="Viessmann"></a>
-          </dt>
-
-          <dt>
-            <a href="XPressNet/index.shtml">Viessmann</a> (XPressNet)
-          </dt>
-
-          <dd>
-            <p class="dl">Configure: Viessmann Commander via <a href="XPressNet/index.shtml">Lenz
+            "loconet/Uhlenbrock.shtml#usb">built-in USB connection</a></p></div>
+        </div>
+        <div class="hw-card">
+          <div class="hw-logo"><a href="https://viessmann-modell.com/" target="_blank"><img src=
+            "images/viessmann.png" width="75" height="74" alt="Viessmann"></a></div>
+          <div class="hw-name"><a href="XPressNet/index.shtml">Viessmann</a> (XPressNet)</div>
+          <div class="hw-desc"><p class="dl">Configure: Viessmann Commander via <a href="XPressNet/index.shtml">Lenz
             LI100, LI101F, LIUSB or GenLi XPressNet interfaces, ZTC Controls ZTC640 interface, or
             an XPA and Hayes compatible modem.</a></p>
 
             <p>Please check the notes above for system specific restrictions on what JMRI can
-            do.</p>
+            do.</p></div>
+        </div>
+        <div class="hw-card">
+          <div class="hw-logo">Wangrow</div>
+          <div class="hw-name"><a href="nce/Wangrow.shtml">Wangrow</a></div>
+          <div class="hw-desc"><p>Connection: Wangrow Serial Port</p>
 
-            <p>&nbsp;</p>
-          </dd>
-
-          <dt class="im">Wangrow</dt>
-
-          <dt>
-            <a href="nce/Wangrow.shtml">Wangrow</a>
-          </dt>
-
-          <dd>
-            <p>Connection: Wangrow Serial Port</p>
-
-            <p class="dl">Configure: <a href="nce/Wangrow.shtml">System One</a></p>
-
-            <p>&nbsp;</p>
-          </dd>
-
-          <dt class="im">
-            <a href="http://www.zimo.at/" target="_blank"><img src="images/zimo.gif" width="100"
-            height="65" alt="Zimo"></a>
-          </dt>
-
-          <dt>
-            <a href="zimo/Zimo.shtml">ZIMO</a>
-          </dt>
-
-          <dd>
-            <p class="dl">Configure: <a href="zimo/Zimo.shtml">ZIMO MX-1</a></p>
-
-            <p>&nbsp;</p>
-
-            <p>&nbsp;</p>
-          </dd>
-
-          <dt class="im">
-            <a href="https://tauntoncontrolsltd.co.uk" target="_blank"><img src=
-            "images/ztclogo.gif" width="44" height="34" alt="ZTC"></a>
-          </dt>
-
-          <dt>
-            <a href="XPressNet/index.shtml">ZTC Controls</a>
-          </dt>
-
-          <dd>
-            <p class="dl">Configure: ZTC Controls ZTC511, ZTC Controls ZTC521 via <a href=
+            <p class="dl">Configure: <a href="nce/Wangrow.shtml">System One</a></p></div>
+        </div>
+        <div class="hw-card">
+          <div class="hw-logo"><a href="http://www.zimo.at/" target="_blank"><img src="images/zimo.gif" width="100"
+            height="65" alt="Zimo"></a></div>
+          <div class="hw-name"><a href="zimo/Zimo.shtml">ZIMO</a></div>
+          <div class="hw-desc"><p class="dl">Configure: <a href="zimo/Zimo.shtml">ZIMO MX-1</a></p></div>
+        </div>
+        <div class="hw-card">
+          <div class="hw-logo"><a href="https://tauntoncontrolsltd.co.uk" target="_blank"><img src=
+            "images/ztclogo.gif" width="44" height="34" alt="ZTC"></a></div>
+          <div class="hw-name"><a href="XPressNet/index.shtml">ZTC Controls</a></div>
+          <div class="hw-desc"><p class="dl">Configure: ZTC Controls ZTC511, ZTC Controls ZTC521 via <a href=
             "XPressNet/index.shtml">Lenz LI100, LI101F, LIUSB or GenLi XPressNet interfaces, ZTC
             Controls ZTC640 interface, or an XPA and Hayes compatible modem</a> (requires XPressNet
             V3.0 software).</p>
 
             <p>Please check the notes above for system specific restrictions on what JMRI can and
-            cannot do.</p>
-
-            <p>&nbsp;</p>
-          </dd>
-        </dl>
+            cannot do.</p></div>
+        </div>
       </div>
       <!-- closes .list -->
 
-      <p><a href="#TopOfPage">[Go to top of page]</a>
-      </p>
+      <a class="top-link" href="#TopOfPage">&uarr; Back to top</a>
       <!-- = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = -->
 
       <h2 id="networks">Networks and Protocols</h2>
 
-      <div class="list">
-        <dl>
-          <dt class="im">Manufacturer <!-- header, link--></dt>
-
-          <dt>JMRI Support <!-- header, link--></dt>
-
-          <dd>&nbsp;</dd>
-
-          <dt class="im">
-            <a href="http://bidib.org/index_e.html" target="_blank"><img src=
-            "bidib/images/bidib_logo.png" alt="BiDiB logo" height="40"></a>
-          </dt>
-
-          <dt>
-            <a href="bidib/index.shtml">BiDiB</a>
-          </dt>
-
-          <dd>
-            <p class="dl">Configure: <a href="bidib/index.shtml">BiDiB networks</a></p>
-
-            <p>&nbsp;</p>
-
-            <p>&nbsp;</p>
-          </dd>
-
-          <dt class="im">
-            <a href="https://www.jlcenterprises.net/" target="_blank">C/MRI</a>
-          </dt>
-
-          <dt>
-            <a href="cmri/CMRI.shtml">C/MRI</a>
-          </dt>
-
-          <dd>
-            <p class="dl">Configure: <a href="cmri/CMRI.shtml">Bruce Chubb's C/MRI control
+      <div class="hw-grid">
+        <div class="hw-card">
+          <div class="hw-logo"><a href="http://bidib.org/index_e.html" target="_blank"><img src=
+            "bidib/images/bidib_logo.png" alt="BiDiB logo" height="40"></a></div>
+          <div class="hw-name"><a href="bidib/index.shtml">BiDiB</a></div>
+          <div class="hw-desc"><p class="dl">Configure: <a href="bidib/index.shtml">BiDiB networks</a></p></div>
+        </div>
+        <div class="hw-card">
+          <div class="hw-logo"><a href="https://www.jlcenterprises.net/" target="_blank">C/MRI</a></div>
+          <div class="hw-name"><a href="cmri/CMRI.shtml">C/MRI</a></div>
+          <div class="hw-desc"><p class="dl">Configure: <a href="cmri/CMRI.shtml">Bruce Chubb's C/MRI control
             system</a> for a connection via direct serial, <a href=
             "cmri/CMRI.shtml#L632">USB-serial adapter</a>, or <a href=
-            "cmri/CMRI.shtml#L215">network connection</a>.</p>
-
-            <p>&nbsp;</p>
-          </dd>
-          <!-- CAN Bus Networks goes here -->
-
-          <dt class="im">
-            <a href="https://www.digi.com/xbee" target="_blank"><img src=
+            "cmri/CMRI.shtml#L215">network connection</a>.</p></div>
+        </div>
+        <div class="hw-card">
+          <div class="hw-logo"><a href="https://www.digi.com/xbee" target="_blank"><img src=
             "https://www.digi.com/images/news/digi_2c_sm.gif" width="50" height="50" alt=
-            "Digi XBee"></a>
-          </dt>
-
-          <dt>
-            <a href="XBee/index.shtml">Digi XBee</a>
-          </dt>
-
-          <dd>
-            <p class="dl">General information on <a href="XBee/index.shtml">connecting to a Digi
-            XBee network</a></p>
-
-            <p>&nbsp;</p>
-
-            <p>&nbsp;</p>
-          </dd>
-
-          <dt class="im">
-            <a href="https://ipocsmr.github.io" target="_blank"><img src=
-            "ipocsmr/images/ipocsmrlogo.png" width="56" height="56" alt="IPOCSMR"></a>
-          </dt>
-
-          <dt>
-            <a href="ipocsmr/index.shtml">IPOCS</a>
-          </dt>
-
-          <dd>
-            IPOCS, short for Internet Protocol Object Controller System, is an Open Source protocol
+            "Digi XBee"></a></div>
+          <div class="hw-name"><a href="XBee/index.shtml">Digi XBee</a></div>
+          <div class="hw-desc"><p class="dl">General information on <a href="XBee/index.shtml">connecting to a Digi
+            XBee network</a></p></div>
+        </div>
+        <div class="hw-card">
+          <div class="hw-logo"><a href="https://ipocsmr.github.io" target="_blank"><img src=
+            "ipocsmr/images/ipocsmrlogo.png" width="56" height="56" alt="IPOCSMR"></a></div>
+          <div class="hw-name"><a href="ipocsmr/index.shtml">IPOCS</a></div>
+          <div class="hw-desc">IPOCS, short for Internet Protocol Object Controller System, is an Open Source protocol
             that is based on the FFIS TCC-OCS protocol for communication between wayside rail
             objects and a Traffic Control Centre. The FFFIS TCC-OCS specification is part of
             ERTMS-R.
-            <p class="dl">Configure: Used for <a href="ipocsmr/index.shtml">IPOCSMR</a>.</p>
-
-            <p>&nbsp;</p>
-          </dd>
-
-          <dt class="im">
-            <a href="https://www.digitrax.com/" target="_blank"><img src="images/Digitrax-logo.jpg"
-            width="60" height="28" alt="Digitrax"></a>
-          </dt>
-
-          <dt>
-            <a href="loconet/Digitrax.shtml">LocoNet (Digitrax)</a>
-          </dt>
-
-          <dd>
-            <p class="dl">General information on <a href="loconet/Digitrax.shtml">connecting JMRI
+            <p class="dl">Configure: Used for <a href="ipocsmr/index.shtml">IPOCSMR</a>.</p></div>
+        </div>
+        <div class="hw-card">
+          <div class="hw-logo"><a href="https://www.digitrax.com/" target="_blank"><img src="images/Digitrax-logo.jpg"
+            width="60" height="28" alt="Digitrax"></a></div>
+          <div class="hw-name"><a href="loconet/Digitrax.shtml">LocoNet (Digitrax)</a></div>
+          <div class="hw-desc"><p class="dl">General information on <a href="loconet/Digitrax.shtml">connecting JMRI
             to a Digitrax LocoNet</a></p>
 
             <p class="dl">Configure: Connections to a LocoNet via</p>
@@ -1180,382 +1005,181 @@
             "loconet/Uhlenbrock.shtml">Intellibox</a>.</p>
 
             <p class="dl">Configure: Connecting to a <a href=
-            "loconet/StandaloneLocoNet.shtml">Standalone LocoNet</a>.</p>
-
-            <p>&nbsp;</p>
-          </dd>
-
-          <dt>
-            <a href="can/cbus/index.shtml">CBUS</a>
-          </dt>
-
-          <dd>
-            <p class="dl">Configure: <a href="can/cbus/index.shtml">CBUS networks</a></p>
-
-            <p>&nbsp;</p>
-          </dd>
-
-          <dt class="im"><img src="https://modbus.org/images/logo_new.jpg" alt="Modbus logo"
-          height="27" width="96">
-          </dt>
-
-          <dt>
-            <a href="modbus/index.shtml">Modbus</a>
-          </dt>
-
-          <dd>
-            <p class="dl">Configure: <a href="modbus/index.shtml">Modbus networks</a></p>
-          </dd>
-
-          <dt class="im"><img src="mqtt/images/mqtt-logo.png" alt="MQTT logo" class="floatRight"
-          height="39" width="110">
-          </dt>
-
-          <dt>
-            <a href="mqtt/index.shtml">MQTT</a>
-          </dt>
-
-          <dd>
-            <p class="dl">Configure: <a href="mqtt/index.shtml">MQTT networks</a></p>
-
-            <p>&nbsp;</p>
-          </dd>
-
-          <dt class="im">
-            <a href="https://www.proto87.com/model-trains-DCC-decoders.html" target=
-            "_blank"><img src="images/RPS.gif" width="64" height="41" alt="RPS image"></a>
-          </dt>
-
-          <dt>
-            <a href="rps/index.shtml">NAC Services</a>
-          </dt>
-
-          <dd>
-            <p><a href="rps/index.shtml">Configure connection</a> to an RPS (Railroad Position
-            System) position detection system.</p>
-
-            <p>&nbsp;</p>
-          </dd>
-
-          <dt class="im">
-            <a href="https://openlcb.org/" target="_blank"><img src=
+            "loconet/StandaloneLocoNet.shtml">Standalone LocoNet</a>.</p></div>
+        </div>
+        <div class="hw-card">
+          <div class="hw-name"><a href="can/cbus/index.shtml">CBUS</a></div>
+          <div class="hw-desc"><p class="dl">Configure: <a href="can/cbus/index.shtml">CBUS networks</a></p></div>
+        </div>
+        <div class="hw-card">
+          <div class="hw-logo"><img src="https://modbus.org/images/logo_new.jpg" alt="Modbus logo"
+          height="27" width="96"></div>
+          <div class="hw-name"><a href="modbus/index.shtml">Modbus</a></div>
+          <div class="hw-desc"><p class="dl">Configure: <a href="modbus/index.shtml">Modbus networks</a></p></div>
+        </div>
+        <div class="hw-card">
+          <div class="hw-logo"><img src="mqtt/images/mqtt-logo.png" alt="MQTT logo" class="floatRight"
+          height="39" width="110"></div>
+          <div class="hw-name"><a href="mqtt/index.shtml">MQTT</a></div>
+          <div class="hw-desc"><p class="dl">Configure: <a href="mqtt/index.shtml">MQTT networks</a></p></div>
+        </div>
+        <div class="hw-card">
+          <div class="hw-logo"><a href="https://www.proto87.com/model-trains-DCC-decoders.html" target=
+            "_blank"><img src="images/RPS.gif" width="64" height="41" alt="RPS image"></a></div>
+          <div class="hw-name"><a href="rps/index.shtml">NAC Services</a></div>
+          <div class="hw-desc"><p><a href="rps/index.shtml">Configure connection</a> to an RPS (Railroad Position
+            System) position detection system.</p></div>
+        </div>
+        <div class="hw-card">
+          <div class="hw-logo"><a href="https://openlcb.org/" target="_blank"><img src=
             "http://openlcb.org/trunk/web/logo-ajs-dph.png" alt="OpenLCB logo" height="57" width=
-            "138"></a>
-          </dt>
-
-          <dt>
-            <a href="openlcb/index.shtml">OpenLCB</a>
-          </dt>
-
-          <dd>
-            <p class="dl">Configure: <a href="openlcb/index.shtml">OpenLCB networks</a></p>
-
-            <p>&nbsp;</p>
-
-            <p>&nbsp;</p>
-          </dd>
-
-          <dt class="im">
-            <a href="https://srcpd.sourceforge.net/" target="_blank"><img src=
-            "http://www.der-moba.de/skins/dermoba/wiki.png" height="55" width="78" alt="SRCP"></a>
-          </dt>
-
-          <dt>
-            <a href="SRCP/index.shtml">SRCP</a>
-          </dt>
-
-          <dd>
-            <p class="dl">Configure: <a href="SRCP/index.shtml">Connection to SRCP server</a></p>
-
-            <p>&nbsp;</p>
-
-            <p>&nbsp;</p>
-          </dd>
-
-          <dt class="im">
-            <a href="https://www.x10.com/" target="_blank">X10</a>
-          </dt>
-
-          <dt>
-            <a href="powerline/index.shtml">X10</a>
-          </dt>
-
-          <dd>
-            <p>Connection: X10, Insteon power-line controllers</p>
+            "138"></a></div>
+          <div class="hw-name"><a href="openlcb/index.shtml">OpenLCB</a></div>
+          <div class="hw-desc"><p class="dl">Configure: <a href="openlcb/index.shtml">OpenLCB networks</a></p></div>
+        </div>
+        <div class="hw-card">
+          <div class="hw-logo"><a href="https://srcpd.sourceforge.net/" target="_blank"><img src=
+            "http://www.der-moba.de/skins/dermoba/wiki.png" height="55" width="78" alt="SRCP"></a></div>
+          <div class="hw-name"><a href="SRCP/index.shtml">SRCP</a></div>
+          <div class="hw-desc"><p class="dl">Configure: <a href="SRCP/index.shtml">Connection to SRCP server</a></p></div>
+        </div>
+        <div class="hw-card">
+          <div class="hw-logo"><a href="https://www.x10.com/" target="_blank">X10</a></div>
+          <div class="hw-name"><a href="powerline/index.shtml">X10</a></div>
+          <div class="hw-desc"><p>Connection: X10, Insteon power-line controllers</p>
 
             <p class="dl">Configure: <a href="powerline/index.shtml">CM11, 2412S and compatible
-            controllers</a>.</p>
-
-            <p>&nbsp;</p>
-          </dd>
-        </dl>
+            controllers</a>.</p></div>
+        </div>
       </div>
       <!-- closes .list -->
 
-      <p><a href="#TopOfPage">[Go to top of page]</a>
-      </p>
+      <a class="top-link" href="#TopOfPage">&uarr; Back to top</a>
       <!-- = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = -->
 
       <h2 id="programmers">Programmers</h2>
 
-      <div class="list">
-        <dl>
-          <dt class="im">Manufacturer <!-- header, link--></dt>
-
-          <dt>JMRI Support <!-- header, link--></dt>
-
-          <dd>&nbsp;</dd>
-
-          <dt class="im">
-            <a href="https://www.digitrax.com" target="_blank"><img src="images/Digitrax-logo.jpg"
-            width="60" height="28" alt="Digitrax"></a>
-          </dt>
-
-          <dt>
-            <a href="loconet/Digitrax.shtml">Digitrax</a>
-          </dt>
-
-          <dd>
-            <p class="dl">General information on <a href="loconet/Digitrax.shtml">connecting JMRI
+      <div class="hw-grid">
+        <div class="hw-card">
+          <div class="hw-logo"><a href="https://www.digitrax.com" target="_blank"><img src="images/Digitrax-logo.jpg"
+            width="60" height="28" alt="Digitrax"></a></div>
+          <div class="hw-name"><a href="loconet/Digitrax.shtml">Digitrax</a></div>
+          <div class="hw-desc"><p class="dl">General information on <a href="loconet/Digitrax.shtml">connecting JMRI
             to a Digitrax LocoNet</a></p>
 
             <p class="dl">Configure: Programming and testing decoders without a command station via
             a <a href="loconet/PR2.shtml">Digitrax PR2 interface</a>, <a href=
             "loconet/PR3.shtml">PR3 interface</a>, or <a href="loconet/PR4.shtml">PR4
-            interface</a>.</p>
-
-            <p>&nbsp;</p>
-          </dd>
-
-          <dt class="im">
-            <a href="http://www.qsisolutions.com/products/q-programmer.html" target=
+            interface</a>.</p></div>
+        </div>
+        <div class="hw-card">
+          <div class="hw-logo"><a href="http://www.qsisolutions.com/products/q-programmer.html" target=
             "_blank"><img src=
             "http://static.wixstatic.com/media/0f7119_14d3842619a14f52862954b9151cf131.png_srz_361_120_75_22_0.50_1.20_0.00_png_srz"
-            height="40" width="120" alt="QSI"></a>
-          </dt>
-
-          <dt>
-            <a href="qsi/index.shtml">QSI Solutions</a>
-          </dt>
-
-          <dd>
-            <p>Connection: Quantum Programmer</p>
+            height="40" width="120" alt="QSI"></a></div>
+          <div class="hw-name"><a href="qsi/index.shtml">QSI Solutions</a></div>
+          <div class="hw-desc"><p>Connection: Quantum Programmer</p>
 
             <p class="dl">Configure: <a href="qsi/index.shtml">USB connection</a></p>
 
             <p>QSI decoders can be programmed with DecoderPro through any DCC system. JMRI can't
-            load sounds into QSI decoders.</p>
-
-            <p>&nbsp;</p>
-          </dd>
-
-          <dt class="im">
-            <a href="https://www.sprog-dcc.co.uk/" target="_blank"><img src=
-            "images/SprogDCCLarge.jpg" width="157" height="40" alt="SPROG DCC Logo"></a>
-          </dt>
-
-          <dt>
-            <a href="sprog/SPROG.shtml">SPROG DCC</a>/<a href="sproggen5/index.shtml">SPROG DCC
-            Generation 5</a>
-          </dt>
-
-          <dd>
-            <p class="dl">Configure: <a href="sprog/SPROG.shtml">SPROG</a> as either a stand-alone
-            DCC programmer or DCC command station</p>
-          </dd>
-
-          <dd>
-            <p class="dl">Configure: <a href="sproggen5/index.shtml">SPROG</a> as DCC command
-            station and programmer</p>
-          </dd>
-        </dl>
+            load sounds into QSI decoders.</p></div>
+        </div>
+        <div class="hw-card">
+          <div class="hw-logo"><a href="https://www.sprog-dcc.co.uk/" target="_blank"><img src=
+            "images/SprogDCCLarge.jpg" width="157" height="40" alt="SPROG DCC Logo"></a></div>
+          <div class="hw-name"><a href="sprog/SPROG.shtml">SPROG DCC</a>/<a href="sproggen5/index.shtml">SPROG DCC
+            Generation 5</a></div>
+          <div class="hw-desc"><p class="dl">Configure: <a href="sprog/SPROG.shtml">SPROG</a> as either a stand-alone
+            DCC programmer or DCC command station</p></div>
+          <div class="hw-desc"><p class="dl">Configure: <a href="sproggen5/index.shtml">SPROG</a> as DCC command
+            station and programmer</p></div>
+        </div>
       </div>
       <!-- closes .list -->
 
-      <p><a href="#TopOfPage">[Go to top of page]</a>
-      </p>
+      <a class="top-link" href="#TopOfPage">&uarr; Back to top</a>
       <!-- = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = -->
 
       <h2 id="other">Accessories and Other Devices</h2>
 
-      <div class="list">
-        <dl>
-          <dt class="im">Manufacturer <!-- header, link--></dt>
-
-          <dt>JMRI Support <!-- header, link--></dt>
-
-          <dd>&nbsp;</dd>
-          <!-- Anyma DMX goes here -->
-
-          <dt class="im">
-            <a href="https://www.arduino.cc" target="_blank"><img src="arduino/images/arduinologo.png"
-            width="56" height="42" alt="Arduino (micro-controller)"></a>
-          </dt>
-
-          <dt>
-            <a href="arduino/index.shtml">Arduino (micro-controller)</a>
-          </dt>
-
-          <dd>
-            <p class="dl">Configure: See <a href="arduino/index.shtml">the JMRI arduino help
+      <div class="hw-grid">
+        <div class="hw-card">
+          <div class="hw-logo"><a href="https://www.arduino.cc" target="_blank"><img src="arduino/images/arduinologo.png"
+            width="56" height="42" alt="Arduino (micro-controller)"></a></div>
+          <div class="hw-name"><a href="arduino/index.shtml">Arduino (micro-controller)</a></div>
+          <div class="hw-desc"><p class="dl">Configure: See <a href="arduino/index.shtml">the JMRI arduino help
             page</a> for information on configuring for accessory control. See also <a href=
-            "dcc-ex/index.shtml">DCC-EX EX-CommandStation</a> for use as a DCC command station.</p>
-
-            <p>&nbsp;</p>
-          </dd>
-
-          <dt class="im">
-            <a href=
+            "dcc-ex/index.shtml">DCC-EX EX-CommandStation</a> for use as a DCC command station.</p></div>
+        </div>
+        <div class="hw-card">
+          <div class="hw-logo"><a href=
             "https://web.archive.org/web/20170720024241/http://www.bachrus.com:80/index.php"
             target="_blank"><img src="images/Bachrus_Logo.gif" width="100" height="25" alt=
-            "Bachrus"></a>
-          </dt>
-
-          <dt>
-            <a href="bachrus/index.shtml">Bachrus</a>
-          </dt>
-
-          <dd>
-            <p class="dl">Configure: <a href="bachrus/index.shtml">Bachrus MTS-DCC Model Train
-            Speedometer</a></p>
-
-            <p>&nbsp;</p>
-          </dd>
-
-          <dt class="im">
-            <a href="dcc4pc/index.shtml">DCC4PC</a>
-          </dt>
-
-          <dt>
-            <a href="dcc4pc/index.shtml">DCC4PC</a>
-          </dt>
-
-          <dd>
-            <p class="dl">Configure: <a href="dcc4pc/index.shtml">DCC4PC detection boards</a></p>
-          </dd>
-
-          <dt class="im">
-           https://www.dccspecialties.com
-          </dt>
-
-          <dt>
-            <a href="misc/DccSpecialties.shtml">DCC Specialties</a>
-          </dt>
-
-          <dd>
-            <p class="dl">Configure: <a href="misc/DccSpecialties.shtml">Hare, Wabbit, Block
-            Watcher or PSX family products</a>.</p>
-
-            <p>&nbsp;</p>
-          </dd>
-
-          <dt class="im">
-            <a href=
+            "Bachrus"></a></div>
+          <div class="hw-name"><a href="bachrus/index.shtml">Bachrus</a></div>
+          <div class="hw-desc"><p class="dl">Configure: <a href="bachrus/index.shtml">Bachrus MTS-DCC Model Train
+            Speedometer</a></p></div>
+        </div>
+        <div class="hw-card">
+          <div class="hw-logo"><a href="dcc4pc/index.shtml">DCC4PC</a></div>
+          <div class="hw-name"><a href="dcc4pc/index.shtml">DCC4PC</a></div>
+          <div class="hw-desc"><p class="dl">Configure: <a href="dcc4pc/index.shtml">DCC4PC detection boards</a></p></div>
+        </div>
+        <div class="hw-card">
+          <div class="hw-logo">https://www.dccspecialties.com</div>
+          <div class="hw-name"><a href="misc/DccSpecialties.shtml">DCC Specialties</a></div>
+          <div class="hw-desc"><p class="dl">Configure: <a href="misc/DccSpecialties.shtml">Hare, Wabbit, Block
+            Watcher or PSX family products</a>.</p></div>
+        </div>
+        <div class="hw-card">
+          <div class="hw-logo"><a href=
             "https://kpf-zeller.de/"
             target="_blank"><img src="https://kpf-zeller.de/images/logos/logo_lang_logo_logo.png" width="100" height="33" alt=
-            "Bachrus"></a>
-          </dt>
+            "Bachrus"></a></div>
+          <div class="hw-name"><a href="bachrus/index.shtml">KPF-Zeller</a></div>
+          <div class="hw-desc"><p class="dl">Configure: <a href="bachrus/index.shtml">KPF-Zeller Model Train
+            Speedometer</a></p></div>
+        </div>
+        <div class="hw-card">
+          <div class="hw-logo"><a href="https://www.maplesystems.com" target="_blank"><img src=
+            "images/maplesystemslogo_s.png" width="90" height="19" alt="Maple Logo"></a></div>
+          <div class="hw-name"><a href="maple/index.shtml">Maple Systems</a></div>
+          <div class="hw-desc"><p>Maple Systems touch panel</p>
 
-          <dt>
-            <a href="bachrus/index.shtml">KPF-Zeller</a>
-          </dt>
-
-          <dd>
-            <p class="dl">Configure: <a href="bachrus/index.shtml">KPF-Zeller Model Train
-            Speedometer</a></p>
-
-            <p>&nbsp;</p>
-          </dd>
-
-          <dt class="im">
-            <a href="https://www.maplesystems.com" target="_blank"><img src=
-            "images/maplesystemslogo_s.png" width="90" height="19" alt="Maple Logo"></a>
-          </dt>
-
-          <dt>
-            <a href="maple/index.shtml">Maple Systems</a>
-          </dt>
-
-          <dd>
-            <p>Maple Systems touch panel</p>
-
-            <p class="dl">Configure: <a href="maple/index.shtml">connection via serial link</a></p>
-
-            <p>&nbsp;</p>
-          </dd>
-
-          <dt class="im"><img src="images/otslogosmall.gif" width="37" height="50" alt=
-          "Oak Tree Systems">
-          </dt>
-
-          <dt>
-            <a href="oaktree/OakTree.shtml">Oak Tree Systems</a>
-          </dt>
-
-          <dd>
-            <p class="dl">Configure connection to <a href="oaktree/OakTree.shtml">Oak Tree's
+            <p class="dl">Configure: <a href="maple/index.shtml">connection via serial link</a></p></div>
+        </div>
+        <div class="hw-card">
+          <div class="hw-logo"><img src="images/otslogosmall.gif" width="37" height="50" alt=
+          "Oak Tree Systems"></div>
+          <div class="hw-name"><a href="oaktree/OakTree.shtml">Oak Tree Systems</a></div>
+          <div class="hw-desc"><p class="dl">Configure connection to <a href="oaktree/OakTree.shtml">Oak Tree's
             Railroad Control Interface (RCI)</a>, including the IO-24, IO-48 and O-48 interface
-            cards and HH-2 handheld throttle.</p>
-
-            <p>&nbsp;</p>
-          </dd>
-
-          <dt class="im">
-            <a href="http://raildriver.com/" target="_blank">RailDriver</a>
-          </dt>
-
-          <dt>
-            <a href="raildriver/index.shtml">PI Engineering</a>
-          </dt>
-
-          <dd>
-            <p class="dl">Configure: <a href="raildriver/index.shtml">RailDriver cab
-            simulator</a></p>
-
-            <p>&nbsp;</p>
-          </dd>
-
-          <dt class="im">
-            <a href="https://protrak.org/wpt/" target="_blank"><img src=
+            cards and HH-2 handheld throttle.</p></div>
+        </div>
+        <div class="hw-card">
+          <div class="hw-logo"><a href="http://raildriver.com/" target="_blank">RailDriver</a></div>
+          <div class="hw-name"><a href="raildriver/index.shtml">PI Engineering</a></div>
+          <div class="hw-desc"><p class="dl">Configure: <a href="raildriver/index.shtml">RailDriver cab
+            simulator</a></p></div>
+        </div>
+        <div class="hw-card">
+          <div class="hw-logo"><a href="https://protrak.org/wpt/" target="_blank"><img src=
             "http://protrak.org/wpt/wp-content/uploads/2015/05/ProTrak_Login2.png" alt=
-            "ProTrak logo"></a>
-          </dt>
-
-          <dt>
-            <a href="grapevine/index.shtml">ProTrak</a>
-          </dt>
-
-          <dd>
-            <p class="dl">Configure: <a href="grapevine/index.shtml">Grapevine nodes</a></p>
-
-            <p>&nbsp;</p>
-
-            <p>&nbsp;</p>
-
-            <p>&nbsp;</p>
-          </dd>
-
-          <dt class="im">
-            <a href="secsi/index.shtml">SECSI</a>
-          </dt>
-
-          <dt>
-            <a href="secsi/index.shtml">TracTronics</a>
-          </dt>
-
-          <dd>
-            <p class="dl">Configure: <a href="secsi/index.shtml">TracTronics SECSI
-            connections</a></p>
-
-            <p>&nbsp;</p>
-          </dd>
-          <!-- WiFi Throttles goes here -->
-        </dl>
+            "ProTrak logo"></a></div>
+          <div class="hw-name"><a href="grapevine/index.shtml">ProTrak</a></div>
+          <div class="hw-desc"><p class="dl">Configure: <a href="grapevine/index.shtml">Grapevine nodes</a></p></div>
+        </div>
+        <div class="hw-card">
+          <div class="hw-logo"><a href="secsi/index.shtml">SECSI</a></div>
+          <div class="hw-name"><a href="secsi/index.shtml">TracTronics</a></div>
+          <div class="hw-desc"><p class="dl">Configure: <a href="secsi/index.shtml">TracTronics SECSI
+            connections</a></p></div>
+        </div>
       </div>
       <!-- closes .list -->
 
-      <p><a href="#TopOfPage">[Go to top of page]</a>
-      </p>
+      <a class="top-link" href="#TopOfPage">&uarr; Back to top</a>
       <!-- = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = -->
 
       <h2 id="mfr">Hardware Manufacturer Index</h2>
@@ -1565,89 +1189,67 @@
 
       <p class="note">[TBA]</p>
 
-      <p><a href="#TopOfPage">[Go to top of page]</a>
-      </p>
+      <a class="top-link" href="#TopOfPage">&uarr; Back to top</a>
       <!-- = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = -->
 
       <h2 id="connect">Connecting to Command Stations</h2>
 
-      <div class="list">
-        <dl>
-          <dt class="left">Macintosh</dt>
-
-          <dd>
-            <p><a href="USBtoSerial.shtml">USB to Serial adapter</a>
+      <div class="hw-grid">
+        <div class="hw-card">
+          <div class="hw-name">Macintosh</div>
+          <div class="hw-desc"><p><a href="USBtoSerial.shtml">USB to Serial adapter</a>
             </p>
 
             <p><a href="MacintoshSerialPorts.shtml">Mac Mini-DIN8 connector</a>
-            </p>
-          </dd>
-
-          <dt class="left">PC</dt>
-
-          <dd>
-            <p><a href="USBtoSerial.shtml#usb2serial">USB to Serial adapter</a>
-            </p>
-          </dd>
-
-          <dt class="left">Terminal Server</dt>
-
-          <dd>
-            <p><a href="TerminalServer.shtml">Connections for EasyDCC (via Lantronix), NCE Command
+            </p></div>
+        </div>
+        <div class="hw-card">
+          <div class="hw-name">PC</div>
+          <div class="hw-desc"><p><a href="USBtoSerial.shtml#usb2serial">USB to Serial adapter</a>
+            </p></div>
+        </div>
+        <div class="hw-card">
+          <div class="hw-name">Terminal Server</div>
+          <div class="hw-desc"><p><a href="TerminalServer.shtml">Connections for EasyDCC (via Lantronix), NCE Command
             Station, C/MRI) Terminal Server</a>
-            </p>
-          </dd>
-
-          <dt class="left">Raspberry Pi</dt>
-
-          <dd>
-            <p><a href="pi/index.shtml#connecting">Connecting to the Pi's GPIO connection pins</a>
-            </p>
-          </dd>
-        </dl>
+            </p></div>
+        </div>
+        <div class="hw-card">
+          <div class="hw-name">Raspberry Pi</div>
+          <div class="hw-desc"><p><a href="pi/index.shtml#connecting">Connecting to the Pi's GPIO connection pins</a>
+            </p></div>
+        </div>
       </div>
 
-      <p><a href="#TopOfPage">[Go to top of page]</a>
-      </p>
+      <a class="top-link" href="#TopOfPage">&uarr; Back to top</a>
       <!-- = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = -->
 
       <h2 id="general">General hardware info</h2>
 
-      <div class="list">
-        <dl>
-          <dt class="left">
-            <a href="../doc/Technical/TurnoutFeedback.shtml">Turnout feedback</a>
-          </dt>
-
-          <dd>
-            <p>If your layout uses some feedback mechanism to sense the actual positions of
+      <div class="hw-grid">
+        <div class="hw-card">
+          <div class="hw-name"><a href="../doc/Technical/TurnoutFeedback.shtml">Turnout feedback</a></div>
+          <div class="hw-desc"><p>If your layout uses some feedback mechanism to sense the actual positions of
             Turnouts, for example a microswitch connected to the throw bars or a decoder that
             returns a confirmation message, JMRI can use that to keep track of what's actually
             happening on the layout. We call this "Feedback", and how to configure and use it is
             described on the <a href="../doc/Technical/TurnoutFeedback.shtml">Turnout Feedback
-            page</a>.</p>
-          </dd>
-
-          <dt class="left">
-            <a href="PDA.shtml">PDA [Deprecated]</a>
-          </dt>
-
-          <dd>
-            <p>A way to use a PDA to access JMRI.</p>
-          </dd>
-        </dl>
+            page</a>.</p></div>
+        </div>
+        <div class="hw-card">
+          <div class="hw-name"><a href="PDA.shtml">PDA [Deprecated]</a></div>
+          <div class="hw-desc"><p>A way to use a PDA to access JMRI.</p></div>
+        </div>
       </div>
 
-      <p><a href="#TopOfPage">[Go to top of page]</a>
-      </p>
+      <a class="top-link" href="#TopOfPage">&uarr; Back to top</a>
 
       <p>CBUS&reg; is a registered trade mark of Dr Michael Bolton</p>
       <!-- = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = -->
       <!--#include virtual="/help/en/parts/Footer.shtml" -->
-    </div>
-    <!-- closes #mainContent-->
+    </main>
+    <!-- closes main -->
   </div>
-  <!-- closes #mBody-->
-  <script src="/js/help.js"></script>
+  <!-- closes layout -->
 </body>
 </html>
