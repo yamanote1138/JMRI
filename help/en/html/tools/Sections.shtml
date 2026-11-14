@@ -1,46 +1,285 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta name="generator" content="HTML Tidy for HTML5 for Apple macOS version 5.8.0">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>JMRI: Sections Documentation</title>
   <meta name="author" content="Dave Duchamp">
-  <meta name="keywords" content="JMRI help Sections"><!--#include virtual="/help/en/parts/Style.shtml" -->
+  <meta name="keywords" content="JMRI help Sections">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+  <link rel="icon" href="/images/jmri.ico" type="image/png">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="/js/help.js"></script>
+  <style>
+    /* Base */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; font-family: Verdana, sans-serif; font-size: 90%; color: #1e293b; }
+    a:link { color: #554FA0; }
+    a:visited { color: #090051; }
+    a:hover { color: #7b74c8; }
+    .skipLink { position: absolute; left: -999px; width: 990px; }
+
+    /* Fixed nav bar — styles Header.shtml's markup */
+    #mainNav {
+      background: #554FA0;
+      color: white;
+      width: 100%;
+      position: fixed;
+      top: 0;
+      height: 64px;
+      z-index: 50;
+      display: flex;
+      align-items: center;
+      padding: 0 8px;
+      overflow: visible;
+    }
+    .button {
+      color: white;
+      background: transparent;
+      border: none;
+      padding: 8px 14px;
+      cursor: pointer;
+      text-decoration: none;
+      white-space: nowrap;
+      font-family: inherit;
+      font-size: 0.85rem;
+      vertical-align: middle;
+    }
+    #mainNav a:link, #mainNav a:visited { color: white; text-decoration: none; }
+    .button:hover { background: rgba(255,255,255,0.12); border-radius: 6px; }
+    .inline { display: inline-flex; align-items: center; }
+    .xlarge { font-size: 1.3rem; }
+    #mainNav .floatRight { margin-left: auto; }
+    .dropdown { position: relative; }
+    .dropdown-content {
+      position: absolute;
+      top: 100%;
+      right: 0;
+      background: #3c3880;
+      min-width: 170px;
+      z-index: 100;
+      box-shadow: 0 4px 12px rgba(0,0,0,.3);
+      border-radius: 0 0 8px 8px;
+    }
+    .dropdown-menuitem {
+      display: block;
+      padding: 9px 16px;
+      color: white;
+      text-decoration: none;
+      white-space: nowrap;
+      font-size: 0.82rem;
+    }
+    .dropdown-menuitem:hover { background: rgba(255,255,255,0.12); }
+    @media (max-width: 1024px) { #hor-nav { display: none; } }
+    @media (min-width: 1025px) { #drop-nav, #show-side { display: none; } }
+
+    /* Sidebar — matches homepage and Acknowledgements page */
+    #side {
+      position: sticky;
+      top: 64px;
+      width: 220px;
+      flex-shrink: 0;
+      align-self: flex-start;
+      max-height: calc(100vh - 64px);
+      overflow-y: auto;
+      background: #fff;
+      border-right: 1px solid rgba(119,136,153,0.15);
+      box-shadow: 2px 0 12px rgba(0,0,0,0.04);
+      padding: 0 0 2rem 0;
+    }
+    #side > div[style*="text-align: center"],
+    #side > div#manual {
+      background: #554FA0;
+      color: white !important;
+      font-weight: 600;
+      font-size: 0.78rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 0.65rem 1rem;
+      margin: 0;
+    }
+    #side dl { padding: 0.25rem 0.75rem 0 0.75rem; margin: 0; }
+    #side dt {
+      font-size: 0.82rem;
+      font-weight: 700;
+      margin: 0.65rem 0 0.1rem 0;
+      padding: 0;
+      color: #554FA0;
+      border: none;
+    }
+    #side dt a, #side dt a:visited { color: #554FA0 !important; font-weight: 700; }
+    #side dd {
+      font-size: 0.72rem;
+      color: #555;
+      line-height: 1.45;
+      margin: 0 0 0.35rem 0;
+      padding: 0 0 0.45rem 0;
+      border-bottom: 1px solid rgba(119,136,153,0.1);
+    }
+    #side dd a, #side dd a:visited { color: #554FA0 !important; font-weight: normal; }
+    #side h3 {
+      font-size: 0.72rem !important;
+      font-weight: 700 !important;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: #778899 !important;
+      padding: 0.85rem 0.75rem 0.25rem 0.75rem !important;
+      margin: 0 !important;
+      border: none !important;
+      background: none;
+    }
+    #side h4 {
+      font-size: 0.72rem !important;
+      color: #778899 !important;
+      font-weight: 600 !important;
+      padding: 0.35rem 0 0.1rem 0.4rem !important;
+      margin: 0 !important;
+      border: none !important;
+    }
+    #side ul { padding: 0 0 0 0.4rem; margin: 0; }
+    #side li { font-size: 0.74rem; padding: 0.12rem 0 0.12rem 0.3rem; border: none; color: #444; list-style: none; }
+    #side li a, #side li a:visited { color: #554FA0 !important; font-weight: normal; }
+    #side p { font-size: 0.72rem; color: #555; margin: 0.1rem 0 0.25rem 0; line-height: 1.4; }
+
+    /* Facelift content styles */
+    html { scroll-behavior: smooth; }
+    main h2 {
+      font-size: 1.15rem; font-weight: 800; color: #3c3880;
+      margin: 36px 0 12px; padding-bottom: 8px; border-bottom: 2px solid #e2e8f0;
+      scroll-margin-top: 80px;
+    }
+    main h3 { font-size: 0.95rem; font-weight: 800; color: #554FA0; margin: 20px 0 8px; scroll-margin-top: 80px; }
+    main p, main li { font-size: 0.85rem; color: #374151; line-height: 1.7; }
+    main p { margin: 0 0 12px; }
+    main ul.prose, main ol.prose { margin: 0 0 12px; padding-left: 1.4rem; }
+    main ul.prose { list-style: disc; }
+    main ol.prose { list-style: decimal; }
+    main code { font-size: 0.8em; background: #f1f0fa; color: #3c3880; padding: 1px 5px; border-radius: 4px; }
+    .hero { background: linear-gradient(135deg, #554FA0 0%, #3c3880 100%); border-radius: 12px; padding: 32px 36px; margin-bottom: 28px; }
+    .hero h1 { color: white; font-size: 1.75rem; font-weight: 800; margin: 0 0 10px; line-height: 1.2; border: none; text-align: left; }
+    .hero h1 .fa { color: #FFD700; margin-right: 10px; }
+    .hero p { color: rgba(255,255,255,0.88); font-size: 0.88rem; margin: 0 0 20px; line-height: 1.65; max-width: 560px; }
+    .hero p a { color: #FFD700; }
+    .hero-pills { display: flex; gap: 8px; flex-wrap: wrap; }
+    .hero-pill {
+      border: 1.5px solid rgba(255,255,255,0.55); color: white !important; font-size: 0.78rem;
+      padding: 6px 14px; border-radius: 8px; text-decoration: none; font-weight: 500;
+      background: rgba(255,255,255,0.1);
+    }
+    .hero-pill:hover { background: rgba(255,255,255,0.22); }
+    .hero-pill.primary { background: #FFD700; color: #3c3880 !important; font-weight: 700; border-color: #FFD700; }
+    .callout {
+      display: flex; gap: 14px; align-items: flex-start; background: #f1f0fa;
+      border-left: 4px solid #554FA0; border-radius: 8px; padding: 16px 18px; margin-bottom: 14px;
+    }
+    .callout > .fa { color: #554FA0; font-size: 1.4rem; margin-top: 2px; }
+    .callout h2 { margin: 0 0 6px; padding: 0; border: none; font-size: 1rem; }
+    .callout p:last-child { margin-bottom: 0; }
+    .note {
+      display: flex; gap: 12px; align-items: flex-start; background: #fff8db;
+      border-left: 4px solid #e0b100; border-radius: 8px; padding: 12px 16px; font-size: 0.82rem !important;
+    }
+    .note > .fa { color: #b38b00; font-size: 1.1rem; margin-top: 3px; }
+    .card-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 12px; margin-bottom: 14px; }
+    .card {
+      border: 1px solid #e2e8f0; border-top: 4px solid #554FA0; border-radius: 10px;
+      background: #fff; padding: 14px 16px; scroll-margin-top: 80px;
+    }
+    .card h3 { margin: 0 0 8px; display: flex; align-items: center; gap: 8px; }
+    .card p, .card li { font-size: 0.8rem; }
+    .card > :last-child { margin-bottom: 0; }
+    .chip-row { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 14px; padding: 0; list-style: none; }
+    .chip-row li, a.chip {
+      display: inline-flex; align-items: center; gap: 7px; font-size: 0.78rem; color: #3c3880 !important;
+      padding: 5px 12px; border: 1px solid #e2e8f0; border-radius: 999px; background: #f8f7fd; text-decoration: none;
+    }
+    a.chip:hover { background: #f1f0fa; }
+    .chip-row .fa { color: #554FA0; }
+    .col-table { width: 100%; max-width: 680px; border-collapse: collapse; font-size: 0.8rem; margin: 4px 0 14px; }
+    .col-table th { background: #f1f0fa; color: #554FA0; font-weight: 700; padding: 7px 12px; text-align: left; border: 1px solid #e2e8f0; }
+    .col-table td { padding: 6px 12px; border: 1px solid #e2e8f0; color: #374151; vertical-align: top; }
+    .col-table td:first-child { font-weight: 700; color: #3c3880; white-space: nowrap; }
+    .col-table tr:nth-child(even) td { background: #fafafa; }
+    .steps-wrap { display: flex; gap: 24px; align-items: flex-start; flex-wrap: wrap; }
+    .steps { counter-reset: step; list-style: none; margin: 0 0 12px; padding: 0; flex: 1 1 380px; min-width: 0; }
+    .steps > li { counter-increment: step; position: relative; padding: 4px 0 14px 46px; }
+    .steps > li::before {
+      content: counter(step); position: absolute; left: 0; top: 0; width: 30px; height: 30px; border-radius: 50%;
+      background: #554FA0; color: white; font-weight: 800; font-size: 0.85rem;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .steps > li::after { content: ""; position: absolute; left: 14px; top: 34px; bottom: 4px; width: 2px; background: #e2e8f0; }
+    .steps > li:last-child::after { display: none; }
+    .shot { flex: 0 1 380px; margin: 0; }
+    .shot.sticky { position: sticky; top: 84px; }
+    .shot img { width: 100%; height: auto; border-radius: 8px; border: 1px solid #e2e8f0; box-shadow: 0 4px 18px rgba(0,0,0,0.08); display: block; }
+    .shot figcaption { font-size: 0.72rem; color: #778899; text-align: center; margin-top: 8px; }
+    @media (max-width: 900px) { .shot.sticky { position: static; } }
+    .split { display: flex; gap: 24px; align-items: flex-start; flex-wrap: wrap; }
+    .split > .split-main { flex: 1 1 380px; min-width: 0; }
+    .link-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 10px; margin-bottom: 14px; }
+    .link-card {
+      display: flex; align-items: center; gap: 10px; padding: 12px 14px; font-size: 0.82rem; font-weight: 700;
+      border: 1px solid #e2e8f0; border-left: 4px solid #554FA0; border-radius: 8px; background: #fff;
+      color: #554FA0 !important; text-decoration: none;
+    }
+    .link-card:hover { box-shadow: 0 2px 12px rgba(85,79,160,0.12); }
+    .link-card small { display: block; font-weight: 400; color: #4b5563; font-size: 0.74rem; margin-top: 2px; }
+    .topic-card {
+      display: flex; gap: 14px; align-items: flex-start; padding: 14px 16px;
+      border: 1px solid #e2e8f0; border-left: 4px solid #554FA0; border-radius: 10px;
+      background: #fff; text-decoration: none; color: inherit !important;
+    }
+    a.topic-card:hover { box-shadow: 0 2px 14px rgba(85,79,160,0.14); border-left-color: #3c3880; }
+    .topic-icon {
+      width: 40px; height: 40px; flex-shrink: 0; border-radius: 10px; display: flex; align-items: center; justify-content: center;
+      background: linear-gradient(135deg, #554FA0 0%, #3c3880 100%); color: white; font-size: 1.1rem;
+    }
+    .topic-name { font-weight: 800; color: #554FA0; font-size: 0.88rem; margin: 1px 0 4px; }
+    .topic-desc { font-size: 0.77rem !important; color: #4b5563 !important; line-height: 1.5 !important; margin: 0 !important; }
+    .diagram { background: #fff; border: 1px solid #e2e8f0; border-radius: 10px; padding: 14px 16px; margin: 0; }
+    .diagram svg { width: 100%; height: auto; display: block; }
+    .diagram figcaption { font-size: 0.72rem; color: #778899; text-align: center; margin-top: 6px; }
+    .state-table td { text-align: center; }
+    .state-table td:first-child { text-align: left; }
+    .st { display: inline-block; font-size: 0.7rem; font-weight: 700; padding: 2px 10px; border-radius: 999px; }
+    .st.on { background: #e9f9ef; color: #146c3a; }
+    .st.off { background: #fdecec; color: #a12727; }
+    .menu-path { display: inline-flex; align-items: center; gap: 6px; flex-wrap: wrap; font-size: 0.78rem; font-weight: 700; color: #3c3880;
+      background: #f1f0fa; border: 1px solid #e2e8f0; border-radius: 8px; padding: 6px 12px; margin: 0 0 12px; }
+    .menu-path .fa { color: #94a3b8; font-size: 0.7rem; }
+    .wide-shot { margin: 0 0 16px; }
+    .wide-shot img { width: 100%; max-width: 842px; height: auto; display: block; border-radius: 8px; }
+  </style>
 </head>
 <body>
   <!--#include virtual="/help/en/parts/Header.shtml" -->
 
-  <div id="mBody">
+  <div style="display: flex; padding-top: 64px; min-height: calc(100vh - 64px);">
     <!--#include virtual="Sidebar.shtml" -->
 
-    <div id="mainContent">
-      <h1>JMRI: Sections Documentation</h1>
+    <main style="flex: 1; min-width: 0; padding: 32px 24px 48px;">
+      <div class="hero">
+        <h1 id="TopOfPage"><i class="fa fa-object-ungroup" aria-hidden="true"></i>JMRI&reg; Sections</h1>
+        <p>This document describes the characteristics of Sections. Sections and Transits provide the foundation for the Dispatcher tool.</p>
+        <div class="hero-pills">
+          <a class="hero-pill primary" href="../../package/jmri/jmrit/beantable/SectionTable.shtml">Section Table &rarr;</a>
+          <a class="hero-pill" href="#what">What is a Section?</a>
+          <a class="hero-pill" href="#sensors">Direction &amp; stopping sensors</a>
+          <a class="hero-pill" href="#SignalMast">Signal Mast Logic</a>
+          <a class="hero-pill" href="#requirements">Requirements</a>
+          <a class="hero-pill" href="#setup">Setting up</a>
+        </div>
+      </div>
 
-      <p>This document describes the characteristics of Sections. Sections and Transits provide the
-      foundation for the Dispatcher tool.</p>
+      <div class="link-grid">
+        <a class="link-card" href="../../package/jmri/jmrit/beantable/SectionTable.shtml"><i class="fa fa-table" aria-hidden="true"></i><span>Using the Section Table</span></a>
+        <a class="link-card" href="../../package/jmri/jmrit/beantable/SectionAddEdit.shtml"><i class="fa fa-pencil-square-o" aria-hidden="true"></i><span>Add/Edit Section</span></a>
+        <a class="link-card" href="Transits.shtml"><i class="fa fa-map-signs" aria-hidden="true"></i><span>Transits Documentation</span></a>
+        <a class="link-card" href="../../package/jmri/jmrit/dispatcher/Dispatcher.shtml"><i class="fa fa-desktop" aria-hidden="true"></i><span>Dispatcher Documentation</span></a>
+      </div>
 
-      <p>Links:</p>
-
-      <ul>
-        <li>
-          <a href="../../package/jmri/jmrit/beantable/SectionTable.shtml">Using the Section
-          Table</a>
-        </li>
-
-        <li>
-          <a href="../../package/jmri/jmrit/beantable/SectionAddEdit.shtml">Add/Edit Section</a>
-        </li>
-
-        <li>
-          <a href="Transits.shtml">Transits Documentation</a>
-        </li>
-
-        <li>
-          <a href="../../package/jmri/jmrit/dispatcher/Dispatcher.shtml">Dispatcher
-          Documentation</a>
-        </li>
-      </ul>
-
-      <h2>What is a Section?</h2>
+      <h2 id="what">What is a Section?</h2>
 
       <p>A <strong>Section</strong> is a group of one or more connected <strong>Blocks</strong>
       that may be allocated to a train traveling in a given direction. Sections were created to
@@ -48,11 +287,15 @@
       directions, "forward" or "reverse". Sections can be traversed by a Train in either direction.
       Section direction is independent of the direction set for the locomotive by a throttle. In
       addition to solving the direction problem, Sections offer the user other useful features.</p>
-      <!-- image by Egbert Broerse @silverailscolo 2018 -->
-      <img src="images/DispatcherSection.png" width="842" height="137" alt="sample sections">
+
+      <figure class="diagram wide-shot">
+        <!-- image by Egbert Broerse @silverailscolo 2018 -->
+        <img src="images/DispatcherSection.png" width="842" height="137" alt="sample sections">
+      </figure>
+
       <p>Sections can be considered an extension of Blocks. Many Sections contain only one Block.
       All Blocks contained in a multi-Block Section must be different. Blocks are kept in
-      order--the first block is connected to the second, the second is connected to the third, etc.
+      order&mdash;the first block is connected to the second, the second is connected to the third, etc.
       That means a Block in a Section must be connected to the Block before it (if there is one)
       and to the Block after it (if there is one), but may not be connected to any other Block in
       the Section. A Section may not contain any reverse loops.</p>
@@ -62,9 +305,10 @@
       sitting at a panel), or automatic dispatching by the computer. Dispatching is the temporary
       allocation of Sections for the exclusive use of a train, either run by an engineer with a
       throttle, and/or run automatically by the computer. Support for dispatching is provided by
-      <a href=
-      "../../package/jmri/jmrit/dispatcher/Dispatcher.shtml"><strong>Dispatcher</strong></a>, which
+      <a href="../../package/jmri/jmrit/dispatcher/Dispatcher.shtml"><strong>Dispatcher</strong></a>, which
       also provides for set up and running of trains automatically.</p>
+
+      <h3 id="direction">Direction</h3>
 
       <p>A Section's <strong>direction</strong> is defined by the sequence in which Blocks are
       added to a multi-Block Section. For a single Block Section the direction is chosen
@@ -74,18 +318,23 @@
       one Block, the <strong>direction</strong> of that Section is chosen when setting up its
       <strong>Entry Points</strong> (see below).</p>
 
-      <p>Therefore, when setting up multi-block sections, you should choose blocks in the same
-      order across the layout for sequentially connected sections. That way, the forward and
-      reverse directions will have consistent meaning for sections on a relative basis. For
-      example, a loop style layout might declare clockwise to be forward. A point-to-point layout
-      might define left to right as forward.</p>
+      <div class="callout">
+        <i class="fa fa-compass" aria-hidden="true"></i>
+        <p>Therefore, when setting up multi-block sections, you should choose blocks in the same
+        order across the layout for sequentially connected sections. That way, the forward and
+        reverse directions will have consistent meaning for sections on a relative basis. For
+        example, a loop style layout might declare clockwise to be forward. A point-to-point layout
+        might define left to right as forward.</p>
+      </div>
+
+      <h3 id="entry">Entry Points</h3>
 
       <p>A Section has one or more <strong>Entry Points</strong>. An Entry Point defines a
       connection from a Block inside the Section to a Block outside of the Section. Entry Points
-      are set up using Paths of Blocks in the Section--Paths that represent connections to Blocks
+      are set up using Paths of Blocks in the Section&mdash;Paths that represent connections to Blocks
       not contained in the Section. Entry Points are classified in one of two ways:</p>
 
-      <ol>
+      <ol class="prose">
         <li>Whether entering the Section at that Entry Point will result in a train traveling in
         the "forward" direction.</li>
 
@@ -93,30 +342,42 @@
         direction.</li>
       </ol>
 
-      <p>Sections are designed to be allocated to one train at a time. If a portion of connected
+      <p class="note"><i class="fa fa-train" aria-hidden="true"></i><span>Sections are designed to be allocated to one train at a time. If a portion of connected
       track is long enough to support multiple trains simultaneously traveling in the same
       direction, one following the other, that connected track should be divided into two or more
-      Sections, if the user wants to run following trains in that area.</p>
+      Sections, if the user wants to run following trains in that area.</span></p>
 
-      <h2>Direction and Stopping Sensors</h2>
+      <h2 id="sensors">Direction and Stopping Sensors</h2>
+
+      <h3>Direction sensors</h3>
 
       <p>Optionally, each Section may have two <em>direction sensors</em>, one for the Forward
       direction and one for the Reverse direction. These are normally internal Sensors, bearing
       system names that begin with IS. They automatically follow the state of their Section. A
       Section has three states: <strong>FREE</strong> (not allocated to a train),
       <strong>FORWARD</strong> (allocated for travel in the forward direction), and
-      <strong>REVERSE</strong> (allocated for travel in the reverse direction. When the state of
+      <strong>REVERSE</strong> (allocated for travel in the reverse direction). When the state of
       the Section is <strong>FREE</strong>, both direction sensors are set <strong>ACTIVE</strong>.
       When the state of the Section is <strong>FORWARD</strong>, the forward direction sensor is
       <strong>INACTIVE</strong> and the reverse direction sensor is <strong>ACTIVE</strong>.
       Similarly, when the state of the Section is <strong>REVERSE</strong>, the forward direction
       sensor is <strong>ACTIVE</strong> and the reverse direction sensor is
-      <strong>INACTIVE</strong>. These sensors may be used in signal logic to force signals for
+      <strong>INACTIVE</strong>.</p>
+
+      <table class="col-table state-table" style="max-width: 520px;">
+        <thead><tr><th>Section state</th><th>Forward sensor</th><th>Reverse sensor</th></tr></thead>
+        <tbody>
+          <tr><td>FREE</td><td><span class="st on">ACTIVE</span></td><td><span class="st on">ACTIVE</span></td></tr>
+          <tr><td>FORWARD</td><td><span class="st off">INACTIVE</span></td><td><span class="st on">ACTIVE</span></td></tr>
+          <tr><td>REVERSE</td><td><span class="st on">ACTIVE</span></td><td><span class="st off">INACTIVE</span></td></tr>
+        </tbody>
+      </table>
+
+      <p>These sensors may be used in signal logic to force signals for
       travel in the direction opposite to the allocated direction to <strong>RED</strong> (Stop).
       Tools are provided in the Section Table menu to automatically add direction sensors to signal
       logic or to automatically remove all direction sensors from signal logic. Alternatively, if
-      <a href=
-      "../../package/jmri/jmrit/dispatcher/Dispatcher.shtml"><strong>Dispatcher</strong></a> is
+      <a href="../../package/jmri/jmrit/dispatcher/Dispatcher.shtml"><strong>Dispatcher</strong></a> is
       being used, it can add direction sensors to signal logic as needed.</p>
 
       <p>The direction sensors can also be used with Signal Mast Logic. The direction sensors are
@@ -127,13 +388,16 @@
       the Forward or Reverse direction sensors for the sections in the transit are set to INACTIVE.
       This triggers signal mast logic to update the signal mast aspect.</p>
 
-      <p>Also optionally each Section may have two <em>stopping sensors</em> that indicate when a
-      train in the Section has reached the end of the Section by traveling in the forward direction
-      or in the reverse direction. Stopping sensors should be physical sensors on the layout, for
-      example infrared point detectors. For manual dispatching, these sensors may be displayed on a
-      panel to indicate to the dispatcher when a train has reached the end of its allocation. For
-      automatic running, these sensors may be used to stop a train before it reaches the end of its
-      allocated Section, and before it overruns a red signal, if signals are present.</p>
+      <div class="card">
+        <h3><i class="fa fa-stop-circle" aria-hidden="true"></i> Stopping sensors</h3>
+        <p>Also optionally each Section may have two <em>stopping sensors</em> that indicate when a
+        train in the Section has reached the end of the Section by traveling in the forward direction
+        or in the reverse direction. Stopping sensors should be physical sensors on the layout, for
+        example infrared point detectors. For manual dispatching, these sensors may be displayed on a
+        panel to indicate to the dispatcher when a train has reached the end of its allocation. For
+        automatic running, these sensors may be used to stop a train before it reaches the end of its
+        allocated Section, and before it overruns a red signal, if signals are present.</p>
+      </div>
 
       <h2 id="SignalMast">Using Signal Mast Logic with Sections</h2>
 
@@ -142,8 +406,10 @@
       associated logic has been generated using the Layout Editor, then it is possible to also have
       Sections automatically generated based upon that same logic.</p>
 
-      <p>The tool to accomplish this can be found in the <strong>Signal Mast Logic Table</strong> |
-      <strong>Tools</strong> | <strong>Generate Sections</strong>. Running this will immediately
+      <p>The tool to accomplish this can be found in the:</p>
+      <div class="menu-path"><span>Signal Mast Logic Table</span><i class="fa fa-chevron-right" aria-hidden="true"></i><span>Tools</span><i class="fa fa-chevron-right" aria-hidden="true"></i><span>Generate Sections</span></div>
+
+      <p>Running this will immediately
       create Sections that each contain all of the Blocks between any already-defined Signal Mast
       Pairs. It will also set up each "Automatically Generated" Section so that they include those
       Blocks in the correct order, with the direction being set as FORWARD travel, going from the
@@ -162,26 +428,32 @@
       <p>The details of the Optional Direction and Stopping Sensors are saved when the Panel file
       is stored.</p>
 
-      <p>To use the Sections that have been built this way, you will next need to set up <a href=
-      "Transits.shtml">Transits</a>. Following that, you will also need to set the <a href=
-      "../../package/jmri/jmrit/dispatcher/Dispatcher.shtml"><strong>Dispatcher</strong></a> to use
-      SignalMast Logic via the Dispatcher's <a href=
-      "../../package/jmri/jmrit/dispatcher/Options.shtml"><strong>Options</strong></a> menu.</p>
+      <div class="callout">
+        <i class="fa fa-arrow-circle-right" aria-hidden="true"></i>
+        <p>To use the Sections that have been built this way, you will next need to set up <a href=
+        "Transits.shtml">Transits</a>. Following that, you will also need to set the <a href=
+        "../../package/jmri/jmrit/dispatcher/Dispatcher.shtml"><strong>Dispatcher</strong></a> to use
+        SignalMast Logic via the Dispatcher's <a href=
+        "../../package/jmri/jmrit/dispatcher/Options.shtml"><strong>Options</strong></a> menu.</p>
+      </div>
 
-      <p>With stubs (UK sidings), a special procedure has been adopted. When working with signal
-      mast logic, transits work best when the sections are all FORWARDS. If a reverse section is
-      used the transit sometimes works, but sometimes does not. There is no signal mast section
-      facing out of a stub, and a block section at the stub has been found to work well in transits
-      emanating from the stub.</p>
+      <div class="card" id="stubs">
+        <h3><i class="fa fa-level-down" aria-hidden="true"></i> Stubs (UK sidings)</h3>
+        <p>With stubs (UK sidings), a special procedure has been adopted. When working with signal
+        mast logic, transits work best when the sections are all FORWARDS. If a reverse section is
+        used the transit sometimes works, but sometimes does not. There is no signal mast section
+        facing out of a stub, and a block section at the stub has been found to work well in transits
+        emanating from the stub.</p>
 
-      <p>When signal mast logic is automatically called, block sections for all stubs are also
-      produced. Transits produced with the transit Create Tool (reached by right clicking signal
-      masts in sequence), automatically use these block sections. Care must be taken to use the
-      block sections (as opposed to using a signal mast logic section in the reverse direction)
-      when using the 'Add Transit' method accessed by clicking the Transits option in the Tools
-      Menu.</p>
+        <p>When signal mast logic is automatically called, block sections for all stubs are also
+        produced. Transits produced with the transit Create Tool (reached by right clicking signal
+        masts in sequence), automatically use these block sections. Care must be taken to use the
+        block sections (as opposed to using a signal mast logic section in the reverse direction)
+        when using the 'Add Transit' method accessed by clicking the Transits option in the Tools
+        Menu.</p>
+      </div>
 
-      <h2>Requirements</h2>
+      <h2 id="requirements">Requirements</h2>
 
       <p>Sections build on JMRI's Blocks and Path structures. So before attempting to create any
       Sections, you should have Blocks and Paths fully initialized for your layout. A Layout Editor
@@ -190,20 +462,23 @@
       Editor</a> for details on creating a Layout Editor panel.</p>
 
       <p>Layout blocking should be carefully planned, to provide "<em>reasonable</em>"
-      Sections--Sections that make sense for a Dispatcher to allocate to a certain Train. For
+      Sections&mdash;Sections that make sense for a Dispatcher to allocate to a certain Train. For
       right-handed or left-handed Turnouts switching mainline track, for example, this usually
       means including the Turnout in the same Block as the track entering at the Turnout throat,
       and providing separate Blocks for continuing and diverging tracks. Some users prefer to have
       a Turnout in a separate Block, and that works fine also. From a Dispatching perspective,
       tracks of mainline Turnouts that branch to industries do not need to be separately blocked,
-      but blocking here is acceptable. A layout blocking scheme that works well for Signals, should
+      but blocking here is acceptable. A layout blocking scheme that works well for Signals should
       work fine for Sections also.</p>
 
-      <p>Signals are not required for using Sections, but Sections will work fine with Signals
-      installed. If Signals are installed, the direction Sensors included in Sections provide an
-      easy way to set up simple APB signaling (see <a href="#SignalMast">above</a>).</p>
+      <div class="callout">
+        <i class="fa fa-info-circle" aria-hidden="true"></i>
+        <p>Signals are not required for using Sections, but Sections will work fine with Signals
+        installed. If Signals are installed, the direction Sensors included in Sections provide an
+        easy way to set up simple APB signaling (see <a href="#SignalMast">above</a>).</p>
+      </div>
 
-      <h2>How to setup Sections</h2>
+      <h2 id="setup">How to set up Sections</h2>
 
       <h3>Creating and Displaying Sections</h3>
 
@@ -214,40 +489,39 @@
       manually from the Section Table pane, or they can be created automatically if you also plan
       to use <a href="#SignalMast">Signal Mast Logic</a>.</p>
 
-      <h3>Section Table Controls</h3>
+      <div class="card-grid" style="align-items: start;">
+        <div class="card">
+          <h3><i class="fa fa-sliders" aria-hidden="true"></i> Section Table Controls</h3>
+          <p>Below the Section Table there's an <a href="../../package/jmri/jmrit/beantable/SectionAddEdit.shtml">Add...</a> button.</p>
+          <p>The <a href="../../package/jmri/jmrit/beantable/SectionTable.shtml#tools"><strong>Tools</strong></a> menu
+          gives access to:</p>
+          <ul class="prose">
+            <li>Validate All Sections...</li>
+            <li>Set Direction Sensors in Logic...</li>
+            <li>Remove Direction Sensors from Logic...</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3><i class="fa fa-plus-circle" aria-hidden="true"></i> Creating a new Section</h3>
+          <p>To Create a new Section, click the "<a href="../../package/jmri/jmrit/beantable/SectionAddEdit.shtml">Add...</a>" button.</p>
+        </div>
+      </div>
 
-      <p>Below the Section Table there's an <a href=
-      "../../package/jmri/jmrit/beantable/SectionAddEdit.shtml">Add...</a> button.</p>
+      <h2 id="saving">Saving Sections to disk</h2>
 
-      <p>The <a href=
-      "../../package/jmri/jmrit/beantable/SectionTable.shtml#tools"><strong>Tools</strong></a> menu
-      gives access to:</p>
+      <div class="callout">
+        <i class="fa fa-floppy-o" aria-hidden="true"></i>
+        <p>Sections are kept in your <em>layout configuration</em>, along with Turnouts, Sensors,
+        Signal Heads, Lights, control panel setup etc. To store this information on disk, allowing
+        you to <a href="../../package/jmri/jmrit/display/PanelMenuHelp.shtml">reload it</a> next time
+        you run JMRI, see <a href="../apps/LoadStoreWork.shtml">Loading and Storing Your
+        Work</a>.</p>
+      </div>
 
-      <ul>
-        <li>Validate All Sections...</li>
-
-        <li>Set Direction Sensors in Logic...</li>
-
-        <li>Remove Direction Sensors from Logic...</li>
-      </ul>
-
-      <h3>Creating a new Section</h3>
-
-      <p>To Create a new Section, click the "<a href=
-      "../../package/jmri/jmrit/beantable/SectionAddEdit.shtml">Add..."</a> button.</p>
-
-      <h3>Saving Sections to disk</h3>
-
-      <p>Sections are kept in your <em>layout configuration</em>, along with Turnouts, Sensors,
-      Signal Heads, Lights, control panel setup etc. To store this information on disk, allowing
-      you to <a href="../../package/jmri/jmrit/display/PanelMenuHelp.shtml">reload it</a> next time
-      you run JMRI, see <a href="../apps/LoadStoreWork.shtml">Loading and Storing Your
-      Work</a>.</p>
       <!--#include virtual="/help/en/parts/Footer.shtml" -->
-    </div>
-    <!-- closes #mainContent-->
+    </main>
+    <!-- closes main -->
   </div>
-  <!-- closes #mBody-->
-  <script src="/js/help.js"></script>
+  <!-- closes layout -->
 </body>
 </html>
