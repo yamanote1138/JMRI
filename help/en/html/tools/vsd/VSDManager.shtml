@@ -1,44 +1,285 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta name="generator" content="HTML Tidy for HTML5 for Apple macOS version 5.8.0">
-  <title>JMRI: Virtual Sound Decoder</title><!--#include virtual="/help/en/parts/Style.shtml" -->
-  <!-- DecoderPro Styles -->
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>JMRI: Virtual Sound Decoder</title>
 
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+  <link rel="icon" href="/images/jmri.ico" type="image/png">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="/js/help.js"></script>
   <style>
-    .dp-right {text-align: right;}
+    /* Base */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; font-family: Verdana, sans-serif; font-size: 90%; color: #1e293b; }
+    a:link { color: #554FA0; }
+    a:visited { color: #090051; }
+    a:hover { color: #7b74c8; }
+    .skipLink { position: absolute; left: -999px; width: 990px; }
+
+    /* Fixed nav bar — styles Header.shtml's markup */
+    #mainNav {
+      background: #554FA0;
+      color: white;
+      width: 100%;
+      position: fixed;
+      top: 0;
+      height: 64px;
+      z-index: 50;
+      display: flex;
+      align-items: center;
+      padding: 0 8px;
+      overflow: visible;
+    }
+    .button {
+      color: white;
+      background: transparent;
+      border: none;
+      padding: 8px 14px;
+      cursor: pointer;
+      text-decoration: none;
+      white-space: nowrap;
+      font-family: inherit;
+      font-size: 0.85rem;
+      vertical-align: middle;
+    }
+    #mainNav a:link, #mainNav a:visited { color: white; text-decoration: none; }
+    .button:hover { background: rgba(255,255,255,0.12); border-radius: 6px; }
+    .inline { display: inline-flex; align-items: center; }
+    .xlarge { font-size: 1.3rem; }
+    #mainNav .floatRight { margin-left: auto; }
+    .dropdown { position: relative; }
+    .dropdown-content {
+      position: absolute;
+      top: 100%;
+      right: 0;
+      background: #3c3880;
+      min-width: 170px;
+      z-index: 100;
+      box-shadow: 0 4px 12px rgba(0,0,0,.3);
+      border-radius: 0 0 8px 8px;
+    }
+    .dropdown-menuitem {
+      display: block;
+      padding: 9px 16px;
+      color: white;
+      text-decoration: none;
+      white-space: nowrap;
+      font-size: 0.82rem;
+    }
+    .dropdown-menuitem:hover { background: rgba(255,255,255,0.12); }
+    @media (max-width: 1024px) { #hor-nav { display: none; } }
+    @media (min-width: 1025px) { #drop-nav, #show-side { display: none; } }
+
+    /* Sidebar — matches homepage and Acknowledgements page */
+    #side {
+      position: sticky;
+      top: 64px;
+      width: 220px;
+      flex-shrink: 0;
+      align-self: flex-start;
+      max-height: calc(100vh - 64px);
+      overflow-y: auto;
+      background: #fff;
+      border-right: 1px solid rgba(119,136,153,0.15);
+      box-shadow: 2px 0 12px rgba(0,0,0,0.04);
+      padding: 0 0 2rem 0;
+    }
+    #side > div[style*="text-align: center"],
+    #side > div#manual {
+      background: #554FA0;
+      color: white !important;
+      font-weight: 600;
+      font-size: 0.78rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 0.65rem 1rem;
+      margin: 0;
+    }
+    #side dl { padding: 0.25rem 0.75rem 0 0.75rem; margin: 0; }
+    #side dt {
+      font-size: 0.82rem;
+      font-weight: 700;
+      margin: 0.65rem 0 0.1rem 0;
+      padding: 0;
+      color: #554FA0;
+      border: none;
+    }
+    #side dt a, #side dt a:visited { color: #554FA0 !important; font-weight: 700; }
+    #side dd {
+      font-size: 0.72rem;
+      color: #555;
+      line-height: 1.45;
+      margin: 0 0 0.35rem 0;
+      padding: 0 0 0.45rem 0;
+      border-bottom: 1px solid rgba(119,136,153,0.1);
+    }
+    #side dd a, #side dd a:visited { color: #554FA0 !important; font-weight: normal; }
+    #side h3 {
+      font-size: 0.72rem !important;
+      font-weight: 700 !important;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: #778899 !important;
+      padding: 0.85rem 0.75rem 0.25rem 0.75rem !important;
+      margin: 0 !important;
+      border: none !important;
+      background: none;
+    }
+    #side h4 {
+      font-size: 0.72rem !important;
+      color: #778899 !important;
+      font-weight: 600 !important;
+      padding: 0.35rem 0 0.1rem 0.4rem !important;
+      margin: 0 !important;
+      border: none !important;
+    }
+    #side ul { padding: 0 0 0 0.4rem; margin: 0; }
+    #side li { font-size: 0.74rem; padding: 0.12rem 0 0.12rem 0.3rem; border: none; color: #444; list-style: none; }
+    #side li a, #side li a:visited { color: #554FA0 !important; font-weight: normal; }
+    #side p { font-size: 0.72rem; color: #555; margin: 0.1rem 0 0.25rem 0; line-height: 1.4; }
+
+    /* Facelift content styles */
+    html { scroll-behavior: smooth; }
+    main h2 {
+      font-size: 1.15rem; font-weight: 800; color: #3c3880;
+      margin: 36px 0 12px; padding-bottom: 8px; border-bottom: 2px solid #e2e8f0;
+      scroll-margin-top: 80px;
+    }
+    main h3 { font-size: 0.95rem; font-weight: 800; color: #554FA0; margin: 20px 0 8px; scroll-margin-top: 80px; }
+    main p, main li { font-size: 0.85rem; color: #374151; line-height: 1.7; }
+    main p { margin: 0 0 12px; }
+    main ul.prose, main ol.prose { margin: 0 0 12px; padding-left: 1.4rem; }
+    main ul.prose { list-style: disc; }
+    main ol.prose { list-style: decimal; }
+    main code { font-size: 0.8em; background: #f1f0fa; color: #3c3880; padding: 1px 5px; border-radius: 4px; }
+    .hero { background: linear-gradient(135deg, #554FA0 0%, #3c3880 100%); border-radius: 12px; padding: 32px 36px; margin-bottom: 28px; }
+    .hero h1 { color: white; font-size: 1.75rem; font-weight: 800; margin: 0 0 10px; line-height: 1.2; border: none; text-align: left; }
+    .hero h1 .fa { color: #FFD700; margin-right: 10px; }
+    .hero p { color: rgba(255,255,255,0.88); font-size: 0.88rem; margin: 0 0 20px; line-height: 1.65; max-width: 560px; }
+    .hero p a { color: #FFD700; }
+    .hero-pills { display: flex; gap: 8px; flex-wrap: wrap; }
+    .hero-pill {
+      border: 1.5px solid rgba(255,255,255,0.55); color: white !important; font-size: 0.78rem;
+      padding: 6px 14px; border-radius: 8px; text-decoration: none; font-weight: 500;
+      background: rgba(255,255,255,0.1);
+    }
+    .hero-pill:hover { background: rgba(255,255,255,0.22); }
+    .hero-pill.primary { background: #FFD700; color: #3c3880 !important; font-weight: 700; border-color: #FFD700; }
+    .callout {
+      display: flex; gap: 14px; align-items: flex-start; background: #f1f0fa;
+      border-left: 4px solid #554FA0; border-radius: 8px; padding: 16px 18px; margin-bottom: 14px;
+    }
+    .callout > .fa { color: #554FA0; font-size: 1.4rem; margin-top: 2px; }
+    .callout h2 { margin: 0 0 6px; padding: 0; border: none; font-size: 1rem; }
+    .callout p:last-child { margin-bottom: 0; }
+    .note {
+      display: flex; gap: 12px; align-items: flex-start; background: #fff8db;
+      border-left: 4px solid #e0b100; border-radius: 8px; padding: 12px 16px; font-size: 0.82rem !important;
+    }
+    .note > .fa { color: #b38b00; font-size: 1.1rem; margin-top: 3px; }
+    .card-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 12px; margin-bottom: 14px; }
+    .card {
+      border: 1px solid #e2e8f0; border-top: 4px solid #554FA0; border-radius: 10px;
+      background: #fff; padding: 14px 16px; scroll-margin-top: 80px;
+    }
+    .card h3 { margin: 0 0 8px; display: flex; align-items: center; gap: 8px; }
+    .card p, .card li { font-size: 0.8rem; }
+    .card > :last-child { margin-bottom: 0; }
+    .chip-row { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 14px; padding: 0; list-style: none; }
+    .chip-row li, a.chip {
+      display: inline-flex; align-items: center; gap: 7px; font-size: 0.78rem; color: #3c3880 !important;
+      padding: 5px 12px; border: 1px solid #e2e8f0; border-radius: 999px; background: #f8f7fd; text-decoration: none;
+    }
+    a.chip:hover { background: #f1f0fa; }
+    .chip-row .fa { color: #554FA0; }
+    .col-table { width: 100%; max-width: 680px; border-collapse: collapse; font-size: 0.8rem; margin: 4px 0 14px; }
+    .col-table th { background: #f1f0fa; color: #554FA0; font-weight: 700; padding: 7px 12px; text-align: left; border: 1px solid #e2e8f0; }
+    .col-table td { padding: 6px 12px; border: 1px solid #e2e8f0; color: #374151; vertical-align: top; }
+    .col-table td:first-child { font-weight: 700; color: #3c3880; white-space: nowrap; }
+    .col-table tr:nth-child(even) td { background: #fafafa; }
+    .steps-wrap { display: flex; gap: 24px; align-items: flex-start; flex-wrap: wrap; }
+    .steps { counter-reset: step; list-style: none; margin: 0 0 12px; padding: 0; flex: 1 1 380px; min-width: 0; }
+    .steps > li { counter-increment: step; position: relative; padding: 4px 0 14px 46px; }
+    .steps > li::before {
+      content: counter(step); position: absolute; left: 0; top: 0; width: 30px; height: 30px; border-radius: 50%;
+      background: #554FA0; color: white; font-weight: 800; font-size: 0.85rem;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .steps > li::after { content: ""; position: absolute; left: 14px; top: 34px; bottom: 4px; width: 2px; background: #e2e8f0; }
+    .steps > li:last-child::after { display: none; }
+    .shot { flex: 0 1 380px; margin: 0; }
+    .shot.sticky { position: sticky; top: 84px; }
+    .shot img { width: 100%; height: auto; border-radius: 8px; border: 1px solid #e2e8f0; box-shadow: 0 4px 18px rgba(0,0,0,0.08); display: block; }
+    .shot figcaption { font-size: 0.72rem; color: #778899; text-align: center; margin-top: 8px; }
+    @media (max-width: 900px) { .shot.sticky { position: static; } }
+    .split { display: flex; gap: 24px; align-items: flex-start; flex-wrap: wrap; }
+    .split > .split-main { flex: 1 1 380px; min-width: 0; }
+    .link-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 10px; margin-bottom: 14px; }
+    .link-card {
+      display: flex; align-items: center; gap: 10px; padding: 12px 14px; font-size: 0.82rem; font-weight: 700;
+      border: 1px solid #e2e8f0; border-left: 4px solid #554FA0; border-radius: 8px; background: #fff;
+      color: #554FA0 !important; text-decoration: none;
+    }
+    .link-card:hover { box-shadow: 0 2px 12px rgba(85,79,160,0.12); }
+    .link-card small { display: block; font-weight: 400; color: #4b5563; font-size: 0.74rem; margin-top: 2px; }
+    .topic-card {
+      display: flex; gap: 14px; align-items: flex-start; padding: 14px 16px;
+      border: 1px solid #e2e8f0; border-left: 4px solid #554FA0; border-radius: 10px;
+      background: #fff; text-decoration: none; color: inherit !important;
+    }
+    a.topic-card:hover { box-shadow: 0 2px 14px rgba(85,79,160,0.14); border-left-color: #3c3880; }
+    .topic-icon {
+      width: 40px; height: 40px; flex-shrink: 0; border-radius: 10px; display: flex; align-items: center; justify-content: center;
+      background: linear-gradient(135deg, #554FA0 0%, #3c3880 100%); color: white; font-size: 1.1rem;
+    }
+    .topic-name { font-weight: 800; color: #554FA0; font-size: 0.88rem; margin: 1px 0 4px; }
+    .topic-desc { font-size: 0.77rem !important; color: #4b5563 !important; line-height: 1.5 !important; margin: 0 !important; }
+    .diagram { background: #fff; border: 1px solid #e2e8f0; border-radius: 10px; padding: 14px 16px; margin: 0; }
+    .diagram svg { width: 100%; height: auto; display: block; }
+    .diagram figcaption { font-size: 0.72rem; color: #778899; text-align: center; margin-top: 6px; }
+    .card-grid.fit { grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); }
+    main .since { display: inline-block; font-size: 0.66rem; font-weight: 700; color: #554FA0; background: #f1f0fa; border: 1px solid #d9d6f0;
+      border-radius: 999px; padding: 0 8px; margin: 0 4px; vertical-align: middle; line-height: 1.6; }
+    pre.code { font-size: 0.76rem; background: #f1f0fa; color: #3c3880; border-radius: 8px; padding: 10px 14px; overflow-x: auto; margin: 0 0 12px; }
+    .tag { display: inline-block; font-size: 0.66rem; font-weight: 700; border-radius: 999px; padding: 0 8px; line-height: 1.7; }
+    .tag.ok { background: #dcfce7; color: #166534; }
+    .tag.maybe { background: #fef9c3; color: #854d0e; }
+    .tag.no { background: #fee2e2; color: #991b1b; }
+    .note p { margin: 0 0 4px; }
   </style>
+  <!--#include virtual="/help/en/parts/FaceliftSidebar.shtml" -->
 </head>
 <body>
   <!--#include virtual="/help/en/parts/Header.shtml" -->
 
-  <div id="mBody">
+  <div style="display: flex; padding-top: 64px; min-height: calc(100vh - 64px);">
     <!--#include virtual="Sidebar.shtml" -->
 
-    <div id="mainContent">
-      <h1>Virtual Sound Decoder</h1>
-
-      <div class="dp-right">
-        <p><a href="index.shtml">Back</a>
-        </p>
+    <main style="flex: 1; min-width: 0; padding: 32px 24px 48px;">
+      <div class="hero">
+        <h1 id="TopOfPage"><i class="fa fa-sliders" aria-hidden="true"></i>VSDecoder Manager</h1>
+        <p><span id="product_desc">The VSDecoder Manager window provides a consolidated window to manage all the VSDecoders running on a system. Each active VSDecoder appears as a "control panel" within the Manager window, and all of the key controls required are at the user's fingertips.</span></p>
+        <div class="hero-pills">
+          <a class="hero-pill primary" href="#using">Using the Manager &rarr;</a>
+          <a class="hero-pill" href="#config">Configuration Dialog</a>
+          <a class="hero-pill" href="#control">Control Panel</a>
+          <a class="hero-pill" href="#menu">Menu Items</a>
+          <a class="hero-pill" href="index.shtml">VSD overview</a>
+        </div>
       </div>
 
-      <hr>
-
-      <p><span id="product_desc">The VSDecoder Manager window provides a consolidated window to
-      manage all the VSDecoders running on a system. Each active VSDecoder appears as a "control
-      panel" within the Manager window, and all of the key controls required are at the user's
-      fingertips.</span></p>
-
-      <h4>Using the VSDecoder Manager</h4>
+      <h2 id="using">Using the VSDecoder Manager</h2>
 
       <p>Launch the VSDecoder Manager by selecting <strong>Virtual Sound Decoder &rArr;
       VSDecoder Manager</strong> from the <strong>Tools</strong> menu. A simple window will
       appear, with a blank panel, a master volume/mute control, and an <em>Add Decoder</em>
       button.</p>
 
-      <p><img src="images/VSD_Manager01.png" alt="blank VSDManager window" width="463" height=
-      "145"></p>
+      <figure class="shot" style="max-width: 463px; margin-bottom: 16px;">
+        <a href="images/VSD_Manager01.png"><img src="images/VSD_Manager01.png" alt="blank VSDManager window"></a>
+      </figure>
 
       <p>To create a new VSDecoder, click "Add Decoder". This will open a Configuration Dialog
       ("Config Dialog") where you can choose a locomotive and a sound profile. Once you close the
@@ -47,81 +288,99 @@
       <p>Each time you add a VSDecoder, a new Control Panel will be added to the main window. You
       can remove Control Panels by clicking the "Delete" button.</p>
 
-      <p><img src="images/VSD_Manager04.png" alt="VSDecoder Manager with one loco" width="537"
-      height="169"></p>
+      <figure class="shot" style="max-width: 537px; margin-bottom: 16px;">
+        <a href="images/VSD_Manager04.png"><img src="images/VSD_Manager04.png" alt="VSDecoder Manager with one loco"></a>
+      </figure>
 
       <p>Once you have added a Control Panel, the VSDecoder will respond to throttle and function
       button presses from a throttle assigned to the locomotive's address, or to button presses on
       the Control Panel.</p>
 
-      <h4>Configuration Dialog</h4>
+      <h2 id="config">Configuration Dialog</h2>
 
-      <p><img src="images/VSD_Manager02.png" alt="Config Dialog" width="430" height="256"></p>
+      <figure class="shot" style="max-width: 430px; margin-bottom: 16px;">
+        <a href="images/VSD_Manager02.png"><img src="images/VSD_Manager02.png" alt="Config Dialog"></a>
+      </figure>
 
       <p>The Configuration Dialog allows you to create a new VSDecoder. Choose a locomotive from
       the Roster or set an Address manually. Then select a Profile from the Profile Select combo
       box. To load Profiles, click the "Load VSD File" button or choose <strong>File
       &rArr; Load VSD File</strong> from the menu bar.</p>
 
-      <p><em>Note:</em> You must have a Locomotive assigned <em>and</em> a Profile selected before
-      the "OK" button is enabled.</p>
+      <div class="note">
+        <i class="fa fa-info-circle" aria-hidden="true"></i>
+        <p><strong>Note:</strong> You must have a Locomotive assigned <em>and</em> a Profile selected before
+        the "OK" button is enabled.</p>
+      </div>
 
-      <p>You can save a Profile to a Roster Entry so that it is automatically configured when the
-      Roster Entry is selected. To do this:</p>
+      <div class="card-grid fit" style="margin-top: 14px;">
+        <div class="card">
+          <h3><i class="fa fa-id-card-o" aria-hidden="true"></i> Save a Profile to a Roster Entry</h3>
+          <p>You can save a Profile to a Roster Entry so that it is automatically configured when the
+          Roster Entry is selected. To do this:</p>
+          <ol class="prose">
+            <li>Select the Roster Entry</li>
+            <li>Load a VSD File and choose a Profile</li>
+            <li>Click the "Save to Roster" button</li>
+          </ol>
+        </div>
+        <div class="card">
+          <h3><i class="fa fa-keyboard-o" aria-hidden="true"></i> Set a locomotive address manually</h3>
+          <p>To manually set a locomotive address:</p>
+          <ol class="prose">
+            <li>Choose the "Manual" tab in the "Select a Loco" section</li>
+            <li>Enter an address and choose a protocol</li>
+            <li>Click the "Set" button</li>
+          </ol>
+          <figure class="shot" style="max-width: 430px; margin: 0;">
+            <a href="images/VSD_Manager03.png"><img src="images/VSD_Manager03.png" alt="Config Dialog"></a>
+          </figure>
+        </div>
+      </div>
 
-      <ol>
-        <li>Select the Roster Entry</li>
-
-        <li>Load a VSD File and choose a Profile</li>
-
-        <li>Click the "Save to Roster" button</li>
-      </ol>
-
-      <p>To manually set a locomotive address:</p>
-
-      <ol>
-        <li>Choose the "Manual" tab in the "Select a Loco" section</li>
-
-        <li>Enter an address and choose a protocol</li>
-
-        <li>Click the "Set" button</li>
-      </ol>
-
-      <p><img src="images/VSD_Manager03.png" alt="Config Dialog" width="430" height="256">
-      </p>
-
-      <h4>Control Panel</h4>
+      <h2 id="control">Control Panel</h2>
 
       <p>Each VSDecoder gets a Control Panel within the VSDecoder Manager window. The Control Panel
       is divided into three sections:</p>
 
-      <ul>
-        <li>The Loco Address and Profile Name</li>
+      <figure class="shot" style="max-width: 626px; margin-bottom: 16px;">
+        <a href="images/VSD_Manager05.png"><img src="images/VSD_Manager05.png" alt="Two Control Panels"></a>
+      </figure>
 
-        <li>Sound activation buttons</li>
-
-        <li>Options and Delete buttons</li>
-      </ul>
-
-      <p><img src="images/VSD_Manager05.png" alt="Two Control Panels" width="626" height="257">
-      </p>
-
-      <p>The left section shows the assigned Loco Address and Profile Name. The center section
-      provides buttons for activating sounds and a volume control for these sounds. The right
-      section has buttons for Options or deleting the Control Panel.</p>
+      <div class="card-grid">
+        <div class="card">
+          <h3><i class="fa fa-tag" aria-hidden="true"></i> The Loco Address and Profile Name</h3>
+          <p>The left section shows the assigned Loco Address and Profile Name.</p>
+        </div>
+        <div class="card">
+          <h3><i class="fa fa-volume-up" aria-hidden="true"></i> Sound activation buttons</h3>
+          <p>The center section
+          provides buttons for activating sounds and a volume control for these sounds.</p>
+        </div>
+        <div class="card">
+          <h3><i class="fa fa-cog" aria-hidden="true"></i> Options and Delete buttons</h3>
+          <p>The right
+          section has buttons for Options or deleting the Control Panel.</p>
+        </div>
+      </div>
 
       <p>Sounds can also be activated by a throttle assigned to the same address as the
       VSDecoder.</p>
 
-      <p>And similar the "Engine Start" button <a href=
+      <p>Similarly, the "Engine Start" button <a href=
       "VSDFileAndConfig.shtml#engine_startstop">can be activated</a> by a throttle key, if
       desired.</p>
 
-      <p><em>Note 1:</em> To start the Engine the throttle speed must be 0.<br>
-      <em>Note 2:</em> Diesel engines normally have a starting-sound. Throttle changes will not be
-      processed until the starting-sound has finished.</p>
+      <div class="note">
+        <i class="fa fa-info-circle" aria-hidden="true"></i>
+        <div>
+          <p><strong>Note 1:</strong> To start the Engine the throttle speed must be 0.</p>
+          <p><strong>Note 2:</strong> Diesel engines normally have a starting-sound. Throttle changes will not be
+          processed until the starting-sound has finished.</p>
+        </div>
+      </div>
 
-      <h5>Volume / Mute control</h5>
+      <h3 id="volume">Volume / Mute control</h3>
 
       <p>There is a volume control to the right of the "Engine Start" button for each VSDecoder.
       The changed volume is saved in the Roster Media when a Roster is used.</p>
@@ -130,28 +389,23 @@
       overall sound level for all VSDecoders within the VSDecoder Manager. The changed master
       volume is saved in the VSDecoder Preferences.</p>
 
-      <h5>Menu Items</h5>
+      <h2 id="menu">Menu Items</h2>
 
-      <h6><strong>File &rArr; Load VSD File</strong></h6>
+      <table class="col-table">
+        <thead><tr><th>Menu item</th><th>Description</th></tr></thead>
+        <tbody>
+          <tr><td>File &rArr; Load VSD File</td><td>Load the Sound Profiles from a VSD File. Profiles loaded will be available to any
+          currently running or newly launched VSDecoder. This is the same action as the "Load VSD File"
+          button on the Config Dialog.</td></tr>
+          <tr><td>Edit &rArr; VSDecoder Preferences</td><td>Set preferences for VSDecoder operation. See <a href=
+          "VSDMain.shtml#preferences">VSDecoder Preferences</a> for details.</td></tr>
+        </tbody>
+      </table>
 
-      <p>Load the Sound Profiles from a VSD File. Profiles loaded will be available to any
-      currently running or newly launched VSDecoder. This is the same action as the "Load VSD File"
-      button on the Config Dialog.</p>
-
-      <h6><strong>Edit &rArr; VSDecoder Preferences</strong></h6>
-
-      <p>Set preferences for VSDecoder operation. See <a href=
-      "VSDMain.shtml#preferences">VSDecoder Preferences</a> for details.</p>
-
-      <div class="dp-right">
-        <p><a href="index.shtml">Back</a>
-        </p>
-      </div>
       <!--#include virtual="/help/en/parts/Footer.shtml" -->
-    </div>
-    <!-- closes #mainContent-->
+    </main>
+    <!-- closes main -->
   </div>
-  <!-- closes #mBody-->
-  <script src="/js/help.js"></script>
+  <!-- closes layout -->
 </body>
 </html>
