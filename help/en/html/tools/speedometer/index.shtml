@@ -1,147 +1,447 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta name="generator" content="HTML Tidy for HTML5 for Apple macOS version 5.8.0">
-  <title>JMRI: Speedometer</title><!--#include virtual="/help/en/parts/Style.shtml" -->
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>JMRI: Speedometer</title>
+
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+  <link rel="icon" href="/images/jmri.ico" type="image/png">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="/js/help.js"></script>
+  <style>
+    /* Base */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; font-family: Verdana, sans-serif; font-size: 90%; color: #1e293b; }
+    a:link { color: #554FA0; }
+    a:visited { color: #090051; }
+    a:hover { color: #7b74c8; }
+    .skipLink { position: absolute; left: -999px; width: 990px; }
+
+    /* Fixed nav bar — styles Header.shtml's markup */
+    #mainNav {
+      background: #554FA0;
+      color: white;
+      width: 100%;
+      position: fixed;
+      top: 0;
+      height: 64px;
+      z-index: 50;
+      display: flex;
+      align-items: center;
+      padding: 0 8px;
+      overflow: visible;
+    }
+    .button {
+      color: white;
+      background: transparent;
+      border: none;
+      padding: 8px 14px;
+      cursor: pointer;
+      text-decoration: none;
+      white-space: nowrap;
+      font-family: inherit;
+      font-size: 0.85rem;
+      vertical-align: middle;
+    }
+    #mainNav a:link, #mainNav a:visited { color: white; text-decoration: none; }
+    .button:hover { background: rgba(255,255,255,0.12); border-radius: 6px; }
+    .inline { display: inline-flex; align-items: center; }
+    .xlarge { font-size: 1.3rem; }
+    #mainNav .floatRight { margin-left: auto; }
+    .dropdown { position: relative; }
+    .dropdown-content {
+      position: absolute;
+      top: 100%;
+      right: 0;
+      background: #3c3880;
+      min-width: 170px;
+      z-index: 100;
+      box-shadow: 0 4px 12px rgba(0,0,0,.3);
+      border-radius: 0 0 8px 8px;
+    }
+    .dropdown-menuitem {
+      display: block;
+      padding: 9px 16px;
+      color: white;
+      text-decoration: none;
+      white-space: nowrap;
+      font-size: 0.82rem;
+    }
+    .dropdown-menuitem:hover { background: rgba(255,255,255,0.12); }
+    @media (max-width: 1024px) { #hor-nav { display: none; } }
+    @media (min-width: 1025px) { #drop-nav, #show-side { display: none; } }
+
+    /* Sidebar — matches homepage and Acknowledgements page */
+    #side {
+      position: sticky;
+      top: 64px;
+      width: 220px;
+      flex-shrink: 0;
+      align-self: flex-start;
+      max-height: calc(100vh - 64px);
+      overflow-y: auto;
+      background: #fff;
+      border-right: 1px solid rgba(119,136,153,0.15);
+      box-shadow: 2px 0 12px rgba(0,0,0,0.04);
+      padding: 0 0 2rem 0;
+    }
+    #side > div[style*="text-align: center"],
+    #side > div#manual {
+      background: #554FA0;
+      color: white !important;
+      font-weight: 600;
+      font-size: 0.78rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 0.65rem 1rem;
+      margin: 0;
+    }
+    #side dl { padding: 0.25rem 0.75rem 0 0.75rem; margin: 0; }
+    #side dt {
+      font-size: 0.82rem;
+      font-weight: 700;
+      margin: 0.65rem 0 0.1rem 0;
+      padding: 0;
+      color: #554FA0;
+      border: none;
+    }
+    #side dt a, #side dt a:visited { color: #554FA0 !important; font-weight: 700; }
+    #side dd {
+      font-size: 0.72rem;
+      color: #555;
+      line-height: 1.45;
+      margin: 0 0 0.35rem 0;
+      padding: 0 0 0.45rem 0;
+      border-bottom: 1px solid rgba(119,136,153,0.1);
+    }
+    #side dd a, #side dd a:visited { color: #554FA0 !important; font-weight: normal; }
+    #side h3 {
+      font-size: 0.72rem !important;
+      font-weight: 700 !important;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: #778899 !important;
+      padding: 0.85rem 0.75rem 0.25rem 0.75rem !important;
+      margin: 0 !important;
+      border: none !important;
+      background: none;
+    }
+    #side h4 {
+      font-size: 0.72rem !important;
+      color: #778899 !important;
+      font-weight: 600 !important;
+      padding: 0.35rem 0 0.1rem 0.4rem !important;
+      margin: 0 !important;
+      border: none !important;
+    }
+    #side ul { padding: 0 0 0 0.4rem; margin: 0; }
+    #side li { font-size: 0.74rem; padding: 0.12rem 0 0.12rem 0.3rem; border: none; color: #444; list-style: none; }
+    #side li a, #side li a:visited { color: #554FA0 !important; font-weight: normal; }
+    #side p { font-size: 0.72rem; color: #555; margin: 0.1rem 0 0.25rem 0; line-height: 1.4; }
+
+    /* Facelift content styles */
+    html { scroll-behavior: smooth; }
+    main h2 {
+      font-size: 1.15rem; font-weight: 800; color: #3c3880;
+      margin: 36px 0 12px; padding-bottom: 8px; border-bottom: 2px solid #e2e8f0;
+      scroll-margin-top: 80px;
+    }
+    main h3 { font-size: 0.95rem; font-weight: 800; color: #554FA0; margin: 20px 0 8px; scroll-margin-top: 80px; }
+    main p, main li { font-size: 0.85rem; color: #374151; line-height: 1.7; }
+    main p { margin: 0 0 12px; }
+    main ul.prose, main ol.prose { margin: 0 0 12px; padding-left: 1.4rem; }
+    main ul.prose { list-style: disc; }
+    main ol.prose { list-style: decimal; }
+    main code { font-size: 0.8em; background: #f1f0fa; color: #3c3880; padding: 1px 5px; border-radius: 4px; }
+    .hero { background: linear-gradient(135deg, #554FA0 0%, #3c3880 100%); border-radius: 12px; padding: 32px 36px; margin-bottom: 28px; }
+    .hero h1 { color: white; font-size: 1.75rem; font-weight: 800; margin: 0 0 10px; line-height: 1.2; border: none; text-align: left; }
+    .hero h1 .fa { color: #FFD700; margin-right: 10px; }
+    .hero p { color: rgba(255,255,255,0.88); font-size: 0.88rem; margin: 0 0 20px; line-height: 1.65; max-width: 560px; }
+    .hero p a { color: #FFD700; }
+    .hero-pills { display: flex; gap: 8px; flex-wrap: wrap; }
+    .hero-pill {
+      border: 1.5px solid rgba(255,255,255,0.55); color: white !important; font-size: 0.78rem;
+      padding: 6px 14px; border-radius: 8px; text-decoration: none; font-weight: 500;
+      background: rgba(255,255,255,0.1);
+    }
+    .hero-pill:hover { background: rgba(255,255,255,0.22); }
+    .hero-pill.primary { background: #FFD700; color: #3c3880 !important; font-weight: 700; border-color: #FFD700; }
+    .callout {
+      display: flex; gap: 14px; align-items: flex-start; background: #f1f0fa;
+      border-left: 4px solid #554FA0; border-radius: 8px; padding: 16px 18px; margin-bottom: 14px;
+    }
+    .callout > .fa { color: #554FA0; font-size: 1.4rem; margin-top: 2px; }
+    .callout h2 { margin: 0 0 6px; padding: 0; border: none; font-size: 1rem; }
+    .callout p:last-child { margin-bottom: 0; }
+    .note {
+      display: flex; gap: 12px; align-items: flex-start; background: #fff8db;
+      border-left: 4px solid #e0b100; border-radius: 8px; padding: 12px 16px; font-size: 0.82rem !important;
+    }
+    .note > .fa { color: #b38b00; font-size: 1.1rem; margin-top: 3px; }
+    .card-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 12px; margin-bottom: 14px; }
+    .card {
+      border: 1px solid #e2e8f0; border-top: 4px solid #554FA0; border-radius: 10px;
+      background: #fff; padding: 14px 16px; scroll-margin-top: 80px;
+    }
+    .card h3 { margin: 0 0 8px; display: flex; align-items: center; gap: 8px; }
+    .card p, .card li { font-size: 0.8rem; }
+    .card > :last-child { margin-bottom: 0; }
+    .chip-row { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 14px; padding: 0; list-style: none; }
+    .chip-row li, a.chip {
+      display: inline-flex; align-items: center; gap: 7px; font-size: 0.78rem; color: #3c3880 !important;
+      padding: 5px 12px; border: 1px solid #e2e8f0; border-radius: 999px; background: #f8f7fd; text-decoration: none;
+    }
+    a.chip:hover { background: #f1f0fa; }
+    .chip-row .fa { color: #554FA0; }
+    .col-table { width: 100%; max-width: 680px; border-collapse: collapse; font-size: 0.8rem; margin: 4px 0 14px; }
+    .col-table th { background: #f1f0fa; color: #554FA0; font-weight: 700; padding: 7px 12px; text-align: left; border: 1px solid #e2e8f0; }
+    .col-table td { padding: 6px 12px; border: 1px solid #e2e8f0; color: #374151; vertical-align: top; }
+    .col-table td:first-child { font-weight: 700; color: #3c3880; white-space: nowrap; }
+    .col-table tr:nth-child(even) td { background: #fafafa; }
+    .steps-wrap { display: flex; gap: 24px; align-items: flex-start; flex-wrap: wrap; }
+    .steps { counter-reset: step; list-style: none; margin: 0 0 12px; padding: 0; flex: 1 1 380px; min-width: 0; }
+    .steps > li { counter-increment: step; position: relative; padding: 4px 0 14px 46px; }
+    .steps > li::before {
+      content: counter(step); position: absolute; left: 0; top: 0; width: 30px; height: 30px; border-radius: 50%;
+      background: #554FA0; color: white; font-weight: 800; font-size: 0.85rem;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .steps > li::after { content: ""; position: absolute; left: 14px; top: 34px; bottom: 4px; width: 2px; background: #e2e8f0; }
+    .steps > li:last-child::after { display: none; }
+    .shot { flex: 0 1 380px; margin: 0; }
+    .shot.sticky { position: sticky; top: 84px; }
+    .shot img { width: 100%; height: auto; border-radius: 8px; border: 1px solid #e2e8f0; box-shadow: 0 4px 18px rgba(0,0,0,0.08); display: block; }
+    .shot figcaption { font-size: 0.72rem; color: #778899; text-align: center; margin-top: 8px; }
+    @media (max-width: 900px) { .shot.sticky { position: static; } }
+    .split { display: flex; gap: 24px; align-items: flex-start; flex-wrap: wrap; }
+    .split > .split-main { flex: 1 1 380px; min-width: 0; }
+    .link-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 10px; margin-bottom: 14px; }
+    .link-card {
+      display: flex; align-items: center; gap: 10px; padding: 12px 14px; font-size: 0.82rem; font-weight: 700;
+      border: 1px solid #e2e8f0; border-left: 4px solid #554FA0; border-radius: 8px; background: #fff;
+      color: #554FA0 !important; text-decoration: none;
+    }
+    .link-card:hover { box-shadow: 0 2px 12px rgba(85,79,160,0.12); }
+    .link-card small { display: block; font-weight: 400; color: #4b5563; font-size: 0.74rem; margin-top: 2px; }
+    .topic-card {
+      display: flex; gap: 14px; align-items: flex-start; padding: 14px 16px;
+      border: 1px solid #e2e8f0; border-left: 4px solid #554FA0; border-radius: 10px;
+      background: #fff; text-decoration: none; color: inherit !important;
+    }
+    a.topic-card:hover { box-shadow: 0 2px 14px rgba(85,79,160,0.14); border-left-color: #3c3880; }
+    .topic-icon {
+      width: 40px; height: 40px; flex-shrink: 0; border-radius: 10px; display: flex; align-items: center; justify-content: center;
+      background: linear-gradient(135deg, #554FA0 0%, #3c3880 100%); color: white; font-size: 1.1rem;
+    }
+    .topic-name { font-weight: 800; color: #554FA0; font-size: 0.88rem; margin: 1px 0 4px; }
+    .topic-desc { font-size: 0.77rem !important; color: #4b5563 !important; line-height: 1.5 !important; margin: 0 !important; }
+    .diagram { background: #fff; border: 1px solid #e2e8f0; border-radius: 10px; padding: 14px 16px; margin: 0; }
+    .diagram svg { width: 100%; height: auto; display: block; }
+    .diagram figcaption { font-size: 0.72rem; color: #778899; text-align: center; margin-top: 6px; }
+    .card-grid.fit { grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); }
+    .dot { display: inline-block; width: 12px; height: 12px; border-radius: 50%; border: 1px solid #94a3b8; vertical-align: -1px; margin-right: 4px; }
+    main .since { display: inline-block; font-size: 0.66rem; font-weight: 700; color: #554FA0; background: #f1f0fa; border: 1px solid #d9d6f0;
+      border-radius: 999px; padding: 0 8px; margin: 0 4px; vertical-align: middle; line-height: 1.6; }
+    pre.code { font-size: 0.78rem; background: #f1f0fa; color: #3c3880; border-radius: 8px; padding: 10px 14px; overflow-x: auto; margin: 0 0 12px; max-width: 680px; }
+  </style>
+  <!--#include virtual="/help/en/parts/FaceliftSidebar.shtml" -->
 </head>
 <body>
   <!--#include virtual="/help/en/parts/Header.shtml" -->
 
-  <div id="mBody">
+  <div style="display: flex; padding-top: 64px; min-height: calc(100vh - 64px);">
     <!--#include virtual="Sidebar.shtml" -->
 
-    <div id="mainContent">
-      <h1>Speedometer</h1>
+    <main style="flex: 1; min-width: 0; padding: 32px 24px 48px;">
+      <div class="hero">
+        <h1 id="TopOfPage"><i class="fa fa-tachometer" aria-hidden="true"></i>JMRI&reg; Speedometer</h1>
+        <p>JMRI contains a Speedometer tool that you can use directly from the screen or build into your own applications (see <a href="../../../../../jython/SpeedometerInitExample.py">example</a>).</p>
+        <div class="hero-pills">
+          <a class="hero-pill primary" href="#block">Block occupancy sensors &rarr;</a>
+          <a class="hero-pill" href="#location">Location sensors</a>
+          <a class="hero-pill" href="#single">Single sensor</a>
+          <a class="hero-pill" href="#loconet">LocoNet</a>
+          <a class="hero-pill" href="#related">Related tools</a>
+        </div>
+      </div>
 
-      <p>JMRI contain a Speedometer tool that you can use directly from the screen
-      or build into your own applications (see <a href="../../../../../jython/SpeedometerInitExample.py">
-      example</a>).</p>
-      
-      <a href="images/Speedometer_v5.1.png"><img src="images/Speedometer_v5.1.png" alt="Speedometer"></a>
+      <figure class="shot" style="max-width: 320px; margin-bottom: 16px;">
+        <a href="images/Speedometer_v5.1.png"><img src="images/Speedometer_v5.1.png" alt="Speedometer"></a>
+      </figure>
 
-      <p>The tool will report the speed of a train passing certain blocks or sensors. By checking the status of 
-      block occupany sensors or location sensors installed on your layout, and using distances between them that
-      you have entered, the Speedometer will calculate train speed by timing between sets of sensors: Timer 1 
-      measures between the first and second sensors (generally used for slow speeds)and Timer 2 measures between
+      <p>The tool will report the speed of a train passing certain blocks or sensors. By checking the status of
+      block occupancy sensors or location sensors installed on your layout, and using distances between them that
+      you have entered, the Speedometer will calculate train speed by timing between sets of sensors: Timer 1
+      measures between the first and second sensors (generally used for slow speeds) and Timer 2 measures between
       the first and third sensors (for higher speeds).</p>
 
+      <figure class="diagram" style="max-width: 640px; margin-bottom: 16px;">
+          <svg viewBox="0 0 560 150" role="img" aria-label="Three sensors along the track; Timer 1 runs from sensor 1 to 2, Timer 2 from sensor 1 to 3">
+            <defs><marker id="a" viewBox="0 0 6 6" refX="3" refY="3" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L6,3 L0,6 Z" fill="#554FA0"/></marker></defs>
+            <line x1="10" y1="40" x2="550" y2="40" stroke="#94a3b8" stroke-width="4"/>
+            <g stroke="#cbd5e1" stroke-width="2">
+              <line x1="20" y1="33" x2="20" y2="47"/><line x1="60" y1="33" x2="60" y2="47"/><line x1="100" y1="33" x2="100" y2="47"/><line x1="140" y1="33" x2="140" y2="47"/>
+              <line x1="180" y1="33" x2="180" y2="47"/><line x1="220" y1="33" x2="220" y2="47"/><line x1="260" y1="33" x2="260" y2="47"/><line x1="300" y1="33" x2="300" y2="47"/>
+              <line x1="340" y1="33" x2="340" y2="47"/><line x1="380" y1="33" x2="380" y2="47"/><line x1="420" y1="33" x2="420" y2="47"/><line x1="460" y1="33" x2="460" y2="47"/>
+              <line x1="500" y1="33" x2="500" y2="47"/><line x1="540" y1="33" x2="540" y2="47"/>
+            </g>
+            <g font-family="Verdana, sans-serif" font-size="11" text-anchor="middle">
+              <circle cx="80" cy="40" r="9" fill="#554FA0"/><text x="80" y="44" fill="#fff" font-weight="bold" font-size="10">1</text>
+              <circle cx="250" cy="40" r="9" fill="#554FA0"/><text x="250" y="44" fill="#fff" font-weight="bold" font-size="10">2</text>
+              <circle cx="480" cy="40" r="9" fill="#554FA0"/><text x="480" y="44" fill="#fff" font-weight="bold" font-size="10">3</text>
+              <text x="280" y="18" fill="#778899" font-size="10">sensors along the track</text>
+              <text x="165" y="80" fill="#3c3880">Timer 1 &#183; Distance 1</text>
+              <text x="280" y="122" fill="#3c3880">Timer 2 &#183; Distance 2</text>
+              <text x="165" y="100" fill="#778899" font-size="10">slow speeds</text>
+              <text x="280" y="142" fill="#778899" font-size="10">higher speeds</text>
+            </g>
+            <line x1="84" y1="66" x2="246" y2="66" stroke="#554FA0" stroke-width="1.5" marker-start="url(#a)" marker-end="url(#a)"/>
+            <line x1="84" y1="108" x2="476" y2="108" stroke="#554FA0" stroke-width="1.5" marker-start="url(#a)" marker-end="url(#a)"/>
+            <g stroke="#554FA0" stroke-width="1" stroke-dasharray="3 3">
+              <line x1="80" y1="50" x2="80" y2="112"/><line x1="250" y1="50" x2="250" y2="70"/><line x1="480" y1="50" x2="480" y2="112"/>
+            </g>
+          </svg>
+        <figcaption>Both timers start at sensor 1</figcaption>
+      </figure>
+
       <p>There are several approaches to specifying what type of sensors will control the Speedometer's operation:</p>
-      
-      <ul>
-      
-      <li><a href="#block">Block occupancy sensors</a></li>
-      <li><a href="#location">Location sensors</a></li>
-      <li><a href="#single">Single sensor (less common)</a></li>
-      
-      </ul>
-      
+
+      <div class="link-grid">
+        <a class="link-card" href="#block"><i class="fa fa-square" aria-hidden="true"></i>
+          <span>Block occupancy sensors<small>The most common setup</small></span></a>
+        <a class="link-card" href="#location"><i class="fa fa-crosshairs" aria-hidden="true"></i>
+          <span>Location sensors<small>IR or photoresistor "spot" sensors</small></span></a>
+        <a class="link-card" href="#single"><i class="fa fa-circle-o" aria-hidden="true"></i>
+          <span>Single sensor (less common)<small>One block, or a loop</small></span></a>
+      </div>
+
       <p>In all cases, you enter the system names of the sensors in the appropriate fields on the screen shown above,
-      the "triggering event" (either <em>entry</em> or <em>exit</em>, when the sensor becomes <em>Active</em> or 
+      the "triggering event" (either <em>entry</em> or <em>exit</em>, when the sensor becomes <em>Active</em> or
       <em>Inactive</em>), and the distance between them as described in each section below. The <strong>To Metric
       units</strong> button will change distance to scale centimeters and speed to scale kilometers/hour.</p>
 
-      <p>The <strong>Start</strong> button starts the speed timing. Once you click the Start button, you can't 
-      change the configuration.  If you do need to change any of the configuration, you can close the current 
+      <p>The <strong>Start</strong> button starts the speed timing. Once you click the Start button, you can't
+      change the configuration.  If you do need to change any of the configuration, you can close the current
       Speedometer window and open a new one. You can also have multiple Speedometer windows open at
       the same time.</p>
-      
-      <p>When a train starts to move into the field of the specified sensors, the three dots along 
+
+      <p>When a train starts to move into the field of the specified sensors, the three dots along
       the right side of the Speedometer window will change color to indicate sensor status:</p>
 
-      <ul>
-        <li>Red for "Unknown", no message seen yet</li>
-        <li>White for "Unoccupied"</li>
-        <li>Green or Yellow for "Occupied"</li>
-      </ul>
+      <table class="col-table" style="max-width: 420px;">
+        <thead><tr><th>Dot</th><th>Status</th></tr></thead>
+        <tbody>
+          <tr><td><span class="dot" style="background:#dc2626"></span> Red</td><td>"Unknown", no message seen yet</td></tr>
+          <tr><td><span class="dot" style="background:#fff"></span> White</td><td>"Unoccupied"</td></tr>
+          <tr><td><span class="dot" style="background:#16a34a"></span><span class="dot" style="background:#eab308"></span> Green or Yellow</td><td>"Occupied"</td></tr>
+        </tbody>
+      </table>
 
       <p>The <strong>Timer 1 Speed</strong> and <strong>Timer 2 Speed</strong> and <strong>Time (seconds)</strong>
-      will be displayed after the sensors are triggered by a train</p>
-      
-      <p>An additional button, <strong>Save as default</strong>, allows you to save configuration values (except 
+      will be displayed after the sensors are triggered by a train.</p>
+
+      <p>An additional button, <strong>Save as default</strong>, allows you to save configuration values (except
       for metric/English unit conversion) that will appear in any additional or subsequent speedometers that you open.
       Note that if the sensors specified are not defined on your layout, the tool will automatically create them in the
       Sensor Table.</p>
 
       <!-- ************************* ****************************** **************************** ************* -->
-      
+
       <h2 id="block">Using block occupancy sensors</h2>
-      
-      <p>The most common usage is to enter the names of sensors that report occupancy (Active or Inactive indicating 
-      occupied or unocciped) for each of three blocks.  Timing will start or stop depending on whether you select
+
+      <p>The most common usage is to enter the names of sensors that report occupancy (Active or Inactive indicating
+      occupied or unoccupied) for each of three blocks.  Timing will start or stop depending on whether you select
       <strong>"entry"</strong> or <strong>"exit"</strong> for each block.</p>
-      
+
       <p>Enter the system names for the sensors that report occupancy of each of the three blocks.</p>
-      
+
       <p>The distances you enter in fields <strong>Distance 1</strong> and <strong>Distance 2</strong> should be
       measured according to whether you select <strong>"entry"</strong> or <strong>"exit"</strong> for any
-      paticular occupancy sensor.  Remember that distances should be entered in <em>scale</em> feet or centimeters
-      according to your selection of units.  A "scale" measure is simply the actual measure multiplied by the 
+      particular occupancy sensor.  Remember that distances should be entered in <em>scale</em> feet or centimeters
+      according to your selection of units.  A "scale" measure is simply the actual measure multiplied by the
       scale of the trains you are using, e.g. 87.1 for HO. For example, a measured two foot distance between sensors
       on an HO layout would be 2*87.1 = 174 scale feet.</p>
-      
+
       <p>Measure distance as follows:</p>
-      <ul>
-      <li>If you select "entry" for all sensors, so that timing starts and stops when a train enters a block, 
-      then enter the distance from the start of block 1 to the start of block 2 (<strong>Distance 1</strong>), 
-      and the distance from the start of block 1 to the start of block 3 (<strong>Distance 2</strong>)).</li>
-      <li>If you select "exit" for all sensors, so that timing will start or stop when a train exits a block, 
-      then enter the distance from the end of block 1 to the end of block 2 (<strong>Distance 1</strong>), and
-      the distance from the end of block 1 to the end of block 3 (<strong>Distance 2</strong>) as the two distances.</li>
-      <li>If you select "entry" for any sensor and "exit" for another, then enter the distance from the start of
-      any block where you selected "entry" to the end of any block where you selected "exit" as your distances.</li>
-      </ul>
 
-
+      <div class="card-grid">
+        <div class="card">
+          <h3><i class="fa fa-sign-in" aria-hidden="true"></i> All "entry"</h3>
+          <p>If you select "entry" for all sensors, so that timing starts and stops when a train enters a block,
+          then enter the distance from the start of block 1 to the start of block 2 (<strong>Distance 1</strong>),
+          and the distance from the start of block 1 to the start of block 3 (<strong>Distance 2</strong>).</p>
+        </div>
+        <div class="card">
+          <h3><i class="fa fa-sign-out" aria-hidden="true"></i> All "exit"</h3>
+          <p>If you select "exit" for all sensors, so that timing will start or stop when a train exits a block,
+          then enter the distance from the end of block 1 to the end of block 2 (<strong>Distance 1</strong>), and
+          the distance from the end of block 1 to the end of block 3 (<strong>Distance 2</strong>) as the two distances.</p>
+        </div>
+        <div class="card">
+          <h3><i class="fa fa-exchange" aria-hidden="true"></i> Mixed</h3>
+          <p>If you select "entry" for any sensor and "exit" for another, then enter the distance from the start of
+          any block where you selected "entry" to the end of any block where you selected "exit" as your distances.</p>
+        </div>
+      </div>
 
       <!-- ************************* ****************************** **************************** ************* -->
-      
+
       <h2 id="location">Using location sensors</h2>
-      
-      <p>If your railroad has two or more "spot" or location sensors, e.g. IR or photoresistors that record a train 
-      passing by the sensor rather than occupying a block of track, you can similarly use these sensors to trigger 
+
+      <p>If your railroad has two or more "spot" or location sensors, e.g. IR or photoresistors that record a train
+      passing by the sensor rather than occupying a block of track, you can similarly use these sensors to trigger
       speedometer measurement.</p>
-      
-      <p>Enter the system names for the sensors you wish to use for speed measurement.  </p>
-      
+
+      <p>Enter the system names for the sensors you wish to use for speed measurement.</p>
+
       <p>The distances you enter in fields <strong>Distance 1</strong> and <strong>Distance 2</strong> should be
       measured according to whether you select <strong>"entry"</strong> or <strong>"exit"</strong> for any
-      paticular location sensor:</p>
-      
-      <ul>
-      <li>You should select either "entry" or "exit" for all sensors, so that timing starts and stops when a train
-      first enters the field of view of a sensor, or when it leaves the field of view.</li>  
-      <li>Enter the distance from sensor 1 to sensor 2 (<strong>Distance 1</strong>), and the distance from sensor
-      1 to sensor 3 (<strong>Distance 2</strong>) as the two distances.</li>
-      <li>Do NOT select "entry" for some sensors and "exit" for others as this will result in erroneous speed
-      calculations.</li>
+      particular location sensor:</p>
+
+      <ul class="prose">
+        <li>You should select either "entry" or "exit" for all sensors, so that timing starts and stops when a train
+        first enters the field of view of a sensor, or when it leaves the field of view.</li>
+        <li>Enter the distance from sensor 1 to sensor 2 (<strong>Distance 1</strong>), and the distance from sensor
+        1 to sensor 3 (<strong>Distance 2</strong>) as the two distances.</li>
       </ul>
 
-      
+      <div class="note">
+        <i class="fa fa-exclamation-triangle" aria-hidden="true"></i>
+        <p>Do NOT select "entry" for some sensors and "exit" for others as this will result in erroneous speed
+        calculations.</p>
+      </div>
+
       <!-- ************************* ****************************** **************************** ************* -->
-      
+
       <h2 id="single">Using a single block occupancy sensor</h2>
 
       <p>You can also set up the Speedometer to measure speed across a single block or around a loop using only a single
-      block occupancy sensor.  In both cases, the same block occupancy sensor name should be entered for both the first 
-      sensor and the second sensor.</p> 
-      
-      <ul>
-      <li><em>Measuring across a single block: </em> The first sensor should be set to <strong>"entry"</strong> and the 
-      second sensor should be set to <strong>"exit"</strong>. <strong>"Distance 1"</strong> should be set to the length
-      of the block plus the length of the train.  The Speedometer is measuring time from when the train first occupies
-      the block until it completely exits it.  Note that if your sensor has different delays for going active and inactive,
-      this approach may give incorrect results.</li>
-      <li><em>Measuring around a loop with part of it being a monitored block: </em> Both sensors are set to 
-      <strong>"entry"</strong> as the Speedometer is measuring from entry to entry on that single block sensor, 
-      start of lap to end of lap. Think of the start of the block as a start/finish line. By using "entry" for both start
-      and end, you don't have to worry about whether the block detector has equal on and off delays. <strong>"Distance 1"
-      </strong> should be set to the full length of the loop.  </li>
-      </ul>
+      block occupancy sensor.  In both cases, the same block occupancy sensor name should be entered for both the first
+      sensor and the second sensor.</p>
 
+      <div class="card-grid fit">
+        <div class="card">
+          <h3><i class="fa fa-arrows-h" aria-hidden="true"></i> Measuring across a single block</h3>
+          <p>The first sensor should be set to <strong>"entry"</strong> and the
+          second sensor should be set to <strong>"exit"</strong>. <strong>"Distance 1"</strong> should be set to the length
+          of the block plus the length of the train.  The Speedometer is measuring time from when the train first occupies
+          the block until it completely exits it.  Note that if your sensor has different delays for going active and inactive,
+          this approach may give incorrect results.</p>
+        </div>
+        <div class="card">
+          <h3><i class="fa fa-refresh" aria-hidden="true"></i> Measuring around a loop with part of it being a monitored block</h3>
+          <p>Both sensors are set to
+          <strong>"entry"</strong> as the Speedometer is measuring from entry to entry on that single block sensor,
+          start of lap to end of lap. Think of the start of the block as a start/finish line. By using "entry" for both start
+          and end, you don't have to worry about whether the block detector has equal on and off delays. <strong>"Distance 1"</strong>
+          should be set to the full length of the loop.</p>
+        </div>
+      </div>
 
       <!-- ************************* ****************************** **************************** ************* -->
-      
-     <h2>Setting up the Speedometer using LocoNet  (content of this section last updated in 2008)</h2>
+
+      <h2 id="loconet">Setting up the Speedometer using LocoNet <span class="since">content last updated in 2008</span></h2>
 
       <p>To do this, enter Sensor numbers in the three fields. This is a number (like "23") for the
       DCC address of the BDL16, DS54, etc. channel that will report when the occupancy changes. The
@@ -149,10 +449,11 @@
       locomotive onto the block you're interested in. You'll see the sensor message, complete with
       number, in the window that looks something like this:</p>
 
-      <pre>
-   General sensor input report: contact 161 (DS54 20 ch1 Sw  input)
-        (BDL16 10 A2) is Lo
-</pre>The contact number, 161 in this case, is what you want.
+      <pre class="code">General sensor input report: contact 161 (DS54 20 ch1 Sw  input)
+     (BDL16 10 A2) is Lo</pre>
+
+      <p>The contact number, 161 in this case, is what you want.</p>
+
       <p>There are three Sensors so you can have a shorter interval for slow speeds and a longer
       interval for fast speeds. The timing is from Sensor 1 to Sensor 2, and from Sensor 1 to
       Sensor 3.</p>
@@ -164,24 +465,23 @@
       <p>You also enter the distance in <em>scale</em> feet between the various points. If you're
       using "on entrance", measure using the entrance end of the block.</p>
 
+      <h2 id="related">Related tools</h2>
+
       <p>Also check out the JMRI Help pages on:</p>
 
-      <ul>
-        <li>
-          <a href="SpeedMatch.shtml">Speed Matching</a>
-        </li>
+      <div class="link-grid">
+        <a class="link-card" href="SpeedMatch.shtml"><i class="fa fa-sliders" aria-hidden="true"></i>
+          <span>Speed Matching</span></a>
+        <a class="link-card" href="NCE-Speedometer.shtml"><i class="fa fa-tachometer" aria-hidden="true"></i>
+          <span>The NCE speedometer</span></a>
+        <a class="link-card" href="../../hardware/bachrus/index.shtml"><i class="fa fa-tachometer" aria-hidden="true"></i>
+          <span>The Bachrus speedometer</span></a>
+      </div>
 
-        <li>The <a href="NCE-Speedometer.shtml">NCE speedometer</a>
-        </li>
-
-        <li>The <a href="../../hardware/bachrus/index.shtml">Bachrus speedometer</a>
-        </li>
-      </ul>
       <!--#include virtual="/help/en/parts/Footer.shtml" -->
-    </div>
-    <!-- closes #mainContent-->
+    </main>
+    <!-- closes main -->
   </div>
-  <!-- closes #mBody-->
-  <script src="/js/help.js"></script>
+  <!-- closes layout -->
 </body>
 </html>
