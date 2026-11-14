@@ -1,47 +1,300 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta name="generator" content="HTML Tidy for HTML5 for Apple macOS version 5.8.0">
-  <title>JMRI: Virtual Sound Decoder</title><!--#include virtual="/help/en/parts/Style.shtml" -->
-  <!-- DecoderPro Styles -->
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>JMRI: Virtual Sound Decoder</title>
 
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+  <link rel="icon" href="/images/jmri.ico" type="image/png">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="/js/help.js"></script>
   <style>
-    .dp-center {text-align: center;}
-    .dp-right {text-align: right;}
+    /* Base */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; font-family: Verdana, sans-serif; font-size: 90%; color: #1e293b; }
+    a:link { color: #554FA0; }
+    a:visited { color: #090051; }
+    a:hover { color: #7b74c8; }
+    .skipLink { position: absolute; left: -999px; width: 990px; }
+
+    /* Fixed nav bar — styles Header.shtml's markup */
+    #mainNav {
+      background: #554FA0;
+      color: white;
+      width: 100%;
+      position: fixed;
+      top: 0;
+      height: 64px;
+      z-index: 50;
+      display: flex;
+      align-items: center;
+      padding: 0 8px;
+      overflow: visible;
+    }
+    .button {
+      color: white;
+      background: transparent;
+      border: none;
+      padding: 8px 14px;
+      cursor: pointer;
+      text-decoration: none;
+      white-space: nowrap;
+      font-family: inherit;
+      font-size: 0.85rem;
+      vertical-align: middle;
+    }
+    #mainNav a:link, #mainNav a:visited { color: white; text-decoration: none; }
+    .button:hover { background: rgba(255,255,255,0.12); border-radius: 6px; }
+    .inline { display: inline-flex; align-items: center; }
+    .xlarge { font-size: 1.3rem; }
+    #mainNav .floatRight { margin-left: auto; }
+    .dropdown { position: relative; }
+    .dropdown-content {
+      position: absolute;
+      top: 100%;
+      right: 0;
+      background: #3c3880;
+      min-width: 170px;
+      z-index: 100;
+      box-shadow: 0 4px 12px rgba(0,0,0,.3);
+      border-radius: 0 0 8px 8px;
+    }
+    .dropdown-menuitem {
+      display: block;
+      padding: 9px 16px;
+      color: white;
+      text-decoration: none;
+      white-space: nowrap;
+      font-size: 0.82rem;
+    }
+    .dropdown-menuitem:hover { background: rgba(255,255,255,0.12); }
+    @media (max-width: 1024px) { #hor-nav { display: none; } }
+    @media (min-width: 1025px) { #drop-nav, #show-side { display: none; } }
+
+    /* Sidebar — matches homepage and Acknowledgements page */
+    #side {
+      position: sticky;
+      top: 64px;
+      width: 220px;
+      flex-shrink: 0;
+      align-self: flex-start;
+      max-height: calc(100vh - 64px);
+      overflow-y: auto;
+      background: #fff;
+      border-right: 1px solid rgba(119,136,153,0.15);
+      box-shadow: 2px 0 12px rgba(0,0,0,0.04);
+      padding: 0 0 2rem 0;
+    }
+    #side > div[style*="text-align: center"],
+    #side > div#manual {
+      background: #554FA0;
+      color: white !important;
+      font-weight: 600;
+      font-size: 0.78rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 0.65rem 1rem;
+      margin: 0;
+    }
+    #side dl { padding: 0.25rem 0.75rem 0 0.75rem; margin: 0; }
+    #side dt {
+      font-size: 0.82rem;
+      font-weight: 700;
+      margin: 0.65rem 0 0.1rem 0;
+      padding: 0;
+      color: #554FA0;
+      border: none;
+    }
+    #side dt a, #side dt a:visited { color: #554FA0 !important; font-weight: 700; }
+    #side dd {
+      font-size: 0.72rem;
+      color: #555;
+      line-height: 1.45;
+      margin: 0 0 0.35rem 0;
+      padding: 0 0 0.45rem 0;
+      border-bottom: 1px solid rgba(119,136,153,0.1);
+    }
+    #side dd a, #side dd a:visited { color: #554FA0 !important; font-weight: normal; }
+    #side h3 {
+      font-size: 0.72rem !important;
+      font-weight: 700 !important;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: #778899 !important;
+      padding: 0.85rem 0.75rem 0.25rem 0.75rem !important;
+      margin: 0 !important;
+      border: none !important;
+      background: none;
+    }
+    #side h4 {
+      font-size: 0.72rem !important;
+      color: #778899 !important;
+      font-weight: 600 !important;
+      padding: 0.35rem 0 0.1rem 0.4rem !important;
+      margin: 0 !important;
+      border: none !important;
+    }
+    #side ul { padding: 0 0 0 0.4rem; margin: 0; }
+    #side li { font-size: 0.74rem; padding: 0.12rem 0 0.12rem 0.3rem; border: none; color: #444; list-style: none; }
+    #side li a, #side li a:visited { color: #554FA0 !important; font-weight: normal; }
+    #side p { font-size: 0.72rem; color: #555; margin: 0.1rem 0 0.25rem 0; line-height: 1.4; }
+
+    /* Facelift content styles */
+    html { scroll-behavior: smooth; }
+    main h2 {
+      font-size: 1.15rem; font-weight: 800; color: #3c3880;
+      margin: 36px 0 12px; padding-bottom: 8px; border-bottom: 2px solid #e2e8f0;
+      scroll-margin-top: 80px;
+    }
+    main h3 { font-size: 0.95rem; font-weight: 800; color: #554FA0; margin: 20px 0 8px; scroll-margin-top: 80px; }
+    main p, main li { font-size: 0.85rem; color: #374151; line-height: 1.7; }
+    main p { margin: 0 0 12px; }
+    main ul.prose, main ol.prose { margin: 0 0 12px; padding-left: 1.4rem; }
+    main ul.prose { list-style: disc; }
+    main ol.prose { list-style: decimal; }
+    main code { font-size: 0.8em; background: #f1f0fa; color: #3c3880; padding: 1px 5px; border-radius: 4px; }
+    .hero { background: linear-gradient(135deg, #554FA0 0%, #3c3880 100%); border-radius: 12px; padding: 32px 36px; margin-bottom: 28px; }
+    .hero h1 { color: white; font-size: 1.75rem; font-weight: 800; margin: 0 0 10px; line-height: 1.2; border: none; text-align: left; }
+    .hero h1 .fa { color: #FFD700; margin-right: 10px; }
+    .hero p { color: rgba(255,255,255,0.88); font-size: 0.88rem; margin: 0 0 20px; line-height: 1.65; max-width: 560px; }
+    .hero p a { color: #FFD700; }
+    .hero-pills { display: flex; gap: 8px; flex-wrap: wrap; }
+    .hero-pill {
+      border: 1.5px solid rgba(255,255,255,0.55); color: white !important; font-size: 0.78rem;
+      padding: 6px 14px; border-radius: 8px; text-decoration: none; font-weight: 500;
+      background: rgba(255,255,255,0.1);
+    }
+    .hero-pill:hover { background: rgba(255,255,255,0.22); }
+    .hero-pill.primary { background: #FFD700; color: #3c3880 !important; font-weight: 700; border-color: #FFD700; }
+    .callout {
+      display: flex; gap: 14px; align-items: flex-start; background: #f1f0fa;
+      border-left: 4px solid #554FA0; border-radius: 8px; padding: 16px 18px; margin-bottom: 14px;
+    }
+    .callout > .fa { color: #554FA0; font-size: 1.4rem; margin-top: 2px; }
+    .callout h2 { margin: 0 0 6px; padding: 0; border: none; font-size: 1rem; }
+    .callout p:last-child { margin-bottom: 0; }
+    .note {
+      display: flex; gap: 12px; align-items: flex-start; background: #fff8db;
+      border-left: 4px solid #e0b100; border-radius: 8px; padding: 12px 16px; font-size: 0.82rem !important;
+    }
+    .note > .fa { color: #b38b00; font-size: 1.1rem; margin-top: 3px; }
+    .card-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 12px; margin-bottom: 14px; }
+    .card {
+      border: 1px solid #e2e8f0; border-top: 4px solid #554FA0; border-radius: 10px;
+      background: #fff; padding: 14px 16px; scroll-margin-top: 80px;
+    }
+    .card h3 { margin: 0 0 8px; display: flex; align-items: center; gap: 8px; }
+    .card p, .card li { font-size: 0.8rem; }
+    .card > :last-child { margin-bottom: 0; }
+    .chip-row { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 14px; padding: 0; list-style: none; }
+    .chip-row li, a.chip {
+      display: inline-flex; align-items: center; gap: 7px; font-size: 0.78rem; color: #3c3880 !important;
+      padding: 5px 12px; border: 1px solid #e2e8f0; border-radius: 999px; background: #f8f7fd; text-decoration: none;
+    }
+    a.chip:hover { background: #f1f0fa; }
+    .chip-row .fa { color: #554FA0; }
+    .col-table { width: 100%; max-width: 680px; border-collapse: collapse; font-size: 0.8rem; margin: 4px 0 14px; }
+    .col-table th { background: #f1f0fa; color: #554FA0; font-weight: 700; padding: 7px 12px; text-align: left; border: 1px solid #e2e8f0; }
+    .col-table td { padding: 6px 12px; border: 1px solid #e2e8f0; color: #374151; vertical-align: top; }
+    .col-table td:first-child { font-weight: 700; color: #3c3880; white-space: nowrap; }
+    .col-table tr:nth-child(even) td { background: #fafafa; }
+    .steps-wrap { display: flex; gap: 24px; align-items: flex-start; flex-wrap: wrap; }
+    .steps { counter-reset: step; list-style: none; margin: 0 0 12px; padding: 0; flex: 1 1 380px; min-width: 0; }
+    .steps > li { counter-increment: step; position: relative; padding: 4px 0 14px 46px; }
+    .steps > li::before {
+      content: counter(step); position: absolute; left: 0; top: 0; width: 30px; height: 30px; border-radius: 50%;
+      background: #554FA0; color: white; font-weight: 800; font-size: 0.85rem;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .steps > li::after { content: ""; position: absolute; left: 14px; top: 34px; bottom: 4px; width: 2px; background: #e2e8f0; }
+    .steps > li:last-child::after { display: none; }
+    .shot { flex: 0 1 380px; margin: 0; }
+    .shot.sticky { position: sticky; top: 84px; }
+    .shot img { width: 100%; height: auto; border-radius: 8px; border: 1px solid #e2e8f0; box-shadow: 0 4px 18px rgba(0,0,0,0.08); display: block; }
+    .shot figcaption { font-size: 0.72rem; color: #778899; text-align: center; margin-top: 8px; }
+    @media (max-width: 900px) { .shot.sticky { position: static; } }
+    .split { display: flex; gap: 24px; align-items: flex-start; flex-wrap: wrap; }
+    .split > .split-main { flex: 1 1 380px; min-width: 0; }
+    .link-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 10px; margin-bottom: 14px; }
+    .link-card {
+      display: flex; align-items: center; gap: 10px; padding: 12px 14px; font-size: 0.82rem; font-weight: 700;
+      border: 1px solid #e2e8f0; border-left: 4px solid #554FA0; border-radius: 8px; background: #fff;
+      color: #554FA0 !important; text-decoration: none;
+    }
+    .link-card:hover { box-shadow: 0 2px 12px rgba(85,79,160,0.12); }
+    .link-card small { display: block; font-weight: 400; color: #4b5563; font-size: 0.74rem; margin-top: 2px; }
+    .topic-card {
+      display: flex; gap: 14px; align-items: flex-start; padding: 14px 16px;
+      border: 1px solid #e2e8f0; border-left: 4px solid #554FA0; border-radius: 10px;
+      background: #fff; text-decoration: none; color: inherit !important;
+    }
+    a.topic-card:hover { box-shadow: 0 2px 14px rgba(85,79,160,0.14); border-left-color: #3c3880; }
+    .topic-icon {
+      width: 40px; height: 40px; flex-shrink: 0; border-radius: 10px; display: flex; align-items: center; justify-content: center;
+      background: linear-gradient(135deg, #554FA0 0%, #3c3880 100%); color: white; font-size: 1.1rem;
+    }
+    .topic-name { font-weight: 800; color: #554FA0; font-size: 0.88rem; margin: 1px 0 4px; }
+    .topic-desc { font-size: 0.77rem !important; color: #4b5563 !important; line-height: 1.5 !important; margin: 0 !important; }
+    .diagram { background: #fff; border: 1px solid #e2e8f0; border-radius: 10px; padding: 14px 16px; margin: 0; }
+    .diagram svg { width: 100%; height: auto; display: block; }
+    .diagram figcaption { font-size: 0.72rem; color: #778899; text-align: center; margin-top: 6px; }
+    .card-grid.fit { grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); }
+    main .since { display: inline-block; font-size: 0.66rem; font-weight: 700; color: #554FA0; background: #f1f0fa; border: 1px solid #d9d6f0;
+      border-radius: 999px; padding: 0 8px; margin: 0 4px; vertical-align: middle; line-height: 1.6; }
+    pre.code { font-size: 0.76rem; background: #f1f0fa; color: #3c3880; border-radius: 8px; padding: 10px 14px; overflow-x: auto; margin: 0 0 12px; }
+    .tag { display: inline-block; font-size: 0.66rem; font-weight: 700; border-radius: 999px; padding: 0 8px; line-height: 1.7; }
+    .tag.ok { background: #dcfce7; color: #166534; }
+    .tag.maybe { background: #fef9c3; color: #854d0e; }
+    .tag.no { background: #fee2e2; color: #991b1b; }
+    .opt { border: 1px solid #e2e8f0; border-radius: 12px; margin: 0 0 16px; overflow: hidden; scroll-margin-top: 80px; }
+    .opt h3 { margin: 0 !important; padding: 10px 16px !important; background: #f8f7fd; border-bottom: 1px solid #e2e8f0; font-size: 0.95rem; }
+    .opt-body { padding: 12px 16px 4px; }
+    .opt-body > p { margin: 0 0 10px; }
+    .opt-meta { font-size: 0.78rem; color: #475569; background: #f1f5f9; border-radius: 8px; padding: 6px 10px; }
+    .opt-meta .fa { color: #554FA0; margin-right: 4px; }
+    .opt-label { font-size: 0.72rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: #94a3b8; margin: 0 0 4px !important; }
+    .opt-sub { border-top: 1px dashed #e2e8f0; padding-top: 10px; }
+    .opt .note { margin-bottom: 10px; }
+    .opt-index { margin: 0 0 18px; }
   </style>
+  <!--#include virtual="/help/en/parts/FaceliftSidebar.shtml" -->
 </head>
 <body>
   <!--#include virtual="/help/en/parts/Header.shtml" -->
 
-  <div id="mBody">
+  <div style="display: flex; padding-top: 64px; min-height: calc(100vh - 64px);">
     <!--#include virtual="Sidebar.shtml" -->
 
-    <div id="mainContent">
-      <h1>Virtual Sound Decoder</h1>
-
-      <div class="dp-right">
-        <p><a href="index.shtml">Back</a>
-        </p>
-      </div>
-
-      <hr>
-
-      <h4>VSD File and Configuration</h4>
-
-      <p><span id="product_desc">The <strong>VSD File</strong> is a ZIP archive containing all of
+    <main style="flex: 1; min-width: 0; padding: 32px 24px 48px;">
+      <div class="hero">
+        <h1 id="TopOfPage"><i class="fa fa-file-archive-o" aria-hidden="true"></i>VSD File and Configuration</h1>
+        <p><span id="product_desc">The <strong>VSD File</strong> is a ZIP archive containing all of
       the source audio files, plus a Configuration File that tells the Virtual Sound Decoder when
       and how to use the sound files, plus a License information file license.txt</span>.</p>
+        <div class="hero-pills">
+          <a class="hero-pill primary" href="#config">Configuration File &rarr;</a>
+          <a class="hero-pill" href="#required">Required elements</a>
+          <a class="hero-pill" href="#optional">Optional elements</a>
+          <a class="hero-pill" href="index.shtml">VSD overview</a>
+        </div>
+      </div>
+
+      <h2 id="vsdfile">The VSD File</h2>
 
       <p>An example VSD file is included with the package, more examples are available for download
       <a href="https://github.com/JMRI/vsdecoder">on the web</a> and you can make (and share!) your
       own.</p>
 
-      <p>To open a VSD File you may have to rename the file extension "vsd" to "zip" first.</p>
+      <div class="note">
+        <i class="fa fa-info-circle" aria-hidden="true"></i>
+        <p>To open a VSD File you may have to rename the file extension "vsd" to "zip" first.</p>
+      </div>
 
-      <p>A general overview of the VSD file and its components can be found <a href=
+      <p style="margin-top: 12px;">A general overview of the VSD file and its components can be found <a href=
       "https://sourceforge.net/p/searchlight2/wiki4/VSD_File_Definition/">here</a>.</p>
 
-      <h4>Configuration File</h4>
+      <h2 id="config">Configuration File</h2>
 
       <p>The <strong>config.xml</strong> file can be created or edited using a standard text editor
       or a <a href="../../doc/Technical/XmlEditors.shtml">XML
@@ -54,243 +307,220 @@
       Most are documented as tags, so you can copy and paste it into your config.xml file, if
       desired.</p>
 
-      <h4>Required configuration elements</h4>
+      <h3 id="required">Required configuration elements</h3>
 
       <p>Structure of config.xml for all locomotive types:</p>
 
-      <pre>
-      &lt;vsdecoder-config&gt;
+      <pre class="code">&lt;vsdecoder-config&gt;
 
-          &lt;profile name="..."&gt;
+    &lt;profile name="..."&gt;
 
-              &lt;sound-event name="ENGINE" ...&gt;
-               ...
-              &lt;/sound-event&gt;
+        &lt;sound-event name="ENGINE" ...&gt;
+         ...
+        &lt;/sound-event&gt;
 
-              &lt;sound name="ENGINE" type="..."&gt;
-               ...
-              &lt;/sound&gt;
+        &lt;sound name="ENGINE" type="..."&gt;
+         ...
+        &lt;/sound&gt;
 
-          &lt;/profile&gt;
+    &lt;/profile&gt;
 
-      &lt;/vsdecoder-config&gt;
-      </pre>
-      <p>Note: the config.xml file can contain one or more profiles</p>
+&lt;/vsdecoder-config&gt;</pre>
 
-      <p>Remarks:</p>
-
-      <p>Top-speed is the prototype maximum speed in mph.<br>
-      Driver-diameter is the diameter of the prototype driver wheel in inches.</p>
-
-      <h4>Optional configuration elements</h4>
-
-      <h5>Auto-Start Engine</h5>
-
-      <p>Description:<br>
-      Beside the "Auto Start Engine" option in VSD Preferences you may want to use this advanced
-      option in your config.xml. Since this option is allowed per Engine, you could have
-      auto-start-engines and non-auto-start-engines side by side.<br>
-      Optional. Must be declared in the tag <strong>sound name="ENGINE"</strong>. Default value:
-      "no"<br>
-      <em>Since JMRI 4.11.3</em></p>
-
-      <p>Example:</p>
-
-      <pre>
-      &lt;auto-start&gt;yes&lt;/auto-start&gt;
-      </pre>
-      <h5 id="engine_startstop">Engine Start and Stop by a throttle key</h5>
-
-      <p>Description:<br>
-      If desired, you may define a throttle button to start and to stop the engine sound.<br>
-      Optional. Must be declared in the tag <strong>sound-event name="ENGINE"</strong>.<br>
-      <em>Since JMRI 4.11.4</em></p>
-
-      <p>Example:</p>
-
-      <pre>
-      &lt;trigger name="ENGINE_STARTSTOP" type="THROTTLE"&gt;
-          &lt;event-name&gt;F4&lt;/event-name&gt;
-          &lt;target-name&gt;ENGINE&lt;/target-name&gt;
-          &lt;action&gt;NOTHING&lt;/action&gt;
-      &lt;/trigger&gt;
-      </pre>
-      <p>Action "STOP_AT_ZERO":<br>
-      With the example above you can stop the engine at any speed. Using the action "STOP_AT_ZERO"
-      instead of "NOTHING" prevents the engine from stopping if the speed is not zero.<br>
-      <em>Since JMRI 4.19.2</em></p>
-
-      <h5>More throttle key functions: Brake-Key, Half-Speed-Key and Coast-Key</h5>
-
-      <p>Description:<br>
-      Trigger name for Brake-Key: BRAKE_KEY<br>
-      Trigger name for Half-Speed: HALF_SPEED<br>
-      Trigger name for Coast-Key: COAST<br>
-      All these Triggers are intended for Engine type "steam1".<br>
-      Optional. Must be declared in the tag <strong>sound-event name="ENGINE"</strong>.<br>
-      <em>Since JMRI 4.13.3</em></p>
-
-      <p>Important note on Brake-Key and Half-speed: Please setup those keys in Virtual Sound
-      Decoder only, if your DCC decoder supports such features and can be set likewise.<br>
-      Using a Brake-Key depends on the specification of your DCC decoder. Some DCC decoder support
-      a brake time, which is an optional deceleration-rate and lower than the original one. I
-      recommend to use a throttle key with momentum behavior as the Brake-Key. Don't forget to set
-      the deceleration-rate (both in VSD and in your DCC decoder) to a high value, e.g. 250. If you
-      want to define a brake time in VSD, please do declare (e.g.):</p>
-
-      <pre>
-      &lt;brake-time&gt;30&lt;/brake-time&gt;
-      </pre>
-      <h5>Acceleration-Rate and Deceleration-Rate</h5>
-
-      <p>Description:<br>
-      Allows to set an acceleration-rate and a deceleration-rate for Engine type "steam1". Please
-      note that it is necessary to set the accel-/decel-rates for your DCC-Decoder likewise.<br>
-      Optional. Must be declared in the tag <strong>sound name="ENGINE" type="steam1"</strong>.
-      Default value: 35 / 18<br>
-      <em>Since JMRI 4.13.3</em></p>
-
-      <p>Example:</p>
-
-      <pre>
-      &lt;accel-rate&gt;35&lt;/accel-rate&gt;
-      &lt;decel-rate&gt;18&lt;/decel-rate&gt;
-      </pre>
-      <h5>Reference Distance</h5>
-
-      <p>Description:<br>
-      It's recommended to setup this value for each sound tag. The reason for this is the sound
-      attenuation model of OpenAL. Sounds with distance to listener position lower than
-      reference-distance will not have any attenuation and the volume of the Audio Source will be
-      as defined by the gain setting.<br>
-      Optional. Must be declared in the tag <strong>sound</strong> previous to a gain value.
-      Default value: 1.0<br>
-      <em>Since JMRI 4.11.4</em></p>
-
-      <p>Example:</p>
-
-      <pre>
-      &lt;reference-distance&gt;3.0&lt;/reference-distance&gt;
-      </pre>
-      <h5>Engine Gain</h5>
-
-      <p>Description:<br>
-      This element allows to adjust the engine gain for steam1 and diesel3 engine types.<br>
-      For engine type steam1 the gain value must be in the range of 0.4 and 1.0.<br>
-      Optional. Must be declared in the tag <strong>sound name="ENGINE"</strong>. Default value:
-      0.8<br>
-      <em>Since JMRI 4.11.7</em></p>
-
-      <p>Example:</p>
-
-      <pre>
-      &lt;engine-gain&gt;0.6&lt;/engine-gain&gt;
-      </pre>
-      <h5 id="dynamic_gain">Dynamic Gain</h5>
-
-      <p>Description:<br>
-      This element allows to activate an option for steam1 engine types.<br>
-      The engine volume is raised a bit when accelerating and lowered a bit when decelerating.<br>
-      Optional. The declaration should be made in the tag <strong>sound name="ENGINE"</strong>
-      right after element engine-gain.<br>
-      Default value: no<br>
-      <em>Since JMRI 4.23.6</em></p>
-
-      <p>Example:</p>
-
-      <pre>
-      &lt;dynamic-gain&gt;yes&lt;/dynamic-gain&gt;
-      </pre>
-
-      <h5 id="chuff_fade_out">Chuff Fade Out</h5>
-
-      <p>Description:<br>
-      This element allows to activate an option for steam1 engine types.<br>
-      If active and when coasting is triggered (by a function key or by a strong deceleration)
-      the chuffs are faded out.<br>
-      This function is limited to 16-bit sounds (e.g. Class64.vsd).<br>
-      For 8-bit sounds (like in Class94.vsd) please consider to resample your sound files.
-      With Audacity, a free audio editor, this can be done by import the 8-bit sound
-      and export as 16-bit sound.<br>
-      The declaration should be made in the tag <strong>sound name="ENGINE"</strong>
-      right after element dynamic-gain.<br>
-      Default value: no<br>
-      <em>Since JMRI 5.5.5</em></p>
-
-      <p>Example:</p>
-      <pre>
-      &lt;chuff-fade-out&gt;yes&lt;/chuff-fade-out&gt;
-      </pre>
-
-      <h5>Top Speed Reverse</h5>
-
-      <p>Description:<br>
-      There are steam locomotives where the maximum speed differs between forward and reverse, e.g.
-      the German BR 38 (P8).<br>
-      You can declare a maximum speed for reverse for engine type steam1.<br>
-      Optional. Must be declared in the tag <strong>sound name="ENGINE"</strong> right after
-      top-speed.<br>
-      Default value: value from "top-speed"<br>
-      <em>Since JMRI 4.13.5</em></p>
-
-      <p>Example:</p>
-
-      <pre>
-      &lt;top-speed-reverse&gt;31&lt;/top-speed-reverse&gt;
-      </pre>
-      <h5>Sleep Interval</h5>
-
-      <p>Description:<br>
-      Depending on the speed of the computer hardware, the timing of the loop-player
-      (sleep-interval) can be adjusted.<br>
-      E.g. I use 40 for my new computer and 55 for my Raspberry Pi 3 B+. This may help to avoid
-      sound-restarts.<br>
-      You can declare a sleep-interval for engine type diesel3 and steam1.<br>
-      The value must be in the range of 38 and 55. The unit is milliseconds.<br>
-      Optional. Must be declared in the tag <strong>sound name="ENGINE"</strong> before
-      decel-trigger-rpms.<br>
-      Default value: 50<br>
-      <em>Since JMRI 4.19.4</em></p>
-
-      <p>Example:</p>
-
-      <pre>
-      &lt;sleep-interval&gt;40&lt;/sleep-interval&gt;
-      </pre>
-      <h5 id="xy">Create XY coordinates output in console for a VSDecoder</h5>
-
-      <p>Description:<br>
-      Helpfull option to verify the setup of your VSDGeoData.xml file (see <a href=
-      "VSDLocationsMgr.shtml#advanced_location_following">Advanced Location Following</a>).<br>
-      The JMRI System Console output can be copied and edited for printing a route curve. I have
-      tested this with "LibreOffice Calc" and "Gnuplot".<br>
-      Optional. Must be declared right after the <code>&lt;profile&gt;</code> tag.<br>
-      Default value: "no"<br>
-      <em>Since JMRI 4.13.2</em></p>
-
-      <p>Example:</p>
-
-      <pre>
-      &lt;create-xy-series&gt;yes&lt;/create-xy-series&gt;
-      </pre>
-      <p>Console output:<br></p>
-
-      <pre>
-       vsdecoder.VSDecoder      INFO  - 3(S): -1.5     1.1 [AWT-EventQueue-0]
-       vsdecoder.VSDecoder      INFO  - 3(S): -1.489   1.1 [AWT-EventQueue-0]
-       vsdecoder.VSDecoder      INFO  - 3(S): -1.4173  1.1 [AWT-EventQueue-0]
-       vsdecoder.VSDecoder      INFO  - 3(S): -1.3456  1.1 [AWT-EventQueue-0]
-       ...
-      </pre>
-      <div class="dp-right">
-        <p><a href="index.shtml">Back</a>
-        </p>
+      <div class="note">
+        <i class="fa fa-info-circle" aria-hidden="true"></i>
+        <p><strong>Note:</strong> the config.xml file can contain one or more profiles.</p>
       </div>
+
+      <p style="margin-top: 12px;"><strong>Remarks:</strong></p>
+
+      <ul class="prose">
+        <li>Top-speed is the prototype maximum speed in mph.</li>
+        <li>Driver-diameter is the diameter of the prototype driver wheel in inches.</li>
+      </ul>
+
+      <h3 id="optional">Optional configuration elements</h3>
+
+      <div class="chip-row opt-index">
+        <a class="chip" href="#auto_start">Auto-Start Engine</a>
+        <a class="chip" href="#engine_startstop">Engine Start and Stop by a throttle key</a>
+        <a class="chip" href="#brake_key">More throttle key functions</a>
+        <a class="chip" href="#accel_rate">Acceleration-Rate and Deceleration-Rate</a>
+        <a class="chip" href="#reference_distance">Reference Distance</a>
+        <a class="chip" href="#engine_gain">Engine Gain</a>
+        <a class="chip" href="#dynamic_gain">Dynamic Gain</a>
+        <a class="chip" href="#chuff_fade_out">Chuff Fade Out</a>
+        <a class="chip" href="#top_speed_reverse">Top Speed Reverse</a>
+        <a class="chip" href="#sleep_interval">Sleep Interval</a>
+        <a class="chip" href="#xy">Create XY coordinates output in console for a VSDecoder</a>
+      </div>
+
+      <section class="opt" id="auto_start">
+        <h3>Auto-Start Engine <span class="since">since 4.11.3</span></h3>
+        <div class="opt-body">
+          <p>Beside the "Auto Start Engine" option in VSD Preferences you may want to use this advanced
+          option in your config.xml. Since this option is allowed per Engine, you could have
+          auto-start-engines and non-auto-start-engines side by side.</p>
+          <p class="opt-meta"><i class="fa fa-map-pin" aria-hidden="true"></i> Optional. Must be declared in the tag <strong>sound name="ENGINE"</strong>. Default value: "no"</p>
+          <p class="opt-label">Example:</p>
+          <pre class="code">&lt;auto-start&gt;yes&lt;/auto-start&gt;</pre>
+        </div>
+      </section>
+      <section class="opt" id="engine_startstop">
+        <h3>Engine Start and Stop by a throttle key <span class="since">since 4.11.4</span></h3>
+        <div class="opt-body">
+          <p>If desired, you may define a throttle button to start and to stop the engine sound.</p>
+          <p class="opt-meta"><i class="fa fa-map-pin" aria-hidden="true"></i> Optional. Must be declared in the tag <strong>sound-event name="ENGINE"</strong>.</p>
+          <p class="opt-label">Example:</p>
+          <pre class="code">&lt;trigger name="ENGINE_STARTSTOP" type="THROTTLE"&gt;
+    &lt;event-name&gt;F4&lt;/event-name&gt;
+    &lt;target-name&gt;ENGINE&lt;/target-name&gt;
+    &lt;action&gt;NOTHING&lt;/action&gt;
+&lt;/trigger&gt;</pre>
+          <p class="opt-sub"><strong>Action "STOP_AT_ZERO"</strong> <span class="since">since 4.19.2</span><br>
+          With the example above you can stop the engine at any speed. Using the action "STOP_AT_ZERO"
+          instead of "NOTHING" prevents the engine from stopping if the speed is not zero.</p>
+        </div>
+      </section>
+      <section class="opt" id="brake_key">
+        <h3>More throttle key functions: Brake-Key, Half-Speed-Key and Coast-Key <span class="since">since 4.13.3</span></h3>
+        <div class="opt-body">
+          <table class="col-table" style="max-width: 360px; margin: 0 0 8px;">
+            <thead><tr><th>Key</th><th>Trigger name</th></tr></thead>
+            <tbody>
+              <tr><td>Brake-Key</td><td><code>BRAKE_KEY</code></td></tr>
+              <tr><td>Half-Speed</td><td><code>HALF_SPEED</code></td></tr>
+              <tr><td>Coast-Key</td><td><code>COAST</code></td></tr>
+            </tbody>
+          </table>
+          <p>All these Triggers are intended for Engine type "steam1".</p>
+          <p class="opt-meta"><i class="fa fa-map-pin" aria-hidden="true"></i> Optional. Must be declared in the tag <strong>sound-event name="ENGINE"</strong>.</p>
+          <div class="note">
+            <i class="fa fa-exclamation-triangle" aria-hidden="true"></i>
+            <p><strong>Important note on Brake-Key and Half-speed:</strong> Please setup those keys in Virtual Sound
+            Decoder only, if your DCC decoder supports such features and can be set likewise.<br>
+            Using a Brake-Key depends on the specification of your DCC decoder. Some DCC decoders support
+            a brake time, which is an optional deceleration-rate and lower than the original one. I
+            recommend to use a throttle key with momentum behavior as the Brake-Key. Don't forget to set
+            the deceleration-rate (both in VSD and in your DCC decoder) to a high value, e.g. 250. If you
+            want to define a brake time in VSD, please do declare (e.g.):</p>
+          </div>
+          <pre class="code">&lt;brake-time&gt;30&lt;/brake-time&gt;</pre>
+        </div>
+      </section>
+      <section class="opt" id="accel_rate">
+        <h3>Acceleration-Rate and Deceleration-Rate <span class="since">since 4.13.3</span></h3>
+        <div class="opt-body">
+          <p>Allows to set an acceleration-rate and a deceleration-rate for Engine type "steam1". Please
+          note that it is necessary to set the accel-/decel-rates for your DCC-Decoder likewise.</p>
+          <p class="opt-meta"><i class="fa fa-map-pin" aria-hidden="true"></i> Optional. Must be declared in the tag <strong>sound name="ENGINE" type="steam1"</strong>.
+          Default value: 35 / 18</p>
+          <p class="opt-label">Example:</p>
+          <pre class="code">&lt;accel-rate&gt;35&lt;/accel-rate&gt;
+&lt;decel-rate&gt;18&lt;/decel-rate&gt;</pre>
+        </div>
+      </section>
+      <section class="opt" id="reference_distance">
+        <h3>Reference Distance <span class="since">since 4.11.4</span></h3>
+        <div class="opt-body">
+          <p>It's recommended to setup this value for each sound tag. The reason for this is the sound
+          attenuation model of OpenAL. Sounds with distance to listener position lower than
+          reference-distance will not have any attenuation and the volume of the Audio Source will be
+          as defined by the gain setting.</p>
+          <p class="opt-meta"><i class="fa fa-map-pin" aria-hidden="true"></i> Optional. Must be declared in the tag <strong>sound</strong> previous to a gain value.
+          Default value: 1.0</p>
+          <p class="opt-label">Example:</p>
+          <pre class="code">&lt;reference-distance&gt;3.0&lt;/reference-distance&gt;</pre>
+        </div>
+      </section>
+      <section class="opt" id="engine_gain">
+        <h3>Engine Gain <span class="since">since 4.11.7</span></h3>
+        <div class="opt-body">
+          <p>This element allows to adjust the engine gain for steam1 and diesel3 engine types.<br>
+          For engine type steam1 the gain value must be in the range of 0.4 and 1.0.</p>
+          <p class="opt-meta"><i class="fa fa-map-pin" aria-hidden="true"></i> Optional. Must be declared in the tag <strong>sound name="ENGINE"</strong>. Default value:
+          0.8</p>
+          <p class="opt-label">Example:</p>
+          <pre class="code">&lt;engine-gain&gt;0.6&lt;/engine-gain&gt;</pre>
+        </div>
+      </section>
+      <section class="opt" id="dynamic_gain">
+        <h3>Dynamic Gain <span class="since">since 4.23.6</span></h3>
+        <div class="opt-body">
+          <p>This element allows to activate an option for steam1 engine types.<br>
+          The engine volume is raised a bit when accelerating and lowered a bit when decelerating.</p>
+          <p class="opt-meta"><i class="fa fa-map-pin" aria-hidden="true"></i> Optional. The declaration should be made in the tag <strong>sound name="ENGINE"</strong>
+          right after element engine-gain. Default value: no</p>
+          <p class="opt-label">Example:</p>
+          <pre class="code">&lt;dynamic-gain&gt;yes&lt;/dynamic-gain&gt;</pre>
+        </div>
+      </section>
+      <section class="opt" id="chuff_fade_out">
+        <h3>Chuff Fade Out <span class="since">since 5.5.5</span></h3>
+        <div class="opt-body">
+          <p>This element allows to activate an option for steam1 engine types.<br>
+          If active and when coasting is triggered (by a function key or by a strong deceleration)
+          the chuffs are faded out.<br>
+          This function is limited to 16-bit sounds (e.g. Class64.vsd).<br>
+          For 8-bit sounds (like in Class94.vsd) please consider to resample your sound files.
+          With Audacity, a free audio editor, this can be done by import the 8-bit sound
+          and export as 16-bit sound.</p>
+          <p class="opt-meta"><i class="fa fa-map-pin" aria-hidden="true"></i> The declaration should be made in the tag <strong>sound name="ENGINE"</strong>
+          right after element dynamic-gain. Default value: no</p>
+          <p class="opt-label">Example:</p>
+          <pre class="code">&lt;chuff-fade-out&gt;yes&lt;/chuff-fade-out&gt;</pre>
+        </div>
+      </section>
+      <section class="opt" id="top_speed_reverse">
+        <h3>Top Speed Reverse <span class="since">since 4.13.5</span></h3>
+        <div class="opt-body">
+          <p>There are steam locomotives where the maximum speed differs between forward and reverse, e.g.
+          the German BR 38 (P8).<br>
+          You can declare a maximum speed for reverse for engine type steam1.</p>
+          <p class="opt-meta"><i class="fa fa-map-pin" aria-hidden="true"></i> Optional. Must be declared in the tag <strong>sound name="ENGINE"</strong> right after
+          top-speed. Default value: value from "top-speed"</p>
+          <p class="opt-label">Example:</p>
+          <pre class="code">&lt;top-speed-reverse&gt;31&lt;/top-speed-reverse&gt;</pre>
+        </div>
+      </section>
+      <section class="opt" id="sleep_interval">
+        <h3>Sleep Interval <span class="since">since 4.19.4</span></h3>
+        <div class="opt-body">
+          <p>Depending on the speed of the computer hardware, the timing of the loop-player
+          (sleep-interval) can be adjusted.<br>
+          E.g. I use 40 for my new computer and 55 for my Raspberry Pi 3 B+. This may help to avoid
+          sound-restarts.<br>
+          You can declare a sleep-interval for engine type diesel3 and steam1.<br>
+          The value must be in the range of 38 and 55. The unit is milliseconds.</p>
+          <p class="opt-meta"><i class="fa fa-map-pin" aria-hidden="true"></i> Optional. Must be declared in the tag <strong>sound name="ENGINE"</strong> before
+          decel-trigger-rpms. Default value: 50</p>
+          <p class="opt-label">Example:</p>
+          <pre class="code">&lt;sleep-interval&gt;40&lt;/sleep-interval&gt;</pre>
+        </div>
+      </section>
+      <section class="opt" id="xy">
+        <h3>Create XY coordinates output in console for a VSDecoder <span class="since">since 4.13.2</span></h3>
+        <div class="opt-body">
+          <p>Helpful option to verify the setup of your VSDGeoData.xml file (see <a href=
+          "VSDLocationsMgr.shtml#advanced_location_following">Advanced Location Following</a>).<br>
+          The JMRI System Console output can be copied and edited for printing a route curve. I have
+          tested this with "LibreOffice Calc" and "Gnuplot".</p>
+          <p class="opt-meta"><i class="fa fa-map-pin" aria-hidden="true"></i> Optional. Must be declared right after the <code>&lt;profile&gt;</code> tag. Default value: "no"</p>
+          <p class="opt-label">Example:</p>
+          <pre class="code">&lt;create-xy-series&gt;yes&lt;/create-xy-series&gt;</pre>
+          <p class="opt-label">Console output:</p>
+          <pre class="code">vsdecoder.VSDecoder      INFO  - 3(S): -1.5     1.1 [AWT-EventQueue-0]
+vsdecoder.VSDecoder      INFO  - 3(S): -1.489   1.1 [AWT-EventQueue-0]
+vsdecoder.VSDecoder      INFO  - 3(S): -1.4173  1.1 [AWT-EventQueue-0]
+vsdecoder.VSDecoder      INFO  - 3(S): -1.3456  1.1 [AWT-EventQueue-0]
+...</pre>
+        </div>
+      </section>
+
       <!--#include virtual="/help/en/parts/Footer.shtml" -->
-    </div>
-    <!-- closes #mainContent-->
+    </main>
+    <!-- closes main -->
   </div>
-  <!-- closes #mBody-->
-  <script src="/js/help.js"></script>
+  <!-- closes layout -->
 </body>
 </html>
