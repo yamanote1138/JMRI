@@ -1,0 +1,152 @@
+<!-- HeaderCore.shtml: shared styles and script for Header.shtml and Header_fr.shtml -->
+<style>
+  .jh-skip { position: absolute; left: -9999px; top: 8px; z-index: 1100; background: #FFD700; color: #3c3880 !important; padding: 8px 14px; border-radius: 8px; font-weight: 700; text-decoration: none !important; }
+  .jh-skip:focus { left: 12px; }
+  .jh, .jh * { box-sizing: border-box; }
+  .jh {
+    position: fixed; top: 0; left: 0; right: 0; height: 64px; z-index: 1000;
+    display: flex; align-items: center; gap: 6px; padding: 0 14px;
+    background: linear-gradient(90deg, #554FA0 0%, #4c4799 60%, #3c3880 100%);
+    box-shadow: inset 0 -1px 0 rgba(255,255,255,0.08), 0 4px 18px rgba(30,27,75,0.22);
+    font-family: Verdana, sans-serif; font-size: 14px; line-height: 1.2;
+  }
+  .jh button { font: inherit; margin: 0; border: 0; background: none; color: inherit; cursor: pointer; }
+  .jh-icon { display: inline-flex; align-items: center; justify-content: center; width: 40px; height: 40px; border-radius: 10px; color: rgba(255,255,255,0.8) !important; font-size: 18px; transition: background .15s, color .15s; }
+  .jh-icon:hover { background: rgba(255,255,255,0.12); color: #fff !important; }
+  .jh-logo { display: flex; align-items: center; flex-shrink: 0; height: 40px; padding-right: 14px; margin-right: 4px; border-right: 1px solid rgba(255,255,255,0.18); }
+  .jh-logo img { height: 42px; width: auto; display: block; transition: transform .2s; }
+  .jh-logo:hover img { transform: scale(1.05); }
+  .jh-nav { display: flex; align-items: center; gap: 2px; flex: 1; min-width: 0; }
+  .jh-nav a, .jh-menu a {
+    position: relative; color: rgba(255,255,255,0.82) !important; text-decoration: none !important;
+    font-weight: 500; white-space: nowrap; transition: background .15s, color .15s;
+  }
+  .jh-nav a { padding: 9px 12px; border-radius: 8px; font-size: 13.5px; }
+  .jh-nav a:hover { background: rgba(255,255,255,0.1); color: #fff !important; }
+  .jh-nav a.is-active { color: #fff !important; font-weight: 700; }
+  .jh-nav a.is-active::after { content: ""; position: absolute; left: 12px; right: 12px; bottom: 1px; height: 3px; border-radius: 3px; background: #FFD700; }
+  .jh-lang { margin-left: 4px; font-size: 11px !important; font-weight: 700 !important; letter-spacing: 0.05em; text-transform: uppercase; border: 1px solid rgba(255,255,255,0.35); padding: 4px 8px !important; }
+  .jh-right { display: flex; align-items: center; gap: 6px; margin-left: auto; flex-shrink: 0; }
+  .jh-search {
+    display: inline-flex; align-items: center; gap: 8px; height: 36px; padding: 0 10px 0 12px; width: 210px;
+    border-radius: 999px !important; background: rgba(255,255,255,0.12) !important; border: 1px solid rgba(255,255,255,0.2) !important;
+    color: rgba(255,255,255,0.75) !important; font-size: 13px; transition: background .15s, border-color .15s;
+  }
+  .jh-search:hover, .jh-search[aria-expanded="true"] { background: rgba(255,255,255,0.2) !important; border-color: rgba(255,255,255,0.4) !important; color: #fff !important; }
+  .jh-search span { flex: 1; text-align: left; }
+  .jh-search kbd { font: 700 11px Verdana, sans-serif; color: rgba(255,255,255,0.7); border: 1px solid rgba(255,255,255,0.3); border-radius: 5px; padding: 1px 6px; }
+  .jh-panel {
+    position: absolute; top: 64px; right: 12px; background: #fff; color: #1e293b;
+    border: 1px solid #e2e8f0; border-top: 3px solid #554FA0; border-radius: 0 0 14px 14px;
+    box-shadow: 0 16px 48px rgba(0,0,0,0.18);
+  }
+  .jh-panel[hidden] { display: none; }
+  .jh-search-panel { width: 460px; max-width: calc(100vw - 24px); padding: 12px 14px 14px; }
+  .jh-menu { width: 240px; padding: 6px; background: #3c3880; border-color: rgba(255,255,255,0.1); border-top-color: #FFD700; }
+  .jh-menu a { display: block; padding: 10px 14px; border-radius: 8px; font-size: 14px; }
+  .jh-menu a:hover { background: rgba(255,255,255,0.1); color: #fff !important; }
+  .jh-menu a.is-active { color: #fff !important; font-weight: 700; box-shadow: inset 3px 0 0 #FFD700; }
+  .jh-menu-btn { display: none !important; }
+  @media (max-width: 1024px) {
+    .jh-nav { display: none; }
+    .jh-menu-btn { display: inline-flex !important; }
+    .jh-search { width: 40px; padding: 0; justify-content: center; }
+    .jh-search span, .jh-search kbd { display: none; }
+  }
+  @media (min-width: 1025px) {
+    .jh #show-side { display: none !important; }
+    .jh-menu { display: none; }
+  }
+  #pf-search {
+    --pagefind-ui-scale: 0.85; --pagefind-ui-primary: #554FA0; --pagefind-ui-text: #1e293b;
+    --pagefind-ui-background: #fff; --pagefind-ui-border: #e2e8f0; --pagefind-ui-tag: #554FA0;
+    --pagefind-ui-border-radius: 8px; --pagefind-ui-font: Verdana, sans-serif;
+  }
+  .jh-gsearch { display: flex; gap: 8px; margin: 0; }
+  .jh-gsearch input { flex: 1; height: 38px; padding: 0 12px; border: 1px solid #cbd5e1; border-radius: 8px; font: 14px Verdana, sans-serif; color: #1e293b; }
+  .jh-gsearch input:focus { outline: 2px solid #554FA0; outline-offset: 0; border-color: #554FA0; }
+  .jh-gsearch button { width: 42px; height: 38px; border: 0; border-radius: 8px; background: #554FA0; color: #fff; cursor: pointer; }
+  .pagefind-ui__results-area { max-height: 60vh; overflow-y: auto; }
+</style>
+<script>
+  (function () {
+    var jh = document.getElementById('jh');
+    var path = location.pathname;
+
+    // mark the nav link for the section this page is in
+    jh.querySelectorAll('[data-sec]').forEach(function (a) {
+      if (path.indexOf(a.getAttribute('data-sec')) !== -1) a.classList.add('is-active');
+    });
+
+    // the language link goes to the same page in English when it can
+    if (path.indexOf('/help/fr/') !== -1) {
+      jh.querySelectorAll('[data-lang="en"]').forEach(function (a) { a.href = path.replace('/help/fr/', '/help/en/'); });
+    }
+
+    // the sidebar button only makes sense when the page has a sidebar
+    document.addEventListener('DOMContentLoaded', function () {
+      if (!document.getElementById('side')) document.getElementById('show-side').style.display = 'none';
+      // make room under the fixed header on pages whose layout doesn't already
+      var next = jh.nextElementSibling;
+      while (next && /^(SCRIPT|STYLE|LINK)$/.test(next.tagName)) next = next.nextElementSibling;
+      if (next) {
+        var cs = getComputedStyle(next);
+        var placed = cs.position === 'absolute' || cs.position === 'fixed' ||
+          parseFloat(cs.paddingTop) >= 60 || parseFloat(cs.marginTop) >= 60;
+        if (!placed) document.body.style.paddingTop = '64px';
+      }
+      var main = document.getElementById('mainContent') || document.querySelector('main');
+      if (main) { if (!main.id) main.id = 'main'; document.querySelector('.jh-skip').href = '#' + main.id; }
+    });
+
+    var panels = { search: document.getElementById('jh-search-panel'), menu: document.getElementById('jh-menu') };
+    var buttons = { search: document.getElementById('jh-search-btn'), menu: document.getElementById('jh-menu-btn') };
+    var pagefind = false;
+
+    function toggle(name, open) {
+      Object.keys(panels).forEach(function (k) {
+        var show = k === name && (open === undefined ? panels[k].hidden : open);
+        panels[k].hidden = !show;
+        buttons[k].setAttribute('aria-expanded', show ? 'true' : 'false');
+      });
+      if (name === 'search' && !panels.search.hidden) {
+        if (!pagefind) {
+          pagefind = true;
+          var css = document.createElement('link');
+          css.rel = 'stylesheet'; css.href = '/_pagefind/pagefind-ui.css';
+          document.head.appendChild(css);
+          var s = document.createElement('script');
+          s.src = '/_pagefind/pagefind-ui.js';
+          s.onload = function () {
+            new PagefindUI({ element: '#pf-search', showImages: false, resetStyles: true });
+            focusSearch();
+          };
+          s.onerror = function () {
+            // no local search index (e.g. inside the JMRI app), so search jmri.org with Google
+            document.getElementById('pf-search').innerHTML =
+              '<form class="jh-gsearch" action="https://www.google.com/search" target="_blank">' +
+              '<input type="hidden" name="as_sitesearch" value="jmri.org">' +
+              '<input name="q" type="search" placeholder="Search jmri.org" aria-label="Search jmri.org">' +
+              '<button type="submit"><i class="fa fa-search"></i></button></form>';
+            focusSearch();
+          };
+          document.head.appendChild(s);
+        }
+        focusSearch();
+      }
+    }
+    function focusSearch() {
+      setTimeout(function () { var i = panels.search.querySelector('input'); if (i) i.focus(); }, 60);
+    }
+
+    buttons.search.addEventListener('click', function (e) { e.stopPropagation(); toggle('search'); });
+    buttons.menu.addEventListener('click', function (e) { e.stopPropagation(); toggle('menu'); });
+    document.addEventListener('click', function (e) { if (!jh.contains(e.target)) toggle(null); });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') toggle(null);
+      var t = e.target.tagName;
+      if (e.key === '/' && t !== 'INPUT' && t !== 'TEXTAREA' && !e.target.isContentEditable) { e.preventDefault(); toggle('search', true); }
+    });
+  })();
+</script>
+<!-- /HeaderCore.shtml -->
