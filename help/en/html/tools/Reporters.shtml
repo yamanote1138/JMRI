@@ -1,279 +1,466 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta name="generator" content="HTML Tidy for HTML5 for Apple macOS version 5.8.0">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>JMRI: Reporters Documentation</title>
   <meta name="Author" content="Bob Jacobsen, Jerry Grochow">
   <meta name="keywords" content="sensor model railroad JMRI decoderpro panelpro">
-  <!--#include virtual="/help/en/parts/Style.shtml" -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+  <link rel="icon" href="/images/jmri.ico" type="image/png">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="/js/help.js"></script>
   <style>
-    table.boxed th {
-        background-color: #EEECF6;
-        color: #383DB3;
-        font-weight: bold;
-        cursor: default;
-        }
-  tr:nth-of-type(odd) {
-  background-color:#eee;
-  }
+    /* Base */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; font-family: Verdana, sans-serif; font-size: 90%; color: #1e293b; }
+    a:link { color: #554FA0; }
+    a:visited { color: #090051; }
+    a:hover { color: #7b74c8; }
+    .skipLink { position: absolute; left: -999px; width: 990px; }
 
-  * {
-  box-sizing: border-box;
-  }
+    /* Fixed nav bar — styles Header.shtml's markup */
+    #mainNav {
+      background: #554FA0;
+      color: white;
+      width: 100%;
+      position: fixed;
+      top: 0;
+      height: 64px;
+      z-index: 50;
+      display: flex;
+      align-items: center;
+      padding: 0 8px;
+      overflow: visible;
+    }
+    .button {
+      color: white;
+      background: transparent;
+      border: none;
+      padding: 8px 14px;
+      cursor: pointer;
+      text-decoration: none;
+      white-space: nowrap;
+      font-family: inherit;
+      font-size: 0.85rem;
+      vertical-align: middle;
+    }
+    #mainNav a:link, #mainNav a:visited { color: white; text-decoration: none; }
+    .button:hover { background: rgba(255,255,255,0.12); border-radius: 6px; }
+    .inline { display: inline-flex; align-items: center; }
+    .xlarge { font-size: 1.3rem; }
+    #mainNav .floatRight { margin-left: auto; }
+    .dropdown { position: relative; }
+    .dropdown-content {
+      position: absolute;
+      top: 100%;
+      right: 0;
+      background: #3c3880;
+      min-width: 170px;
+      z-index: 100;
+      box-shadow: 0 4px 12px rgba(0,0,0,.3);
+      border-radius: 0 0 8px 8px;
+    }
+    .dropdown-menuitem {
+      display: block;
+      padding: 9px 16px;
+      color: white;
+      text-decoration: none;
+      white-space: nowrap;
+      font-size: 0.82rem;
+    }
+    .dropdown-menuitem:hover { background: rgba(255,255,255,0.12); }
+    @media (max-width: 1024px) { #hor-nav { display: none; } }
+    @media (min-width: 1025px) { #drop-nav, #show-side { display: none; } }
 
-  /* Create three equal columns that float next to each other */
-  .column {
-    float: left;
-    width: 33.33%;
-    padding: 10px;
-  }
+    /* Sidebar — matches homepage and Acknowledgements page */
+    #side {
+      position: sticky;
+      top: 64px;
+      width: 220px;
+      flex-shrink: 0;
+      align-self: flex-start;
+      max-height: calc(100vh - 64px);
+      overflow-y: auto;
+      background: #fff;
+      border-right: 1px solid rgba(119,136,153,0.15);
+      box-shadow: 2px 0 12px rgba(0,0,0,0.04);
+      padding: 0 0 2rem 0;
+    }
+    #side > div[style*="text-align: center"],
+    #side > div#manual {
+      background: #554FA0;
+      color: white !important;
+      font-weight: 600;
+      font-size: 0.78rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 0.65rem 1rem;
+      margin: 0;
+    }
+    #side dl { padding: 0.25rem 0.75rem 0 0.75rem; margin: 0; }
+    #side dt {
+      font-size: 0.82rem;
+      font-weight: 700;
+      margin: 0.65rem 0 0.1rem 0;
+      padding: 0;
+      color: #554FA0;
+      border: none;
+    }
+    #side dt a, #side dt a:visited { color: #554FA0 !important; font-weight: 700; }
+    #side dd {
+      font-size: 0.72rem;
+      color: #555;
+      line-height: 1.45;
+      margin: 0 0 0.35rem 0;
+      padding: 0 0 0.45rem 0;
+      border-bottom: 1px solid rgba(119,136,153,0.1);
+    }
+    #side dd a, #side dd a:visited { color: #554FA0 !important; font-weight: normal; }
+    #side h3 {
+      font-size: 0.72rem !important;
+      font-weight: 700 !important;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: #778899 !important;
+      padding: 0.85rem 0.75rem 0.25rem 0.75rem !important;
+      margin: 0 !important;
+      border: none !important;
+      background: none;
+    }
+    #side h4 {
+      font-size: 0.72rem !important;
+      color: #778899 !important;
+      font-weight: 600 !important;
+      padding: 0.35rem 0 0.1rem 0.4rem !important;
+      margin: 0 !important;
+      border: none !important;
+    }
+    #side ul { padding: 0 0 0 0.4rem; margin: 0; }
+    #side li { font-size: 0.74rem; padding: 0.12rem 0 0.12rem 0.3rem; border: none; color: #444; list-style: none; }
+    #side li a, #side li a:visited { color: #554FA0 !important; font-weight: normal; }
+    #side p { font-size: 0.72rem; color: #555; margin: 0.1rem 0 0.25rem 0; line-height: 1.4; }
 
-  /* Clear floats after the columns */
-  .row:after {
-    content: "";
-    display: table;
-    clear: both;
-  }
-</style>
+    /* Facelift content styles */
+    html { scroll-behavior: smooth; }
+    main h2 {
+      font-size: 1.15rem; font-weight: 800; color: #3c3880;
+      margin: 36px 0 12px; padding-bottom: 8px; border-bottom: 2px solid #e2e8f0;
+      scroll-margin-top: 80px;
+    }
+    main h3 { font-size: 0.95rem; font-weight: 800; color: #554FA0; margin: 20px 0 8px; scroll-margin-top: 80px; }
+    main p, main li { font-size: 0.85rem; color: #374151; line-height: 1.7; }
+    main p { margin: 0 0 12px; }
+    main ul.prose, main ol.prose { margin: 0 0 12px; padding-left: 1.4rem; }
+    main ul.prose { list-style: disc; }
+    main ol.prose { list-style: decimal; }
+    main code { font-size: 0.8em; background: #f1f0fa; color: #3c3880; padding: 1px 5px; border-radius: 4px; }
+    .hero { background: linear-gradient(135deg, #554FA0 0%, #3c3880 100%); border-radius: 12px; padding: 32px 36px; margin-bottom: 28px; }
+    .hero h1 { color: white; font-size: 1.75rem; font-weight: 800; margin: 0 0 10px; line-height: 1.2; border: none; text-align: left; }
+    .hero h1 .fa { color: #FFD700; margin-right: 10px; }
+    .hero p { color: rgba(255,255,255,0.88); font-size: 0.88rem; margin: 0 0 20px; line-height: 1.65; max-width: 560px; }
+    .hero p a { color: #FFD700; }
+    .hero-pills { display: flex; gap: 8px; flex-wrap: wrap; }
+    .hero-pill {
+      border: 1.5px solid rgba(255,255,255,0.55); color: white !important; font-size: 0.78rem;
+      padding: 6px 14px; border-radius: 8px; text-decoration: none; font-weight: 500;
+      background: rgba(255,255,255,0.1);
+    }
+    .hero-pill:hover { background: rgba(255,255,255,0.22); }
+    .hero-pill.primary { background: #FFD700; color: #3c3880 !important; font-weight: 700; border-color: #FFD700; }
+    .callout {
+      display: flex; gap: 14px; align-items: flex-start; background: #f1f0fa;
+      border-left: 4px solid #554FA0; border-radius: 8px; padding: 16px 18px; margin-bottom: 14px;
+    }
+    .callout > .fa { color: #554FA0; font-size: 1.4rem; margin-top: 2px; }
+    .callout h2 { margin: 0 0 6px; padding: 0; border: none; font-size: 1rem; }
+    .callout p:last-child { margin-bottom: 0; }
+    .note {
+      display: flex; gap: 12px; align-items: flex-start; background: #fff8db;
+      border-left: 4px solid #e0b100; border-radius: 8px; padding: 12px 16px; font-size: 0.82rem !important;
+    }
+    .note > .fa { color: #b38b00; font-size: 1.1rem; margin-top: 3px; }
+    .card-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 12px; margin-bottom: 14px; }
+    .card {
+      border: 1px solid #e2e8f0; border-top: 4px solid #554FA0; border-radius: 10px;
+      background: #fff; padding: 14px 16px; scroll-margin-top: 80px;
+    }
+    .card h3 { margin: 0 0 8px; display: flex; align-items: center; gap: 8px; }
+    .card p, .card li { font-size: 0.8rem; }
+    .card > :last-child { margin-bottom: 0; }
+    .chip-row { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 14px; padding: 0; list-style: none; }
+    .chip-row li, a.chip {
+      display: inline-flex; align-items: center; gap: 7px; font-size: 0.78rem; color: #3c3880 !important;
+      padding: 5px 12px; border: 1px solid #e2e8f0; border-radius: 999px; background: #f8f7fd; text-decoration: none;
+    }
+    a.chip:hover { background: #f1f0fa; }
+    .chip-row .fa { color: #554FA0; }
+    .col-table { width: 100%; max-width: 680px; border-collapse: collapse; font-size: 0.8rem; margin: 4px 0 14px; }
+    .col-table th { background: #f1f0fa; color: #554FA0; font-weight: 700; padding: 7px 12px; text-align: left; border: 1px solid #e2e8f0; }
+    .col-table td { padding: 6px 12px; border: 1px solid #e2e8f0; color: #374151; vertical-align: top; }
+    .col-table td:first-child { font-weight: 700; color: #3c3880; white-space: nowrap; }
+    .col-table tr:nth-child(even) td { background: #fafafa; }
+    .steps-wrap { display: flex; gap: 24px; align-items: flex-start; flex-wrap: wrap; }
+    .steps { counter-reset: step; list-style: none; margin: 0 0 12px; padding: 0; flex: 1 1 380px; min-width: 0; }
+    .steps > li { counter-increment: step; position: relative; padding: 4px 0 14px 46px; }
+    .steps > li::before {
+      content: counter(step); position: absolute; left: 0; top: 0; width: 30px; height: 30px; border-radius: 50%;
+      background: #554FA0; color: white; font-weight: 800; font-size: 0.85rem;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .steps > li::after { content: ""; position: absolute; left: 14px; top: 34px; bottom: 4px; width: 2px; background: #e2e8f0; }
+    .steps > li:last-child::after { display: none; }
+    .shot { flex: 0 1 380px; margin: 0; }
+    .shot.sticky { position: sticky; top: 84px; }
+    .shot img { width: 100%; height: auto; border-radius: 8px; border: 1px solid #e2e8f0; box-shadow: 0 4px 18px rgba(0,0,0,0.08); display: block; }
+    .shot figcaption { font-size: 0.72rem; color: #778899; text-align: center; margin-top: 8px; }
+    @media (max-width: 900px) { .shot.sticky { position: static; } }
+    .split { display: flex; gap: 24px; align-items: flex-start; flex-wrap: wrap; }
+    .split > .split-main { flex: 1 1 380px; min-width: 0; }
+    .link-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 10px; margin-bottom: 14px; }
+    .link-card {
+      display: flex; align-items: center; gap: 10px; padding: 12px 14px; font-size: 0.82rem; font-weight: 700;
+      border: 1px solid #e2e8f0; border-left: 4px solid #554FA0; border-radius: 8px; background: #fff;
+      color: #554FA0 !important; text-decoration: none;
+    }
+    .link-card:hover { box-shadow: 0 2px 12px rgba(85,79,160,0.12); }
+    .link-card small { display: block; font-weight: 400; color: #4b5563; font-size: 0.74rem; margin-top: 2px; }
+    .topic-card {
+      display: flex; gap: 14px; align-items: flex-start; padding: 14px 16px;
+      border: 1px solid #e2e8f0; border-left: 4px solid #554FA0; border-radius: 10px;
+      background: #fff; text-decoration: none; color: inherit !important;
+    }
+    a.topic-card:hover { box-shadow: 0 2px 14px rgba(85,79,160,0.14); border-left-color: #3c3880; }
+    .topic-icon {
+      width: 40px; height: 40px; flex-shrink: 0; border-radius: 10px; display: flex; align-items: center; justify-content: center;
+      background: linear-gradient(135deg, #554FA0 0%, #3c3880 100%); color: white; font-size: 1.1rem;
+    }
+    .topic-name { font-weight: 800; color: #554FA0; font-size: 0.88rem; margin: 1px 0 4px; }
+    .topic-desc { font-size: 0.77rem !important; color: #4b5563 !important; line-height: 1.5 !important; margin: 0 !important; }
+    .diagram { background: #fff; border: 1px solid #e2e8f0; border-radius: 10px; padding: 14px 16px; margin: 0; }
+    .diagram svg { width: 100%; height: auto; display: block; }
+    .diagram figcaption { font-size: 0.72rem; color: #778899; text-align: center; margin-top: 6px; }
+    .compare { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 12px; margin: 4px 0 16px; }
+    .readout { border: 1px solid #e2e8f0; border-radius: 10px; background: #fff; padding: 14px 16px; }
+    .readout-label { font-size: 0.72rem; font-weight: 700; color: #778899; text-transform: uppercase; letter-spacing: 0.07em; margin-bottom: 8px; }
+    .readout-screen {
+      background: #1e1b4b; border-radius: 8px; padding: 12px 14px; font-family: Menlo, Consolas, monospace;
+      font-size: 0.85rem; color: #e0e7ff; display: flex; gap: 8px; flex-wrap: wrap; align-items: center; min-height: 52px;
+    }
+    .led { padding: 3px 10px; border-radius: 999px; font-weight: 700; font-size: 0.75rem; }
+    .led.on { background: #43d17a; color: #0b3d20; }
+    .led.off { background: #334155; color: #94a3b8; }
+    .readout-screen .txt { color: #FFD700; }
+    .readout p { font-size: 0.77rem !important; color: #4b5563 !important; margin: 8px 0 0 !important; line-height: 1.5 !important; }
+    .table-scroll { overflow-x: auto; border: 1px solid #e2e8f0; border-radius: 10px; margin-bottom: 14px; max-height: 70vh; }
+    .impl-table { border-collapse: collapse; font-size: 0.76rem; min-width: 900px; width: 100%; }
+    .impl-table th {
+      position: sticky; top: 0; background: #f1f0fa; color: #554FA0; font-weight: 700; padding: 8px 10px;
+      text-align: left; border-bottom: 2px solid #e2e8f0; z-index: 1;
+    }
+    .impl-table td { padding: 7px 10px; border-bottom: 1px solid #eef0f4; color: #374151; vertical-align: top; line-height: 1.45; }
+    .impl-table td:first-child { font-weight: 700; color: #3c3880; white-space: nowrap; }
+    .impl-table tr:nth-child(even) td { background: #fafafa; }
+    .impl-table td:last-child { font-size: 0.72rem; }
+    .unk { display: inline-block; color: #94a3b8; background: #f1f5f9; border-radius: 4px; padding: 0 6px; font-weight: 700; }
+    .legend { font-size: 0.76rem !important; color: #64748b !important; }
+  </style>
 </head>
 <body>
-  <div id="container">
-    <!--#include virtual="/help/en/parts/Header.shtml" -->
+  <!--#include virtual="/help/en/parts/Header.shtml" -->
 
-    <div id="mBody">
-      <!--#include virtual="Sidebar.shtml" -->
+  <div style="display: flex; padding-top: 64px; min-height: calc(100vh - 64px);">
+    <!--#include virtual="Sidebar.shtml" -->
 
-      <div id="mainContent">
-        <!-- Page Body -->
-
-        <h1>JMRI: Reporters Documentation</h1>
-
-        <h2>What is a Reporter?</h2>
-
+    <main style="flex: 1; min-width: 0; padding: 32px 24px 48px;">
+      <div class="hero">
+        <h1 id="TopOfPage"><i class="fa fa-rss" aria-hidden="true"></i>JMRI&reg; Reporters</h1>
         <p>A Reporter is JMRI's way of representing information reported back from the layout.</p>
+        <div class="hero-pills">
+          <a class="hero-pill primary" href="#table">Reporter Table &rarr;</a>
+          <a class="hero-pill" href="#create">Creating &amp; updating</a>
+          <a class="hero-pill" href="#impl">By hardware</a>
+          <a class="hero-pill" href="#display">Showing on panels</a>
+          <a class="hero-pill" href="#saving">Saving</a>
+        </div>
+      </div>
 
-        <p>A Reporter can contain arbitrary text, unlike a Sensor which is only ACTIVE or
-        INACTIVE. Each Reporter is associated with a specific source of information on the
-        layout and makes that device's information available to the rest of JMRI.</p>
-        
-        <p>Reporters are created automatically in certain cases, such as when an 
-        <a href="../hardware/rfid/GettingStartedWithRFID.shtml">RFID Reader</a> sees
-        a tag referencing a specific reader for the first time. For all other uses, they must be
-        created manually by updating the <a href="../../package/jmri/jmrit/beantable/ReporterTable.shtml">
-        Reporter Table</a> or via a <a href="scripting/index.shtml">script</a>.
+      <h2 id="what">What is a Reporter?</h2>
 
-        <p>Reporters are populated automatically as noted below or manually by updating the
-        <a href="../../package/jmri/jmrit/beantable/ReporterTable.shtml">Reporter Table</a>,
-        using a <a href="logixng/reference/chapter5.shtml#digital_action_item">LogixNG</a>
-        or via a <a href="scripting/index.shtml">script</a>.
-        
-        <h2>The Reporter Table</h2>
+      <p>A Reporter can contain arbitrary text, unlike a Sensor which is only ACTIVE or
+      INACTIVE. Each Reporter is associated with a specific source of information on the
+      layout and makes that device's information available to the rest of JMRI.</p>
 
-        <p>The <a href="../../package/jmri/jmrit/beantable/ReporterTable.shtml">Reporter Table</a>
-        provides easy access to the contents of all Reporters that JMRI knows about. 
-        JMRI automatically creates Reporter objects for certain connection types
-        (currently <a href="../hardware/loconet/Addressing.shtml#transponding">LocoNet 
-        transponders</a> and <a href="../hardware/rfid/index.shtml">RFID readers</a>).
-        There is also an <a href="../../package/jmri/jmrit/beantable/ReporterAddEdit.shtml">"Add..." button</a>
-        for creating your own Reporters, either "internal" or for any 
-        <a href="../hardware/mqtt/index.shtml#objects">MQTT connections</a>.</p>
+      <div class="compare" aria-hidden="true">
+        <div class="readout">
+          <div class="readout-label">Sensor</div>
+          <div class="readout-screen"><span class="led on">ACTIVE</span><span class="led off">INACTIVE</span></div>
+          <p>One of two states, and that's all.</p>
+        </div>
+        <div class="readout">
+          <div class="readout-label">Reporter</div>
+          <div class="readout-screen"><span class="txt">1234 enter</span></div>
+          <p>Any text the source sends: a loco address, a tag, a message.</p>
+        </div>
+      </div>
 
-        <h2>Creating and Updating Reporters</h2>
+      <p>Reporters are created automatically in certain cases, such as when an
+      <a href="../hardware/rfid/GettingStartedWithRFID.shtml">RFID Reader</a> sees
+      a tag referencing a specific reader for the first time. For all other uses, they must be
+      created manually by updating the <a href="../../package/jmri/jmrit/beantable/ReporterTable.shtml">Reporter Table</a> or via a <a href="scripting/index.shtml">script</a>.</p>
 
-        <p>Reporters can be created manually by direct entry or via script into the Reporter Table. For some hardware
-        reporters, Reporters are automatically created in the Reporter Table.  Current Report is populated and cleared by some 
-        implementations (including being cleared when the same reported object appears in another Reporter).
-        For example, for an RFID Reporter, if an ID tag is seen at second reporter, it will
-        be removed from the first reporter.  For other types of Reporters (e.g. Internal REporters), this 
-        must be done manually or via a script. </p>
-        
-        <p>Last Report is always set equal to the Current Report and is only changed by a new (non-blank)
-        Current Report.  This is to handle the situation where a report may not be able to sent a timely report
-        but it is useful to know the last report received.  [Advanced: See the <a href="../../../../JavaDoc/doc/jmri/Reporter.html">
-        Java documentation</a></p>
+      <p>Reporters are populated automatically as noted below or manually by updating the
+      <a href="../../package/jmri/jmrit/beantable/ReporterTable.shtml">Reporter Table</a>,
+      using a <a href="logixng/reference/chapter5.shtml#digital_action_item">LogixNG</a>
+      or via a <a href="scripting/index.shtml">script</a>.</p>
 
-        <p>The following table provides details for implementations as of JMRI Release 5.3.7 [Asterisk (*) indicates 
-        additional information below the table.  Number sign (#) indicates information that had not been verified when
-        this page was updated.] [Advanced Reference Info: Code Source is the java program defining
-        this type of Reporter. See <a href="../../../../JavaDoc/doc/jmri/doc-files/Reporter.png">this diagram.
-        </a>]</p>        
-       
-        <table class="boxed">
-        <tr style="text-align: left">
-          <th>Source</th>
-          <th>When Reporter Created</th>
-          <th>Current Report Populated</th>
-          <th>Current Report Cleared</th>
-          <th>Add'l Table</th>
-          <th>Code Source</th>
-        </tr>
-        <tr><td>Cbus</td>
-            <td>When Cbus message with new ReporterID received</td>
-            <td>With IDTag UserName or IDTag; Sensor (if associated) set Active</td>
-            <td>#Cleared when object appears in another Reporter</td>
-            <td>IDTag Table</td>
-            <td><a href="../../../../JavaDoc/doc/jmri/jmrix/can/cbus/CbusReporter.html">CbusReporter extends AbstractRailComReporter</a></td>
- <!-- Why does CbusReporter extend AbstractRailComReporter rather than AbstractIdTagReporter which
- seems more appropriate for what it does?  @jerryg2003 2023-06-29 -->           
-        </tr>
-        <tr><td>DCC4PC</td>
-            <td>#</td>
-            <td>With RailCom packet information</td>
-            <td>When empty RailCom packet received</td>
-            <td>RailCom Table</td>
-            <td><a href="../../../../JavaDoc/doc/jmri/jmrix/dcc4pc/Dcc4PcReporter.html">Dcc4PcReporter</a> extends AbstractRailComReporter</td>
-        </tr>
-        <tr><td>Digitrax Transponding*</td>
-            <td>On receiving Block Entry with new ReporterID</td>
-            <td>From Block Entry message</td>
-            <td>On Block Exit message</td>
-            <td>#</td>
-            <td><a href="../../../../JavaDoc/doc/jmri/jmrix/loconet/LnReporter.html">LnReporter</a> extends AbstractIdTagReporter</td>
-        </tr>
-        <tr><td>ECOS</td>
-            <td>#</td>
-            <td>#</td>
-            <td>#</td>
-            <td>#</td>
-            <td><a href="../../../../JavaDoc/doc/jmri/jmrix/ecos/EcosReporter.html">EcosReporter</a> extends AbstractReporter</td>
-        </tr>
-        <tr><td>Internal</td>
-            <td>Manually or via script</td>
-            <td>Manually or via script</td>
-            <td>Manually or via script</td>
-            <td>IDTag Table must be updated manually or via script</td>
-            <td><a href="../../../../JavaDoc/doc/jmri/jmrix/internal/TrackReporter.html">TrackReporter</a> extends AbstractReporter</td>
-        </tr>
-        <tr><td>JMRI Client</td>
-            <td>#</td>
-            <td>#</td>
-            <td>#</td>
-            <td>#</td>
-            <td><a href="../../../../JavaDoc/doc/jmri/jmrix/jmriclient/JMRIClientReporter.html">JMRIClientReporter</a> extends AbstractReporter</td>
-        </tr>
-        <tr><td>Lissy Detectors</td>
-            <td>#</td>
-            <td>#</td>
-            <td>#</td>
-            <td>#</td>
-            <td><a href="../../../../JavaDoc/doc/jmri/jmrix/loconet/LnReporter.html">LnReporter</a> extends AbstractIdTagReporter</td>
-        </tr>
-        <tr><td>MQTT</td>
-            <td>Manually or via script</td>
-            <td>On receipt of IDTag, with IDTag and additional message contents</td>
-            <td>Cleared by a blank message or when object appears in another Reporter</td>
-            <td>IDTag Table entried created and updated</td>
-            <td><a href="../../../../JavaDoc/doc/jmri/jmrix/mqtt/MqttReporter.html">MqttReporter</a> extends AbstractIDTagReporter</td>
-        </tr>
-        <tr><td>OpenLCB/LCC*</td>
-            <td>Manually or via script</td>
-            <td>On Event Report in the range specified by the Reporter SystemName</td>
-            <td>#</td>
-            <td>RailCom Table entries created and updated</td>
-            <td><a href="../../../../JavaDoc/doc/jmri/jmrix/openlcb/OlcbReporter.html">OlcbReporter</a> extends AbstractIdTagReporter</td>
-        </tr>
-        <tr><td>RFID Connection*</td>
-            <td>When IDTag message with new Reporter ID received [Also create Sensor]</td>
-            <td>With IDTag UserName or IDTag; Sensor set Active</td>
-            <td>Current Report (and Sensor) automaticly cleared after 2 seconds</td>
-            <td>IDTag Table, Sensor Table entried created and updated</td>
-            <td><a href="../../../../JavaDoc/doc/jmri/jmrix/rfid/RfidReporter.html">RfidReporter</a> extends AbstractIdTagReporter</td>
-        </tr>
-        <tr><td>RPS</td>
-            <td>#</td>
-            <td>#</td>
-            <td>#</td>
-            <td>#</td>
-            <td><a href="../../../../JavaDoc/doc/jmri/jmrix/rps/RpsReporter.html">RpsReporter</a> extends AbstractReporter</td>
-        </tr>
-        <tr><td>Z21 (Roco)</td>
-            <td>#</td>
-            <td>#</td>
-            <td>#</td>
-            <td>#</td>
-            <td><a href="../../../../JavaDoc/doc/jmri/jmrix/roco/z21/Z21Reporter.html">Z21Reporter</a>, <a href="../../../../avaDoc/doc/jmri/jmrix/roco/z21/Z21CanReporter.html">Z21CanReporter</a> extend AbstractRailComReporter</td>
-        </tr>
+      <h2 id="table">The Reporter Table</h2>
+
+      <p>The <a href="../../package/jmri/jmrit/beantable/ReporterTable.shtml">Reporter Table</a>
+      provides easy access to the contents of all Reporters that JMRI knows about.
+      JMRI automatically creates Reporter objects for certain connection types
+      (currently <a href="../hardware/loconet/Addressing.shtml#transponding">LocoNet
+      transponders</a> and <a href="../hardware/rfid/index.shtml">RFID readers</a>).
+      There is also an <a href="../../package/jmri/jmrit/beantable/ReporterAddEdit.shtml">"Add..." button</a>
+      for creating your own Reporters, either "internal" or for any
+      <a href="../hardware/mqtt/index.shtml#objects">MQTT connections</a>.</p>
+
+      <h2 id="create">Creating and Updating Reporters</h2>
+
+      <p>Reporters can be created manually by direct entry or via script into the Reporter Table. For some hardware
+      reporters, Reporters are automatically created in the Reporter Table.</p>
+
+      <div class="card-grid" style="align-items: start;">
+        <div class="card">
+          <h3><i class="fa fa-bolt" aria-hidden="true"></i> Current Report</h3>
+          <p>Current Report is populated and cleared by some
+          implementations (including being cleared when the same reported object appears in another Reporter).
+          For example, for an RFID Reporter, if an ID tag is seen at second reporter, it will
+          be removed from the first reporter. For other types of Reporters (e.g. Internal Reporters), this
+          must be done manually or via a script.</p>
+        </div>
+        <div class="card">
+          <h3><i class="fa fa-history" aria-hidden="true"></i> Last Report</h3>
+          <p>Last Report is always set equal to the Current Report and is only changed by a new (non-blank)
+          Current Report. This is to handle the situation where a report may not be able to send a timely report
+          but it is useful to know the last report received.</p>
+          <p>[Advanced: See the <a href="../../../../JavaDoc/doc/jmri/Reporter.html">Java documentation</a>.]</p>
+        </div>
+      </div>
+
+      <h3 id="impl">Reporters by hardware</h3>
+
+      <p>The following table provides details for implementations as of JMRI Release 5.3.7.</p>
+      <p class="legend">Asterisk (*) indicates additional information below the table.
+      Number sign (<span class="unk">#</span>) indicates information that had not been verified when
+      this page was updated. [Advanced Reference Info: Code Source is the java program defining
+      this type of Reporter. See <a href="../../../../JavaDoc/doc/jmri/doc-files/Reporter.png">this diagram.</a>]</p>
+
+      <div class="table-scroll">
+        <table class="impl-table">
+          <thead>
+            <tr><th>Source</th><th>When Reporter Created</th><th>Current Report Populated</th><th>Current Report Cleared</th><th>Add'l Table</th><th>Code Source</th></tr>
+          </thead>
+          <tbody>
+          <tr><td>Cbus</td> <td>When Cbus message with new ReporterID received</td> <td>With IDTag UserName or IDTag; Sensor (if associated) set Active</td> <td><span class="unk" title="Not verified">#</span> Cleared when object appears in another Reporter</td> <td>IDTag Table</td> <td><a href="../../../../JavaDoc/doc/jmri/jmrix/can/cbus/CbusReporter.html">CbusReporter extends AbstractRailComReporter</a></td> </tr>
+          <tr><td>DCC4PC</td> <td><span class="unk" title="Not verified">#</span></td> <td>With RailCom packet information</td> <td>When empty RailCom packet received</td> <td>RailCom Table</td> <td><a href="../../../../JavaDoc/doc/jmri/jmrix/dcc4pc/Dcc4PcReporter.html">Dcc4PcReporter</a> extends AbstractRailComReporter</td> </tr>
+          <tr><td>Digitrax Transponding*</td> <td>On receiving Block Entry with new ReporterID</td> <td>From Block Entry message</td> <td>On Block Exit message</td> <td><span class="unk" title="Not verified">#</span></td> <td><a href="../../../../JavaDoc/doc/jmri/jmrix/loconet/LnReporter.html">LnReporter</a> extends AbstractIdTagReporter</td> </tr>
+          <tr><td>ECOS</td> <td><span class="unk" title="Not verified">#</span></td> <td><span class="unk" title="Not verified">#</span></td> <td><span class="unk" title="Not verified">#</span></td> <td><span class="unk" title="Not verified">#</span></td> <td><a href="../../../../JavaDoc/doc/jmri/jmrix/ecos/EcosReporter.html">EcosReporter</a> extends AbstractReporter</td> </tr>
+          <tr><td>Internal</td> <td>Manually or via script</td> <td>Manually or via script</td> <td>Manually or via script</td> <td>IDTag Table must be updated manually or via script</td> <td><a href="../../../../JavaDoc/doc/jmri/jmrix/internal/TrackReporter.html">TrackReporter</a> extends AbstractReporter</td> </tr>
+          <tr><td>JMRI Client</td> <td><span class="unk" title="Not verified">#</span></td> <td><span class="unk" title="Not verified">#</span></td> <td><span class="unk" title="Not verified">#</span></td> <td><span class="unk" title="Not verified">#</span></td> <td><a href="../../../../JavaDoc/doc/jmri/jmrix/jmriclient/JMRIClientReporter.html">JMRIClientReporter</a> extends AbstractReporter</td> </tr>
+          <tr><td>Lissy Detectors</td> <td><span class="unk" title="Not verified">#</span></td> <td><span class="unk" title="Not verified">#</span></td> <td><span class="unk" title="Not verified">#</span></td> <td><span class="unk" title="Not verified">#</span></td> <td><a href="../../../../JavaDoc/doc/jmri/jmrix/loconet/LnReporter.html">LnReporter</a> extends AbstractIdTagReporter</td> </tr>
+          <tr><td>MQTT</td> <td>Manually or via script</td> <td>On receipt of IDTag, with IDTag and additional message contents</td> <td>Cleared by a blank message or when object appears in another Reporter</td> <td>IDTag Table entries created and updated</td> <td><a href="../../../../JavaDoc/doc/jmri/jmrix/mqtt/MqttReporter.html">MqttReporter</a> extends AbstractIDTagReporter</td> </tr>
+          <tr><td>OpenLCB/LCC*</td> <td>Manually or via script</td> <td>On Event Report in the range specified by the Reporter SystemName</td> <td><span class="unk" title="Not verified">#</span></td> <td>RailCom Table entries created and updated</td> <td><a href="../../../../JavaDoc/doc/jmri/jmrix/openlcb/OlcbReporter.html">OlcbReporter</a> extends AbstractIdTagReporter</td> </tr>
+          <tr><td>RFID Connection*</td> <td>When IDTag message with new Reporter ID received [Also create Sensor]</td> <td>With IDTag UserName or IDTag; Sensor set Active</td> <td>Current Report (and Sensor) automatically cleared after 2 seconds</td> <td>IDTag Table, Sensor Table entries created and updated</td> <td><a href="../../../../JavaDoc/doc/jmri/jmrix/rfid/RfidReporter.html">RfidReporter</a> extends AbstractIdTagReporter</td> </tr>
+          <tr><td>RPS</td> <td><span class="unk" title="Not verified">#</span></td> <td><span class="unk" title="Not verified">#</span></td> <td><span class="unk" title="Not verified">#</span></td> <td><span class="unk" title="Not verified">#</span></td> <td><a href="../../../../JavaDoc/doc/jmri/jmrix/rps/RpsReporter.html">RpsReporter</a> extends AbstractReporter</td> </tr>
+          <tr><td>Z21 (Roco)</td> <td><span class="unk" title="Not verified">#</span></td> <td><span class="unk" title="Not verified">#</span></td> <td><span class="unk" title="Not verified">#</span></td> <td><span class="unk" title="Not verified">#</span></td> <td><a href="../../../../JavaDoc/doc/jmri/jmrix/roco/z21/Z21Reporter.html">Z21Reporter</a>, <a href="../../../../JavaDoc/doc/jmri/jmrix/roco/z21/Z21CanReporter.html">Z21CanReporter</a> extend AbstractRailComReporter</td> </tr>
+          </tbody>
         </table>
-          
-        <p>Additional information:</p>
-        <ul>
-        <li><strong>Digitrax Transponding: </strong>If you are using LocoNet (Digitrax) transponding, the Reporter will
-        automatically be populated with information from Digitrax <a href=
-        "http://www.digitrax.com/prd_statdec_bdl168.php">BDL168</a> cards with <a href=
-        "http://www.digitrax.com/prd_statdec_rx4.php">RX4 transponding sensors</a>. When the BDL168
-        reports that a decoder has been seen in a transponding block or is no longer visible in
-        the block, the corresponding Reporter will display messages like "1234 enter" and "1234
-        exits".</li>
-               
-        <li><strong>OpenLCB/LCC: </strong> Any Event Report message falling into the range specified by the System Name
-        will update the reporter. This will specify a DCC address and an orientation, or that the locomotive left.
-        When the OpenLCB reporter is updated, JMRI will automatically create a Tag with the given DCC address in the 
-        <a href="../../package/jmri/jmrit/beantable/RailComTable.shtml">RailCom table</a>
-        if there isn't one. The Tag will show its last seen location as the given Reporter. Caveat: it is not possible
-        to differentiate long and short DCC addresses in the Tag entries, so 3L and 3S will be showing the same Tag.</li>
-        
-        <li><strong>RFID Connection: </strong>If you are using RFID readers and have set up an RFID Connection, JMRI will automatically
-        create and update Reporters corresponding to the name of the reader and the UID of the RFID
-        tag seen by the named reader.  The Reporter will automatically clear the "Current Report" field
-        after 2 seconds.</li>
-        
-        <li>[Advanced} AbstractRailComReporter extends AbstractIdTagReporter which extends AbstractReporter</li>
-        
-        </ul>
+      </div>
 
+      <h3 id="notes">Additional information</h3>
 
+      <div class="card-grid" style="align-items: start;">
+        <div class="card">
+          <h3>Digitrax Transponding*</h3>
+          <p>If you are using LocoNet (Digitrax) transponding, the Reporter will
+          automatically be populated with information from Digitrax <a href=
+          "http://www.digitrax.com/prd_statdec_bdl168.php">BDL168</a> cards with <a href=
+          "http://www.digitrax.com/prd_statdec_rx4.php">RX4 transponding sensors</a>. When the BDL168
+          reports that a decoder has been seen in a transponding block or is no longer visible in
+          the block, the corresponding Reporter will display messages like "1234 enter" and "1234
+          exits".</p>
+        </div>
+        <div class="card">
+          <h3>OpenLCB/LCC*</h3>
+          <p>Any Event Report message falling into the range specified by the System Name
+          will update the reporter. This will specify a DCC address and an orientation, or that the locomotive left.
+          When the OpenLCB reporter is updated, JMRI will automatically create a Tag with the given DCC address in the
+          <a href="../../package/jmri/jmrit/beantable/RailComTable.shtml">RailCom table</a>
+          if there isn't one. The Tag will show its last seen location as the given Reporter.</p>
+          <p class="note"><i class="fa fa-exclamation-triangle" aria-hidden="true"></i><span>Caveat: it is not possible
+          to differentiate long and short DCC addresses in the Tag entries, so 3L and 3S will be showing the same Tag.</span></p>
+        </div>
+        <div class="card">
+          <h3>RFID Connection*</h3>
+          <p>If you are using RFID readers and have set up an RFID Connection, JMRI will automatically
+          create and update Reporters corresponding to the name of the reader and the UID of the RFID
+          tag seen by the named reader. The Reporter will automatically clear the "Current Report" field
+          after 2 seconds.</p>
+        </div>
+      </div>
+      <p class="legend">[Advanced] AbstractRailComReporter extends AbstractIdTagReporter which extends AbstractReporter</p>
 
-        <h2>Displaying Reporter Values on Panels</h2>
-        
-        <p> Reporter contents can be displayed on panels using several different mechanisms:
-        
-        <h3>Display on a Panel using Panel Editor</h3>
-        <a href="images/AddReportertoPanel.png"><img src="images/AddReportertoPanel.png" height=
-        "146" width="166" class="floatRight" alt="reporter values"></a>
-           
-        <p>A Reporter's value can be displayed on a Control Panel via an icon. To do this:</p>
+      <h2 id="display">Displaying Reporter Values on Panels</h2>
 
-        <ul>
-          <li>On the Panel Editor window for your Panel, find the "Add Reporter" button.</li>
+      <p>Reporter contents can be displayed on panels using several different mechanisms:</p>
 
-          <li>In the text box next to that button, type the user name or System Name of the desired
-          Reporter.</li>
+      <div class="card-grid" style="align-items: start;">
+        <div class="card">
+          <h3><i class="fa fa-th-large" aria-hidden="true"></i> On a Panel using Panel Editor</h3>
+          <a href="images/AddReportertoPanel.png"><img src="images/AddReportertoPanel.png" height="146" width="166"
+          alt="reporter values" style="display: block; margin: 0 auto 12px; border-radius: 6px; border: 1px solid #e2e8f0;"></a>
+          <p>A Reporter's value can be displayed on a Control Panel via an icon. To do this:</p>
+          <ol class="prose">
+            <li>On the Panel Editor window for your Panel, find the "Add Reporter" button.</li>
+            <li>In the text box next to that button, type the user name or System Name of the desired
+            Reporter.</li>
+            <li>Click the "Add to Panel" button. The Reporter icon will be placed on your Panel. If
+            it's not visible, that might be because the value is currently blank; use the Reporter
+            Table to change the value to something that will be visible.</li>
+            <li>You can drag the icon to where you want it in the usual way.</li>
+            <li>The pop-up menu on the icon will let you change the formatting.</li>
+          </ol>
+        </div>
+        <div class="card">
+          <h3><i class="fa fa-road" aria-hidden="true"></i> On a Layout Panel as a Block Value</h3>
+          <p>Reporters can be associated with
+          <a href="../../package/jmri/jmrit/beantable/BlockTable.shtml">layout blocks</a>. When the
+          <em>current report</em> of the Reporter changes, that value will be put into (or removed from)
+          the <em>block value</em>. Block values can be displayed using the Layout Panel Editor.</p>
+        </div>
+        <div class="card">
+          <h3><i class="fa fa-database" aria-hidden="true"></i> Via Memory Variables</h3>
+          <p>Using <a href="./logixng/reference/chapter5.shtml#digital_action_item">LogixNG's Reporter action</a>,
+          Reporter contents from fields Current Report, Last Report, and State can be copied to
+          a memory variable or a LogixNG local variable. Memory variables can then be displayed on any type of Panels
+          using the appropriate panel editor.</p>
+        </div>
+      </div>
 
-          <li>Click the "Add to Panel" button. The Reporter icon will be placed on your Panel. If
-          it's not visible, that might be because the value is currently blank; use the Reporter
-          Table to change the value to something that will be visible.</li>
+      <h2 id="saving">Saving Reporters in Layout Configuration</h2>
 
-          <li>You can drag the icon to where you want it in the usual way.</li>
-
-          <li>The pop-up menu on the icon will let you change the formatting.</li>
-        </ul>
-        
-        <h3>Display on a Layout Panel as a Block Value</h3>
-        <p>Reporters can be associated with 
-        <a href="../../package/jmri/jmrit/beantable/BlockTable.shtml">layout blocks</a>.  When the
-        <em>current report</em> of the Reporter changes, that value will be put into (or removed from)
-        the <em>block value</em>. Block values can be displayed using the Layout Panel Editor.</p>
-
-        <h3>Display Memory Variables containing Reporter contents</h3>        
-        <p>Using <a href="./logixng/reference/chapter5.shtml#digital_action_item">LogixNG's Reporter action </a>,
-        Reporter contents from fields Current Report, Last Report, and State can be copied to
-        a memory variable or a LogixNG local variable.  Memory variables can then be display on any type of Panels
-        using the appropriate panel editor.</p>
- 
-
-        <h2>Saving Reporters in Layout Configuration</h2>
-
+      <div class="callout">
+        <i class="fa fa-floppy-o" aria-hidden="true"></i>
         <p>Reporters are kept in your <em>layout configuration</em>, along with Turnouts, Sensors,
         Signal Heads, control panel setup etc. "Report" and "Last Report" field contents are not
         stored. See <a href="../apps/LoadStoreWork.shtml">Loading and Storing Your Work</a>.</p>
-
-        <!--#include virtual="/help/en/parts/Footer.shtml" -->
       </div>
-      <!-- closes #mainContent-->
-    </div>
-    <!-- closes #mBody-->
+
+      <!--#include virtual="/help/en/parts/Footer.shtml" -->
+    </main>
+    <!-- closes main -->
   </div>
-  <!-- closes #container -->
-  <script src="/js/help.js"></script>
+  <!-- closes layout -->
 </body>
 </html>
