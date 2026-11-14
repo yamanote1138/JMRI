@@ -1,92 +1,289 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta name="generator" content="HTML Tidy for HTML5 for Apple macOS version 5.8.0">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>JMRI: Applications</title>
-  <!--#include virtual="/help/en/parts/Style.shtml" -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+  <link rel="icon" href="/images/jmri.ico" type="image/png">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="/js/help.js"></script>
+  <style>
+    /* Base */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; font-family: Verdana, sans-serif; font-size: 90%; color: #1e293b; }
+    a:link { color: #554FA0; }
+    a:visited { color: #090051; }
+    a:hover { color: #7b74c8; }
+    .skipLink { position: absolute; left: -999px; width: 990px; }
+
+    /* Fixed nav bar — styles Header.shtml's markup */
+    #mainNav {
+      background: #554FA0;
+      color: white;
+      width: 100%;
+      position: fixed;
+      top: 0;
+      height: 64px;
+      z-index: 50;
+      display: flex;
+      align-items: center;
+      padding: 0 8px;
+      overflow: visible;
+    }
+    .button {
+      color: white;
+      background: transparent;
+      border: none;
+      padding: 8px 14px;
+      cursor: pointer;
+      text-decoration: none;
+      white-space: nowrap;
+      font-family: inherit;
+      font-size: 0.85rem;
+      vertical-align: middle;
+    }
+    #mainNav a:link, #mainNav a:visited { color: white; text-decoration: none; }
+    .button:hover { background: rgba(255,255,255,0.12); border-radius: 6px; }
+    .inline { display: inline-flex; align-items: center; }
+    .xlarge { font-size: 1.3rem; }
+    #mainNav .floatRight { margin-left: auto; }
+    .dropdown { position: relative; }
+    .dropdown-content {
+      position: absolute;
+      top: 100%;
+      right: 0;
+      background: #3c3880;
+      min-width: 170px;
+      z-index: 100;
+      box-shadow: 0 4px 12px rgba(0,0,0,.3);
+      border-radius: 0 0 8px 8px;
+    }
+    .dropdown-menuitem {
+      display: block;
+      padding: 9px 16px;
+      color: white;
+      text-decoration: none;
+      white-space: nowrap;
+      font-size: 0.82rem;
+    }
+    .dropdown-menuitem:hover { background: rgba(255,255,255,0.12); }
+    @media (max-width: 1024px) { #hor-nav { display: none; } }
+    @media (min-width: 1025px) { #drop-nav, #show-side { display: none; } }
+
+    /* Sidebar — matches homepage and Acknowledgements page */
+    #side {
+      position: sticky;
+      top: 64px;
+      width: 220px;
+      flex-shrink: 0;
+      align-self: flex-start;
+      max-height: calc(100vh - 64px);
+      overflow-y: auto;
+      background: #fff;
+      border-right: 1px solid rgba(119,136,153,0.15);
+      box-shadow: 2px 0 12px rgba(0,0,0,0.04);
+      padding: 0 0 2rem 0;
+    }
+    #side > div[style*="text-align: center"],
+    #side > div#manual {
+      background: #554FA0;
+      color: white !important;
+      font-weight: 600;
+      font-size: 0.78rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 0.65rem 1rem;
+      margin: 0;
+    }
+    #side dl { padding: 0.25rem 0.75rem 0 0.75rem; margin: 0; }
+    #side dt {
+      font-size: 0.82rem;
+      font-weight: 700;
+      margin: 0.65rem 0 0.1rem 0;
+      padding: 0;
+      color: #554FA0;
+      border: none;
+    }
+    #side dt a, #side dt a:visited { color: #554FA0 !important; font-weight: 700; }
+    #side dd {
+      font-size: 0.72rem;
+      color: #555;
+      line-height: 1.45;
+      margin: 0 0 0.35rem 0;
+      padding: 0 0 0.45rem 0;
+      border-bottom: 1px solid rgba(119,136,153,0.1);
+    }
+    #side dd a, #side dd a:visited { color: #554FA0 !important; font-weight: normal; }
+    #side h3 {
+      font-size: 0.72rem !important;
+      font-weight: 700 !important;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: #778899 !important;
+      padding: 0.85rem 0.75rem 0.25rem 0.75rem !important;
+      margin: 0 !important;
+      border: none !important;
+      background: none;
+    }
+    #side h4 {
+      font-size: 0.72rem !important;
+      color: #778899 !important;
+      font-weight: 600 !important;
+      padding: 0.35rem 0 0.1rem 0.4rem !important;
+      margin: 0 !important;
+      border: none !important;
+    }
+    #side ul { padding: 0 0 0 0.4rem; margin: 0; }
+    #side li { font-size: 0.74rem; padding: 0.12rem 0 0.12rem 0.3rem; border: none; color: #444; list-style: none; }
+    #side li a, #side li a:visited { color: #554FA0 !important; font-weight: normal; }
+    #side p { font-size: 0.72rem; color: #555; margin: 0.1rem 0 0.25rem 0; line-height: 1.4; }
+
+    /* Applications page styles */
+    html { scroll-behavior: smooth; }
+    main h2 {
+      font-size: 1.15rem; font-weight: 800; color: #3c3880;
+      margin: 36px 0 12px; padding-bottom: 8px; border-bottom: 2px solid #e2e8f0;
+      scroll-margin-top: 80px;
+    }
+    main p, main li { font-size: 0.85rem; color: #374151; line-height: 1.7; }
+    main p { margin: 0 0 12px; }
+    main ul.prose { margin: 0 0 12px; padding-left: 1.4rem; list-style: disc; }
+    main ul.prose li { margin-bottom: 6px; }
+    .hero-pill {
+      border: 1.5px solid rgba(255,255,255,0.55); color: white !important; font-size: 0.78rem;
+      padding: 6px 14px; border-radius: 8px; text-decoration: none; font-weight: 500;
+      background: rgba(255,255,255,0.1);
+    }
+    .hero-pill:hover { background: rgba(255,255,255,0.22); }
+    .hero-pill.primary { background: #FFD700; color: #3c3880 !important; font-weight: 700; border-color: #FFD700; }
+    .app-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 14px; }
+    .app-card {
+      display: flex; gap: 16px; align-items: flex-start;
+      padding: 16px 18px; border: 1px solid #e2e8f0; border-left: 4px solid #554FA0;
+      border-radius: 10px; background: #fff; text-decoration: none; color: inherit !important;
+    }
+    .app-card:hover { box-shadow: 0 2px 14px rgba(85,79,160,0.14); border-left-color: #3c3880; }
+    .app-icon {
+      width: 72px; height: 72px; flex-shrink: 0; border-radius: 12px; background: #fff;
+      border: 1px solid #eef0f4; display: flex; align-items: center; justify-content: center; overflow: hidden;
+    }
+    .app-icon img { max-width: 64px; max-height: 64px; width: auto; height: auto; object-fit: contain; }
+    .app-icon.glyph { background: linear-gradient(135deg, #554FA0 0%, #3c3880 100%); border: none; color: white; font-size: 2rem; }
+    .app-name { font-weight: 800; color: #554FA0; font-size: 1rem; margin: 2px 0 6px; }
+    .app-desc { font-size: 0.8rem; color: #374151; line-height: 1.6; margin: 0; }
+    .app-tip { font-size: 0.72rem; color: #778899; margin: 8px 0 0; }
+    .app-tip .fa { margin-right: 4px; }
+    .feature-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 14px; }
+    .feature-card {
+      display: flex; gap: 16px; align-items: flex-start; padding: 18px 20px;
+      border: 1px solid #e2e8f0; border-top: 4px solid #554FA0; border-radius: 10px; background: #fff;
+      scroll-margin-top: 80px;
+    }
+    .feature-card h2 { font-size: 1rem; margin: 0 0 8px; padding: 0; border: none; }
+    .feature-card p { font-size: 0.8rem; margin: 0 0 8px; }
+    .feature-link {
+      display: inline-block; font-size: 0.78rem; font-weight: 700; color: #554FA0 !important;
+      text-decoration: none; padding: 5px 12px; border: 1px solid #e2e8f0; border-radius: 6px; background: #f8f7fd;
+    }
+    .feature-link:hover { background: #f1f0fa; }
+  </style>
 </head>
 <body>
   <!--#include virtual="/help/en/parts/Header.shtml" -->
 
-  <div id="mBody">
+  <div style="display: flex; padding-top: 64px; min-height: calc(100vh - 64px);">
     <!--#include virtual="Sidebar.shtml" -->
 
-    <div id="mainContent">
-      <!-- Page Body -->
+    <main style="flex: 1; min-width: 0; padding: 32px 24px 48px;">
+      <!-- Purple hero -->
+      <div style="background: linear-gradient(135deg, #554FA0 0%, #3c3880 100%); border-radius: 12px; padding: 32px 36px; margin-bottom: 28px;">
+        <h1 id="TopOfPage" style="color: white; font-size: 1.75rem; font-weight: 800; margin: 0 0 10px; line-height: 1.2; border: none; text-align: left;">JMRI&reg; Applications</h1>
+        <p style="color: rgba(255,255,255,0.88); font-size: 0.88rem; margin: 0 0 20px; line-height: 1.65; max-width: 560px;">JMRI provides several applications that are optimized for specific purposes. You can of course also <a href="../doc/Technical/index.shtml#writecode" style="color: #FFD700;">write your own</a>.</p>
+        <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+          <a class="hero-pill primary" href="./DecoderPro/Tour.shtml">DecoderPro tour &rarr;</a>
+          <a class="hero-pill" href="#addapp">Community apps</a>
+          <a class="hero-pill" href="#jythonapp">Jython apps</a>
+          <a class="hero-pill" href="#tools">Features &amp; tools</a>
+        </div>
+      </div>
 
-      <h1>JMRI: Applications</h1>
+      <div class="app-grid">
+        <a class="app-card" href="./DecoderPro/index.shtml">
+          <div class="app-icon"><img src="/resources/decoderpro.png" alt=""></div>
+          <div>
+            <div class="app-name">DecoderPro&reg;</div>
+            <p class="app-desc">A better tool for programming decoders. DecoderPro simplifies the job of configuring complicated DCC decoders by providing screens on which you can select the various options and values you want.</p>
+            <p class="app-tip"><i class="fa fa-mouse-pointer" aria-hidden="true"></i>Open DecoderPro by double-clicking its icon in the JMRI installation folder.</p>
+          </div>
+        </a>
+        <a class="app-card" href="./PanelPro/index.shtml">
+          <div class="app-icon"><img src="/resources/PanelPro.png" alt=""></div>
+          <div>
+            <div class="app-name">PanelPro&trade;</div>
+            <p class="app-desc">Operating CRT based CTC control panels that reflect the real-time state of your railroad <em>and</em> let you control it - almost like a Prototype dispatcher!</p>
+            <p class="app-tip"><i class="fa fa-mouse-pointer" aria-hidden="true"></i>Open PanelPro by double-clicking its icon in the JMRI installation folder.</p>
+          </div>
+        </a>
+        <a class="app-card" href="./SoundPro/SoundPro.shtml">
+          <div class="app-icon"><img src="/resources/SoundPro.gif" alt=""></div>
+          <div>
+            <div class="app-name">SoundPro&trade;</div>
+            <p class="app-desc">A set of tools for using Audio with JMRI.</p>
+          </div>
+        </a>
+        <a class="app-card" href="../../package/apps/gui3/lccpro/LccPro.shtml">
+          <div class="app-icon"><img src="/resources/LccPro-128x128.png" alt=""></div>
+          <div>
+            <div class="app-name">LccPro&trade;</div>
+            <p class="app-desc">A set of tools for configuring LCC nodes with JMRI.</p>
+          </div>
+        </a>
+        <a class="app-card" href="./OperationsPro/index.shtml">
+          <div class="app-icon"><img src="images/OperationsPro.svg" alt=""></div>
+          <div>
+            <div class="app-name">OperationsPro&trade;</div>
+            <p class="app-desc">Create Train Manifests that detail the work your train crews will perform during an Operations session. The Manifest lists of car pick up and set outs, shows where the cars are located, and provides the cars' destinations.</p>
+          </div>
+        </a>
+        <a class="app-card" href="./DispatcherPro/index.shtml">
+          <div class="app-icon"><img src="images/DispatcherPro.svg" alt=""></div>
+          <div>
+            <div class="app-name">DispatcherPro&trade;</div>
+            <p class="app-desc">A system for Dispatching a model railroad. The ability to automatically run trains is a popular feature.</p>
+          </div>
+        </a>
+      </div>
 
-      <p>JMRI provides several applications that are optimized for specific purposes. You can of
-      course also <a href="../doc/Technical/index.shtml#writecode">write your own</a>.</p>
+      <div class="feature-grid" style="margin-top: 32px;">
+        <div class="feature-card" id="addapp">
+          <div class="app-icon glyph"><i class="fa fa-users" aria-hidden="true"></i></div>
+          <div>
+            <h2>Additional Applications with JMRI Connections</h2>
+            <p>Hobbyists have created applications that work with JMRI to provide extra capabilities. In
+            addition, some commercial vendors have created applications that work with, add data to, or
+            take data from JMRI.</p>
+            <p>New applications can be added at any time!</p>
+            <a class="feature-link" href="../../../../community/connections/CommunityConnectionsIndex.shtml">Community connections &rarr;</a>
+          </div>
+        </div>
 
-      <dl>
-        <dt>
-          <a href="./DecoderPro/index.shtml">DecoderPro&reg;</a>
-        </dt>
+        <div class="feature-card" id="jythonapp">
+          <div class="app-icon"><img src="/jython/Jynstruments/Test.jyn/jython.png" alt="Jython"></div>
+          <div>
+            <h2>Jython Applications for JMRI</h2>
+            <p>Some JMRI users have implemented sophisticated capabilities using the <a href=
+            "../tools/scripting/index.shtml">JMRI jython scripting facilities</a>.</p>
+            <a class="feature-link" href="../tools/scripting/JythonApps.shtml">Jython applications &rarr;</a>
+          </div>
+        </div>
+      </div>
 
-        <dd>A better tool for programming decoders. DecoderPro simplifies the job of configuring
-        complicated DCC decoders by providing screens on which you can select the various options
-        and values you want.<br>
-        Open DecoderPro by double-clicking its icon in the JMRI installation folder.</dd>
-
-        <dt>
-          <a href="./PanelPro/index.shtml">PanelPro&trade;</a>
-        </dt>
-
-        <dd>Operating CRT based CTC control panels that reflect the real-time state of your
-        railroad <em>and</em> let you control it - almost like a Prototype dispatcher!<br>
-        Open PanelPro by double-clicking its icon in the JMRI installation folder.</dd>
-
-        <dt>
-          <a href="./SoundPro/SoundPro.shtml">SoundPro&trade;</a>
-        </dt>
-
-        <dd>A set of tools for using Audio with JMRI.</dd>
-
-        <dt>
-          <a href="../../package/apps/gui3/lccpro/LccPro.shtml">LccPro&trade;</a>
-        </dt>
-
-        <dd>A set of tools for configuring LCC nodes with JMRI.</dd>
-
-        <dt>
-          <a href="./OperationsPro/index.shtml">OperationsPro&trade;</a>
-        </dt>
-
-        <dd>Create Train Manifests that detail the work your train crews will perform during an
-        Operations session. The Manifest lists of car pick up and set outs, shows where the cars
-        are located, and provides the cars' destinations.</dd>
-
-        <dt>
-          <a href="./DispatcherPro/index.shtml">DispatcherPro&trade;</a>
-        </dt>
-
-        <dd>A system for Dispatching a model railroad. The ability to automatically run trains is a
-        popular feature.</dd>
-
-      </dl>
-
-      <h2 id="addapp">Additional Applications with JMRI Connections...</h2>
-
-      <p>Hobbyists have created applications that work with JMRI to provide extra capabilities. In
-      addition, some commercial vendors have created applications that work with, add data to, or
-      take data from JMRI</p>
-
-      <p>See the <a href=
-      "../../../../community/connections/CommunityConnectionsIndex.shtml">community/connections
-      directory</a> for a list and links. New applications can be added at any time!</p>
-
-      <h2 id="jythonapp">Jython Applications for JMRI...</h2>
-
-      <p>Some JMRI users have implemented sophisticated capabilities using the <a href=
-      "../tools/scripting/index.shtml">JMRI jython scripting facilities.</a> These are listed
-      <a href="../tools/scripting/JythonApps.shtml">here</a>.</p>
-
-      <h2>JMRI Features and Tools</h2>
+      <h2 id="tools">JMRI Features and Tools</h2>
 
       <p>JMRI software consists of a large library of functions divided into</p>
 
-      <ul>
+      <ul class="prose">
         <li>a system-specific part, with many subparts, each of which communicates with one
         supported hardware system, like C/MRI, in a system specific way, and</li>
 
@@ -101,7 +298,7 @@
       with JMRI using system-dependent subparts only when really necessary. Access to
       system-independent features is via the main JMRI menus, such as the Tools menu.</p>
 
-      <ul>
+      <ul class="prose">
         <li>You can find additional information about each of the JMRI "common" tools by clicking
         through the links in the sidebar or the <a href="../tools/index.shtml">tools index
         page.</a>
@@ -116,10 +313,9 @@
         </li>
       </ul>
       <!--#include virtual="/help/en/parts/Footer.shtml" -->
-    </div>
-    <!-- close #mainContent -->
+    </main>
+    <!-- closes main -->
   </div>
-  <!-- close #mBody -->
-  <script src="/js/help.js"></script>
+  <!-- closes layout -->
 </body>
 </html>
