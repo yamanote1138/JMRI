@@ -1,86 +1,362 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta name="generator" content="HTML Tidy for HTML5 for Apple macOS version 5.8.0">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>JMRI: ID Tag Documentation</title>
   <meta name="author" content="Matthew Harris">
   <meta name="author" content="Jerry Grochow">
   <meta name="keywords" content="rfid tag ID tag model railroad JMRI decoderpro panelpro">
-  <!--#include virtual="/help/en/parts/Style.shtml" -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+  <link rel="icon" href="/images/jmri.ico" type="image/png">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="/js/help.js"></script>
+  <style>
+    /* Base */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; font-family: Verdana, sans-serif; font-size: 90%; color: #1e293b; }
+    a:link { color: #554FA0; }
+    a:visited { color: #090051; }
+    a:hover { color: #7b74c8; }
+    .skipLink { position: absolute; left: -999px; width: 990px; }
+
+    /* Fixed nav bar — styles Header.shtml's markup */
+    #mainNav {
+      background: #554FA0;
+      color: white;
+      width: 100%;
+      position: fixed;
+      top: 0;
+      height: 64px;
+      z-index: 50;
+      display: flex;
+      align-items: center;
+      padding: 0 8px;
+      overflow: visible;
+    }
+    .button {
+      color: white;
+      background: transparent;
+      border: none;
+      padding: 8px 14px;
+      cursor: pointer;
+      text-decoration: none;
+      white-space: nowrap;
+      font-family: inherit;
+      font-size: 0.85rem;
+      vertical-align: middle;
+    }
+    #mainNav a:link, #mainNav a:visited { color: white; text-decoration: none; }
+    .button:hover { background: rgba(255,255,255,0.12); border-radius: 6px; }
+    .inline { display: inline-flex; align-items: center; }
+    .xlarge { font-size: 1.3rem; }
+    #mainNav .floatRight { margin-left: auto; }
+    .dropdown { position: relative; }
+    .dropdown-content {
+      position: absolute;
+      top: 100%;
+      right: 0;
+      background: #3c3880;
+      min-width: 170px;
+      z-index: 100;
+      box-shadow: 0 4px 12px rgba(0,0,0,.3);
+      border-radius: 0 0 8px 8px;
+    }
+    .dropdown-menuitem {
+      display: block;
+      padding: 9px 16px;
+      color: white;
+      text-decoration: none;
+      white-space: nowrap;
+      font-size: 0.82rem;
+    }
+    .dropdown-menuitem:hover { background: rgba(255,255,255,0.12); }
+    @media (max-width: 1024px) { #hor-nav { display: none; } }
+    @media (min-width: 1025px) { #drop-nav, #show-side { display: none; } }
+
+    /* Sidebar — matches homepage and Acknowledgements page */
+    #side {
+      position: sticky;
+      top: 64px;
+      width: 220px;
+      flex-shrink: 0;
+      align-self: flex-start;
+      max-height: calc(100vh - 64px);
+      overflow-y: auto;
+      background: #fff;
+      border-right: 1px solid rgba(119,136,153,0.15);
+      box-shadow: 2px 0 12px rgba(0,0,0,0.04);
+      padding: 0 0 2rem 0;
+    }
+    #side > div[style*="text-align: center"],
+    #side > div#manual {
+      background: #554FA0;
+      color: white !important;
+      font-weight: 600;
+      font-size: 0.78rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 0.65rem 1rem;
+      margin: 0;
+    }
+    #side dl { padding: 0.25rem 0.75rem 0 0.75rem; margin: 0; }
+    #side dt {
+      font-size: 0.82rem;
+      font-weight: 700;
+      margin: 0.65rem 0 0.1rem 0;
+      padding: 0;
+      color: #554FA0;
+      border: none;
+    }
+    #side dt a, #side dt a:visited { color: #554FA0 !important; font-weight: 700; }
+    #side dd {
+      font-size: 0.72rem;
+      color: #555;
+      line-height: 1.45;
+      margin: 0 0 0.35rem 0;
+      padding: 0 0 0.45rem 0;
+      border-bottom: 1px solid rgba(119,136,153,0.1);
+    }
+    #side dd a, #side dd a:visited { color: #554FA0 !important; font-weight: normal; }
+    #side h3 {
+      font-size: 0.72rem !important;
+      font-weight: 700 !important;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: #778899 !important;
+      padding: 0.85rem 0.75rem 0.25rem 0.75rem !important;
+      margin: 0 !important;
+      border: none !important;
+      background: none;
+    }
+    #side h4 {
+      font-size: 0.72rem !important;
+      color: #778899 !important;
+      font-weight: 600 !important;
+      padding: 0.35rem 0 0.1rem 0.4rem !important;
+      margin: 0 !important;
+      border: none !important;
+    }
+    #side ul { padding: 0 0 0 0.4rem; margin: 0; }
+    #side li { font-size: 0.74rem; padding: 0.12rem 0 0.12rem 0.3rem; border: none; color: #444; list-style: none; }
+    #side li a, #side li a:visited { color: #554FA0 !important; font-weight: normal; }
+    #side p { font-size: 0.72rem; color: #555; margin: 0.1rem 0 0.25rem 0; line-height: 1.4; }
+
+    /* Facelift content styles */
+    html { scroll-behavior: smooth; }
+    main h2 {
+      font-size: 1.15rem; font-weight: 800; color: #3c3880;
+      margin: 36px 0 12px; padding-bottom: 8px; border-bottom: 2px solid #e2e8f0;
+      scroll-margin-top: 80px;
+    }
+    main h3 { font-size: 0.95rem; font-weight: 800; color: #554FA0; margin: 20px 0 8px; scroll-margin-top: 80px; }
+    main p, main li { font-size: 0.85rem; color: #374151; line-height: 1.7; }
+    main p { margin: 0 0 12px; }
+    main ul.prose, main ol.prose { margin: 0 0 12px; padding-left: 1.4rem; }
+    main ul.prose { list-style: disc; }
+    main ol.prose { list-style: decimal; }
+    main code { font-size: 0.8em; background: #f1f0fa; color: #3c3880; padding: 1px 5px; border-radius: 4px; }
+    .hero { background: linear-gradient(135deg, #554FA0 0%, #3c3880 100%); border-radius: 12px; padding: 32px 36px; margin-bottom: 28px; }
+    .hero h1 { color: white; font-size: 1.75rem; font-weight: 800; margin: 0 0 10px; line-height: 1.2; border: none; text-align: left; }
+    .hero h1 .fa { color: #FFD700; margin-right: 10px; }
+    .hero p { color: rgba(255,255,255,0.88); font-size: 0.88rem; margin: 0 0 20px; line-height: 1.65; max-width: 560px; }
+    .hero p a { color: #FFD700; }
+    .hero-pills { display: flex; gap: 8px; flex-wrap: wrap; }
+    .hero-pill {
+      border: 1.5px solid rgba(255,255,255,0.55); color: white !important; font-size: 0.78rem;
+      padding: 6px 14px; border-radius: 8px; text-decoration: none; font-weight: 500;
+      background: rgba(255,255,255,0.1);
+    }
+    .hero-pill:hover { background: rgba(255,255,255,0.22); }
+    .hero-pill.primary { background: #FFD700; color: #3c3880 !important; font-weight: 700; border-color: #FFD700; }
+    .callout {
+      display: flex; gap: 14px; align-items: flex-start; background: #f1f0fa;
+      border-left: 4px solid #554FA0; border-radius: 8px; padding: 16px 18px; margin-bottom: 14px;
+    }
+    .callout > .fa { color: #554FA0; font-size: 1.4rem; margin-top: 2px; }
+    .callout h2 { margin: 0 0 6px; padding: 0; border: none; font-size: 1rem; }
+    .callout p:last-child { margin-bottom: 0; }
+    .note {
+      display: flex; gap: 12px; align-items: flex-start; background: #fff8db;
+      border-left: 4px solid #e0b100; border-radius: 8px; padding: 12px 16px; font-size: 0.82rem !important;
+    }
+    .note > .fa { color: #b38b00; font-size: 1.1rem; margin-top: 3px; }
+    .card-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 12px; margin-bottom: 14px; }
+    .card {
+      border: 1px solid #e2e8f0; border-top: 4px solid #554FA0; border-radius: 10px;
+      background: #fff; padding: 14px 16px; scroll-margin-top: 80px;
+    }
+    .card h3 { margin: 0 0 8px; display: flex; align-items: center; gap: 8px; }
+    .card p, .card li { font-size: 0.8rem; }
+    .card > :last-child { margin-bottom: 0; }
+    .chip-row { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 14px; padding: 0; list-style: none; }
+    .chip-row li, a.chip {
+      display: inline-flex; align-items: center; gap: 7px; font-size: 0.78rem; color: #3c3880 !important;
+      padding: 5px 12px; border: 1px solid #e2e8f0; border-radius: 999px; background: #f8f7fd; text-decoration: none;
+    }
+    a.chip:hover { background: #f1f0fa; }
+    .chip-row .fa { color: #554FA0; }
+    .col-table { width: 100%; max-width: 680px; border-collapse: collapse; font-size: 0.8rem; margin: 4px 0 14px; }
+    .col-table th { background: #f1f0fa; color: #554FA0; font-weight: 700; padding: 7px 12px; text-align: left; border: 1px solid #e2e8f0; }
+    .col-table td { padding: 6px 12px; border: 1px solid #e2e8f0; color: #374151; vertical-align: top; }
+    .col-table td:first-child { font-weight: 700; color: #3c3880; white-space: nowrap; }
+    .col-table tr:nth-child(even) td { background: #fafafa; }
+    .steps-wrap { display: flex; gap: 24px; align-items: flex-start; flex-wrap: wrap; }
+    .steps { counter-reset: step; list-style: none; margin: 0 0 12px; padding: 0; flex: 1 1 380px; min-width: 0; }
+    .steps > li { counter-increment: step; position: relative; padding: 4px 0 14px 46px; }
+    .steps > li::before {
+      content: counter(step); position: absolute; left: 0; top: 0; width: 30px; height: 30px; border-radius: 50%;
+      background: #554FA0; color: white; font-weight: 800; font-size: 0.85rem;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .steps > li::after { content: ""; position: absolute; left: 14px; top: 34px; bottom: 4px; width: 2px; background: #e2e8f0; }
+    .steps > li:last-child::after { display: none; }
+    .shot { flex: 0 1 380px; margin: 0; }
+    .shot.sticky { position: sticky; top: 84px; }
+    .shot img { width: 100%; height: auto; border-radius: 8px; border: 1px solid #e2e8f0; box-shadow: 0 4px 18px rgba(0,0,0,0.08); display: block; }
+    .shot figcaption { font-size: 0.72rem; color: #778899; text-align: center; margin-top: 8px; }
+    @media (max-width: 900px) { .shot.sticky { position: static; } }
+    .split { display: flex; gap: 24px; align-items: flex-start; flex-wrap: wrap; }
+    .split > .split-main { flex: 1 1 380px; min-width: 0; }
+    .link-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 10px; margin-bottom: 14px; }
+    .link-card {
+      display: flex; align-items: center; gap: 10px; padding: 12px 14px; font-size: 0.82rem; font-weight: 700;
+      border: 1px solid #e2e8f0; border-left: 4px solid #554FA0; border-radius: 8px; background: #fff;
+      color: #554FA0 !important; text-decoration: none;
+    }
+    .link-card:hover { box-shadow: 0 2px 12px rgba(85,79,160,0.12); }
+    .link-card small { display: block; font-weight: 400; color: #4b5563; font-size: 0.74rem; margin-top: 2px; }
+    .topic-card {
+      display: flex; gap: 14px; align-items: flex-start; padding: 14px 16px;
+      border: 1px solid #e2e8f0; border-left: 4px solid #554FA0; border-radius: 10px;
+      background: #fff; text-decoration: none; color: inherit !important;
+    }
+    a.topic-card:hover { box-shadow: 0 2px 14px rgba(85,79,160,0.14); border-left-color: #3c3880; }
+    .topic-icon {
+      width: 40px; height: 40px; flex-shrink: 0; border-radius: 10px; display: flex; align-items: center; justify-content: center;
+      background: linear-gradient(135deg, #554FA0 0%, #3c3880 100%); color: white; font-size: 1.1rem;
+    }
+    .topic-name { font-weight: 800; color: #554FA0; font-size: 0.88rem; margin: 1px 0 4px; }
+    .topic-desc { font-size: 0.77rem !important; color: #4b5563 !important; line-height: 1.5 !important; margin: 0 !important; }
+    .diagram { background: #fff; border: 1px solid #e2e8f0; border-radius: 10px; padding: 14px 16px; margin: 0; }
+    .diagram svg { width: 100%; height: auto; display: block; }
+    .diagram figcaption { font-size: 0.72rem; color: #778899; text-align: center; margin-top: 6px; }
+    .card-grid.fit { grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); }
+  </style>
+  <!--#include virtual="/help/en/parts/FaceliftSidebar.shtml" -->
 </head>
 <body>
   <!--#include virtual="/help/en/parts/Header.shtml" -->
 
-  <div id="mBody">
+  <div style="display: flex; padding-top: 64px; min-height: calc(100vh - 64px);">
     <!--#include virtual="Sidebar.shtml" -->
 
-    <div id="mainContent">
-      <!-- Page Body -->
+    <main style="flex: 1; min-width: 0; padding: 32px 24px 48px;">
+      <div class="hero">
+        <h1 id="TopOfPage"><i class="fa fa-tag" aria-hidden="true"></i>JMRI&reg; ID Tags</h1>
+        <p>An ID Tag is JMRI's way of representing information about ID Tags that can be attached to, for example, various items of rolling stock.</p>
+        <div class="hero-pills">
+          <a class="hero-pill primary" href="../../package/jmri/jmrit/beantable/IdTagTable.shtml">ID Tag Table &rarr;</a>
+          <a class="hero-pill" href="#read">When a tag is read</a>
+          <a class="hero-pill" href="#setup">Setting up</a>
+          <a class="hero-pill" href="#panels">On panels</a>
+          <a class="hero-pill" href="#saving">Saving</a>
+        </div>
+      </div>
 
-      <h1>JMRI: ID Tags Documentation</h1>
+      <h2 id="read">What are ID Tags?</h2>
 
-      <h2>What are ID Tags?</h2>
+      <p>When an ID Tag is read by a suitable reader (such as a transponder or a connected
+      <a href="../hardware/rfid/index.shtml">RFID reader</a>):</p>
 
-      <p>An ID Tag is JMRI's way of representing information about ID Tags that can be attached to,
-      for example, various items of rolling stock.</p>
- 
-      <p>When an ID Tag is read by a suitable reader (such as a transponder or a connected 
-      <a href="../hardware/rfid/index.shtml">RFID reader</a>): </p>
-      
-      <ul>
-      <li>If the ID Tag is detected for the first time, details of this tag will be automatically
-      entered into the <a href="../../package/jmri/jmrit/beantable/IdTagTable.shtml">ID Tag
-      Table</a>.</li>
-      <li>JMRI will also put the value read into a <a href="Reporters.shtml">Reporter</a> and
-      set a <a href="Sensors.shtml">Sensor</a> to ACTIVE.</li>
-      <li>The ID Tag Table entry will also record which Reporter it was last seen by as well as
-      the time it was last seen.</li>
-      </ul>
+      <figure class="diagram" style="max-width: 640px; margin-bottom: 16px;">
+          <svg viewBox="0 0 560 150" role="img" aria-label="A tag passes a reader; JMRI updates the ID Tag Table, a Reporter and a Sensor">
+            <defs><marker id="ar" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill="#554FA0"/></marker></defs>
+            <g font-family="Verdana, sans-serif" font-size="11">
+              <rect x="4" y="56" width="96" height="36" rx="7" fill="#f8f7fd" stroke="#cbd5e1"/>
+              <text x="52" y="78" text-anchor="middle" fill="#3c3880">ID Tag</text>
+              <rect x="158" y="56" width="120" height="36" rx="9" fill="#554FA0"/>
+              <text x="218" y="78" text-anchor="middle" fill="#fff" font-weight="bold">Reader</text>
+              <text x="129" y="48" text-anchor="middle" fill="#778899" font-size="10">read</text>
+              <rect x="350" y="6" width="204" height="32" rx="7" fill="#fff" stroke="#554FA0"/>
+              <text x="452" y="26" text-anchor="middle" fill="#3c3880">ID Tag Table entry</text>
+              <rect x="350" y="58" width="204" height="32" rx="7" fill="#fff" stroke="#554FA0"/>
+              <text x="452" y="78" text-anchor="middle" fill="#3c3880">Reporter gets the value</text>
+              <rect x="350" y="110" width="204" height="32" rx="7" fill="#fff" stroke="#554FA0"/>
+              <text x="452" y="130" text-anchor="middle" fill="#3c3880">Sensor set ACTIVE</text>
+            </g>
+            <g stroke="#554FA0" stroke-width="1.8" fill="none" marker-end="url(#ar)">
+              <path d="M100,74 H156"/>
+              <path d="M278,68 C314,68 314,22 348,22"/>
+              <path d="M278,74 H348"/>
+              <path d="M278,80 C314,80 314,126 348,126"/>
+            </g>
+          </svg>
+        <figcaption>What JMRI does when a reader sees a tag</figcaption>
+      </figure>
 
-      <p>There are other ways of getting information into the JMRI ID Tag Table, including 
+      <div class="card-grid">
+        <div class="card">
+          <h3><i class="fa fa-table" aria-hidden="true"></i> Table entry</h3>
+          <p>If the ID Tag is detected for the first time, details of this tag will be automatically
+          entered into the <a href="../../package/jmri/jmrit/beantable/IdTagTable.shtml">ID Tag
+          Table</a>.</p>
+        </div>
+        <div class="card">
+          <h3><i class="fa fa-bullhorn" aria-hidden="true"></i> Reporter &amp; Sensor</h3>
+          <p>JMRI will also put the value read into a <a href="Reporters.shtml">Reporter</a> and
+          set a <a href="Sensors.shtml">Sensor</a> to ACTIVE.</p>
+        </div>
+        <div class="card">
+          <h3><i class="fa fa-map-marker" aria-hidden="true"></i> Last seen</h3>
+          <p>The ID Tag Table entry will also record which Reporter it was last seen by as well as
+          the time it was last seen.</p>
+        </div>
+      </div>
+
+      <p>There are other ways of getting information into the JMRI ID Tag Table, including
       manually (see below) and via <a href="../hardware/mqtt/index.shtml">MQTT</a>
-      messages and <a href="scripting/index.shtml">scripts.</a>
-      </p>
+      messages and <a href="scripting/index.shtml">scripts.</a></p>
 
-      
-      <p>For general information on using ID Tags with RFID Readers, see <a href="../hardware/rfid/GettingStartedWithRFID.shtml">
-      Getting Started With RFID</a>.</p>
+      <div class="callout">
+        <i class="fa fa-wifi" aria-hidden="true"></i>
+        <div>
+          <p>For general information on using ID Tags with RFID Readers, see <a href="../hardware/rfid/GettingStartedWithRFID.shtml">Getting Started With RFID</a>.</p>
+        </div>
+      </div>
 
-      <h2>How to setup ID Tags</h2>
+      <h2 id="setup">How to set up ID Tags</h2>
 
-      <h3>ID Tag Table</h3>
+      <div class="card-grid fit">
+        <div class="card">
+          <h3><i class="fa fa-table" aria-hidden="true"></i> ID Tag Table</h3>
+          <p>The <a href="../../package/jmri/jmrit/beantable/IdTagTable.shtml">ID Tag Table</a>
+          provides easy access to the contents of all ID Tags that JMRI knows about.</p>
+        </div>
+        <div class="card">
+          <h3><i class="fa fa-sliders" aria-hidden="true"></i> ID Tag Table Controls</h3>
+          <p>ID Tags may be entered manually as well as automatically as noted above.</p>
+          <p>At the bottom of
+          the table window there is an <a href="../../package/jmri/jmrit/beantable/IdTagAddEdit.shtml"><strong>"Add..."</strong> button</a> for creating your own ID Tags. Next to this button, two
+          check boxes let you activate:</p>
+          <ul class="chip-row">
+            <li><i class="fa fa-check-square-o" aria-hidden="true"></i> Save when and where last seen</li>
+            <li><i class="fa fa-check-square-o" aria-hidden="true"></i> Use Fast Clock Time</li>
+          </ul>
+        </div>
+      </div>
 
-      <p>The <a href="../../package/jmri/jmrit/beantable/IdTagTable.shtml">ID Tag Table</a>
-      provides easy access to the contents of all ID Tags that JMRI knows about.</p>
+      <h2 id="panels">Displaying ID Tags on Panels</h2>
 
-      <h3>ID Tag Table Controls</h3>
+      <p>There are several ways to display the contents of ID Tags on Layout Editor and Panel Editor Panels.
+      See the references for these editors for details,
+      and <a href="../hardware/rfid/GettingStartedWithRFID.shtml#_Toc135">Getting Started with RFID</a> for an introduction to this topic (also applicable to other types of
+      ID Tags).</p>
 
-      <p>Id Tags may be entered manually as well as automatically as noted above.</p>  
-      
-      <p>At the bottom of 
-      the table window there is an <a href="../../package/jmri/jmrit/beantable/IdTagAddEdit.shtml">
-      <strong>"Add..."</strong> button</a> for creating your own ID Tags. Next to this button, two
-      check boxes let you activate:</p>
-
-      <ul>
-        <li>Save when and where last seen</li>
-        <li>Use Fast Clock Time</li>
-      </ul>
-
-      <h3>Displaying ID Tags on Panels</h3>
-
-      <p>
-      There are several ways to display the contents of ID Tags on Layout Editor and Panel Editor Panels.
-      See the references for these editors for details, 
-      and <a href="../hardware/rfid/GettingStartedWithRFID.shtml#_Toc135">
-      Getting Started with RFID</a> for an introduction to this topic (also applicable to other types of 
-      ID Tags).
-      </p>
-      
       <p>An ID Tag can be displayed on a Panel Editor Panel via the use of the Reporter Icon associated
       with a given reader. To do this:</p>
 
-      <ul>
+      <ol class="steps">
         <li>On the Panel Editor window for your Panel, find the "Add Reporter" button.</li>
 
         <li>In the text box next to that button, type the User Name or System Name of the desired
@@ -93,24 +369,27 @@
         <li>You can drag the icon to where you want it in the usual way.</li>
 
         <li>The pop-up menu on the Reporter Icon will let you change the formatting.</li>
-      </ul>
+      </ol>
 
       <p>More information about Reporters can be found in the <a href="Reporters.shtml">Reporters
       help page</a>.</p>
 
-      <h3>Saving ID Tags to disk</h3>
+      <h2 id="saving">Saving ID Tags to disk</h2>
 
-      <p>ID Tags are not stored with the other tables. Whenever an ID Tag is changed, the details of
-      all ID Tags known to the system are automatically written to a file stored in the <em>idtags</em>
-      sub-directory of the <em>user files location</em>. The storage of when and where a given ID Tag
-      was last seen is configurable by checking the box at the bottom of the ID Tag Table window.
-      </p>
-      
+      <div class="callout">
+        <i class="fa fa-floppy-o" aria-hidden="true"></i>
+        <div>
+          <p>ID Tags are not stored with the other tables. Whenever an ID Tag is changed, the details of
+          all ID Tags known to the system are automatically written to a file stored in the <em>idtags</em>
+          sub-directory of the <em>user files location</em>. The storage of when and where a given ID Tag
+          was last seen is configurable by checking the box at the bottom of the ID Tag Table window.</p>
+        </div>
+      </div>
+
       <!--#include virtual="/help/en/parts/Footer.shtml" -->
-    </div>
-    <!-- closes #mainContent-->
+    </main>
+    <!-- closes main -->
   </div>
-  <!-- closes #mBody-->
-  <script src="/js/help.js"></script>
+  <!-- closes layout -->
 </body>
 </html>
