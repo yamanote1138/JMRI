@@ -205,6 +205,13 @@
     #side li a, #side li a:visited { color: #554FA0 !important; font-weight: normal; }
     #side p { font-size: 0.72rem; color: #555; margin: 0.1rem 0 0.25rem 0; line-height: 1.4; }
   </style>
+  <!--#include virtual="/help/en/parts/FaceliftSidebar.shtml" -->
+  <style>
+    #side.fs dd > a { display: inline-block; width: 22px; line-height: 22px; margin: 2px 1px; text-align: center; border-radius: 6px; font-size: 0.72rem; font-weight: 600; text-decoration: none; }
+    #side.fs dd > a:hover { background: #f1f0fa; }
+    #side.fs dd > br { display: none; }
+    #side.fs dl > dd:first-of-type { padding: 4px 6px 6px; }
+  </style>
 </head>
 <body>
   <!--#include virtual="/help/en/parts/Header.shtml" -->

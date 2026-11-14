@@ -36,7 +36,7 @@
             <a href="#X">X</a>
             <a href="#Y">Y</a>
             <a href="#Z">Z</a>
-          <dd>
+          </dd>
 
             <!--#include virtual="/help/en/parts/SidebarApplications.shtml" -->
 
