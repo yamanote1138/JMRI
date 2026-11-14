@@ -21,6 +21,7 @@
     #side.fs li.side-more > i, #side.fs li.side-more > em { flex: 1; font-style: normal; }
     #side.fs li.side-more a { display: block; padding: 3px 8px; border-radius: 6px; color: #64748b !important; font-size: 0.72rem; text-decoration: none; }
     #side.fs li.side-more a:hover { background: #f1f0fa; }
+    #side.fs li.side-more.is-current a { background: #554FA0; color: #fff !important; font-weight: 700; }
     #side.fs .since {
       font-size: 0.56rem; font-weight: 700; color: #554FA0; background: #f1f0fa; border: 1px solid #d9d6f0;
       border-radius: 999px; padding: 0 5px; margin: 0 4px; line-height: 1.5; letter-spacing: 0; text-transform: none;
