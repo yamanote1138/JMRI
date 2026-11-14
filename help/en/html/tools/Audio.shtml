@@ -1,74 +1,305 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta name="generator" content="HTML Tidy for HTML5 for Apple macOS version 5.8.0">
-  <title>JMRI: Audio</title><!--#include virtual="/help/en/parts/Style.shtml" -->
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>JMRI: Audio</title>
+
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+  <link rel="icon" href="/images/jmri.ico" type="image/png">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="/js/help.js"></script>
+  <style>
+    /* Base */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; font-family: Verdana, sans-serif; font-size: 90%; color: #1e293b; }
+    a:link { color: #554FA0; }
+    a:visited { color: #090051; }
+    a:hover { color: #7b74c8; }
+    .skipLink { position: absolute; left: -999px; width: 990px; }
+
+    /* Fixed nav bar — styles Header.shtml's markup */
+    #mainNav {
+      background: #554FA0;
+      color: white;
+      width: 100%;
+      position: fixed;
+      top: 0;
+      height: 64px;
+      z-index: 50;
+      display: flex;
+      align-items: center;
+      padding: 0 8px;
+      overflow: visible;
+    }
+    .button {
+      color: white;
+      background: transparent;
+      border: none;
+      padding: 8px 14px;
+      cursor: pointer;
+      text-decoration: none;
+      white-space: nowrap;
+      font-family: inherit;
+      font-size: 0.85rem;
+      vertical-align: middle;
+    }
+    #mainNav a:link, #mainNav a:visited { color: white; text-decoration: none; }
+    .button:hover { background: rgba(255,255,255,0.12); border-radius: 6px; }
+    .inline { display: inline-flex; align-items: center; }
+    .xlarge { font-size: 1.3rem; }
+    #mainNav .floatRight { margin-left: auto; }
+    .dropdown { position: relative; }
+    .dropdown-content {
+      position: absolute;
+      top: 100%;
+      right: 0;
+      background: #3c3880;
+      min-width: 170px;
+      z-index: 100;
+      box-shadow: 0 4px 12px rgba(0,0,0,.3);
+      border-radius: 0 0 8px 8px;
+    }
+    .dropdown-menuitem {
+      display: block;
+      padding: 9px 16px;
+      color: white;
+      text-decoration: none;
+      white-space: nowrap;
+      font-size: 0.82rem;
+    }
+    .dropdown-menuitem:hover { background: rgba(255,255,255,0.12); }
+    @media (max-width: 1024px) { #hor-nav { display: none; } }
+    @media (min-width: 1025px) { #drop-nav, #show-side { display: none; } }
+
+    /* Sidebar — matches homepage and Acknowledgements page */
+    #side {
+      position: sticky;
+      top: 64px;
+      width: 220px;
+      flex-shrink: 0;
+      align-self: flex-start;
+      max-height: calc(100vh - 64px);
+      overflow-y: auto;
+      background: #fff;
+      border-right: 1px solid rgba(119,136,153,0.15);
+      box-shadow: 2px 0 12px rgba(0,0,0,0.04);
+      padding: 0 0 2rem 0;
+    }
+    #side > div[style*="text-align: center"],
+    #side > div#manual {
+      background: #554FA0;
+      color: white !important;
+      font-weight: 600;
+      font-size: 0.78rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 0.65rem 1rem;
+      margin: 0;
+    }
+    #side dl { padding: 0.25rem 0.75rem 0 0.75rem; margin: 0; }
+    #side dt {
+      font-size: 0.82rem;
+      font-weight: 700;
+      margin: 0.65rem 0 0.1rem 0;
+      padding: 0;
+      color: #554FA0;
+      border: none;
+    }
+    #side dt a, #side dt a:visited { color: #554FA0 !important; font-weight: 700; }
+    #side dd {
+      font-size: 0.72rem;
+      color: #555;
+      line-height: 1.45;
+      margin: 0 0 0.35rem 0;
+      padding: 0 0 0.45rem 0;
+      border-bottom: 1px solid rgba(119,136,153,0.1);
+    }
+    #side dd a, #side dd a:visited { color: #554FA0 !important; font-weight: normal; }
+    #side h3 {
+      font-size: 0.72rem !important;
+      font-weight: 700 !important;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: #778899 !important;
+      padding: 0.85rem 0.75rem 0.25rem 0.75rem !important;
+      margin: 0 !important;
+      border: none !important;
+      background: none;
+    }
+    #side h4 {
+      font-size: 0.72rem !important;
+      color: #778899 !important;
+      font-weight: 600 !important;
+      padding: 0.35rem 0 0.1rem 0.4rem !important;
+      margin: 0 !important;
+      border: none !important;
+    }
+    #side ul { padding: 0 0 0 0.4rem; margin: 0; }
+    #side li { font-size: 0.74rem; padding: 0.12rem 0 0.12rem 0.3rem; border: none; color: #444; list-style: none; }
+    #side li a, #side li a:visited { color: #554FA0 !important; font-weight: normal; }
+    #side p { font-size: 0.72rem; color: #555; margin: 0.1rem 0 0.25rem 0; line-height: 1.4; }
+
+    /* Facelift content styles */
+    html { scroll-behavior: smooth; }
+    main h2 {
+      font-size: 1.15rem; font-weight: 800; color: #3c3880;
+      margin: 36px 0 12px; padding-bottom: 8px; border-bottom: 2px solid #e2e8f0;
+      scroll-margin-top: 80px;
+    }
+    main h3 { font-size: 0.95rem; font-weight: 800; color: #554FA0; margin: 20px 0 8px; scroll-margin-top: 80px; }
+    main p, main li { font-size: 0.85rem; color: #374151; line-height: 1.7; }
+    main p { margin: 0 0 12px; }
+    main ul.prose, main ol.prose { margin: 0 0 12px; padding-left: 1.4rem; }
+    main ul.prose { list-style: disc; }
+    main ol.prose { list-style: decimal; }
+    main code { font-size: 0.8em; background: #f1f0fa; color: #3c3880; padding: 1px 5px; border-radius: 4px; }
+    .hero { background: linear-gradient(135deg, #554FA0 0%, #3c3880 100%); border-radius: 12px; padding: 32px 36px; margin-bottom: 28px; }
+    .hero h1 { color: white; font-size: 1.75rem; font-weight: 800; margin: 0 0 10px; line-height: 1.2; border: none; text-align: left; }
+    .hero h1 .fa { color: #FFD700; margin-right: 10px; }
+    .hero p { color: rgba(255,255,255,0.88); font-size: 0.88rem; margin: 0 0 20px; line-height: 1.65; max-width: 560px; }
+    .hero p a { color: #FFD700; }
+    .hero-pills { display: flex; gap: 8px; flex-wrap: wrap; }
+    .hero-pill {
+      border: 1.5px solid rgba(255,255,255,0.55); color: white !important; font-size: 0.78rem;
+      padding: 6px 14px; border-radius: 8px; text-decoration: none; font-weight: 500;
+      background: rgba(255,255,255,0.1);
+    }
+    .hero-pill:hover { background: rgba(255,255,255,0.22); }
+    .hero-pill.primary { background: #FFD700; color: #3c3880 !important; font-weight: 700; border-color: #FFD700; }
+    .callout {
+      display: flex; gap: 14px; align-items: flex-start; background: #f1f0fa;
+      border-left: 4px solid #554FA0; border-radius: 8px; padding: 16px 18px; margin-bottom: 14px;
+    }
+    .callout > .fa { color: #554FA0; font-size: 1.4rem; margin-top: 2px; }
+    .callout h2 { margin: 0 0 6px; padding: 0; border: none; font-size: 1rem; }
+    .callout p:last-child { margin-bottom: 0; }
+    .note {
+      display: flex; gap: 12px; align-items: flex-start; background: #fff8db;
+      border-left: 4px solid #e0b100; border-radius: 8px; padding: 12px 16px; font-size: 0.82rem !important;
+    }
+    .note > .fa { color: #b38b00; font-size: 1.1rem; margin-top: 3px; }
+    .card-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 12px; margin-bottom: 14px; }
+    .card {
+      border: 1px solid #e2e8f0; border-top: 4px solid #554FA0; border-radius: 10px;
+      background: #fff; padding: 14px 16px; scroll-margin-top: 80px;
+    }
+    .card h3 { margin: 0 0 8px; display: flex; align-items: center; gap: 8px; }
+    .card p, .card li { font-size: 0.8rem; }
+    .card > :last-child { margin-bottom: 0; }
+    .chip-row { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 14px; padding: 0; list-style: none; }
+    .chip-row li, a.chip {
+      display: inline-flex; align-items: center; gap: 7px; font-size: 0.78rem; color: #3c3880 !important;
+      padding: 5px 12px; border: 1px solid #e2e8f0; border-radius: 999px; background: #f8f7fd; text-decoration: none;
+    }
+    a.chip:hover { background: #f1f0fa; }
+    .chip-row .fa { color: #554FA0; }
+    .col-table { width: 100%; max-width: 680px; border-collapse: collapse; font-size: 0.8rem; margin: 4px 0 14px; }
+    .col-table th { background: #f1f0fa; color: #554FA0; font-weight: 700; padding: 7px 12px; text-align: left; border: 1px solid #e2e8f0; }
+    .col-table td { padding: 6px 12px; border: 1px solid #e2e8f0; color: #374151; vertical-align: top; }
+    .col-table td:first-child { font-weight: 700; color: #3c3880; white-space: nowrap; }
+    .col-table tr:nth-child(even) td { background: #fafafa; }
+    .steps-wrap { display: flex; gap: 24px; align-items: flex-start; flex-wrap: wrap; }
+    .steps { counter-reset: step; list-style: none; margin: 0 0 12px; padding: 0; flex: 1 1 380px; min-width: 0; }
+    .steps > li { counter-increment: step; position: relative; padding: 4px 0 14px 46px; }
+    .steps > li::before {
+      content: counter(step); position: absolute; left: 0; top: 0; width: 30px; height: 30px; border-radius: 50%;
+      background: #554FA0; color: white; font-weight: 800; font-size: 0.85rem;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .steps > li::after { content: ""; position: absolute; left: 14px; top: 34px; bottom: 4px; width: 2px; background: #e2e8f0; }
+    .steps > li:last-child::after { display: none; }
+    .shot { flex: 0 1 380px; margin: 0; }
+    .shot.sticky { position: sticky; top: 84px; }
+    .shot img { width: 100%; height: auto; border-radius: 8px; border: 1px solid #e2e8f0; box-shadow: 0 4px 18px rgba(0,0,0,0.08); display: block; }
+    .shot figcaption { font-size: 0.72rem; color: #778899; text-align: center; margin-top: 8px; }
+    @media (max-width: 900px) { .shot.sticky { position: static; } }
+    .split { display: flex; gap: 24px; align-items: flex-start; flex-wrap: wrap; }
+    .split > .split-main { flex: 1 1 380px; min-width: 0; }
+    .link-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 10px; margin-bottom: 14px; }
+    .link-card {
+      display: flex; align-items: center; gap: 10px; padding: 12px 14px; font-size: 0.82rem; font-weight: 700;
+      border: 1px solid #e2e8f0; border-left: 4px solid #554FA0; border-radius: 8px; background: #fff;
+      color: #554FA0 !important; text-decoration: none;
+    }
+    .link-card:hover { box-shadow: 0 2px 12px rgba(85,79,160,0.12); }
+    .link-card small { display: block; font-weight: 400; color: #4b5563; font-size: 0.74rem; margin-top: 2px; }
+    .topic-card {
+      display: flex; gap: 14px; align-items: flex-start; padding: 14px 16px;
+      border: 1px solid #e2e8f0; border-left: 4px solid #554FA0; border-radius: 10px;
+      background: #fff; text-decoration: none; color: inherit !important;
+    }
+    a.topic-card:hover { box-shadow: 0 2px 14px rgba(85,79,160,0.14); border-left-color: #3c3880; }
+    .topic-icon {
+      width: 40px; height: 40px; flex-shrink: 0; border-radius: 10px; display: flex; align-items: center; justify-content: center;
+      background: linear-gradient(135deg, #554FA0 0%, #3c3880 100%); color: white; font-size: 1.1rem;
+    }
+    .topic-name { font-weight: 800; color: #554FA0; font-size: 0.88rem; margin: 1px 0 4px; }
+    .topic-desc { font-size: 0.77rem !important; color: #4b5563 !important; line-height: 1.5 !important; margin: 0 !important; }
+    .diagram { background: #fff; border: 1px solid #e2e8f0; border-radius: 10px; padding: 14px 16px; margin: 0; }
+    .diagram svg { width: 100%; height: auto; display: block; }
+    .diagram figcaption { font-size: 0.72rem; color: #778899; text-align: center; margin-top: 6px; }
+    main .card pre { font-size: 0.75rem; background: #f1f0fa; border-radius: 6px; padding: 8px 10px; overflow-x: auto; }
+  </style>
 </head>
 <body>
   <!--#include virtual="/help/en/parts/Header.shtml" -->
 
-  <div id="mBody">
+  <div style="display: flex; padding-top: 64px; min-height: calc(100vh - 64px);">
     <!--#include virtual="Sidebar.shtml" -->
 
-    <div id="mainContent">
-      <h1>JMRI: Audio Documentation</h1>
-      JMRI Audio objects hold information about sounds that can be played-back by the computer.
-      <ul class="snav">
-        <!-- Pull out links to items on this page -->
-
-        <li>
-          <a href="#table">Audio Table</a>
-        </li>
-
-        <li>
-          <a href="#objects">Audio Objects</a>
-        </li>
-
-        <li>
-          <a href="#using">Using Audio Objects</a>
-        </li>
-
-        <li>
-          <a href="#playing">Playing Audio</a>
-        </li>
-      </ul>
+    <main style="flex: 1; min-width: 0; padding: 32px 24px 48px;">
+      <div class="hero">
+        <h1 id="TopOfPage"><i class="fa fa-volume-up" aria-hidden="true"></i>JMRI&reg; Audio</h1>
+        <p>JMRI Audio objects hold information about sounds that can be played back by the computer.</p>
+        <div class="hero-pills">
+          <a class="hero-pill primary" href="../../package/jmri/jmrit/beantable/AudioTable.shtml">Audio Table &rarr;</a>
+          <a class="hero-pill" href="#table">Audio Table</a>
+          <a class="hero-pill" href="#objects">Audio Objects</a>
+          <a class="hero-pill" href="#using">Using Audio Objects</a>
+          <a class="hero-pill" href="#playing">Playing Audio</a>
+        </div>
+      </div>
 
       <h2 id="table">The Audio Table</h2>
-      The <a href="../../package/jmri/jmrit/beantable/AudioTable.shtml">Audio Table</a> lets you
+
+      <p>The <a href="../../package/jmri/jmrit/beantable/AudioTable.shtml">Audio Table</a> lets you
       see what Audio objects (<a href="#listeners">Audio Listeners,</a> <a href="#buffers">Audio
       Buffers,</a> and <a href="#sources">Audio Sources</a>) have been defined and what information
-      they currently contain.<br>
-      <a href="../../package/jmri/jmrit/beantable/AudioTable.jpg"><img src=
-      "../../package/jmri/jmrit/beantable/AudioTable.jpg" height="178" width="420" alt=
-      "audio table"></a>
-      <h4>Audio Table controls</h4>
+      they currently contain.</p>
 
-      <p>At the bottom of the Audio Table window are buttons "Add Source..." and "Add Buffer..." to
-      <a href="../../package/jmri/jmrit/beantable/AudioAddEdit.shtml">create new Audio objects</a>.
-      At the current time, only a single listener can be defined through the table interface (IAL$
-      is defaulted).</p>
+      <figure class="shot" style="max-width: 640px; margin-bottom: 16px;">
+        <a href="../../package/jmri/jmrit/beantable/AudioTable.jpg"><img src="../../package/jmri/jmrit/beantable/AudioTable.jpg" alt="audio table"></a>
+      </figure>
+
+      <div class="card">
+        <h3><i class="fa fa-sliders" aria-hidden="true"></i> Audio Table controls</h3>
+        <p>At the bottom of the Audio Table window are buttons "Add Source..." and "Add Buffer..." to
+        <a href="../../package/jmri/jmrit/beantable/AudioAddEdit.shtml">create new Audio objects</a>.
+        At the current time, only a single listener can be defined through the table interface (IAL$
+        is defaulted).</p>
+      </div>
 
       <h2 id="objects">Audio Objects</h2>
-      The JMRI audio framework consists of three distinct types of object:
-      <ul>
-        <li>
-          <a href="#listeners">Audio Listeners</a>
-        </li>
 
-        <li>
-          <a href="#buffers">Audio Buffers</a>
-        </li>
+      <p>The JMRI audio framework consists of three distinct types of object:</p>
 
-        <li>
-          <a href="#sources">Audio Sources</a>
-        </li>
-      </ul>
+      <div class="link-grid">
+        <a class="link-card" href="#listeners"><i class="fa fa-user" aria-hidden="true"></i>
+          <span>Audio Listeners<small>Where the person hearing the sounds is located.</small></span></a>
+        <a class="link-card" href="#buffers"><i class="fa fa-file-audio-o" aria-hidden="true"></i>
+          <span>Audio Buffers<small>Hold the actual sound sample data.</small></span></a>
+        <a class="link-card" href="#sources"><i class="fa fa-volume-up" aria-hidden="true"></i>
+          <span>Audio Sources<small>Play the sound data and set its position.</small></span></a>
+      </div>
 
       <h3 id="listeners">Audio Listener</h3>
-      The Audio Listener defines where the person hearing the sounds is located.
-      <p><a href="images/EditAudioListener.png"><img src="images/EditAudioListener.png" height=
-      "187" width="122" alt="audio listener"></a>
-      </p>
+
+      <p>The Audio Listener defines where the person hearing the sounds is located.</p>
+
+      <figure class="shot" style="max-width: 184px; margin-bottom: 16px;">
+        <a href="images/EditAudioListener.png"><img src="images/EditAudioListener.png" alt="audio listener"></a>
+      </figure>
 
       <p>The defined listener position is then used to calculate the actual pan and gain of each
       audio source when played back.</p>
@@ -76,17 +307,20 @@
       <p>The orientation settings define the co-ordinate system in use. The default values
       transpose to:</p>
 
-      <ul>
-        <li>x - left-to-right (-ve to +ve)</li>
+      <table class="col-table" style="max-width: 420px;">
+        <thead><tr><th>Axis</th><th>Direction</th></tr></thead>
+        <tbody>
+          <tr><td>x</td><td>left-to-right (-ve to +ve)</td></tr>
+          <tr><td>y</td><td>front-to-back (-ve to +ve)</td></tr>
+          <tr><td>z</td><td>down-to-up (-ve to +ve)</td></tr>
+        </tbody>
+      </table>
 
-        <li>y - front-to-back (-ve to +ve)</li>
+      <p>With the default position, 'y' values would be positive, measured from the front-edge of the
+      layout and 'x' values to be negative to the left of the layout center line and positive to
+      the right of the layout center line. Positive 'z' values would be measured from layout level
+      upwards.</p>
 
-        <li>z - down-to-up (-ve to +ve)</li>
-      </ul>
-      With the default position, 'y' values would be positive, measured from the front-edge of the
-      layout and 'x' values to be negative to the left of the layout centre-line and positive to
-      the right of the layout centre-line. Positive 'z' values would be measured from layout level
-      upwards.
       <p>Unless modified by changing 'Meters per unit', all distance and velocity units are
       measured in real-world meters.</p>
 
@@ -94,25 +328,32 @@
       may be configured by clicking its <strong>Edit</strong> button.</p>
 
       <h3 id="buffers">Audio Buffers</h3>
-      An Audio Buffer holds the actual sound sample data.
-      <p><a href="images/AddEditAudioBuffer.png"><img src="images/AddEditAudioBuffer.png" height=
-      "93" width="176" alt="audio buffer"></a>
-      </p>
+
+      <p>An Audio Buffer holds the actual sound sample data.</p>
+
+      <figure class="shot" style="max-width: 264px; margin-bottom: 16px;">
+        <a href="images/AddEditAudioBuffer.png"><img src="images/AddEditAudioBuffer.png" alt="audio buffer"></a>
+      </figure>
 
       <p>To load an Audio Buffer with sound data, click the 'Browse...' button and select the
       appropriate '.wav' file.</p>
 
       <p>One Audio Buffer object can be used by many Audio Sources.</p>
 
-      <p class="noted">NOTE: Loop Points are not yet implemented. "End" is set when an audio file
-      is loaded and the table saved but cannot be edited.</p>
+      <div class="note">
+        <i class="fa fa-exclamation-triangle" aria-hidden="true"></i>
+        <p><strong>Note:</strong> Loop Points are not yet implemented. "End" is set when an audio file
+        is loaded and the table saved but cannot be edited.</p>
+      </div>
       <!-- See user group #168905 02/01/2020 -->
 
       <h3 id="sources">Audio Sources</h3>
-      An Audio Source controls the playback of sound sample data and controls the position.
-      <p><a href="images/AddEditAudioSource.png"><img src="images/AddEditAudioSource.png" height=
-      "241" width="123" alt="audio source"></a>
-      </p>
+
+      <p>An Audio Source controls the playback of sound sample data and controls the position.</p>
+
+      <figure class="shot" style="max-width: 185px; margin-bottom: 16px;">
+        <a href="images/AddEditAudioSource.png"><img src="images/AddEditAudioSource.png" alt="audio source"></a>
+      </figure>
 
       <p>To actually play a sound, an Audio Source must be linked to an existing Audio Buffer -
       choose one from the drop-down list. Buffers are allowed to be shared between Audio Sources,
@@ -123,12 +364,19 @@
       position of the Audio Source in the direction and speed specified by the velocity vector at
       the defined rate while the Audio Source is playing.</p>
 
-      <p><em>Example:</em> An 'x' value of 2 will move the Audio Source 2 units (meters) per second
-      towards the right whilst playing.</p>
-
-      <p><em>Note:</em> The Audio Source position is only relevant when bound to a mono buffer -
-      those holding multi-channel sounds (i.e. stereo) will not be affected by changes in position
-      and played as-is.</p>
+      <div class="card-grid">
+        <div class="card">
+          <h3><i class="fa fa-arrows-h" aria-hidden="true"></i> Example</h3>
+          <p>An 'x' value of 2 will move the Audio Source 2 units (meters) per second
+          towards the right whilst playing.</p>
+        </div>
+        <div class="card">
+          <h3><i class="fa fa-info-circle" aria-hidden="true"></i> Note</h3>
+          <p>The Audio Source position is only relevant when bound to a mono buffer -
+          those holding multi-channel sounds (i.e. stereo) will not be affected by changes in position
+          and played as-is.</p>
+        </div>
+      </div>
 
       <p>If it is necessary to turn-down the volume of a specific Audio Source, this can be
       achieved by changing the 'Gain' setting. Similarly, the pitch can be modified by changing the
@@ -142,8 +390,29 @@
       distance at which the volume is zero. Roll-off Factor determines the rate-of-change of the
       gain with respect to distance - larger values denote a faster rate-of-change.</p>
 
+      <figure class="diagram" style="max-width: 640px; margin-bottom: 16px;">
+          <svg viewBox="0 0 540 170" role="img" aria-label="Volume stays at the gain setting up to the Reference Distance, then falls to zero at the Maximum Distance">
+            <g font-family="Verdana, sans-serif" font-size="11" fill="#475569">
+              <text x="14" y="84" transform="rotate(-90 14 84)" text-anchor="middle">Volume</text>
+              <text x="300" y="164" text-anchor="middle">Distance from the Audio Listener</text>
+              <text x="200" y="146" text-anchor="middle" fill="#554FA0">Reference Distance</text>
+              <text x="470" y="146" text-anchor="middle" fill="#554FA0">Maximum Distance</text>
+              <text x="110" y="28" text-anchor="middle" font-size="10">volume = Gain</text>
+              <text x="330" y="60" font-size="10">Roll-off Factor sets how fast it drops</text>
+            </g>
+            <line x1="40" y1="128" x2="530" y2="128" stroke="#94a3b8" stroke-width="1.5"/>
+            <line x1="40" y1="20" x2="40" y2="128" stroke="#94a3b8" stroke-width="1.5"/>
+            <g stroke="#554FA0" stroke-width="1" stroke-dasharray="3 3">
+              <line x1="200" y1="36" x2="200" y2="132"/>
+              <line x1="470" y1="74" x2="470" y2="132"/>
+            </g>
+            <path d="M40,36 H200 C260,36 300,92 360,110 C410,124 440,128 470,128 H530" fill="none" stroke="#554FA0" stroke-width="3.5"/>
+          </svg>
+        <figcaption>How Reference Distance, Maximum Distance and Roll-off Factor shape the volume</figcaption>
+      </figure>
+
       <p>Finally, the fade-in and fade-out times of the Audio Source can be defined - these are
-      specified in milli-seconds. Fading-in and out of an Audio Source is achieved by using the
+      specified in milliseconds. Fading-in and out of an Audio Source is achieved by using the
       fadeIn and fadeOut methods of the Audio Source; play, stop and pause methods do not utilize
       fade times.</p>
 
@@ -151,59 +420,73 @@
       distance and velocity units are measured in real-world meters.</p>
 
       <h2 id="using">Using Audio Objects with Logix, LogixNG and Scripts</h2>
-      A Logix or <a href="logixng/reference/chapter5.shtml#audio_action">LogixNG</a> can be defined
+
+      <p>A Logix or <a href="logixng/reference/chapter5.shtml#audio_action">LogixNG</a> can be defined
       to control audio objects. Currently, it is possible to play, pause, stop, rewind, fade-in and
-      fade-out audio sources.<br>
-      You can also directly manipulate Audio Objects with scripts. There's an <a href=
+      fade-out audio sources.</p>
+
+      <p>You can also directly manipulate Audio Objects with scripts. There's an <a href=
       "https://jmri.org/jython/AudioExample.py">example script</a> in the distribution, along with
-      documentation for the <a href=
-      "https://jmri.org/JavaDoc/doc/jmri/jmrit/audio/AudioBuffer.html">AudioBuffer</a>, <a href=
-      "https://jmri.org/JavaDoc/doc/jmri/jmrit/audio/AudioSource.html">AudioSource</a> and <a href=
-      "https://jmri.org/JavaDoc/doc/jmri/jmrit/audio/AudioListener.html">AudioListener</a> classes
-      that control the audio processing.
+      documentation for the <a href="https://jmri.org/JavaDoc/doc/jmri/jmrit/audio/AudioBuffer.html">AudioBuffer</a>, <a href="https://jmri.org/JavaDoc/doc/jmri/jmrit/audio/AudioSource.html">AudioSource</a> and <a href="https://jmri.org/JavaDoc/doc/jmri/jmrit/audio/AudioListener.html">AudioListener</a> classes
+      that control the audio processing.</p>
+
+      <div class="link-grid">
+        <a class="link-card" href="https://jmri.org/jython/AudioExample.py"><i class="fa fa-file-code-o" aria-hidden="true"></i>
+          <span>AudioExample.py<small>Example script</small></span></a>
+        <a class="link-card" href="https://jmri.org/JavaDoc/doc/jmri/jmrit/audio/AudioBuffer.html"><i class="fa fa-book" aria-hidden="true"></i>
+          <span>AudioBuffer<small>JavaDoc</small></span></a>
+        <a class="link-card" href="https://jmri.org/JavaDoc/doc/jmri/jmrit/audio/AudioSource.html"><i class="fa fa-book" aria-hidden="true"></i>
+          <span>AudioSource<small>JavaDoc</small></span></a>
+        <a class="link-card" href="https://jmri.org/JavaDoc/doc/jmri/jmrit/audio/AudioListener.html"><i class="fa fa-book" aria-hidden="true"></i>
+          <span>AudioListener<small>JavaDoc</small></span></a>
+      </div>
+
       <h2 id="playing">Playing Audio</h2>
-      The JMRI audio framework makes use of either of the following audio libraries:
-      <ul>
-        <li>
-          <a href="http://www.oracle.com/technetwork/java/index-139508.html">JavaSound</a> - for
-          basic audio functions (limited to stereo)<br>
-          JavaSound is normally available with a Sun Microsystems Java Runtime Environment; other
-          vendors, such as OpenJDK, do not include JavaSound.
-        </li>
 
-        <li>
-          <a href="http://www.openal.org/">OpenAL</a> - for full-featured audio functions
-          (including support for up-to 7.1 surround)<br>
-          OpenAL may already be included with your operating system:
-        </li>
-      </ul>
+      <p>The JMRI audio framework makes use of either of the following audio libraries:</p>
 
-      <h4>macOS</h4>
-      Those versions of macOS (aka Mac OS X) that are suitable for JMRI already have a suitable
-      version of OpenAL installed.
-      <h4>MS Windows</h4>
+      <div class="card-grid">
+        <div class="card">
+          <h3><i class="fa fa-volume-down" aria-hidden="true"></i> <a href="http://www.oracle.com/technetwork/java/index-139508.html">JavaSound</a></h3>
+          <p>For basic audio functions (limited to stereo).</p>
+          <p>JavaSound is normally available with a Sun Microsystems Java Runtime Environment; other
+          vendors, such as OpenJDK, do not include JavaSound.</p>
+        </div>
+        <div class="card">
+          <h3><i class="fa fa-volume-up" aria-hidden="true"></i> <a href="http://www.openal.org/">OpenAL</a></h3>
+          <p>For full-featured audio functions (including support for up-to 7.1 surround).</p>
+          <p>OpenAL may already be included with your operating system (see below).</p>
+        </div>
+      </div>
 
-      <p>By default, OpenAL will require installing on your system. Certain sound cards, notably
-      those manufactured by Creative Labs and NVidia, will normally already come with suitable
-      OpenAL drivers. If OpenAL is not installed, <a href="http://www.openal.org/downloads/">it
-      should be downloaded</a> from OpenAL.org and then installed on your system.</p>
+      <div class="card-grid">
+        <div class="card">
+          <h3><i class="fa fa-apple" aria-hidden="true"></i> macOS</h3>
+          <p>Those versions of macOS (aka Mac OS X) that are suitable for JMRI already have a suitable
+          version of OpenAL installed.</p>
+        </div>
+        <div class="card">
+          <h3><i class="fa fa-windows" aria-hidden="true"></i> MS Windows</h3>
+          <p>By default, OpenAL will require installing on your system. Certain sound cards, notably
+          those manufactured by Creative Labs and NVidia, will normally already come with suitable
+          OpenAL drivers. If OpenAL is not installed, <a href="http://www.openal.org/downloads/">it
+          should be downloaded</a> from OpenAL.org and then installed on your system.</p>
+        </div>
+        <div class="card">
+          <h3><i class="fa fa-linux" aria-hidden="true"></i> Linux</h3>
+          <p>Depending on the provider of your Linux distribution, OpenAL might already be included in
+          the default package. If not, the 'libopenal-dev' package should be installed using the
+          package manager on your system. For Debian-based distributions, this will typically be
+          achieved by the command:</p>
+          <pre>$ sudo apt-get install libopenal-dev</pre>
+          <p>For Ubuntu, the 'Universe' repository should be enabled.</p>
+        </div>
+      </div>
 
-      <h4>Linux</h4>
-
-      <p>Depending on the provider of your Linux distribution, OpenAL might already be included in
-      the default package. If not, the 'libopenal-dev' package should be installed using the
-      package manager on your system. For Debian-based distributions, this will typically be
-      achieved by the command:</p>
-
-      <pre>
-      $ sudo apt-get install libopenal-dev
-      </pre>
-      <p>For Ubuntu, the 'Universe' repository should be enabled.</p>
       <!--#include virtual="/help/en/parts/Footer.shtml" -->
-    </div>
-    <!-- closes #mainContent-->
+    </main>
+    <!-- closes main -->
   </div>
-  <!-- closes #mBody-->
-  <script src="/js/help.js"></script>
+  <!-- closes layout -->
 </body>
 </html>
