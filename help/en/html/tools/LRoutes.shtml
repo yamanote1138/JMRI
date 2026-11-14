@@ -1,22 +1,290 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta name="generator" content="HTML Tidy for HTML5 for Apple macOS version 5.8.0">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>JMRI: LRoute Documentation</title>
   <meta name="author" content="Pete Cressman">
   <meta name="keywords" content="layout java model railroad JMRI panelpro tools LRoute">
-  <!--#include virtual="/help/en/parts/Style.shtml" -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+  <link rel="icon" href="/images/jmri.ico" type="image/png">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="/js/help.js"></script>
+  <style>
+    /* Base */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; font-family: Verdana, sans-serif; font-size: 90%; color: #1e293b; }
+    a:link { color: #554FA0; }
+    a:visited { color: #090051; }
+    a:hover { color: #7b74c8; }
+    .skipLink { position: absolute; left: -999px; width: 990px; }
+
+    /* Fixed nav bar — styles Header.shtml's markup */
+    #mainNav {
+      background: #554FA0;
+      color: white;
+      width: 100%;
+      position: fixed;
+      top: 0;
+      height: 64px;
+      z-index: 50;
+      display: flex;
+      align-items: center;
+      padding: 0 8px;
+      overflow: visible;
+    }
+    .button {
+      color: white;
+      background: transparent;
+      border: none;
+      padding: 8px 14px;
+      cursor: pointer;
+      text-decoration: none;
+      white-space: nowrap;
+      font-family: inherit;
+      font-size: 0.85rem;
+      vertical-align: middle;
+    }
+    #mainNav a:link, #mainNav a:visited { color: white; text-decoration: none; }
+    .button:hover { background: rgba(255,255,255,0.12); border-radius: 6px; }
+    .inline { display: inline-flex; align-items: center; }
+    .xlarge { font-size: 1.3rem; }
+    #mainNav .floatRight { margin-left: auto; }
+    .dropdown { position: relative; }
+    .dropdown-content {
+      position: absolute;
+      top: 100%;
+      right: 0;
+      background: #3c3880;
+      min-width: 170px;
+      z-index: 100;
+      box-shadow: 0 4px 12px rgba(0,0,0,.3);
+      border-radius: 0 0 8px 8px;
+    }
+    .dropdown-menuitem {
+      display: block;
+      padding: 9px 16px;
+      color: white;
+      text-decoration: none;
+      white-space: nowrap;
+      font-size: 0.82rem;
+    }
+    .dropdown-menuitem:hover { background: rgba(255,255,255,0.12); }
+    @media (max-width: 1024px) { #hor-nav { display: none; } }
+    @media (min-width: 1025px) { #drop-nav, #show-side { display: none; } }
+
+    /* Sidebar — matches homepage and Acknowledgements page */
+    #side {
+      position: sticky;
+      top: 64px;
+      width: 220px;
+      flex-shrink: 0;
+      align-self: flex-start;
+      max-height: calc(100vh - 64px);
+      overflow-y: auto;
+      background: #fff;
+      border-right: 1px solid rgba(119,136,153,0.15);
+      box-shadow: 2px 0 12px rgba(0,0,0,0.04);
+      padding: 0 0 2rem 0;
+    }
+    #side > div[style*="text-align: center"],
+    #side > div#manual {
+      background: #554FA0;
+      color: white !important;
+      font-weight: 600;
+      font-size: 0.78rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 0.65rem 1rem;
+      margin: 0;
+    }
+    #side dl { padding: 0.25rem 0.75rem 0 0.75rem; margin: 0; }
+    #side dt {
+      font-size: 0.82rem;
+      font-weight: 700;
+      margin: 0.65rem 0 0.1rem 0;
+      padding: 0;
+      color: #554FA0;
+      border: none;
+    }
+    #side dt a, #side dt a:visited { color: #554FA0 !important; font-weight: 700; }
+    #side dd {
+      font-size: 0.72rem;
+      color: #555;
+      line-height: 1.45;
+      margin: 0 0 0.35rem 0;
+      padding: 0 0 0.45rem 0;
+      border-bottom: 1px solid rgba(119,136,153,0.1);
+    }
+    #side dd a, #side dd a:visited { color: #554FA0 !important; font-weight: normal; }
+    #side h3 {
+      font-size: 0.72rem !important;
+      font-weight: 700 !important;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: #778899 !important;
+      padding: 0.85rem 0.75rem 0.25rem 0.75rem !important;
+      margin: 0 !important;
+      border: none !important;
+      background: none;
+    }
+    #side h4 {
+      font-size: 0.72rem !important;
+      color: #778899 !important;
+      font-weight: 600 !important;
+      padding: 0.35rem 0 0.1rem 0.4rem !important;
+      margin: 0 !important;
+      border: none !important;
+    }
+    #side ul { padding: 0 0 0 0.4rem; margin: 0; }
+    #side li { font-size: 0.74rem; padding: 0.12rem 0 0.12rem 0.3rem; border: none; color: #444; list-style: none; }
+    #side li a, #side li a:visited { color: #554FA0 !important; font-weight: normal; }
+    #side p { font-size: 0.72rem; color: #555; margin: 0.1rem 0 0.25rem 0; line-height: 1.4; }
+
+    /* Facelift content styles */
+    html { scroll-behavior: smooth; }
+    main h2 {
+      font-size: 1.15rem; font-weight: 800; color: #3c3880;
+      margin: 36px 0 12px; padding-bottom: 8px; border-bottom: 2px solid #e2e8f0;
+      scroll-margin-top: 80px;
+    }
+    main h3 { font-size: 0.95rem; font-weight: 800; color: #554FA0; margin: 20px 0 8px; scroll-margin-top: 80px; }
+    main p, main li { font-size: 0.85rem; color: #374151; line-height: 1.7; }
+    main p { margin: 0 0 12px; }
+    main ul.prose, main ol.prose { margin: 0 0 12px; padding-left: 1.4rem; }
+    main ul.prose { list-style: disc; }
+    main ol.prose { list-style: decimal; }
+    main code { font-size: 0.8em; background: #f1f0fa; color: #3c3880; padding: 1px 5px; border-radius: 4px; }
+    .hero { background: linear-gradient(135deg, #554FA0 0%, #3c3880 100%); border-radius: 12px; padding: 32px 36px; margin-bottom: 28px; }
+    .hero h1 { color: white; font-size: 1.75rem; font-weight: 800; margin: 0 0 10px; line-height: 1.2; border: none; text-align: left; }
+    .hero h1 .fa { color: #FFD700; margin-right: 10px; }
+    .hero p { color: rgba(255,255,255,0.88); font-size: 0.88rem; margin: 0 0 20px; line-height: 1.65; max-width: 560px; }
+    .hero p a { color: #FFD700; }
+    .hero-pills { display: flex; gap: 8px; flex-wrap: wrap; }
+    .hero-pill {
+      border: 1.5px solid rgba(255,255,255,0.55); color: white !important; font-size: 0.78rem;
+      padding: 6px 14px; border-radius: 8px; text-decoration: none; font-weight: 500;
+      background: rgba(255,255,255,0.1);
+    }
+    .hero-pill:hover { background: rgba(255,255,255,0.22); }
+    .hero-pill.primary { background: #FFD700; color: #3c3880 !important; font-weight: 700; border-color: #FFD700; }
+    .callout {
+      display: flex; gap: 14px; align-items: flex-start; background: #f1f0fa;
+      border-left: 4px solid #554FA0; border-radius: 8px; padding: 16px 18px; margin-bottom: 14px;
+    }
+    .callout > .fa { color: #554FA0; font-size: 1.4rem; margin-top: 2px; }
+    .callout h2 { margin: 0 0 6px; padding: 0; border: none; font-size: 1rem; }
+    .callout p:last-child { margin-bottom: 0; }
+    .note {
+      display: flex; gap: 12px; align-items: flex-start; background: #fff8db;
+      border-left: 4px solid #e0b100; border-radius: 8px; padding: 12px 16px; font-size: 0.82rem !important;
+    }
+    .note > .fa { color: #b38b00; font-size: 1.1rem; margin-top: 3px; }
+    .card-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 12px; margin-bottom: 14px; }
+    .card {
+      border: 1px solid #e2e8f0; border-top: 4px solid #554FA0; border-radius: 10px;
+      background: #fff; padding: 14px 16px; scroll-margin-top: 80px;
+    }
+    .card h3 { margin: 0 0 8px; display: flex; align-items: center; gap: 8px; }
+    .card p, .card li { font-size: 0.8rem; }
+    .card > :last-child { margin-bottom: 0; }
+    .chip-row { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 14px; padding: 0; list-style: none; }
+    .chip-row li, a.chip {
+      display: inline-flex; align-items: center; gap: 7px; font-size: 0.78rem; color: #3c3880 !important;
+      padding: 5px 12px; border: 1px solid #e2e8f0; border-radius: 999px; background: #f8f7fd; text-decoration: none;
+    }
+    a.chip:hover { background: #f1f0fa; }
+    .chip-row .fa { color: #554FA0; }
+    .col-table { width: 100%; max-width: 680px; border-collapse: collapse; font-size: 0.8rem; margin: 4px 0 14px; }
+    .col-table th { background: #f1f0fa; color: #554FA0; font-weight: 700; padding: 7px 12px; text-align: left; border: 1px solid #e2e8f0; }
+    .col-table td { padding: 6px 12px; border: 1px solid #e2e8f0; color: #374151; vertical-align: top; }
+    .col-table td:first-child { font-weight: 700; color: #3c3880; white-space: nowrap; }
+    .col-table tr:nth-child(even) td { background: #fafafa; }
+    .steps-wrap { display: flex; gap: 24px; align-items: flex-start; flex-wrap: wrap; }
+    .steps { counter-reset: step; list-style: none; margin: 0 0 12px; padding: 0; flex: 1 1 380px; min-width: 0; }
+    .steps > li { counter-increment: step; position: relative; padding: 4px 0 14px 46px; }
+    .steps > li::before {
+      content: counter(step); position: absolute; left: 0; top: 0; width: 30px; height: 30px; border-radius: 50%;
+      background: #554FA0; color: white; font-weight: 800; font-size: 0.85rem;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .steps > li::after { content: ""; position: absolute; left: 14px; top: 34px; bottom: 4px; width: 2px; background: #e2e8f0; }
+    .steps > li:last-child::after { display: none; }
+    .shot { flex: 0 1 380px; margin: 0; }
+    .shot.sticky { position: sticky; top: 84px; }
+    .shot img { width: 100%; height: auto; border-radius: 8px; border: 1px solid #e2e8f0; box-shadow: 0 4px 18px rgba(0,0,0,0.08); display: block; }
+    .shot figcaption { font-size: 0.72rem; color: #778899; text-align: center; margin-top: 8px; }
+    @media (max-width: 900px) { .shot.sticky { position: static; } }
+    .split { display: flex; gap: 24px; align-items: flex-start; flex-wrap: wrap; }
+    .split > .split-main { flex: 1 1 380px; min-width: 0; }
+    .link-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 10px; margin-bottom: 14px; }
+    .link-card {
+      display: flex; align-items: center; gap: 10px; padding: 12px 14px; font-size: 0.82rem; font-weight: 700;
+      border: 1px solid #e2e8f0; border-left: 4px solid #554FA0; border-radius: 8px; background: #fff;
+      color: #554FA0 !important; text-decoration: none;
+    }
+    .link-card:hover { box-shadow: 0 2px 12px rgba(85,79,160,0.12); }
+    .link-card small { display: block; font-weight: 400; color: #4b5563; font-size: 0.74rem; margin-top: 2px; }
+    .topic-card {
+      display: flex; gap: 14px; align-items: flex-start; padding: 14px 16px;
+      border: 1px solid #e2e8f0; border-left: 4px solid #554FA0; border-radius: 10px;
+      background: #fff; text-decoration: none; color: inherit !important;
+    }
+    a.topic-card:hover { box-shadow: 0 2px 14px rgba(85,79,160,0.14); border-left-color: #3c3880; }
+    .topic-icon {
+      width: 40px; height: 40px; flex-shrink: 0; border-radius: 10px; display: flex; align-items: center; justify-content: center;
+      background: linear-gradient(135deg, #554FA0 0%, #3c3880 100%); color: white; font-size: 1.1rem;
+    }
+    .topic-name { font-weight: 800; color: #554FA0; font-size: 0.88rem; margin: 1px 0 4px; }
+    .topic-desc { font-size: 0.77rem !important; color: #4b5563 !important; line-height: 1.5 !important; margin: 0 !important; }
+    .diagram { background: #fff; border: 1px solid #e2e8f0; border-radius: 10px; padding: 14px 16px; margin: 0; }
+    .diagram svg { width: 100%; height: auto; display: block; }
+    .diagram figcaption { font-size: 0.72rem; color: #778899; text-align: center; margin-top: 6px; }
+    .mode-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 10px; margin: 4px 0 14px; }
+    .mode { border: 1px solid #e2e8f0; border-radius: 10px; background: #fff; padding: 12px 14px; }
+    .mode-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 6px; }
+    .mode-name { font-weight: 800; color: #3c3880; font-size: 0.85rem; }
+    .tag { font-size: 0.65rem; font-weight: 700; padding: 2px 8px; border-radius: 999px; text-transform: uppercase; letter-spacing: 0.05em; white-space: nowrap; }
+    .tag.trig { background: #e9f9ef; color: #146c3a; }
+    .tag.veto { background: #fdecec; color: #a12727; }
+    .tag.def { background: #FFD700; color: #3c3880; }
+    .mode p { font-size: 0.78rem !important; margin: 0 !important; line-height: 1.55 !important; }
+    .steps > li p { margin-bottom: 8px; }
+    .steps > li p.sub { font-size: 0.78rem; color: #64748b; }
+    .steps > li ul.prose { margin-top: 4px; }
+    .tab-chip { display: inline-block; font-size: 0.7rem; font-weight: 700; color: white; background: #554FA0; border-radius: 6px 6px 0 0; padding: 2px 10px; margin-right: 4px; }
+    .ctl-tabs { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 8px; }
+    .ctl-tabs a { font-size: 0.78rem; font-weight: 700; color: #3c3880 !important; text-decoration: none; border: 1px solid #e2e8f0; border-radius: 999px; padding: 4px 12px; background: #f8f7fd; }
+    .ctl-tabs a:hover { background: #f1f0fa; }
+    .sig-table td:nth-child(2), .sig-table td:nth-child(3) { font-family: Menlo, Consolas, monospace; font-size: 0.74rem; }
+    .dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 8px; vertical-align: middle; }
+    .dot.flash { animation: blink 1s steps(2, start) infinite; }
+    @keyframes blink { to { visibility: hidden; } }
+    @media (prefers-reduced-motion: reduce) { .dot.flash { animation: none; opacity: 0.55; } }
+    .logic { font-family: Menlo, Consolas, monospace; font-size: 0.8rem; background: #1e1b4b; color: #e0e7ff; border-radius: 10px; padding: 12px 16px; margin: 0 0 14px; overflow-x: auto; }
+    .logic .v { color: #fca5a5; } .logic .t { color: #86efac; } .logic .op { color: #FFD700; font-weight: 700; }
+  </style>
 </head>
 <body>
   <!--#include virtual="/help/en/parts/Header.shtml" -->
 
-  <div id="mBody">
+  <div style="display: flex; padding-top: 64px; min-height: calc(100vh - 64px);">
     <!--#include virtual="Sidebar.shtml" -->
 
-    <div id="mainContent">
-      <h1>JMRI: LRoute Documentation</h1>
+    <main style="flex: 1; min-width: 0; padding: 32px 24px 48px;">
+      <div class="hero">
+        <h1 id="TopOfPage"><i class="fa fa-sitemap" aria-hidden="true"></i>JMRI&reg; LRoutes</h1>
+        <p>LRoutes extend the capabilities of Routes, and are implemented as a group of Conditionals in a Logix.</p>
+        <div class="hero-pills">
+          <a class="hero-pill primary" href="#addroute">Add an LRoute &rarr;</a>
+          <a class="hero-pill" href="../../package/jmri/jmrit/beantable/LRouteTable.shtml">LRoute Table</a>
+          <a class="hero-pill" href="#differ">vs. Routes</a>
+          <a class="hero-pill" href="#sensorlogic">Control modes</a>
+          <a class="hero-pill" href="#setroutebehavior">Match Route behavior</a>
+        </div>
+      </div>
 
-      <h2>What are LRoutes?</h2>
+      <h2 id="what">What are LRoutes?</h2>
 
       <p>LRoutes extend the capabilities of Routes. Lights and Signal Heads are included in the
       collection of Turnouts and/or Sensors whose states may be set all at once and used for
@@ -25,15 +293,23 @@
       For further discussion and examples consult the main <a href="Routes.shtml">Route
       documentation</a>.</p>
 
-      <h2>How LRoutes differ from Routes?</h2>
+      <h2 id="differ">How do LRoutes differ from Routes?</h2>
 
-      <p>Whereas a Route may be controlled by up to three sensors and/or by a control turnout, an
-      LRoute may use any number or combination of Sensors, Turnouts, Lights, and/or Signal Heads to
-      control the "route".</p>
+      <div class="card-grid" style="align-items: start;">
+        <div class="card">
+          <h3><i class="fa fa-random" aria-hidden="true"></i> Route</h3>
+          <p>A Route may be controlled by up to three sensors and/or by a control turnout.</p>
+        </div>
+        <div class="card">
+          <h3><i class="fa fa-sitemap" aria-hidden="true"></i> LRoute</h3>
+          <p>An LRoute may use any number or combination of Sensors, Turnouts, Lights, and/or Signal Heads to
+          control the "route".</p>
+        </div>
+      </div>
 
       <p>LRoutes are implemented as a group of Conditionals in a Logix. This provides another
       extension of capabilities in that, this Logix may be edited in the Logix Editor where
-      Conditionals can be edited or created to preform other tasks. When a LRoute is created, or
+      Conditionals can be edited or created to perform other tasks. When a LRoute is created, or
       when it is read from a configuration file, the LRoute is 'activated'; it is set up to monitor
       automatically any changes in state of its control entities. When these entities change in the
       user-specified way, the LRoute is 'set' ('triggered') and the actions selected by the user
@@ -43,358 +319,309 @@
       control entities, it must be "enabled". That is, its check box in the 'Enabled' column must
       be checked. This check box enables/disables the Logix implementing the LRoute.</p>
 
-      <h2>How to set up for adding or editing LRoutes</h2>
+      <h2 id="setup">How to set up for adding or editing LRoutes</h2>
 
       <p>First make sure the Tables for Sensors, Turnouts, Lights and/or SignalHeads contain all
       the entities involved in the LRoutes to be defined. Next select <strong><a href=
       "../../package/jmri/jmrit/beantable/LRouteTable.shtml">LRoute Table</a></strong> from the
-      <strong>Tools</strong> menu. If you add or change any entities with the LRoutes table window
+      <strong>Tools</strong> menu.</p>
+
+      <p class="note"><i class="fa fa-refresh" aria-hidden="true"></i><span>If you add or change any entities with the LRoutes table window
       open, you will have to close and reopen it for the list of entities seen by LRoutes to be
-      refreshed.</p>
+      refreshed.</span></p>
 
-      <h3 id="addroute">To add a new LRoute:</h3>
+      <h3 id="addroute">To add a new LRoute</h3>
 
-      <p>Click the <strong><a href=
-      "../../package/jmri/jmrit/beantable/LRouteAddEdit.shtml">Add...</a></strong> button at the
+      <p>Click the <strong><a href="../../package/jmri/jmrit/beantable/LRouteAddEdit.shtml">Add...</a></strong> button at the
       bottom of the pane to bring up the Add LRoute pane.</p>
 
-      <ol>
-        <li>
-          <p>Enter a system name, such as 'RTX100'. Any short name can be used provided it is
-          different from the system name of other LRoutes.</p>
+      <div class="steps-wrap">
+        <ol class="steps">
+          <li>
+            <p><span class="tab-chip">LRoute Basics</span> Enter a system name, such as 'RTX100'. Any short name can be used provided it is
+            different from the system name of other LRoutes.</p>
+            <p class="sub">By convention, system names usually start with "RTX" for an LRoute.</p>
+          </li>
 
-          <p>By convention, system names usually start with "RTX" for an LRoute.</p>
-        </li>
+          <li>
+            <p>Enter a user name. Any string of characters that is different from the user name of
+            other LRoutes will be accepted, but it's wise to use a string that describes the intended
+            use of the LRoute.</p>
+          </li>
 
-        <li>
-          <p>Enter a user name. Any string of characters that is different from the user name of
-          other LRoutes will be accepted, but it's wise to use a string that describes the intended
-          use of the LRoute.</p>
-        </li>
+          <li><p><span class="tab-chip">Actions (output)</span> Note the four tabs beneath the menu bar. Select the tab labeled <strong>Actions
+          (output)</strong>. This displays a table with all of the Sensors, Turnouts, Lights, and/or
+          SignalHeads that the user has defined in their respective tables.</p></li>
 
-        <li>Note the four tabs beneath the menu bar. Select the tab labeled <strong>Actions
-        (output)</strong>. This displays a table with all of the Sensors, Turnouts, Lights, and/or
-        SignalHeads that the user has defined in their respective tables.</li>
+          <li>
+            <p>Select the entities to be included for actions to be taken in the LRoute from the list
+            by clicking on the checkbox in the <strong>Include</strong> column. For each included
+            item, use the combo box in the <strong>Set Action</strong> column to select the action
+            that should be taken for the entity. For example, an included turnout is to be 'Set
+            Closed', 'Set Thrown' or 'Toggle'd and an included sensor is to be 'Set Active', 'Set
+            Inactive' or 'Toggle'd when the LRoute is 'Set' - similarly for lights. An included
+            SignalHead can be set to any one of its 'appearances'. Don't worry if everything isn't
+            perfect. It's easy to edit this information later.</p>
+          </li>
 
-        <li>
-          <p>Select the entities to be included for actions to be taken in the LRoute from the list
-          by clicking on the checkbox in the <strong>Include</strong> column. For each included
-          item, use the combo box in the <strong>Set Action</strong> column to select the action
-          that should be taken for the entity. For example, an included turnout is to be 'Set
-          Closed', 'Set Thrown' or 'Toggle'd and an included sensor is to be 'Set Active', 'Set
-          Inactive' or 'Toggle'd when the LRoute is 'Set' - similarly for lights. An included
-          SignalHead can be set to any one of its 'appearances'. Don't worry if everything isn't
-          perfect. It's easy to edit this information later.</p>
-        </li>
+          <li>
+            <p class="sub">Note that the 'Actions (output)' Tab allows you to display 'All' the entities or just
+            the 'Included' ones. This is only for your convenience in checking that all desired
+            entities have been included; it does not affect entered information.</p>
+          </li>
 
-        <li>
-          <p>Note that the 'Actions (output)' Tab allows you to display 'All' the entities or just
-          the 'Included' ones. This is only for your convenience in checking that all desired
-          entities have been included; it does not affect entered information.</p>
-        </li>
+          <li>
+            <p><span class="tab-chip">Triggers/Controls (input)</span> Next select the tab labeled <strong>Triggers/Controls (input)</strong>. This also
+            displays a table with all the Sensors, Turnouts, Lights and/or SignalHeads that the user
+            has defined in their respective tables.</p>
+          </li>
 
-        <li>
-          <p>Next select the tab labeled <strong>Triggers/Controls (input)</strong>. This also
-          displays a table with all the Sensors, Turnouts, Lights and/or SignalHeads that the user
-          has defined in their respective tables.</p>
-        </li>
+          <li>
+            <p>Select the entities to be included to control (i.e. trigger) the LRoute from the list
+            by clicking on the checkbox in the <strong>Include</strong> column. For each included
+            item, use the combo box in the <strong>Trigger State</strong> column to select the state
+            that should be taken to trigger the entity. For example, an included turnout may be set
+            to trigger 'On Closed', 'On Thrown' or 'On Change'. It will prevent triggering when thrown
+            if 'Veto When Thrown' is selected or prevent triggering when closed if 'Veto When Closed'
+            is selected. The selections are similar for an included Sensor or Light. An included
+            SignalHead has the choices for "On" for each of its appearances and choices for "Veto
+            When" for each appearance.</p>
+          </li>
 
-        <li>
-          <p>Select the entities to be included to control (i.e. trigger) the LRoute from the list
-          by clicking on the checkbox in the <strong>Include</strong> column. For each included
-          item, use the combo box in the <strong>Trigger State</strong> column to select the state
-          that should be taken to trigger the entity. For example, an included turnout may be set
-          to trigger 'On Closed', 'On Thrown' or On Change'. It will prevent triggering when thrown
-          if 'Veto When Thrown' is selected or prevent triggering when closed if 'Veto When Closed'
-          is selected. The selections are similar for an included Sensor or Light. An included
-          SignalHead has the choices for "On" for each of its appearances and choices for "Veto
-          When" for each appearance.</p>
-        </li>
+          <li><p class="sub">This tab also has 'All' and 'include' radio buttons that operate in a similar manner as
+          the previous tab.</p></li>
 
-        <li>This tab also has 'All' and 'include' radio buttons that operate in a similar manner as
-        the previous tab.</li>
+          <li>
+            <p><span class="tab-chip">Alignment/Locks/etc.</span> Next select the tab labeled <strong>Alignment/Locks/etc.</strong>.</p>
+          </li>
 
-        <li>
-          <p>Next select the tab labeled <strong>Alignment/Locks/etc.</strong>.</p>
-        </li>
+          <li>
+            <p>If you want the LRoute to play a sound when it triggers, enter the file name of a
+            sound file in the text box following 'Play sound file'. Clicking <strong>Set</strong>
+            will bring up a file selection dialog to help locate the file. Once the file is located,
+            clicking on its name in the dialog will copy it, complete with path, into the text
+            box.</p>
+          </li>
 
-        <li>
-          <p>If you want the LRoute to play a sound when it triggers, enter the file name of a
-          sound file in the text box following 'Play sound file'. Clicking <strong>Set</strong>
-          will bring up a file selection dialog to help locate the file. Once the file is located,
-          clicking on its name in the dialog will copy it, complete with path, into the text
-          box.</p>
-        </li>
+          <li>
+            <p>Similarly if you want a script to be run when the LRoute triggers, enter its file name
+            into the text box labeled 'Run Script'. The <strong>Set</strong> button can be used as
+            above to assist in entering script file information.</p>
+          </li>
 
-        <li>
-          <p>Similarly if you want a script to be run when the LRoute triggers, enter its file name
-          into the text box labeled 'Run Script'. The <strong>Set</strong> button can be used as
-          above to assist in entering script file information.</p>
-        </li>
+          <li>
+            <p>Checking the check box <strong>Set Locks</strong> will lock the turnouts included from
+            the 'Actions (output)' tab when the entities from the 'Triggers/Controls (input)'
+            trigger. When these entities are no longer determine a trigger state, the above turnouts
+            are unlocked. For more information on turnout locks, see <a href=
+            "../../package/jmri/jmrit/beantable/RouteAddEdit.shtml#Turnout%20lock%20feature">Turnout
+            Lock feature</a>.</p>
+          </li>
 
-        <li>
-          <p>Checking the check box <strong>Set Locks</strong> will lock the turnouts included from
-          the 'Actions (output)' tab when the entities from the 'Triggers/Controls (input)'
-          trigger. When these entities are no longer determine a trigger state, the above turnouts
-          are unlocked. For more information on turnout locks, see <a href=
-          "../../package/jmri/jmrit/beantable/RouteAddEdit.shtml#Turnout%20lock%20feature">Turnout
-          Lock feature</a> .</p>
-        </li>
+          <li>
+            <p>The table on the 'Alignment/Locks/etc.' tab lists all the sensors defined in the
+            Sensor Table. A sensor (or sensors) may be chosen to go active when the actions of the
+            entities included from the 'Actions (output)' tab are completed. You may choose to
+            indicate 'alignment' of the Sensors, Turnouts, Lights, and/or SignalHeads in separate
+            groups or for all them together. If the group actions are completed by means other
+            than the LRoute trigger, the sensor will still indicate 'alignment'.</p>
+          </li>
 
-        <li>
-          <p>The table on the 'Alignment/Locks/etc.' tab lists all the sensors defined in the
-          Sensor Table. A sensor (or sensors) may be chosen to go active when the actions of the
-          entities included from the 'Actions (output)' tab are completed. You may choose to
-          indicate 'alignment' of the Sensors, Turnouts, Lights, and/or SignalHeads in separate
-          groups or for all them together. If the group actions are completed in by means other
-          than the LRoute trigger, the sensor will still indicate 'alignment'.</p>
-        </li>
+          <li>
+            <p><span class="tab-chip">LRoute Basics</span> Finally, select the tab labeled <strong>LRoute Basics</strong> to return to the first
+            tab.</p>
+          </li>
 
-        <li>
-          <p>Finally, select the tab labeled <strong>LRoute Basics</strong> to return to the first
-          tab.</p>
-        </li>
-
-        <li>
-          <p>Click the <strong>Create</strong> button at the bottom of the pane. If everything is
-          fine, a message stating "New LRoute added ... " will be displayed in the notes box near
-          the bottom of the tab. If there is trouble with anything, an error message will be
-          displayed in the notes box; you should correct the error and click <strong>Add
-          LRoute</strong> again.</p>
-        </li>
-      </ol>
+          <li>
+            <p>Click the <strong>Create</strong> button at the bottom of the pane. If everything is
+            fine, a message stating "New LRoute added ... " will be displayed in the notes box near
+            the bottom of the tab. If there is trouble with anything, an error message will be
+            displayed in the notes box; you should correct the error and click <strong>Add
+            LRoute</strong> again.</p>
+          </li>
+        </ol>
+      </div>
 
       <p>To abort adding the LRoute, press the <strong>Cancel</strong> button.</p>
 
-      <h3>To edit an existing LRoute:</h3>
+      <h3 id="edit">To edit an existing LRoute</h3>
 
-      <p><strong>NOTE:</strong> If you have edited the Logix created for a particular existing
+      <p class="note"><i class="fa fa-exclamation-triangle" aria-hidden="true"></i><span><strong>NOTE:</strong> If you have edited the Logix created for a particular existing
       LRoute, or have edited any of the entities used by an LRoute without closing and reopening
       the LRoute table window, you will get an error message when you go to edit that LRoute. This
       can be avoided by closing and reopening the LRoute table window before attempting any
-      edits.</p>
+      edits.</span></p>
 
-      <ol>
-        <li>Edit of an existing LRoute may be started in either of two ways:
-          <ul>
-            <li>Click on a LRoute's <strong>Edit</strong> button in the LRoute Table.</li>
+      <div class="steps-wrap">
+        <ol class="steps">
+          <li>Edit of an existing LRoute may be started in either of two ways:
+            <ul class="prose">
+              <li>Click on a LRoute's <strong>Edit</strong> button in the LRoute Table.</li>
 
-            <li>Enter the system name of the LRoute to be edited in the Add/Edit LRoute window and
-            click the <strong>Edit LRoute</strong> button at the bottom of the Add/Edit LRoute
-            window. This must be the same as the system name shown in the LRoute Table.</li>
-          </ul>
-          The <strong>Add LRoute</strong> and <strong>Edit LRoute</strong> buttons in the Add/Edit
-          LRoute window will change to <strong>Delete LRoute</strong>, <strong>Update
-          LRoute</strong> and <strong>Cancel</strong>.
-        </li>
+              <li>Enter the system name of the LRoute to be edited in the Add/Edit LRoute window and
+              click the <strong>Edit LRoute</strong> button at the bottom of the Add/Edit LRoute
+              window. This must be the same as the system name shown in the LRoute Table.</li>
+            </ul>
+            The <strong>Add LRoute</strong> and <strong>Edit LRoute</strong> buttons in the Add/Edit
+            LRoute window will change to <strong>Delete LRoute</strong>, <strong>Update
+            LRoute</strong> and <strong>Cancel</strong>.
+          </li>
 
-        <li>Make whatever changes or additions you need to the information in the dialog. Note that
-        the system name of the edited LRoute may not be changed, but the user name may be changed.
-        Other items are as described <a href="#addroute">above</a>.
-        </li>
+          <li>Make whatever changes or additions you need to the information in the dialog. Note that
+          the system name of the edited LRoute may not be changed, but the user name may be changed.
+          Other items are as described <a href="#addroute">above</a>.</li>
 
-        <li>After making changes to the LRoute information, click <strong>Update LRoute</strong> to
-        change the selected LRoute. If everything is fine, a message stating "LRoute updated ... "
-        will be displayed in the notes box near the bottom of the window. If there is any trouble,
-        an error message will be displayed in the notes box, and the update is stopped for you to
-        correct the error and click <strong>Update LRoute</strong> again.</li>
+          <li>After making changes to the LRoute information, click <strong>Update LRoute</strong> to
+          change the selected LRoute. If everything is fine, a message stating "LRoute updated ... "
+          will be displayed in the notes box near the bottom of the window. If there is any trouble,
+          an error message will be displayed in the notes box, and the update is stopped for you to
+          correct the error and click <strong>Update LRoute</strong> again.</li>
 
-        <li>Click <strong>Cancel</strong> to exit edit mode without changing the selected LRoute.
-        If the Add/Edit LRoute window is dismissed (closed) while in edit mode,
-        <strong>Cancel</strong> is automatically selected, and no changes are made to the selected
-        LRoute.</li>
-      </ol>
+          <li>Click <strong>Cancel</strong> to exit edit mode without changing the selected LRoute.
+          If the Add/Edit LRoute window is dismissed (closed) while in edit mode,
+          <strong>Cancel</strong> is automatically selected, and no changes are made to the selected
+          LRoute.</li>
+        </ol>
+      </div>
 
       <p>To delete the LRoute, press the <strong>Delete LRoute</strong> button.</p>
 
-      <h3>LRoute Table controls</h3>
+      <div class="card-grid" style="align-items: start;">
+        <div class="card">
+          <h3><i class="fa fa-sliders" aria-hidden="true"></i> LRoute Table controls</h3>
+          <p>Below the LRoute Table you'll find the <a href="../../package/jmri/jmrit/beantable/LRouteAddEdit.shtml">Add...</a> button to add new
+          LRoutes.</p>
+        </div>
+        <div class="card" id="saving">
+          <h3><i class="fa fa-floppy-o" aria-hidden="true"></i> To save LRoutes to disk</h3>
+          <p>LRoutes are kept in your <em>layout configuration</em>, along with turnouts, sensors,
+          signal heads, lights, control panel setup etc. To store this information on disk, see
+          <a href="../apps/LoadStoreWork.shtml">Loading and Storing Your Work</a>. Note that the
+          enabled/disabled state of each LRoute is not saved in the configuration file. When LRoutes
+          are loaded from a configuration file, they are all enabled.</p>
+        </div>
+      </div>
 
-      <ul>
-        <li>Below the LRoute Table you'll find the <a href=
-        "../../package/jmri/jmrit/beantable/LRouteAddEdit.shtml">Add...</a> button to add new
-        LRoutes.
-        </li>
-      </ul>
+      <h2 id="sensorlogic">Controlling LRoutes from Control/Trigger Entities</h2>
 
-      <h3>To save LRoutes to disk:</h3>
-
-      <p>LRoutes are kept in your <em>layout configuration</em>, along with turnouts, sensors,
-      signal heads, lights, control panel setup etc. To store this information on disk, see
-      <a href="../apps/LoadStoreWork.shtml">Loading and Storing Your Work</a>. Note that the
-      enabled/disabled state of each LRoute is not saved in the configuration file. When LRoutes
-      are loaded from a configuration file, they are all enabled.</p>
-
-      <h3 id="sensorlogic">Controlling LRoutes from Control/Trigger Entities</h3>
-      The operation of an LRoute can be controlled by many means: sensors connected to occupancy
+      <p>The operation of an LRoute can be controlled by many means: sensors connected to occupancy
       detectors or switches on the layout, or lights in the case of C/MRI. Even SignalHead
-      appearances can control the route. The sensors and turnouts can be real or internal entities.
+      appearances can control the route. The sensors and turnouts can be real or internal entities.</p>
+
       <p>For example, by default when any one of the included sensors goes to the active state, the
       LRoute will be set. This could be used to set a LRoute when a block became occupied, or when
       a button was pushed.</p>
 
+      <div class="ctl-tabs">
+        <a href="#modes-sensor">Sensors</a><a href="#modes-turnout">Turnouts</a><a href="#modes-light">Lights</a><a href="#modes-signal">Signal Heads</a>
+      </div>
+
+      <h3 id="modes-sensor">Sensor modes</h3>
       <p>Each control Sensor has a "mode" associated with it, which can be:</p>
+      <div class="mode-grid">
+        <div class="mode">
+          <div class="mode-head"><span class="mode-name">"On Active"</span><span class="tag def">default</span></div>
+          <p>The default method, the LRoute is triggered when the sensor goes active, e.g. "Throw turnout 12 when sensor 12 goes active"</p>
+        </div>
+        <div class="mode">
+          <div class="mode-head"><span class="mode-name">"On Inactive"</span><span class="tag trig">trigger</span></div>
+          <p>The LRoute is triggered when the sensor goes inactive. For example, using the LRoute above, plus a second LRoute "Close turnout 12 when sensor 12 goes inactive" will have turnout 12 follow a panel switch connected to sensor 12 as it is flipped back and forth.</p>
+        </div>
+        <div class="mode">
+          <div class="mode-head"><span class="mode-name">"On Change"</span><span class="tag trig">trigger</span></div>
+          <p>The LRoute is triggered when the sensor state changes, either from active to inactive or from inactive to active.</p>
+        </div>
+        <div class="mode">
+          <div class="mode-head"><span class="mode-name">"Veto When Active"</span><span class="tag veto">veto</span></div>
+          <p>If this sensor is active, the LRoute will not trigger, no matter what states the other control entities change to. This has several uses, e.g. to prevent throwing a turnout under a train when the block shows occupied.</p>
+        </div>
+        <div class="mode">
+          <div class="mode-head"><span class="mode-name">"Veto When Inactive"</span><span class="tag veto">veto</span></div>
+          <p>Like veto active, but the other polarity logic.</p>
+        </div>
+      </div>
 
-      <dl>
-        <dt>"On Active"</dt>
-
-        <dd>The default method, the LRoute is triggered when the sensor goes active, e.g. "Throw
-        turnout 12 when sensor 12 goes active"</dd>
-
-        <dt>"On Inactive"</dt>
-
-        <dd>The LRoute is triggered when the sensor goes inactive. For example, using the LRoute
-        above, plus a second LRoute "Close turnout 12 when sensor 12 goes inactive" will have
-        turnout 12 follow a panel switch connected to sensor 12 as it is flipped back and
-        forth.</dd>
-
-        <dt>"On Change"</dt>
-
-        <dd>The LRoute is triggered when the sensor state changes, either from active to inactive
-        or from inactive to active.</dd>
-
-        <dt>"Veto When Active"</dt>
-
-        <dd>If this sensor is active, the LRoute will not trigger, no matter what states the other
-        control entities change to. This has several uses, e.g. to prevent throwing a turnout under
-        a train when the block shows occupied.</dd>
-
-        <dt>"Veto When Inactive"</dt>
-
-        <dd>Like veto active, but the other polarity logic.</dd>
-      </dl>
-
+      <h3 id="modes-turnout">Turnout modes</h3>
       <p>Similar to the control sensors discussed above, a control turnout has a "mode" associated
       with it, which can be:</p>
+      <div class="mode-grid">
+        <div class="mode">
+          <div class="mode-head"><span class="mode-name">"On Closed"</span><span class="tag def">default</span></div>
+          <p>The default method, the LRoute is triggered when the turnout changes to the closed state.</p>
+        </div>
+        <div class="mode">
+          <div class="mode-head"><span class="mode-name">"On Thrown"</span><span class="tag trig">trigger</span></div>
+          <p>The LRoute is triggered when the turnout changes to the thrown state.</p>
+        </div>
+        <div class="mode">
+          <div class="mode-head"><span class="mode-name">"On Change"</span><span class="tag trig">trigger</span></div>
+          <p>The LRoute is triggered when the turnout state changes, either from closed to thrown or from thrown to closed.</p>
+        </div>
+        <div class="mode">
+          <div class="mode-head"><span class="mode-name">"Veto When Closed"</span><span class="tag veto">veto</span></div>
+          <p>If this turnout is closed, the LRoute is prevented from triggering.</p>
+        </div>
+        <div class="mode">
+          <div class="mode-head"><span class="mode-name">"Veto When Thrown"</span><span class="tag veto">veto</span></div>
+          <p>If this turnout is thrown, the LRoute is prevented from triggering.</p>
+        </div>
+      </div>
 
-      <dl>
-        <dt>"On Closed"</dt>
-
-        <dd>The default method, the LRoute is triggered when the turnout changes to the closed
-        state.</dd>
-
-        <dt>"On Thrown"</dt>
-
-        <dd>The LRoute is triggered when the turnout changes to the thrown state.</dd>
-
-        <dt>"On Change"</dt>
-
-        <dd>The LRoute is triggered when the turnout state changes, either from closed to thrown or
-        from thrown to closed.</dd>
-
-        <dt>"Veto When Closed"</dt>
-
-        <dd>If this turnout is closed, the LRoute is prevented from triggering.</dd>
-
-        <dt>"Veto When Thrown"</dt>
-
-        <dd>If this turnout is thrown, the LRoute is prevented from triggering.</dd>
-      </dl>
-
+      <h3 id="modes-light">Light modes</h3>
       <p>Likewise, Light controls have "modes" which can be:</p>
+      <div class="mode-grid">
+        <div class="mode">
+          <div class="mode-head"><span class="mode-name">"On Lit"</span><span class="tag def">default</span></div>
+          <p>The default method, the LRoute is triggered when the light changes to the lit state.</p>
+        </div>
+        <div class="mode">
+          <div class="mode-head"><span class="mode-name">"On Not Lit"</span><span class="tag trig">trigger</span></div>
+          <p>The LRoute is triggered when the light changes to the unlit state.</p>
+        </div>
+        <div class="mode">
+          <div class="mode-head"><span class="mode-name">"On Change"</span><span class="tag trig">trigger</span></div>
+          <p>The LRoute is triggered when the light state changes, either from lit to unlit or from unlit to lit.</p>
+        </div>
+        <div class="mode">
+          <div class="mode-head"><span class="mode-name">"Veto When Lit"</span><span class="tag veto">veto</span></div>
+          <p>If this light is lit, the LRoute is prevented from triggering.</p>
+        </div>
+        <div class="mode">
+          <div class="mode-head"><span class="mode-name">"Veto When Unlit"</span><span class="tag veto">veto</span></div>
+          <p>If this light is not lit, the LRoute is prevented from triggering.</p>
+        </div>
+      </div>
 
-      <dl>
-        <dt>"On Lit"</dt>
+      <h3 id="modes-signal">Signal Head modes</h3>
+      <p>The SignalHead control "modes" differ somewhat from the above. For each appearance there is an
+      "On" mode, where the LRoute is triggered when the signal changes to that appearance, and a
+      "Veto When" mode, where the LRoute is prevented from triggering when the signal changes to
+      that appearance.</p>
 
-        <dd>The default method, the LRoute is triggered when the light changes to the lit
-        state.</dd>
+      <table class="col-table sig-table" style="max-width: 640px;">
+        <thead><tr><th>Appearance</th><th><span class="tag trig">trigger</span></th><th><span class="tag veto">veto</span></th></tr></thead>
+        <tbody>
+          <tr><td><span class="dot" style="background: #dc2626; border: 1px solid #94a3b8;"></span>Red</td><td>"On Red"</td><td>"Veto When Red"</td></tr>
+          <tr><td><span class="dot flash" style="background: #dc2626; border: 1px solid #94a3b8;"></span>Red Flashing</td><td>"On Red Flashing"</td><td>"Veto When Red Flashing"</td></tr>
+          <tr><td><span class="dot" style="background: #eab308; border: 1px solid #94a3b8;"></span>Yellow</td><td>"On Yellow"</td><td>"Veto When Yellow"</td></tr>
+          <tr><td><span class="dot flash" style="background: #eab308; border: 1px solid #94a3b8;"></span>Yellow Flashing</td><td>"On Yellow Flashing"</td><td>"Veto When Yellow Flashing"</td></tr>
+          <tr><td><span class="dot" style="background: #16a34a; border: 1px solid #94a3b8;"></span>Green</td><td>"On Green"</td><td>"Veto When Green"</td></tr>
+          <tr><td><span class="dot flash" style="background: #16a34a; border: 1px solid #94a3b8;"></span>Green Flashing</td><td>"On Green Flashing"</td><td>"Veto When Green Flashing"</td></tr>
+          <tr><td><span class="dot" style="background: #e2e8f0; border: 1px solid #94a3b8;"></span>Lit <small style="color:#64748b; font-weight:400;">(changes from dark to lit)</small></td><td>"On Lit"</td><td>"Veto When Lit"</td></tr>
+          <tr><td><span class="dot" style="background: #94a3b8; border: 1px solid #94a3b8;"></span>Held <small style="color:#64748b; font-weight:400;">(is set to Held)</small></td><td>"On Held"</td><td>"Veto When Held"</td></tr>
+        </tbody>
+      </table>
 
-        <dt>"On Not Lit"</dt>
+      <h3 id="logic">How triggers and vetoes combine</h3>
 
-        <dd>The LRoute is triggered when the light changes to the unlit state.</dd>
-
-        <dt>"On Change"</dt>
-
-        <dd>The LRoute is triggered when the light state changes, either from lit to unlit or from
-        unlit to lit.</dd>
-
-        <dt>"Veto When Lit"</dt>
-
-        <dd>If this light is lit, the LRoute is prevented from triggering.</dd>
-
-        <dt>"Veto When Unlit"</dt>
-
-        <dd>If this light is not lit, the LRoute is prevented from triggering.</dd>
-      </dl>
-
-      <p>The SignalHead control "modes" differ somewhat from the above. They are:</p>
-
-      <dl>
-        <dt>"On Red"</dt>
-
-        <dd>The LRoute is triggered when the signal changes to the Red appearance.</dd>
-
-        <dt>"On Red Flashing"</dt>
-
-        <dd>The LRoute is triggered when the signal changes to the Red Flashing appearance.</dd>
-
-        <dt>"On Yellow "</dt>
-
-        <dd>The LRoute is triggered when the signal changes to the Yellow appearance.</dd>
-
-        <dt>"On Yellow Flashing"</dt>
-
-        <dd>The LRoute is triggered when the signal changes to the Yellow Flashing appearance.</dd>
-
-        <dt>"On Green "</dt>
-
-        <dd>The LRoute is triggered when the signal changes to the Green appearance.</dd>
-
-        <dt>"On Green Flashing"</dt>
-
-        <dd>The LRoute is triggered when the signal changes to the Green Flashing appearance.</dd>
-
-        <dt>"On Lit "</dt>
-
-        <dd>The LRoute is triggered when the signal changes from dark to lit.</dd>
-
-        <dt>"On Held "</dt>
-
-        <dd>The LRoute is triggered when the signal set to Held.</dd>
-
-        <dt>"Veto When Red"</dt>
-
-        <dd>The LRoute is prevented from triggering when the signal changes to the Red
-        appearance.</dd>
-
-        <dt>"Veto When Red Flashing"</dt>
-
-        <dd>The LRoute is prevented from triggering when the signal changes to the Red Flashing
-        appearance.</dd>
-
-        <dt>"Veto When Yellow "</dt>
-
-        <dd>The LRoute is triggered when the signal changes to the Yellow appearance.</dd>
-
-        <dt>"Veto When Yellow Flashing"</dt>
-
-        <dd>The LRoute is prevented from triggering when the signal changes to the Yellow Flashing
-        appearance.</dd>
-
-        <dt>"Veto When Green "</dt>
-
-        <dd>The LRoute is prevented from triggering when the signal changes to the Green
-        appearance.</dd>
-
-        <dt>"Veto When Green Flashing"</dt>
-
-        <dd>The LRoute is prevented from triggering when the signal changes to the Green Flashing
-        appearance.</dd>
-
-        <dt>"Veto When Lit "</dt>
-
-        <dd>The LRoute is prevented from triggering when the signal changes from dark to lit.</dd>
-
-        <dt>"Veto When Held "</dt>
-
-        <dd>The LRoute is prevented from triggering when the signal set to Held.</dd>
-      </dl>
+      <div class="logic" aria-hidden="true">( <span class="t">trigger</span> <span class="op">OR</span> <span class="t">trigger</span> <span class="op">OR</span> &hellip; ) <span class="op">AND</span> ( <span class="v">not vetoed</span> <span class="op">AND</span> <span class="v">not vetoed</span> <span class="op">AND</span> &hellip; )</div>
 
       <p>Note that there is an implied "and/or" here. All of the 'veto' sensors, the 'veto'
       turnouts, 'veto' lights and 'veto' signals must be in their non-veto state and at least one
       of the triggering entities must experience the appropriate change for the LRoute to be set. A
       single 'veto' turnout, 'veto' sensor, 'veto' light or 'veto' signal appearance will prevent
       the LRoute from being triggered. The logical expression defined by the LRoute is that the
-      "non-veto entities are OR'ed together as a clause and the "veto" entities are AND'ed together
+      "non-veto" entities are OR'ed together as a clause and the "veto" entities are AND'ed together
       as a clause. The two clauses are then joined by an AND operator.</p>
 
       <h2 id="setroutebehavior">Setting Behavior to Match that of Routes</h2>
@@ -403,14 +630,25 @@
       the Route from triggering, when the 'veto' state is left, it does not trigger the Route. On
       the other hand, generally a Logix Conditional has all its state variable trigger actions when
       they change. The radio buttons on the 'LRoute Basics' tab <strong>Route Logix Type</strong>
-      give either option. If you want the LRoute to perform in this passive manner as a Route does,
-      press the <strong>Old</strong> button. If you want the LRoute to trigger its actions when all
-      the 'veto's are removed, press the <strong>New</strong> button.</p>
+      give either option.</p>
+
+      <div class="card-grid" style="align-items: start;">
+        <div class="card">
+          <h3><i class="fa fa-pause-circle" aria-hidden="true"></i> Old</h3>
+          <p>If you want the LRoute to perform in this passive manner as a Route does,
+          press the <strong>Old</strong> button.</p>
+        </div>
+        <div class="card">
+          <h3><i class="fa fa-play-circle" aria-hidden="true"></i> New</h3>
+          <p>If you want the LRoute to trigger its actions when all
+          the 'veto's are removed, press the <strong>New</strong> button.</p>
+        </div>
+      </div>
+
       <!--#include virtual="/help/en/parts/Footer.shtml" -->
-    </div>
-    <!-- closes #mainContent-->
+    </main>
+    <!-- closes main -->
   </div>
-  <!-- closes #mBody-->
-  <script src="/js/help.js"></script>
+  <!-- closes layout -->
 </body>
 </html>
