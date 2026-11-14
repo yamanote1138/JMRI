@@ -1,53 +1,301 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta name="generator" content="HTML Tidy for HTML5 for Apple macOS version 5.8.0">
-  <title>JMRI Hardware Support - BiDiB</title><!--#include virtual="/help/en/parts/Style.shtml" -->
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>JMRI Hardware Support - BiDiB</title>
   <meta name="author" content="Eckart Meyer">
   <meta name="keywords" content="BiDiB java model railroad JMRI install">
+
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+  <link rel="icon" href="/images/jmri.ico" type="image/png">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="/js/help.js"></script>
+  <style>
+    /* Base */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; font-family: Verdana, sans-serif; font-size: 90%; color: #1e293b; }
+    a:link { color: #554FA0; }
+    a:visited { color: #090051; }
+    a:hover { color: #7b74c8; }
+    .skipLink { position: absolute; left: -999px; width: 990px; }
+
+    /* Fixed nav bar — styles Header.shtml's markup */
+    #mainNav {
+      background: #554FA0;
+      color: white;
+      width: 100%;
+      position: fixed;
+      top: 0;
+      height: 64px;
+      z-index: 50;
+      display: flex;
+      align-items: center;
+      padding: 0 8px;
+      overflow: visible;
+    }
+    .button {
+      color: white;
+      background: transparent;
+      border: none;
+      padding: 8px 14px;
+      cursor: pointer;
+      text-decoration: none;
+      white-space: nowrap;
+      font-family: inherit;
+      font-size: 0.85rem;
+      vertical-align: middle;
+    }
+    #mainNav a:link, #mainNav a:visited { color: white; text-decoration: none; }
+    .button:hover { background: rgba(255,255,255,0.12); border-radius: 6px; }
+    .inline { display: inline-flex; align-items: center; }
+    .xlarge { font-size: 1.3rem; }
+    #mainNav .floatRight { margin-left: auto; }
+    .dropdown { position: relative; }
+    .dropdown-content {
+      position: absolute;
+      top: 100%;
+      right: 0;
+      background: #3c3880;
+      min-width: 170px;
+      z-index: 100;
+      box-shadow: 0 4px 12px rgba(0,0,0,.3);
+      border-radius: 0 0 8px 8px;
+    }
+    .dropdown-menuitem {
+      display: block;
+      padding: 9px 16px;
+      color: white;
+      text-decoration: none;
+      white-space: nowrap;
+      font-size: 0.82rem;
+    }
+    .dropdown-menuitem:hover { background: rgba(255,255,255,0.12); }
+    @media (max-width: 1024px) { #hor-nav { display: none; } }
+    @media (min-width: 1025px) { #drop-nav, #show-side { display: none; } }
+
+    /* Sidebar — matches homepage and Acknowledgements page */
+    #side {
+      position: sticky;
+      top: 64px;
+      width: 220px;
+      flex-shrink: 0;
+      align-self: flex-start;
+      max-height: calc(100vh - 64px);
+      overflow-y: auto;
+      background: #fff;
+      border-right: 1px solid rgba(119,136,153,0.15);
+      box-shadow: 2px 0 12px rgba(0,0,0,0.04);
+      padding: 0 0 2rem 0;
+    }
+    #side > div[style*="text-align: center"],
+    #side > div#manual {
+      background: #554FA0;
+      color: white !important;
+      font-weight: 600;
+      font-size: 0.78rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 0.65rem 1rem;
+      margin: 0;
+    }
+    #side dl { padding: 0.25rem 0.75rem 0 0.75rem; margin: 0; }
+    #side dt {
+      font-size: 0.82rem;
+      font-weight: 700;
+      margin: 0.65rem 0 0.1rem 0;
+      padding: 0;
+      color: #554FA0;
+      border: none;
+    }
+    #side dt a, #side dt a:visited { color: #554FA0 !important; font-weight: 700; }
+    #side dd {
+      font-size: 0.72rem;
+      color: #555;
+      line-height: 1.45;
+      margin: 0 0 0.35rem 0;
+      padding: 0 0 0.45rem 0;
+      border-bottom: 1px solid rgba(119,136,153,0.1);
+    }
+    #side dd a, #side dd a:visited { color: #554FA0 !important; font-weight: normal; }
+    #side h3 {
+      font-size: 0.72rem !important;
+      font-weight: 700 !important;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: #778899 !important;
+      padding: 0.85rem 0.75rem 0.25rem 0.75rem !important;
+      margin: 0 !important;
+      border: none !important;
+      background: none;
+    }
+    #side h4 {
+      font-size: 0.72rem !important;
+      color: #778899 !important;
+      font-weight: 600 !important;
+      padding: 0.35rem 0 0.1rem 0.4rem !important;
+      margin: 0 !important;
+      border: none !important;
+    }
+    #side ul { padding: 0 0 0 0.4rem; margin: 0; }
+    #side li { font-size: 0.74rem; padding: 0.12rem 0 0.12rem 0.3rem; border: none; color: #444; list-style: none; }
+    #side li a, #side li a:visited { color: #554FA0 !important; font-weight: normal; }
+    #side p { font-size: 0.72rem; color: #555; margin: 0.1rem 0 0.25rem 0; line-height: 1.4; }
+
+    /* Facelift content styles */
+    html { scroll-behavior: smooth; }
+    main h2 {
+      font-size: 1.15rem; font-weight: 800; color: #3c3880;
+      margin: 36px 0 12px; padding-bottom: 8px; border-bottom: 2px solid #e2e8f0;
+      scroll-margin-top: 80px;
+    }
+    main h3 { font-size: 0.95rem; font-weight: 800; color: #554FA0; margin: 20px 0 8px; scroll-margin-top: 80px; }
+    main p, main li { font-size: 0.85rem; color: #374151; line-height: 1.7; }
+    main p { margin: 0 0 12px; }
+    main ul.prose, main ol.prose { margin: 0 0 12px; padding-left: 1.4rem; }
+    main ul.prose { list-style: disc; }
+    main ol.prose { list-style: decimal; }
+    main code { font-size: 0.8em; background: #f1f0fa; color: #3c3880; padding: 1px 5px; border-radius: 4px; }
+    .hero { background: linear-gradient(135deg, #554FA0 0%, #3c3880 100%); border-radius: 12px; padding: 32px 36px; margin-bottom: 28px; }
+    .hero h1 { color: white; font-size: 1.75rem; font-weight: 800; margin: 0 0 10px; line-height: 1.2; border: none; text-align: left; }
+    .hero h1 .fa { color: #FFD700; margin-right: 10px; }
+    .hero p { color: rgba(255,255,255,0.88); font-size: 0.88rem; margin: 0 0 20px; line-height: 1.65; max-width: 560px; }
+    .hero p a { color: #FFD700; }
+    .hero-pills { display: flex; gap: 8px; flex-wrap: wrap; }
+    .hero-pill {
+      border: 1.5px solid rgba(255,255,255,0.55); color: white !important; font-size: 0.78rem;
+      padding: 6px 14px; border-radius: 8px; text-decoration: none; font-weight: 500;
+      background: rgba(255,255,255,0.1);
+    }
+    .hero-pill:hover { background: rgba(255,255,255,0.22); }
+    .hero-pill.primary { background: #FFD700; color: #3c3880 !important; font-weight: 700; border-color: #FFD700; }
+    .callout {
+      display: flex; gap: 14px; align-items: flex-start; background: #f1f0fa;
+      border-left: 4px solid #554FA0; border-radius: 8px; padding: 16px 18px; margin-bottom: 14px;
+    }
+    .callout > .fa { color: #554FA0; font-size: 1.4rem; margin-top: 2px; }
+    .callout h2 { margin: 0 0 6px; padding: 0; border: none; font-size: 1rem; }
+    .callout p:last-child { margin-bottom: 0; }
+    .note {
+      display: flex; gap: 12px; align-items: flex-start; background: #fff8db;
+      border-left: 4px solid #e0b100; border-radius: 8px; padding: 12px 16px; font-size: 0.82rem !important;
+    }
+    .note > .fa { color: #b38b00; font-size: 1.1rem; margin-top: 3px; }
+    .card-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 12px; margin-bottom: 14px; }
+    .card {
+      border: 1px solid #e2e8f0; border-top: 4px solid #554FA0; border-radius: 10px;
+      background: #fff; padding: 14px 16px; scroll-margin-top: 80px;
+    }
+    .card h3 { margin: 0 0 8px; display: flex; align-items: center; gap: 8px; }
+    .card p, .card li { font-size: 0.8rem; }
+    .card > :last-child { margin-bottom: 0; }
+    .chip-row { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 14px; padding: 0; list-style: none; }
+    .chip-row li, a.chip {
+      display: inline-flex; align-items: center; gap: 7px; font-size: 0.78rem; color: #3c3880 !important;
+      padding: 5px 12px; border: 1px solid #e2e8f0; border-radius: 999px; background: #f8f7fd; text-decoration: none;
+    }
+    a.chip:hover { background: #f1f0fa; }
+    .chip-row .fa { color: #554FA0; }
+    .col-table { width: 100%; max-width: 680px; border-collapse: collapse; font-size: 0.8rem; margin: 4px 0 14px; }
+    .col-table th { background: #f1f0fa; color: #554FA0; font-weight: 700; padding: 7px 12px; text-align: left; border: 1px solid #e2e8f0; }
+    .col-table td { padding: 6px 12px; border: 1px solid #e2e8f0; color: #374151; vertical-align: top; }
+    .col-table td:first-child { font-weight: 700; color: #3c3880; white-space: nowrap; }
+    .col-table tr:nth-child(even) td { background: #fafafa; }
+    .steps-wrap { display: flex; gap: 24px; align-items: flex-start; flex-wrap: wrap; }
+    .steps { counter-reset: step; list-style: none; margin: 0 0 12px; padding: 0; flex: 1 1 380px; min-width: 0; }
+    .steps > li { counter-increment: step; position: relative; padding: 4px 0 14px 46px; }
+    .steps > li::before {
+      content: counter(step); position: absolute; left: 0; top: 0; width: 30px; height: 30px; border-radius: 50%;
+      background: #554FA0; color: white; font-weight: 800; font-size: 0.85rem;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .steps > li::after { content: ""; position: absolute; left: 14px; top: 34px; bottom: 4px; width: 2px; background: #e2e8f0; }
+    .steps > li:last-child::after { display: none; }
+    .shot { flex: 0 1 380px; margin: 0; }
+    .shot.sticky { position: sticky; top: 84px; }
+    .shot img { width: 100%; height: auto; border-radius: 8px; border: 1px solid #e2e8f0; box-shadow: 0 4px 18px rgba(0,0,0,0.08); display: block; }
+    .shot figcaption { font-size: 0.72rem; color: #778899; text-align: center; margin-top: 8px; }
+    @media (max-width: 900px) { .shot.sticky { position: static; } }
+    .split { display: flex; gap: 24px; align-items: flex-start; flex-wrap: wrap; }
+    .split > .split-main { flex: 1 1 380px; min-width: 0; }
+    .link-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 10px; margin-bottom: 14px; }
+    .link-card {
+      display: flex; align-items: center; gap: 10px; padding: 12px 14px; font-size: 0.82rem; font-weight: 700;
+      border: 1px solid #e2e8f0; border-left: 4px solid #554FA0; border-radius: 8px; background: #fff;
+      color: #554FA0 !important; text-decoration: none;
+    }
+    .link-card:hover { box-shadow: 0 2px 12px rgba(85,79,160,0.12); }
+    .link-card small { display: block; font-weight: 400; color: #4b5563; font-size: 0.74rem; margin-top: 2px; }
+    .topic-card {
+      display: flex; gap: 14px; align-items: flex-start; padding: 14px 16px;
+      border: 1px solid #e2e8f0; border-left: 4px solid #554FA0; border-radius: 10px;
+      background: #fff; text-decoration: none; color: inherit !important;
+    }
+    a.topic-card:hover { box-shadow: 0 2px 14px rgba(85,79,160,0.14); border-left-color: #3c3880; }
+    .topic-icon {
+      width: 40px; height: 40px; flex-shrink: 0; border-radius: 10px; display: flex; align-items: center; justify-content: center;
+      background: linear-gradient(135deg, #554FA0 0%, #3c3880 100%); color: white; font-size: 1.1rem;
+    }
+    .topic-name { font-weight: 800; color: #554FA0; font-size: 0.88rem; margin: 1px 0 4px; }
+    .topic-desc { font-size: 0.77rem !important; color: #4b5563 !important; line-height: 1.5 !important; margin: 0 !important; }
+    .diagram { background: #fff; border: 1px solid #e2e8f0; border-radius: 10px; padding: 14px 16px; margin: 0; }
+    .diagram svg { width: 100%; height: auto; display: block; }
+    .diagram figcaption { font-size: 0.72rem; color: #778899; text-align: center; margin-top: 6px; }
+    main ul.prose { margin: 4px 0 14px 20px; padding: 0 0 0 4px; }
+    main ul.prose > li { display: list-item; list-style: disc; padding: 2px 0; }
+    main ul.prose ul { margin: 4px 0 4px 18px; }
+    main ul.prose ul > li { display: list-item; list-style: circle; }
+    .ext-links { display: flex; flex-direction: column; gap: 8px; margin: 0 0 14px; }
+    .ext-link { display: flex; gap: 12px; align-items: center; padding: 10px 14px; border: 1px solid #e2e8f0; border-radius: 10px; background: #fff; font-size: 0.82rem; }
+    .ext-link > .fa { color: #554FA0; font-size: 1.05rem; width: 20px; text-align: center; flex: none; }
+    .ext-link p { margin: 0 !important; }
+    .empty { color: #94a3b8; font-style: italic; }
+    img.logo { width: 150px; margin: 0 0 12px; }
+    .conn-grid { grid-template-columns: repeat(2, 1fr); }
+    @media (max-width: 760px) { .conn-grid { grid-template-columns: 1fr; } }
+    .card h4 { display: flex; align-items: center; gap: 8px; margin: 0 0 8px; color: #3c3880; }
+    .note { margin: 0 0 14px; }
+    .note p { margin: 0 !important; }
+    pre.code { font-size: 0.76rem; background: #f1f0fa; color: #3c3880; border-radius: 8px; padding: 8px 14px; margin: 0 0 12px; display: inline-block; min-width: 200px; }
+    table.dt { width: 100%; max-width: none !important; margin-bottom: 16px; }
+    table.dt td:first-child { font-family: monospace; font-weight: 700; white-space: nowrap; }
+  </style>
+  <!--#include virtual="/help/en/parts/FaceliftSidebar.shtml" -->
 </head>
 <body>
   <!--#include virtual="/help/en/parts/Header.shtml" -->
 
-  <div id="mBody">
+  <div style="display: flex; padding-top: 64px; min-height: calc(100vh - 64px);">
     <!--#include virtual="../SidebarUp.shtml" -->
 
-    <div id="mainContent">
-      <h1>Hardware Support: BiDiB</h1>
-      
-      (german version <a href="index_de.shtml">here</a>)<br/>
+    <main style="flex: 1; min-width: 0; padding: 32px 24px 48px;">
+      <div class="hero">
+        <h1 id="TopOfPage"><i class="fa fa-exchange" aria-hidden="true"></i>BiDiB<sup style="font-size: 0.5em; line-height: 0; vertical-align: baseline; position: relative; top: -0.85em;"><sup style="font-size: 0.5em; line-height: 0; vertical-align: baseline; position: relative; top: -0.85em;">&reg;</sup></sup></h1>
+        <p>BiDiB&reg; stands for BiDirectional Bus for the digital control of a model train. The term BiDiB&reg; itself refers to the protocol technology, which can be implemented on various physical connections, such as Ethernet, USB or the BiDiBus, which is particularly optimized for the needs of model railroaders and system wiring.</p>
+        <div class="hero-pills">
+          <a class="hero-pill primary" href="#summary">Summary &rarr;</a>
+          <a class="hero-pill" href="#hardware">Hardware</a>
+          <a class="hero-pill" href="#limitations">Limitations</a>
+          <a class="hero-pill" href="#connecting">Connecting</a>
+          <a class="hero-pill" href="#tools">JMRI Tools</a>
+          <a class="hero-pill" href="#documentation">Documentation</a>
+          <a class="hero-pill" href="index_de.shtml">Deutsche Version</a>
+          <a class="hero-pill" href="../index.shtml">All hardware</a>
+        </div>
+      </div>
+<h2 id="summary">Summary</h2>
 
-      
-      <ul>
-        <!-- TOC -->
-
-        <li><a href="#summary">Summary</a></li>
-
-        <li><a href="#hardware">Hardware</a></li>
-
-        <li><a href="#limitations">Limitations</a></li>
-
-        <li><a href="#connecting">Connecting</a></li>
-
-        <li><a href="#tools">JMRI Tools</a></li>
-
-        <li><a href="#documentation">Documentation</a></li>
-      </ul>
-      
-      <img src="images/bidib_logo.png" class="floatRight" alt="BiDiB logo" height="48" width="150">
-      
-      <a name="summary" id="summary"></a>
-      <h2>Summary</h2>
+      <img class="logo" src="images/bidib_logo.png" alt="BiDiB logo">
 
       <p>BiDiB&reg; stands for BiDirectional Bus for the digital control of a model train. The term BiDiB&reg; itself refers to the protocol technology, which can be implemented on various physical connections, such as Ethernet, USB or the BiDiBus, which is particularly optimized for the needs of model railroaders and system wiring.</p>
-      
-      <p>BiDiB is not a commercial product and not connected to any particularly hardware. It is a protocol definition which can be implemented by anyone including commercial manufacturers.</p>
-      
-      <p>BiDiB started in 2010 and was developed by Wolfgang Kufer (opendcc.de). For more information BiDiB see <a href="http://bidib.org/index_e.html">bidib.org</a>.</p>
-      
+
+      <p>BiDiB is not a commercial product and not connected to any particular hardware. It is a protocol definition which can be implemented by anyone including commercial manufacturers.</p>
+
+      <p>BiDiB started in 2010 and was developed by Wolfgang Kufer (opendcc.de). For more information on BiDiB see <a href="http://bidib.org/index_e.html">bidib.org</a>.</p>
+
       <p>BiDiB features:</p>
-      
-      <ul>
+
+      <ul class="prose">
         <li>Bidirectional data transfer. Thus suitable for controlling locos, accessories and lights as well as for receiving occupancy feedback and other input.</li>
         <li>Binary data transfer secured by a CRC checksum.</li>
         <li>The Interface ("root node") of a BiDiB network is directly connected to JMRI using a serial-over-USB connection with either 9600 Baud, 115200 Baud or 1MBaud.</li>
@@ -57,92 +305,93 @@
         <li>BiDiB notifications are event driven. No polling is used.</li>
       </ul>
 
-      <a name="hardware" id="hardware"></a>
+      <h2 id="hardware">Supported Hardware</h2>
 
-      <h2>Supported Hardware</h2>
-      
-      Any hardware which implements BiDiB. See "Third Party info" below.
+      <p>Any hardware which implements BiDiB. See "<a href="#thirdparty">Third Party info</a>" below.</p>
 
-      <h2>Limitations</h2>
+      <h2 id="limitations">Limitations</h2>
 
       <p>BiDiB for JMRI is currently beta stage - some functionality may be missing and there are surely a lot of bugs.</p>
-      
-      <a name="connecting" id="connecting"></a>
 
-      <h2>Connecting</h2>
+      <h2 id="connecting">Connecting</h2>
 
       <h3>Wiring</h3>
 
-      <p>Currently JMRI has support for connection over USB, BiDiB over TCP and there is a BiDiB-Simulator which is configured by a XML file.</p>
+      <p>Currently JMRI has support for connection over USB, BiDiB over TCP and there is a BiDiB-Simulator which is configured by an XML file.</p>
 
-      
-	  Open the Connections tab, select "BiDiB" from the System Manufacturer selection box and choose from the following setups.
-          The <a href="../../../html/doc/Technical/Names.shtml">system letter</a> for BiDiB connections is "B".<br>
-          
-          Note that BiDiB supportes hotplugging on the BiDiBus, this is also supported in JMRI-BiDiB. If a node gets lost, all objects which refer to this
-          node are invalidated, but not removed. If a new node was found, all invalid objects are checked if they can be activated again.
-	  
-      <h4>Serial over USB</h4>
+      <p>Open the Connections tab, select "BiDiB" from the System Manufacturer selection box and choose from the following setups.
+      The <a href="../../../html/doc/Technical/Names.shtml">system letter</a> for BiDiB connections is "B".</p>
 
-      <p>To create a new connection either the port name (e.g. ttyUSB0 on linux or COM1 on Windows) can be selected or the root node UID can be typed in directly.
+      <div class="note">
+        <i class="fa fa-plug" aria-hidden="true"></i>
+        <p>Note that BiDiB supports hotplugging on the BiDiBus, this is also supported in JMRI-BiDiB. If a node gets lost, all objects which refer to this
+        node are invalidated, but not removed. If a new node was found, all invalid objects are checked if they can be activated again.</p>
+      </div>
+
+      <div class="card-grid conn-grid">
+        <div class="card">
+          <h4><i class="fa fa-usb" aria-hidden="true"></i> Serial over USB</h4>
+          <p>To create a new connection either the port name (e.g. ttyUSB0 on Linux or COM1 on Windows) can be selected or the root node UID can be typed in directly.
           Since UIDs are worldwide unique and do never change for a given hardware, the appropriate port can be found automatically by scanning all usable ports.
           On Windows all ports COMx are scanned, on Linux and macOS a name filter may be used (default is "ttyUSB*"). When the connection is created by selecting a port
           from the list of available ports, the UID read from the device is displayed and stored - if the device is a BiDiB node. A checkbox (Autoscan) can be activated so that
           when JMRI starts again, the port can be found by scanning the available ports. Thus, if more than one BiDiB connection is used, the port naming of the USB device
-          does not matter.
-      </p>
-      
-      <h4>netBiDiB</h4>
-      
-      <p><a href="https://bidib.org/transport/bidib_net_e.html">netBiDiB</a> allows the transport of the BiDiB protocol over a network connection (TCP). The connection is authorized once through the pairing process, so that a device cannot simply be controlled by someone else. To simplify configuration, BiDiB devices should announce themself in the network (mDNS/Bonjour) and can be selected in a combo box field in the JMRI settings for BiDiB. If this discovery is not available, automatic configuration can be switched off and the IP address of the device entered manually. The standard port number is 62875. JMRI supports a continuous keep-alive test (local ping) so that connection drops are quickly detected. Since not all BiDiB devices support this, it can be configured in the connection settings under "Keep-Alive."
-      </p>
-      
-      <h4>BiDiB over TCP</h4>
-      <p>
-      In this case the hardware is not directly connected to JMRI, but JMRI connects to a TCP server which in turn connects to the hardware. This may be usefull if another program is used
-      as the main control program and JMRI is only used as a CV programmer (decoder pro). The parameters are the IP-Address and the port number of the server to which to connect to.
-      The default port number is 62875.
-      </p>
-      
-      <h4>Simulator</h4>
-      
-      <p>A BiDiB simulator is provided. This connection type has a field for a XML file with the simulated configuration. The location for this file is the profile directory.</p>
-      
+          does not matter.</p>
+        </div>
+
+        <div class="card">
+          <h4><i class="fa fa-wifi" aria-hidden="true"></i> netBiDiB</h4>
+          <p><a href="https://bidib.org/transport/bidib_net_e.html">netBiDiB</a> allows the transport of the BiDiB protocol over a network connection (TCP). The connection is authorized once through the pairing process, so that a device cannot simply be controlled by someone else. To simplify configuration, BiDiB devices should announce themselves in the network (mDNS/Bonjour) and can be selected in a combo box field in the JMRI settings for BiDiB. If this discovery is not available, automatic configuration can be switched off and the IP address of the device entered manually. The standard port number is 62875. JMRI supports a continuous keep-alive test (local ping) so that connection drops are quickly detected. Since not all BiDiB devices support this, it can be configured in the connection settings under "Keep-Alive."</p>
+        </div>
+
+        <div class="card">
+          <h4><i class="fa fa-server" aria-hidden="true"></i> BiDiB over TCP</h4>
+          <p>In this case the hardware is not directly connected to JMRI, but JMRI connects to a TCP server which in turn connects to the hardware. This may be useful if another program is used
+      as the main control program and JMRI is only used as a CV programmer (decoder pro). The parameters are the IP-Address and the port number of the server to connect to.
+      The default port number is 62875.</p>
+        </div>
+
+        <div class="card">
+          <h4><i class="fa fa-laptop" aria-hidden="true"></i> Simulator</h4>
+          <p>A BiDiB simulator is provided. This connection type has a field for an XML file with the simulated configuration. The location for this file is the profile directory.</p>
+        </div>
+      </div>
+
       <h3>Settings</h3>
-      
+
       <p>Dialog for the serial interface:</p>
-      
-      <img src="images/BiDiB_Connection.png" alt="BiDiB Connection" height="480">
-      
+
+      <figure class="shot" style="max-width: 852px"><img src="images/BiDiB_Connection.png" alt="BiDiB Connection"></figure>
+
       <p>Dialog for netBiDiB with discovery (Automatic Configuration):</p>
-      
-      <img src="images/BiDiB_netBiDiB_Connection.png" alt="netBiDiB Connection" height="525">
-      
-      <h4>BiDiB Naming</h4>
+
+      <figure class="shot" style="max-width: 880px"><img src="images/BiDiB_netBiDiB_Connection.png" alt="netBiDiB Connection"></figure>
+
+      <h3 id="naming">BiDiB Naming</h3>
       <p>JMRI System Names generally consist of a system connection prefix Xn where X is the system connection letter and n is either empty or a number for multi-connections, followed by the type letter ("T" for turnout, "L" for lights, "S" for sensors and "R" for reporters (loco address feedback) and the system address.
       </p>
       <p>For BiDiB the system connection letter is "B", the system address is a string with the BiDiB address.</p>
       <p>The BiDiB address generally has the form:</p>
-      <code>node:address</code>
+      <pre class="code">node:address</pre>
 
       <p>A node on the BiDiBus is identified either by its worldwide unique identifier (UID) which is a 40 bit hexadecimal number or by a user name configured
-		into the node (using BiDiBWizard). The hexadecimal UID must start with an "X", usernames must start with a letter (better not to start with "X") and must contain only other 
+		into the node (using BiDiBWizard). The hexadecimal UID must start with an "X", usernames must start with a letter (better not to start with "X") and must contain only other
 		letters, numbers, underlines ("_") or dashes ("-"). This is a restriction of JMRI for BiDiB not for BiDiB itself. The node specification is case independent.
       </p>
-      
+
       <p>The node part of the address may be omitted (including the colon), in this case the interface (root node, i.e. the BiDiB node directly connected to JMRI) is used automatically.</p>
-      
-      <p>The address on the node may be prefixed by a single letter address type and - for port addresses only - a single letter port type may follow. The number is required and the two letters are optional. If omitted, suitable defaults will be selected depending of the capabilities of the node: only a command station has DCC addresses, Turnouts are preferable accessories and Lights are preferable ports (digital pins of the device). So the general form of an address on a node is:</p>
-      
-      <code>xny</code>
-      
+
+      <p>The address on the node may be prefixed by a single letter address type and - for port addresses only - a single letter port type may follow. The number is required and the two letters are optional. If omitted, suitable defaults will be selected depending on the capabilities of the node: only a command station has DCC addresses, Turnouts are preferable accessories and Lights are preferable ports (digital pins of the device). So the general form of an address on a node is:</p>
+
+      <pre class="code">xny</pre>
+
       <p>where x is an optional address type, n the numeric address and y is the optional BiDiB port type.</p>
-      
+
 	  <p>The term "turnouts" in JMRI does not necessarily refer to actual turnouts, but rather to a general hardware I/O port that can have two states, on and off.
 		In BiDiB, switches should not be controlled directly via the ports, but addressed as accessories. This selection is made using the address type letter.</p>
 
 	  <p>List of address types:</p>
-      <table border="1">
+      <table class="col-table dt">
         <tbody><tr>
           <th>Letter</th>
           <th>Description</th>
@@ -170,10 +419,10 @@
         </tr>
         </tbody>
       </table>
-      
+
       <p>List of BiDiB port types:</p>
-      
-      <table border="1">
+
+      <table class="col-table dt">
         <tbody><tr>
           <th>Letter</th>
           <th>Designation</th>
@@ -187,7 +436,7 @@
         <tr>
           <td>L</td>
           <td>LIGHTPORT</td>
-          <td>Control of a digital output with various functions like dimming, blinking, etc. Controlled by a state value (similar then aspects for signals)</td>
+          <td>Control of a digital output with various functions like dimming, blinking, etc. Controlled by a state value (similar to aspects for signals)</td>
         </tr>
         <tr>
           <td>V</td>
@@ -226,9 +475,9 @@
         </tr>
         </tbody>
       </table>
-        
+
       <p>Examples (the root node is assumed to be the command station and to have the UID 0d68001234 and "MyNode" is the user name):</p>
-      <table border="1">
+      <table class="col-table dt">
         <tbody><tr>
           <th>System Name</th>
           <th>Type</th>
@@ -304,46 +553,44 @@
         </tbody>
       </table>
 
-      
       <h4>Sensors</h4>
-      BiDiB Feedbacks and input ports are mapped to sensors.
-      
+      <p>BiDiB Feedbacks and input ports are mapped to sensors.</p>
+
       <h4>Turnouts</h4>
       <p>BiDiB accessories are the equivalent of turnouts. Both signal lamps and actual turnout (track switches) may refer to JMRI turnouts. However,
 		signals should be operated by "signal masts" (see below)</p>
-      
+
       <h4>Lights</h4>
-      BiDiB Ports are normally mapped to Lights.
-      
+      <p>BiDiB Ports are normally mapped to Lights.</p>
+
       <p>BiDiB ports support either a flat addressing model or a type based addressing model. The address model is determined by the firmware of the node.
           In the flat addressing model all available ports are simply numbered from 0 to the number of ports minus 1.
           Each port must be configured in the node (e.g. by using the BiDiBWizard) as one of the port types mentioned above which is supported by the hardware itself.
-          In this case the port type letter in the JMRI system address is not neccessary since the type is read from the node.</p>
+          In this case the port type letter in the JMRI system address is not necessary since the type is read from the node.</p>
       <p>If the node uses the type based addressing model, port types are hardcoded into the firmware and cannot be changed.
           Each port type has its own address range starting from 0 up to the number of ports for this type minus 1.
           In this case the port type is part of the port address and the port type letter is required in the BiDiB address. See the examples above.</p>
-      
+
       <h4>BiDiB Signal Masts</h4>
-      A <a href="BiDiB-SignalMast.shtml">Signal Mast type for BiDiB Accessories</a> is provided, where a JMRI ascpect can be directly mapped to a BiDiB accessory aspect. Aspect appearence can be programmed
+      <p>A <a href="BiDiB-SignalMast.shtml">Signal Mast type for BiDiB Accessories</a> is provided, where a JMRI aspect can be directly mapped to a BiDiB accessory aspect. Aspect appearance can be programmed
       into the BiDiB Node with macros using the BiDiB-Wizard.
-      Other Signal Mast types (e.g. the Matrix type) may map to turnouts.
-      
+      Other Signal Mast types (e.g. the Matrix type) may map to turnouts.</p>
+
       <h4>Reporters</h4>
-      Sensors which support loco address feedback report this address to a JMRI reporter. Each reporter address has a feedback address with the same number.
-      
-      <a name="tools" id="tools"></a>
+      <p>Sensors which support loco address feedback report this address to a JMRI reporter. Each reporter address has a feedback address with the same number.</p>
 
-      <h2>JMRI BiDiB Tools</h2><img src="images/BiDiBMenu.png"
-      height="100" align="right" alt="Menu"></p>
+      <h2 id="tools">JMRI BiDiB Tools</h2>
 
-      <p>When JMRI is connected to a layout via this system, an
+      <p>When JMRI is connected to a layout via this system, a
       <b>BiDiB</b> menu is shown:</p>
 
-      <ul>
-        <li><b>Traffic Monitor</b><br>
+      <figure class="shot" style="max-width: 326px"><img src="images/BiDiBMenu.png" alt="Menu"></figure>
+
+      <ul class="prose">
+        <li><b>Traffic Monitor</b></li>
         <li><b>Start/Stop BiDiB over TCP server</b><br>the server listens to port 62875 for incoming clients, forwards all messages from the client to the system connection and sends
-        all response messages comming in from the connection to all connected clients. This is something like the opposite of the "BiDiB over TCP" system connection mentioned above.<br>
-        <li><b>netBiDiB Logon/Logoff</b> (netBiDiB only)<br>JMRI is logged on/off on the connected device. Logging off can be useful to allow another program (e.g. the BiDiB Wizard) access to the device. After logging off of the other program, JMRI can be logged on again.<br>
+        all response messages coming in from the connection to all connected clients. This is something like the opposite of the "BiDiB over TCP" system connection mentioned above.</li>
+        <li><b>netBiDiB Logon/Logoff</b> (netBiDiB only)<br>JMRI is logged on/off on the connected device. Logging off can be useful to allow another program (e.g. the BiDiB Wizard) access to the device. After logging off of the other program, JMRI can be logged on again.
 <!--
         <a href="images/OpenLCBMonitor.png"><img src=
         "images/OpenLCBMonitor.png" alt="Monitor Pane" width="488"
@@ -353,34 +600,33 @@
       </ul>
 
       <h3>BiDiB Wizard</h3>
-      BiDiB hardware can usually be configured in many aspects including definition of macros. This is not in the scope of JMRI. Instead there is the BiDiBWizard.
+      <p>BiDiB hardware can usually be configured in many aspects including definition of macros. This is not in the scope of JMRI. Instead there is the BiDiBWizard.</p>
       <p>The BiDiBWizard is an external tool - also written in Java and uses the same underlying BiDiB-library (jbidibc - written by Andreas Kuhtz). </p>
       <p>This tool is used to configure all node parameters, e.g. node user name, the port configurations and many other parameters. Therefore
         no other configuration tool is integrated into JMRI. The BiDiBWizard can be connected to the BiDiB over TCP server mentioned above.
       </p>
-        
 
-
-      <h2>Documentation</h2>
+      <h2 id="documentation">Documentation</h2>
 
 <!--
       <h3>JMRI Help</h3>
 
       <p>link to page 2, 3</p>
 -->
-      <h3>Third Party info</h3>
+      <h3 id="thirdparty">Third Party info</h3>
 
-      <p>BiDiB home page: <a href="http://bidib.org/index_e.html">english</a> or <a href="http://bidib.org/index.html">german</a></p>
-      <p>BiDiBWizard: unfortunately currently in <a href="http://forum.opendcc.de/wiki/doku.php?id=wizard">german only.</a></p>
-      
+      <p>BiDiB home page: <a href="http://bidib.org/index_e.html">English</a> or <a href="http://bidib.org/index.html">German</a></p>
+      <p>BiDiBWizard: unfortunately currently in <a href="http://forum.opendcc.de/wiki/doku.php?id=wizard">German only.</a></p>
+
       <h4>BiDiB Manufacturers</h4>
-      <p>The developers of BiDiB sell modules in the <a href="https://fichtelbahn.de">Fichtelbahn</a> shop (german only).</p>
+      <p>The developers of BiDiB sell modules in the <a href="https://fichtelbahn.de">Fichtelbahn</a> shop (German only).</p>
       <p>There are some other manufacturers - see <a href="http://www.bidib.org/vendors_e.html">www.bidib.org/vendors_e.html</a></p>
+
+
       <!--#include virtual="/help/en/parts/Footer.shtml" -->
-    </div>
-    <!-- closes #mainContent-->
+    </main>
+    <!-- closes main -->
   </div>
-  <!-- closes #mBody-->
-  <script src="/js/help.js"></script>
+  <!-- closes layout -->
 </body>
 </html>
