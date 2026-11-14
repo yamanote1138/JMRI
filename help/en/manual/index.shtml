@@ -201,6 +201,10 @@
     .req-table td { padding: 5px 10px; border: 1px solid #e2e8f0; color: #374151; }
     .req-table tr:nth-child(even) td { background: #fafafa; }
   </style>
+  <!--#include virtual="/help/en/parts/FaceliftSidebar.shtml" -->
+  <style>
+    #side.fs dt.dtheader[style] { background: none; padding: 14px 8px 0 !important; font-size: 0.62rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.07em; color: #94a3b8; }
+  </style>
 </head>
 
 <body>
