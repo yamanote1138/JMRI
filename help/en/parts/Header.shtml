@@ -18,13 +18,16 @@
   </nav>
 
   <div class="jh-right">
-    <button id="jh-search-btn" class="jh-search" title="Search JMRI.org" aria-expanded="false" aria-controls="jh-search-panel">
-      <i class="fa fa-search"></i><span>Search JMRI</span><kbd>/</kbd>
-    </button>
+    <div id="jh-search" class="jh-search" role="search" title="Search JMRI.org">
+      <i class="fa fa-search" aria-hidden="true"></i>
+      <input id="jh-q" type="search" placeholder="Search JMRI" aria-label="Search JMRI.org" autocomplete="off" spellcheck="false"
+             aria-controls="jh-results" data-none="No results" data-off="Search isn't available here">
+      <kbd>/</kbd>
+    </div>
     <button id="jh-menu-btn" class="jh-icon jh-menu-btn" title="Menu" aria-expanded="false" aria-controls="jh-menu"><i class="fa fa-ellipsis-v"></i></button>
   </div>
 
-  <div id="jh-search-panel" class="jh-panel jh-search-panel" hidden><div id="pf-search"></div></div>
+  <div id="jh-results" class="jh-panel jh-results" role="listbox" hidden></div>
 
   <nav id="jh-menu" class="jh-panel jh-menu" aria-label="Main" hidden>
     <a data-sec="/download/" href="https://jmri.org/download/index.shtml">Downloads</a>
