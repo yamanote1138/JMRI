@@ -157,9 +157,9 @@
     main code { font-size: 0.8em; background: #f1f0fa; color: #3c3880; padding: 1px 5px; border-radius: 4px; }
     .hero { background: linear-gradient(135deg, #554FA0 0%, #3c3880 100%); border-radius: 12px; padding: 32px 36px; margin-bottom: 28px; }
     .hero h1 { color: white; font-size: 1.75rem; font-weight: 800; margin: 0 0 10px; line-height: 1.2; border: none; text-align: left; }
-    .hero h1 .fa { color: #FFD700; margin-right: 10px; }
+    .hero h1 .fa { color: #9ACD32; margin-right: 10px; }
     .hero p { color: rgba(255,255,255,0.88); font-size: 0.88rem; margin: 0 0 20px; line-height: 1.65; max-width: 560px; }
-    .hero p a { color: #FFD700; }
+    .hero p a { color: #9ACD32; }
     .hero-pills { display: flex; gap: 8px; flex-wrap: wrap; }
     .hero-pill {
       border: 1.5px solid rgba(255,255,255,0.55); color: white !important; font-size: 0.78rem;
@@ -167,7 +167,7 @@
       background: rgba(255,255,255,0.1);
     }
     .hero-pill:hover { background: rgba(255,255,255,0.22); }
-    .hero-pill.primary { background: #FFD700; color: #3c3880 !important; font-weight: 700; border-color: #FFD700; }
+    .hero-pill.primary { background: #9ACD32; color: #3c3880 !important; font-weight: 700; border-color: #9ACD32; }
     .callout {
       display: flex; gap: 14px; align-items: flex-start; background: #f1f0fa;
       border-left: 4px solid #554FA0; border-radius: 8px; padding: 16px 18px; margin-bottom: 14px;
@@ -284,7 +284,7 @@
             <line x1="215" y1="46" x2="405" y2="46" stroke="#d92d20" stroke-width="6" stroke-linecap="round"/>
             <line x1="413" y1="46" x2="620" y2="46" stroke="#554FA0" stroke-width="6" stroke-linecap="round"/>
             <g stroke="#1f2937" stroke-width="2"><line x1="211" y1="36" x2="211" y2="56"/><line x1="409" y1="36" x2="409" y2="56"/></g>
-            <rect x="282" y="36" width="56" height="20" rx="4" fill="#3c3880"/><rect x="324" y="40" width="10" height="7" rx="1" fill="#FFD700"/>
+            <rect x="282" y="36" width="56" height="20" rx="4" fill="#3c3880"/><rect x="324" y="40" width="10" height="7" rx="1" fill="#9ACD32"/>
             <g font-family="Verdana, sans-serif" font-size="10" text-anchor="middle">
               <circle cx="150" cy="80" r="7" fill="#e2e8f0" stroke="#94a3b8"/>
               <circle cx="460" cy="80" r="7" fill="#e2e8f0" stroke="#94a3b8"/>

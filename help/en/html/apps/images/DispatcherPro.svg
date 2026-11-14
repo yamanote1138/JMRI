@@ -32,7 +32,7 @@
   </g>
   <!-- occupied block lit red with a train in it -->
   <line x1="62" y1="86" x2="102" y2="86" stroke="#e53935" stroke-width="3.5" stroke-linecap="round"/>
-  <rect x="70" y="80" width="22" height="12" rx="3" fill="#FFD700" stroke="#1b2a20" stroke-width="1.5"/>
+  <rect x="70" y="80" width="22" height="12" rx="3" fill="#9ACD32" stroke="#1b2a20" stroke-width="1.5"/>
   <!-- route lined on the siding -->
   <line x1="60" y1="68" x2="90" y2="68" stroke="#43d17a" stroke-width="3.5" stroke-linecap="round"/>
 
@@ -48,7 +48,7 @@
     <circle cx="30" cy="110" r="3" fill="#43d17a"/>
     <circle cx="62" cy="110" r="3" fill="#e53935"/>
     <circle cx="94" cy="110" r="3" fill="#43d17a"/>
-    <circle cx="124" cy="110" r="3" fill="#FFD700"/>
+    <circle cx="124" cy="110" r="3" fill="#9ACD32"/>
   </g>
   <g stroke="#1b2a20" stroke-width="2">
     <circle cx="30" cy="128" r="9" fill="#e8e8e8"/>

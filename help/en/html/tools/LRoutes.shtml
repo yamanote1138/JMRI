@@ -157,9 +157,9 @@
     main code { font-size: 0.8em; background: #f1f0fa; color: #3c3880; padding: 1px 5px; border-radius: 4px; }
     .hero { background: linear-gradient(135deg, #554FA0 0%, #3c3880 100%); border-radius: 12px; padding: 32px 36px; margin-bottom: 28px; }
     .hero h1 { color: white; font-size: 1.75rem; font-weight: 800; margin: 0 0 10px; line-height: 1.2; border: none; text-align: left; }
-    .hero h1 .fa { color: #FFD700; margin-right: 10px; }
+    .hero h1 .fa { color: #9ACD32; margin-right: 10px; }
     .hero p { color: rgba(255,255,255,0.88); font-size: 0.88rem; margin: 0 0 20px; line-height: 1.65; max-width: 560px; }
-    .hero p a { color: #FFD700; }
+    .hero p a { color: #9ACD32; }
     .hero-pills { display: flex; gap: 8px; flex-wrap: wrap; }
     .hero-pill {
       border: 1.5px solid rgba(255,255,255,0.55); color: white !important; font-size: 0.78rem;
@@ -167,7 +167,7 @@
       background: rgba(255,255,255,0.1);
     }
     .hero-pill:hover { background: rgba(255,255,255,0.22); }
-    .hero-pill.primary { background: #FFD700; color: #3c3880 !important; font-weight: 700; border-color: #FFD700; }
+    .hero-pill.primary { background: #9ACD32; color: #3c3880 !important; font-weight: 700; border-color: #9ACD32; }
     .callout {
       display: flex; gap: 14px; align-items: flex-start; background: #f1f0fa;
       border-left: 4px solid #554FA0; border-radius: 8px; padding: 16px 18px; margin-bottom: 14px;
@@ -247,7 +247,7 @@
     .tag { font-size: 0.65rem; font-weight: 700; padding: 2px 8px; border-radius: 999px; text-transform: uppercase; letter-spacing: 0.05em; white-space: nowrap; }
     .tag.trig { background: #e9f9ef; color: #146c3a; }
     .tag.veto { background: #fdecec; color: #a12727; }
-    .tag.def { background: #FFD700; color: #3c3880; }
+    .tag.def { background: #9ACD32; color: #3c3880; }
     .mode p { font-size: 0.78rem !important; margin: 0 !important; line-height: 1.55 !important; }
     .steps > li p { margin-bottom: 8px; }
     .steps > li p.sub { font-size: 0.78rem; color: #64748b; }
@@ -262,7 +262,7 @@
     @keyframes blink { to { visibility: hidden; } }
     @media (prefers-reduced-motion: reduce) { .dot.flash { animation: none; opacity: 0.55; } }
     .logic { font-family: Menlo, Consolas, monospace; font-size: 0.8rem; background: #1e1b4b; color: #e0e7ff; border-radius: 10px; padding: 12px 16px; margin: 0 0 14px; overflow-x: auto; }
-    .logic .v { color: #fca5a5; } .logic .t { color: #86efac; } .logic .op { color: #FFD700; font-weight: 700; }
+    .logic .v { color: #fca5a5; } .logic .t { color: #86efac; } .logic .op { color: #9ACD32; font-weight: 700; }
   </style>
   <!--#include virtual="/help/en/parts/FaceliftSidebar.shtml" -->
 </head>

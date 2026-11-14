@@ -156,7 +156,7 @@
       background: rgba(255,255,255,0.1);
     }
     .hero-pill:hover { background: rgba(255,255,255,0.22); }
-    .hero-pill.primary { background: #FFD700; color: #3c3880 !important; font-weight: 700; border-color: #FFD700; }
+    .hero-pill.primary { background: #9ACD32; color: #3c3880 !important; font-weight: 700; border-color: #9ACD32; }
     .app-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 14px; }
     .app-card {
       display: flex; gap: 16px; align-items: flex-start;
@@ -200,7 +200,7 @@
       <!-- Purple hero -->
       <div style="background: linear-gradient(135deg, #554FA0 0%, #3c3880 100%); border-radius: 12px; padding: 32px 36px; margin-bottom: 28px;">
         <h1 id="TopOfPage" style="color: white; font-size: 1.75rem; font-weight: 800; margin: 0 0 10px; line-height: 1.2; border: none; text-align: left;">JMRI<sup style="font-size: 0.5em; line-height: 0; vertical-align: baseline; position: relative; top: -0.85em;">&reg;</sup> Applications</h1>
-        <p style="color: rgba(255,255,255,0.88); font-size: 0.88rem; margin: 0 0 20px; line-height: 1.65; max-width: 560px;">JMRI provides several applications that are optimized for specific purposes. You can of course also <a href="../doc/Technical/index.shtml#writecode" style="color: #FFD700;">write your own</a>.</p>
+        <p style="color: rgba(255,255,255,0.88); font-size: 0.88rem; margin: 0 0 20px; line-height: 1.65; max-width: 560px;">JMRI provides several applications that are optimized for specific purposes. You can of course also <a href="../doc/Technical/index.shtml#writecode" style="color: #9ACD32;">write your own</a>.</p>
         <div style="display: flex; gap: 8px; flex-wrap: wrap;">
           <a class="hero-pill primary" href="./DecoderPro/Tour.shtml">DecoderPro tour &rarr;</a>
           <a class="hero-pill" href="#addapp">Community apps</a>

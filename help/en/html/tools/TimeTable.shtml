@@ -156,9 +156,9 @@
     main code { font-size: 0.8em; background: #f1f0fa; color: #3c3880; padding: 1px 5px; border-radius: 4px; }
     .hero { background: linear-gradient(135deg, #554FA0 0%, #3c3880 100%); border-radius: 12px; padding: 32px 36px; margin-bottom: 28px; }
     .hero h1 { color: white; font-size: 1.75rem; font-weight: 800; margin: 0 0 10px; line-height: 1.2; border: none; text-align: left; }
-    .hero h1 .fa { color: #FFD700; margin-right: 10px; }
+    .hero h1 .fa { color: #9ACD32; margin-right: 10px; }
     .hero p { color: rgba(255,255,255,0.88); font-size: 0.88rem; margin: 0 0 20px; line-height: 1.65; max-width: 560px; }
-    .hero p a { color: #FFD700; }
+    .hero p a { color: #9ACD32; }
     .hero-pills { display: flex; gap: 8px; flex-wrap: wrap; }
     .hero-pill {
       border: 1.5px solid rgba(255,255,255,0.55); color: white !important; font-size: 0.78rem;
@@ -166,7 +166,7 @@
       background: rgba(255,255,255,0.1);
     }
     .hero-pill:hover { background: rgba(255,255,255,0.22); }
-    .hero-pill.primary { background: #FFD700; color: #3c3880 !important; font-weight: 700; border-color: #FFD700; }
+    .hero-pill.primary { background: #9ACD32; color: #3c3880 !important; font-weight: 700; border-color: #9ACD32; }
     .callout {
       display: flex; gap: 14px; align-items: flex-start; background: #f1f0fa;
       border-left: 4px solid #554FA0; border-radius: 8px; padding: 16px 18px; margin-bottom: 14px;
@@ -542,7 +542,7 @@
             <g font-family="Verdana, sans-serif" font-size="11" text-anchor="middle">
               <circle cx="40" cy="50" r="10" fill="#554FA0"/><text x="40" y="54" fill="#fff" font-weight="bold">A</text>
               <circle cx="160" cy="50" r="10" fill="#554FA0"/><text x="160" y="54" fill="#fff" font-weight="bold">B</text>
-              <circle cx="280" cy="50" r="12" fill="#FFD700" stroke="#3c3880" stroke-width="2"/><text x="280" y="54" fill="#3c3880" font-weight="bold">C</text>
+              <circle cx="280" cy="50" r="12" fill="#9ACD32" stroke="#3c3880" stroke-width="2"/><text x="280" y="54" fill="#3c3880" font-weight="bold">C</text>
               <circle cx="400" cy="50" r="10" fill="#554FA0"/><text x="400" y="54" fill="#fff" font-weight="bold">D</text>
               <circle cx="520" cy="50" r="10" fill="#554FA0"/><text x="520" y="54" fill="#fff" font-weight="bold">E</text>
               <circle cx="400" cy="112" r="10" fill="#64748b"/><text x="400" y="116" fill="#fff" font-weight="bold">X</text>

@@ -156,7 +156,7 @@
       background: rgba(255,255,255,0.1);
     }
     .hero-pill:hover { background: rgba(255,255,255,0.22); }
-    .hero-pill.primary { background: #FFD700; color: #3c3880 !important; font-weight: 700; border-color: #FFD700; }
+    .hero-pill.primary { background: #9ACD32; color: #3c3880 !important; font-weight: 700; border-color: #9ACD32; }
     .callout {
       display: flex; gap: 14px; align-items: flex-start; background: #f1f0fa;
       border-left: 4px solid #554FA0; border-radius: 8px; padding: 16px 18px;

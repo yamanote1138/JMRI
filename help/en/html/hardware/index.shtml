@@ -158,7 +158,7 @@
       background: rgba(255,255,255,0.1);
     }
     .hero-pill:hover { background: rgba(255,255,255,0.22); }
-    .hero-pill.primary { background: #FFD700; color: #3c3880 !important; font-weight: 700; border-color: #FFD700; }
+    .hero-pill.primary { background: #9ACD32; color: #3c3880 !important; font-weight: 700; border-color: #9ACD32; }
     .cat-grid { columns: 220px; column-gap: 12px; }
     .cat-box { break-inside: avoid; margin-bottom: 12px; border: 1px solid #e2e8f0; border-top: 4px solid #554FA0; border-radius: 8px; background: #fff; padding: 12px 14px; }
     .cat-title { font-size: 0.72rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 6px; }

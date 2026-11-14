@@ -1,6 +1,6 @@
 <!-- HeaderCore.shtml: shared styles and script for Header.shtml and Header_fr.shtml -->
 <style>
-  .jh-skip { position: absolute; left: -9999px; top: 8px; z-index: 1100; background: #FFD700; color: #3c3880 !important; padding: 8px 14px; border-radius: 8px; font-weight: 700; text-decoration: none !important; }
+  .jh-skip { position: absolute; left: -9999px; top: 8px; z-index: 1100; background: #9ACD32; color: #3c3880 !important; padding: 8px 14px; border-radius: 8px; font-weight: 700; text-decoration: none !important; }
   .jh-skip:focus { left: 12px; }
   .jh, .jh * { box-sizing: border-box; }
   .jh {
@@ -24,7 +24,7 @@
   .jh-nav a { padding: 9px 12px; border-radius: 8px; font-size: 13.5px; }
   .jh-nav a:hover { background: rgba(255,255,255,0.1); color: #fff !important; }
   .jh-nav a.is-active { color: #fff !important; font-weight: 700; }
-  .jh-nav a.is-active::after { content: ""; position: absolute; left: 12px; right: 12px; bottom: 1px; height: 3px; border-radius: 3px; background: #FFD700; }
+  .jh-nav a.is-active::after { content: ""; position: absolute; left: 12px; right: 12px; bottom: 1px; height: 3px; border-radius: 3px; background: #9ACD32; }
   .jh-lang { margin-left: 4px; font-size: 11px !important; font-weight: 700 !important; letter-spacing: 0.05em; text-transform: uppercase; border: 1px solid rgba(255,255,255,0.35); padding: 4px 8px !important; }
   .jh-right { display: flex; align-items: center; gap: 6px; margin-left: auto; flex-shrink: 0; }
   .jh-search {
@@ -58,10 +58,10 @@
     box-shadow: 0 16px 48px rgba(0,0,0,0.18);
   }
   .jh-panel[hidden] { display: none; }
-  .jh-menu { width: 240px; padding: 6px; background: #3c3880; border-color: rgba(255,255,255,0.1); border-top-color: #FFD700; }
+  .jh-menu { width: 240px; padding: 6px; background: #3c3880; border-color: rgba(255,255,255,0.1); border-top-color: #9ACD32; }
   .jh-menu a { display: block; padding: 10px 14px; border-radius: 8px; font-size: 14px; }
   .jh-menu a:hover { background: rgba(255,255,255,0.1); color: #fff !important; }
-  .jh-menu a.is-active { color: #fff !important; font-weight: 700; box-shadow: inset 3px 0 0 #FFD700; }
+  .jh-menu a.is-active { color: #fff !important; font-weight: 700; box-shadow: inset 3px 0 0 #9ACD32; }
   .jh-menu-btn { display: none !important; }
   @media (max-width: 1024px) {
     .jh-nav { display: none; }

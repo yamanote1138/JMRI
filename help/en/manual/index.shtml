@@ -222,7 +222,7 @@
           <a href="/help/en/html/apps/DecoderPro/Tour.shtml"
              style="border: 1.5px solid rgba(255,255,255,0.55); color: white; font-size: 0.78rem; padding: 6px 16px; border-radius: 8px; text-decoration: none; font-weight: 500; background: rgba(255,255,255,0.1);">DecoderPro tour &rarr;</a>
           <a href="/help/en/html/apps/index.shtml"
-             style="background: #FFD700; color: #3c3880; font-size: 0.78rem; padding: 6px 16px; border-radius: 8px; text-decoration: none; font-weight: 700;">All applications</a>
+             style="background: #9ACD32; color: #3c3880; font-size: 0.78rem; padding: 6px 16px; border-radius: 8px; text-decoration: none; font-weight: 700;">All applications</a>
         </div>
       </div>
 
