@@ -1,95 +1,352 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta name="generator" content="HTML Tidy for HTML5 for Apple macOS version 5.8.0">
-  <title>JMRI: Virtual Sound Decoder</title><!--#include virtual="/help/en/parts/Style.shtml" -->
-  <!-- DecoderPro Styles -->
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>JMRI: Virtual Sound Decoder</title>
 
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+  <link rel="icon" href="/images/jmri.ico" type="image/png">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="/js/help.js"></script>
   <style>
-    .dp-center {text-align: center;}
-    .dp-right {text-align: right;}
+    /* Base */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; font-family: Verdana, sans-serif; font-size: 90%; color: #1e293b; }
+    a:link { color: #554FA0; }
+    a:visited { color: #090051; }
+    a:hover { color: #7b74c8; }
+    .skipLink { position: absolute; left: -999px; width: 990px; }
+
+    /* Fixed nav bar — styles Header.shtml's markup */
+    #mainNav {
+      background: #554FA0;
+      color: white;
+      width: 100%;
+      position: fixed;
+      top: 0;
+      height: 64px;
+      z-index: 50;
+      display: flex;
+      align-items: center;
+      padding: 0 8px;
+      overflow: visible;
+    }
+    .button {
+      color: white;
+      background: transparent;
+      border: none;
+      padding: 8px 14px;
+      cursor: pointer;
+      text-decoration: none;
+      white-space: nowrap;
+      font-family: inherit;
+      font-size: 0.85rem;
+      vertical-align: middle;
+    }
+    #mainNav a:link, #mainNav a:visited { color: white; text-decoration: none; }
+    .button:hover { background: rgba(255,255,255,0.12); border-radius: 6px; }
+    .inline { display: inline-flex; align-items: center; }
+    .xlarge { font-size: 1.3rem; }
+    #mainNav .floatRight { margin-left: auto; }
+    .dropdown { position: relative; }
+    .dropdown-content {
+      position: absolute;
+      top: 100%;
+      right: 0;
+      background: #3c3880;
+      min-width: 170px;
+      z-index: 100;
+      box-shadow: 0 4px 12px rgba(0,0,0,.3);
+      border-radius: 0 0 8px 8px;
+    }
+    .dropdown-menuitem {
+      display: block;
+      padding: 9px 16px;
+      color: white;
+      text-decoration: none;
+      white-space: nowrap;
+      font-size: 0.82rem;
+    }
+    .dropdown-menuitem:hover { background: rgba(255,255,255,0.12); }
+    @media (max-width: 1024px) { #hor-nav { display: none; } }
+    @media (min-width: 1025px) { #drop-nav, #show-side { display: none; } }
+
+    /* Sidebar — matches homepage and Acknowledgements page */
+    #side {
+      position: sticky;
+      top: 64px;
+      width: 220px;
+      flex-shrink: 0;
+      align-self: flex-start;
+      max-height: calc(100vh - 64px);
+      overflow-y: auto;
+      background: #fff;
+      border-right: 1px solid rgba(119,136,153,0.15);
+      box-shadow: 2px 0 12px rgba(0,0,0,0.04);
+      padding: 0 0 2rem 0;
+    }
+    #side > div[style*="text-align: center"],
+    #side > div#manual {
+      background: #554FA0;
+      color: white !important;
+      font-weight: 600;
+      font-size: 0.78rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 0.65rem 1rem;
+      margin: 0;
+    }
+    #side dl { padding: 0.25rem 0.75rem 0 0.75rem; margin: 0; }
+    #side dt {
+      font-size: 0.82rem;
+      font-weight: 700;
+      margin: 0.65rem 0 0.1rem 0;
+      padding: 0;
+      color: #554FA0;
+      border: none;
+    }
+    #side dt a, #side dt a:visited { color: #554FA0 !important; font-weight: 700; }
+    #side dd {
+      font-size: 0.72rem;
+      color: #555;
+      line-height: 1.45;
+      margin: 0 0 0.35rem 0;
+      padding: 0 0 0.45rem 0;
+      border-bottom: 1px solid rgba(119,136,153,0.1);
+    }
+    #side dd a, #side dd a:visited { color: #554FA0 !important; font-weight: normal; }
+    #side h3 {
+      font-size: 0.72rem !important;
+      font-weight: 700 !important;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: #778899 !important;
+      padding: 0.85rem 0.75rem 0.25rem 0.75rem !important;
+      margin: 0 !important;
+      border: none !important;
+      background: none;
+    }
+    #side h4 {
+      font-size: 0.72rem !important;
+      color: #778899 !important;
+      font-weight: 600 !important;
+      padding: 0.35rem 0 0.1rem 0.4rem !important;
+      margin: 0 !important;
+      border: none !important;
+    }
+    #side ul { padding: 0 0 0 0.4rem; margin: 0; }
+    #side li { font-size: 0.74rem; padding: 0.12rem 0 0.12rem 0.3rem; border: none; color: #444; list-style: none; }
+    #side li a, #side li a:visited { color: #554FA0 !important; font-weight: normal; }
+    #side p { font-size: 0.72rem; color: #555; margin: 0.1rem 0 0.25rem 0; line-height: 1.4; }
+
+    /* Facelift content styles */
+    html { scroll-behavior: smooth; }
+    main h2 {
+      font-size: 1.15rem; font-weight: 800; color: #3c3880;
+      margin: 36px 0 12px; padding-bottom: 8px; border-bottom: 2px solid #e2e8f0;
+      scroll-margin-top: 80px;
+    }
+    main h3 { font-size: 0.95rem; font-weight: 800; color: #554FA0; margin: 20px 0 8px; scroll-margin-top: 80px; }
+    main p, main li { font-size: 0.85rem; color: #374151; line-height: 1.7; }
+    main p { margin: 0 0 12px; }
+    main ul.prose, main ol.prose { margin: 0 0 12px; padding-left: 1.4rem; }
+    main ul.prose { list-style: disc; }
+    main ol.prose { list-style: decimal; }
+    main code { font-size: 0.8em; background: #f1f0fa; color: #3c3880; padding: 1px 5px; border-radius: 4px; }
+    .hero { background: linear-gradient(135deg, #554FA0 0%, #3c3880 100%); border-radius: 12px; padding: 32px 36px; margin-bottom: 28px; }
+    .hero h1 { color: white; font-size: 1.75rem; font-weight: 800; margin: 0 0 10px; line-height: 1.2; border: none; text-align: left; }
+    .hero h1 .fa { color: #FFD700; margin-right: 10px; }
+    .hero p { color: rgba(255,255,255,0.88); font-size: 0.88rem; margin: 0 0 20px; line-height: 1.65; max-width: 560px; }
+    .hero p a { color: #FFD700; }
+    .hero-pills { display: flex; gap: 8px; flex-wrap: wrap; }
+    .hero-pill {
+      border: 1.5px solid rgba(255,255,255,0.55); color: white !important; font-size: 0.78rem;
+      padding: 6px 14px; border-radius: 8px; text-decoration: none; font-weight: 500;
+      background: rgba(255,255,255,0.1);
+    }
+    .hero-pill:hover { background: rgba(255,255,255,0.22); }
+    .hero-pill.primary { background: #FFD700; color: #3c3880 !important; font-weight: 700; border-color: #FFD700; }
+    .callout {
+      display: flex; gap: 14px; align-items: flex-start; background: #f1f0fa;
+      border-left: 4px solid #554FA0; border-radius: 8px; padding: 16px 18px; margin-bottom: 14px;
+    }
+    .callout > .fa { color: #554FA0; font-size: 1.4rem; margin-top: 2px; }
+    .callout h2 { margin: 0 0 6px; padding: 0; border: none; font-size: 1rem; }
+    .callout p:last-child { margin-bottom: 0; }
+    .note {
+      display: flex; gap: 12px; align-items: flex-start; background: #fff8db;
+      border-left: 4px solid #e0b100; border-radius: 8px; padding: 12px 16px; font-size: 0.82rem !important;
+    }
+    .note > .fa { color: #b38b00; font-size: 1.1rem; margin-top: 3px; }
+    .card-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 12px; margin-bottom: 14px; }
+    .card {
+      border: 1px solid #e2e8f0; border-top: 4px solid #554FA0; border-radius: 10px;
+      background: #fff; padding: 14px 16px; scroll-margin-top: 80px;
+    }
+    .card h3 { margin: 0 0 8px; display: flex; align-items: center; gap: 8px; }
+    .card p, .card li { font-size: 0.8rem; }
+    .card > :last-child { margin-bottom: 0; }
+    .chip-row { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 14px; padding: 0; list-style: none; }
+    .chip-row li, a.chip {
+      display: inline-flex; align-items: center; gap: 7px; font-size: 0.78rem; color: #3c3880 !important;
+      padding: 5px 12px; border: 1px solid #e2e8f0; border-radius: 999px; background: #f8f7fd; text-decoration: none;
+    }
+    a.chip:hover { background: #f1f0fa; }
+    .chip-row .fa { color: #554FA0; }
+    .col-table { width: 100%; max-width: 680px; border-collapse: collapse; font-size: 0.8rem; margin: 4px 0 14px; }
+    .col-table th { background: #f1f0fa; color: #554FA0; font-weight: 700; padding: 7px 12px; text-align: left; border: 1px solid #e2e8f0; }
+    .col-table td { padding: 6px 12px; border: 1px solid #e2e8f0; color: #374151; vertical-align: top; }
+    .col-table td:first-child { font-weight: 700; color: #3c3880; white-space: nowrap; }
+    .col-table tr:nth-child(even) td { background: #fafafa; }
+    .steps-wrap { display: flex; gap: 24px; align-items: flex-start; flex-wrap: wrap; }
+    .steps { counter-reset: step; list-style: none; margin: 0 0 12px; padding: 0; flex: 1 1 380px; min-width: 0; }
+    .steps > li { counter-increment: step; position: relative; padding: 4px 0 14px 46px; }
+    .steps > li::before {
+      content: counter(step); position: absolute; left: 0; top: 0; width: 30px; height: 30px; border-radius: 50%;
+      background: #554FA0; color: white; font-weight: 800; font-size: 0.85rem;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .steps > li::after { content: ""; position: absolute; left: 14px; top: 34px; bottom: 4px; width: 2px; background: #e2e8f0; }
+    .steps > li:last-child::after { display: none; }
+    .shot { flex: 0 1 380px; margin: 0; }
+    .shot.sticky { position: sticky; top: 84px; }
+    .shot img { width: 100%; height: auto; border-radius: 8px; border: 1px solid #e2e8f0; box-shadow: 0 4px 18px rgba(0,0,0,0.08); display: block; }
+    .shot figcaption { font-size: 0.72rem; color: #778899; text-align: center; margin-top: 8px; }
+    @media (max-width: 900px) { .shot.sticky { position: static; } }
+    .split { display: flex; gap: 24px; align-items: flex-start; flex-wrap: wrap; }
+    .split > .split-main { flex: 1 1 380px; min-width: 0; }
+    .link-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 10px; margin-bottom: 14px; }
+    .link-card {
+      display: flex; align-items: center; gap: 10px; padding: 12px 14px; font-size: 0.82rem; font-weight: 700;
+      border: 1px solid #e2e8f0; border-left: 4px solid #554FA0; border-radius: 8px; background: #fff;
+      color: #554FA0 !important; text-decoration: none;
+    }
+    .link-card:hover { box-shadow: 0 2px 12px rgba(85,79,160,0.12); }
+    .link-card small { display: block; font-weight: 400; color: #4b5563; font-size: 0.74rem; margin-top: 2px; }
+    .topic-card {
+      display: flex; gap: 14px; align-items: flex-start; padding: 14px 16px;
+      border: 1px solid #e2e8f0; border-left: 4px solid #554FA0; border-radius: 10px;
+      background: #fff; text-decoration: none; color: inherit !important;
+    }
+    a.topic-card:hover { box-shadow: 0 2px 14px rgba(85,79,160,0.14); border-left-color: #3c3880; }
+    .topic-icon {
+      width: 40px; height: 40px; flex-shrink: 0; border-radius: 10px; display: flex; align-items: center; justify-content: center;
+      background: linear-gradient(135deg, #554FA0 0%, #3c3880 100%); color: white; font-size: 1.1rem;
+    }
+    .topic-name { font-weight: 800; color: #554FA0; font-size: 0.88rem; margin: 1px 0 4px; }
+    .topic-desc { font-size: 0.77rem !important; color: #4b5563 !important; line-height: 1.5 !important; margin: 0 !important; }
+    .diagram { background: #fff; border: 1px solid #e2e8f0; border-radius: 10px; padding: 14px 16px; margin: 0; }
+    .diagram svg { width: 100%; height: auto; display: block; }
+    .diagram figcaption { font-size: 0.72rem; color: #778899; text-align: center; margin-top: 6px; }
+    .card-grid.fit { grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); }
+    main .since { display: inline-block; font-size: 0.66rem; font-weight: 700; color: #554FA0; background: #f1f0fa; border: 1px solid #d9d6f0;
+      border-radius: 999px; padding: 0 8px; margin: 0 4px; vertical-align: middle; line-height: 1.6; }
+    pre.code { font-size: 0.76rem; background: #f1f0fa; color: #3c3880; border-radius: 8px; padding: 10px 14px; overflow-x: auto; margin: 0 0 12px; }
+    .tag { display: inline-block; font-size: 0.66rem; font-weight: 700; border-radius: 999px; padding: 0 8px; line-height: 1.7; }
+    .tag.ok { background: #dcfce7; color: #166534; }
+    .tag.maybe { background: #fef9c3; color: #854d0e; }
+    .tag.no { background: #fee2e2; color: #991b1b; }
+    .note p { margin: 0 0 4px; }
+    .note + p, .note + h3 { margin-top: 14px; }
   </style>
+  <!--#include virtual="/help/en/parts/FaceliftSidebar.shtml" -->
 </head>
 <body>
   <!--#include virtual="/help/en/parts/Header.shtml" -->
 
-  <div id="mBody">
+  <div style="display: flex; padding-top: 64px; min-height: calc(100vh - 64px);">
     <!--#include virtual="Sidebar.shtml" -->
 
-    <div id="mainContent">
-      <h1>Virtual Sound Decoder</h1>
-
-      <div class="dp-right">
-        <p><a href="index.shtml">Back</a>
-        </p>
+    <main style="flex: 1; min-width: 0; padding: 32px 24px 48px;">
+      <div class="hero">
+        <h1 id="TopOfPage"><i class="fa fa-map-marker" aria-hidden="true"></i>Manage VSD Locations</h1>
+        <p><span id="product_desc">The <strong>Manage VSD Locations</strong> window provides a consolidated location to manage and set the apparent physical location of sounds for trains using Virtual Sound Decoder</span>.</p>
+        <div class="hero-pills">
+          <a class="hero-pill primary" href="#tabs">The four tabs &rarr;</a>
+          <a class="hero-pill" href="#VSDLocations">Location Following</a>
+          <a class="hero-pill" href="#coordinates">Coordinates</a>
+          <a class="hero-pill" href="#advanced_location_following">Advanced</a>
+          <a class="hero-pill" href="index.shtml">VSD overview</a>
+        </div>
       </div>
 
-      <hr>
+      <h2 id="tabs">The four tabs</h2>
 
-      <h4>Manage VSD Locations</h4>
-
-      <p><span id="product_desc">The <strong>Manage VSD Locations</strong> window provides a
-      consolidated location to manage and set the apparent physical location of sounds for trains
-      using Virtual Sound Decoder</span>.</p>
-      The <strong>Manage VSD Locations</strong> window has four tabs: Reporters, Blocks, Operations
+      <p>The <strong>Manage VSD Locations</strong> window has four tabs: Reporters, Blocks, Operations
       Locations, and Listener. Each tab shows a list of objects, each with a check-box to
       enable/disable use (for VSD purposes, not for other JMRI purposes), and entry cells for X, Y,
-      and Z location coordinates.
-      <h5>Reporters</h5>
-      <img src="images/VSD_Locations01.png" alt="Manage Reporter Locations" width="550" height=
-      "232">
+      and Z location coordinates.</p>
+
+      <h3 id="reporters">Reporters</h3>
+
+      <figure class="shot" style="max-width: 550px; margin-bottom: 16px;">
+        <a href="images/VSD_Locations01.png"><img src="images/VSD_Locations01.png" alt="Manage Reporter Locations"></a>
+      </figure>
+
       <p>The Reporters tab shows a list of all currently defined Reporters. This is intended for
       use with Digitrax Transponding or other similar locomotive tracking hardware systems.</p>
 
-      <h5>Blocks</h5>
-      <img src="images/VSD_Locations02.png" alt="Manage Block Locations" width="550" height="266">
+      <h3 id="blocks">Blocks</h3>
+
+      <figure class="shot" style="max-width: 550px; margin-bottom: 16px;">
+        <a href="images/VSD_Locations02.png"><img src="images/VSD_Locations02.png" alt="Manage Block Locations"></a>
+      </figure>
+
       <p>The Blocks tab shows a list of all currently defined Blocks. This is intended for use with
       Digitrax Transponding or other similar locomotive tracking hardware systems. Using occupancy
       sensors it's possible to track exactly one loco.</p>
 
-      <h5>Operations Locations</h5>
-      <img src="images/VSD_Locations03.png" alt="Manage Operations Locations" width="550" height=
-      "232">
+      <h3 id="operations">Operations Locations</h3>
+
+      <figure class="shot" style="max-width: 550px; margin-bottom: 16px;">
+        <a href="images/VSD_Locations03.png"><img src="images/VSD_Locations03.png" alt="Manage Operations Locations"></a>
+      </figure>
+
       <p>The Operations Locations tab shows a list of all Locations defined within the JMRI
       Operations system.</p>
 
-      <h5>Listener</h5>
-      <img src="images/VSD_Locations04.png" alt="Manage Listener Location" width="550" height=
-      "232">
+      <h3 id="listener">Listener</h3>
+
+      <figure class="shot" style="max-width: 550px; margin-bottom: 16px;">
+        <a href="images/VSD_Locations04.png"><img src="images/VSD_Locations04.png" alt="Manage Listener Location"></a>
+      </figure>
+
       <p>The Listener tab shows the location of the Listener in the VSD sound system. The Listener
       position has two additional measurements: the Bearing (angle clockwise from the Y axis) and
       Azimuth (angle up or down from the X/Y plane) which together describe which way the Listener
       is facing.</p>
 
-      <h4 id="VSDLocations">Location Following</h4>
+      <h2 id="VSDLocations">Location Following</h2>
 
       <p>With input from locomotive tracking hardware, Virtual Sound Decoder is able to move the
       apparent source of the locomotive sound to follow the locomotive's position on the
-      layout. Well, there is an option to do this without any hardware, 
+      layout. Well, there is an option to do this without any hardware,
       <a href="VSDLocationsMgr.shtml#advanced_location_following">see below</a>.</p>
 
-      <h5>Location Following Setup</h5>
-      To enable location following you will need a hardware method of tracking the locomotive's
-      position on the layout. VSD currently supports the following tracking systems:
-      <ul>
-        <li>Digitrax Transponding (tested)</li>
+      <h3 id="setup">Location Following Setup</h3>
 
-        <li>Occupancy Sensors and JMRI Blocks (tested)</li>
+      <p>To enable location following you will need a hardware method of tracking the locomotive's
+      position on the layout. VSD currently supports the following tracking systems:</p>
 
-        <li>ESU ECoS (not tested)</li>
+      <table class="col-table" style="max-width: 460px;">
+        <thead><tr><th>Tracking system</th><th>Status</th></tr></thead>
+        <tbody>
+          <tr><td>Digitrax Transponding</td><td><span class="tag ok">tested</span></td></tr>
+          <tr><td>Occupancy Sensors and JMRI Blocks</td><td><span class="tag ok">tested</span></td></tr>
+          <tr><td>ESU ECoS</td><td><span class="tag maybe">not tested</span></td></tr>
+          <tr><td>RFID</td><td><span class="tag maybe">not tested</span></td></tr>
+          <tr><td>RPS</td><td><span class="tag maybe">not tested</span></td></tr>
+          <tr><td>RailCom / DCC4PC</td><td><span class="tag maybe">not tested</span></td></tr>
+        </tbody>
+      </table>
 
-        <li>RFID (not tested)</li>
+      <p>If you have one of the systems noted as "not tested", and would like to help with testing and
+      debug of this feature, please contact me on the <a href="https://groups.io/g/jmriusers">JMRI users Groups.io group</a>. More systems will be added in the future. To enable VSD Location
+      Following, follow these steps:</p>
 
-        <li>RPS (not tested)</li>
-
-        <li>RailCom / DCC4PC (not tested)</li>
-      </ul>
-      If you have one of the systems noted as "not tested", and would like to help with testing and
-      debug of this feature, please contact me on the <a href="https://groups.io/g/jmriusers">JMRI
-      users Groups.io group</a>. More systems will be added in the future. To enable VSD Location
-      Following, follow these steps:
-      <ol>
-        <li>Follow the directions appropriate to your hardware system for setting up 
+      <ol class="steps">
+        <li>Follow the directions appropriate to your hardware system for setting up
         <!-- link below should point to the HELP page for Reporters -->
            <!-- klk32003: it is the HELP page (part 2) for Reporters -->
            <a href="../Reporters.shtml">Reporters</a> or <a href="../Sensors.shtml">Sensors</a>.
@@ -104,14 +361,17 @@
 
         <li>Click "Save" to store the new values.</li>
 
-        <li>Save your configuration either in a config file or as part of a Panel</li>
+        <li>Save your configuration either in a config file or as part of a Panel.</li>
       </ol>
 
-      <p><em>Note:</em> Reporters and Blocks are not added to the Manage VSD Locations "live". If
-      you add new Reporters or Blocks, you must close and re-open the Manage VSD Locations window
-      to make the new Reporters or Blocks appear.</p>
+      <div class="note">
+        <i class="fa fa-info-circle" aria-hidden="true"></i>
+        <p><strong>Note:</strong> Reporters and Blocks are not added to the Manage VSD Locations "live". If
+        you add new Reporters or Blocks, you must close and re-open the Manage VSD Locations window
+        to make the new Reporters or Blocks appear.</p>
+      </div>
 
-      <h5>Coordinate System</h5>
+      <h3 id="coordinates">Coordinate System</h3>
 
       <p>The VSD Locations system uses a standard "right handed" <a href=
       "https://en.wikipedia.org/wiki/Cartesian_coordinate_system">Cartesian coordinate system</a>,
@@ -119,24 +379,63 @@
       Origin, or center of the coordinates can be in any convenient location, such as the center of
       the room, a corner of the room, or a corner of the layout.</p>
 
+      <figure class="diagram" style="max-width: 640px; margin-bottom: 16px;">
+          <svg viewBox="0 0 560 190" role="img" aria-label="Left: the X, Y and Z axes. Right: seen from above, Bearing is measured clockwise from +Y">
+            <defs><marker id="ar" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill="#554FA0"/></marker>
+            <marker id="arg" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill="#b38b00"/></marker></defs>
+            <g stroke="#554FA0" stroke-width="2.5" fill="none" marker-end="url(#ar)">
+              <path d="M80,140 H220"/>
+              <path d="M80,140 L160,80"/>
+              <path d="M80,140 V30"/>
+            </g>
+            <circle cx="80" cy="140" r="5" fill="#3c3880"/>
+            <g font-family="Verdana, sans-serif" font-size="11" fill="#3c3880">
+              <text x="226" y="144">+X right</text>
+              <text x="166" y="78">+Y forward</text>
+              <text x="88" y="30">+Z up</text>
+              <text x="60" y="162" font-size="10" fill="#64748b">origin (0, 0, 0)</text>
+              <text x="140" y="184" text-anchor="middle" font-size="10" fill="#64748b">right-handed X / Y / Z</text>
+            </g>
+            <line x1="300" y1="10" x2="300" y2="180" stroke="#e2e8f0"/>
+            <circle cx="430" cy="98" r="62" fill="#f8f7fd" stroke="#e2e8f0"/>
+            <g stroke="#554FA0" stroke-width="2" fill="none" marker-end="url(#ar)">
+              <path d="M430,98 V34"/>
+              <path d="M430,98 H494"/>
+            </g>
+            <path d="M430,98 H364" stroke="#b38b00" stroke-width="2.5" fill="none" marker-end="url(#arg)"/>
+            <path d="M440,56 A43,43 0 1,1 388,93" stroke="#b38b00" stroke-width="1.5" stroke-dasharray="4 3" fill="none" marker-end="url(#arg)"/>
+            <circle cx="430" cy="98" r="5" fill="#3c3880"/>
+            <g font-family="Verdana, sans-serif" font-size="11">
+              <text x="430" y="26" text-anchor="middle" fill="#3c3880">+Y &#183; bearing 0</text>
+              <text x="500" y="102" fill="#3c3880">+X &#183; 90</text>
+              <text x="358" y="86" text-anchor="end" fill="#b38b00">270</text>
+              <text x="430" y="184" text-anchor="middle" font-size="10" fill="#64748b">seen from above: Bearing turns clockwise</text>
+            </g>
+          </svg>
+        <figcaption>The default axes, and how the Listener's Bearing is measured</figcaption>
+      </figure>
+
       <p>The X / Y / Z location values can be in any unit you choose, including an arbitrary
       relative scheme, as long as you are consistent. By default, positive X is to the space's
       right, positive Y is "forward", and positive Z is "up". Negative values are left, behind, and
       down, respectively. Alternately you may prefer to think of +X as "East", +Y as "North", and
       +Z as "up".</p>
 
-      <p><em>Note:</em> The coordinate system can be rotated in any way that makes sense to the
-      user. If it suits the railroad's arrangement better, +Y could be "East", +X "South", and +Z
-      "Up". It is not recommended that the Z axis direction be changed however, unless your
-      operators are accustomed to hanging from the ceiling.</p>
+      <div class="note">
+        <i class="fa fa-info-circle" aria-hidden="true"></i>
+        <p><strong>Note:</strong> The coordinate system can be rotated in any way that makes sense to the
+        user. If it suits the railroad's arrangement better, +Y could be "East", +X "South", and +Z
+        "Up". It is not recommended that the Z axis direction be changed however, unless your
+        operators are accustomed to hanging from the ceiling.</p>
+      </div>
 
-      <p>A convenient system for a typical rectangular room-sized layout would be to place the
+      <p style="margin-top: 12px;">A convenient system for a typical rectangular room-sized layout would be to place the
       origin at the near corner to the guest's left as the guest stands in the entry door, or the
       "bottom left" corner of the layout's track plan map, and with Z=0 at the layout's lowest
       nominal track elevation for the "live" part of the layout. This system ensures that all
       locations used will have positive X / Y / Z values.</p>
 
-      <h5>Listener Location</h5>
+      <h3 id="listener_location">Listener Location</h3>
 
       <p>If you do not specifically set the Listener location and orientation, the Listener by
       default will be at (0, 0, 0) and facing straight ahead along the +Y axis (bearing 0.0 degrees
@@ -150,40 +449,45 @@
       For example, a Listener standing at the Origin (0, 0, 0) and facing "West" and halfway "up"
       would have a Bearing of 270 and an Azimuth of +45.</p>
 
-      <h5>Using Locations</h5>
+      <h3 id="using">Using Locations</h3>
 
       <p>When you have followed the above setup steps, launch the VSDecoder Manager window, create
       a VSDecoder and run the locomotive. As your locomotive moves around the layout, the sound
       will follow the locomotive's reported position.</p>
 
-      <p><em>Note:</em> The sound will appear to "jump" from location to location as the
-      locomotive's reported location changes. This effect will be smaller with additional and more
-      closely spaced reporters or blocks.</p>
+      <div class="note">
+        <i class="fa fa-info-circle" aria-hidden="true"></i>
+        <p><strong>Note:</strong> The sound will appear to "jump" from location to location as the
+        locomotive's reported location changes. This effect will be smaller with additional and more
+        closely spaced reporters or blocks.</p>
+      </div>
 
-      <h5>Location Following using Occupancy Sensors and JMRI Blocks</h5>
+      <h3 id="blocks_following">Location Following using Occupancy Sensors and JMRI Blocks</h3>
 
-      <p>If you have installed occupancy sensors, you can use JMRI Blocks to enable a location
+      <p>If you have installed occupancy sensors, you can use JMRI Blocks to enable location
       following.</p>
 
       <p>A convenient way to do the setup is creating a Panel with the JMRI Layout Editor. A Layout
       Editor guidance can be found <a href=
       "../../../package/jmri/jmrit/display/LayoutEditor.shtml">here</a>.</p>
 
-      <p>Your Panel should have all the Blocks and attached Sensors you need. Test and store the
-      Panel.<br>
-      Then launch the VSDecoder Manager window and create a VSDecoder.<br>
-      To start the location following enter the number of the VSDecoder locomotive address into the
-      Value field of your starting block (<strong>Tools &rArr; Tables &rArr; Block</strong>). This
-      sets the new sound position. Now run your locomotive.</p>
+      <ol class="steps">
+        <li>Your Panel should have all the Blocks and attached Sensors you need. Test and store the
+        Panel.</li>
+        <li>Then launch the VSDecoder Manager window and create a VSDecoder.</li>
+        <li>To start the location following enter the number of the VSDecoder locomotive address into the
+        Value field of your starting block (<strong>Tools &rArr; Tables &rArr; Block</strong>). This
+        sets the new sound position. Now run your locomotive.</li>
+      </ol>
 
-      <h5>Location Following using JMRI Operations</h5>
+      <h3 id="operations_following">Location Following using JMRI Operations</h3>
 
       <p>If you do not have a hardware tracking system, you can use the JMRI Operations feature to
       enable a rudimentary form of location following.</p>
 
       <p>To set the Operations locations:</p>
 
-      <ol>
+      <ol class="steps">
         <li>Select <strong>Tools &rArr; Operations &rArr; Locations</strong></li>
 
         <li>Create Operations Locations within JMRI Operations</li>
@@ -197,33 +501,37 @@
       then select the train in the locomotive's VSDecoder Options pane. When you <em>MOVE</em>
       the train in Operations, the sound will move to the next location on the Route.</p>
 
-      <p>For more information on Operations, see the JMRI&reg; Operations User's Guide</p>
+      <p>For more information on Operations, see the JMRI&reg; Operations User's Guide.</p>
 
-      <h4 id="advanced_location_following">Advanced Location Following</h4>
+      <h2 id="advanced_location_following">Advanced Location Following</h2>
 
       <p>With input from locomotive tracking hardware, Virtual Sound Decoder is able to move
       the apparent source of the locomotive sound to follow the locomotive's position on the
       layout.</p>
 
-      <p><strong>However, there is an option to do this without tracking hardware:</strong>
-      simply uncheck the CheckBox "Use Blocks" in VSD Preferences.<br>
-      This data driven "sound following" based on a LayoutEditor panel works as long as there
-      is an available piece of track.<br>
-      A disadvantage: a mechanical issue may stop a loco but will not stop the sound
-      following - sound and loco position will get out of sync.</p>
+      <div class="callout">
+        <i class="fa fa-lightbulb-o" aria-hidden="true"></i>
+        <div>
+          <p><strong>However, there is an option to do this without tracking hardware:</strong>
+          simply uncheck the CheckBox "Use Blocks" in VSD Preferences.
+          This data driven "sound following" based on a LayoutEditor panel works as long as there
+          is an available piece of track.</p>
+          <p>A disadvantage: a mechanical issue may stop a loco but will not stop the sound
+          following - sound and loco position will get out of sync.</p>
+        </div>
+      </div>
 
       <p>The next section presents two setup possibilities - a newer and simple way based on a
-      LayoutEditor panel and an earlier way by adding some geometric layout data into a file.
-      </p>
+      LayoutEditor panel and an earlier way by adding some geometric layout data into a file.</p>
 
-      <h5>Advanced Location Following Setup</h5>
+      <h3 id="advanced_setup">Advanced Location Following Setup <span class="since">since 4.99.5</span></h3>
 
       <p>Since JMRI 4.99.5 there is an easy way to use Advanced Location Following.
-      For the setup a LayoutEditor (LE) panel and a simple VSDGeoData.xm file is required.</p>
+      For the setup a LayoutEditor (LE) panel and a simple VSDGeoData.xml file is required.</p>
 
       <p>The LE panel must meet some minimum standards:</p>
 
-      <ul>
+      <ul class="prose">
         <li>at least one Track Segment with a Block</li>
         <li>no errors with <strong>Tools &rArr; Check</strong> (e.g. Un-Blocked Tracks)</li>
         <li>the LE panel should be close to the physical layout scale (if you want to use VSD
@@ -231,26 +539,28 @@
       </ul>
 
       <p>Here is an example of a VSDGeoData.xml:</p>
-      <pre>
-        &lt;?xml version="1.0" encoding="UTF-8"?&gt;
-        &lt;vsdecoder-geodata xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"&gt;
-           &lt;layout-scale&gt;N&lt;/layout-scale&gt;
-           &lt;check-time&gt;2000&lt;/check-time&gt;
-           &lt;models&gt;Layout Editor Clinic - Full Signals&lt;/models&gt;
-           &lt;models-origin&gt;(346, 260, 0)&lt;/models-origin&gt;
-        &lt;/vsdecoder-geodata&gt;
-      </pre>
+
+      <pre class="code">&lt;?xml version="1.0" encoding="UTF-8"?&gt;
+&lt;vsdecoder-geodata xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"&gt;
+   &lt;layout-scale&gt;N&lt;/layout-scale&gt;
+   &lt;check-time&gt;2000&lt;/check-time&gt;
+   &lt;models&gt;Layout Editor Clinic - Full Signals&lt;/models&gt;
+   &lt;models-origin&gt;(346, 260, 0)&lt;/models-origin&gt;
+&lt;/vsdecoder-geodata&gt;</pre>
 
       <p>The attributes are:</p>
 
-      <ul>
-        <li>layout-scale: scale of the layout, default: N</li>
-        <li>check-time: interval for calculating a new locomotive position; minimum: 500,
-        maximum: 5000; default: 2000 milliseconds.</li>
-        <li>models: the title of the LE panel</li>
-        <li>models-origin: a location in the LE panel to mark the listener position; 3rd
-        value is always zero; default: (346, 260, 0)</li>
-      </ul>
+      <table class="col-table">
+        <thead><tr><th>Attribute</th><th>Meaning</th></tr></thead>
+        <tbody>
+          <tr><td><code>layout-scale</code></td><td>scale of the layout, default: N</td></tr>
+          <tr><td><code>check-time</code></td><td>interval for calculating a new locomotive position; minimum: 500,
+          maximum: 5000; default: 2000 milliseconds.</td></tr>
+          <tr><td><code>models</code></td><td>the title of the LE panel</td></tr>
+          <tr><td><code>models-origin</code></td><td>a location in the LE panel to mark the listener position; 3rd
+          value is always zero; default: (346, 260, 0)</td></tr>
+        </tbody>
+      </table>
 
       <p>The file VSDGeoData.xml should be located in the same folder as your LayoutEditor
       panel.</p>
@@ -263,14 +573,21 @@
       <p>The current sound position is printed in the System Console.</p>
 
       <p>Watch the System Console for events that stop the sound positioning.</p>
-      <p>To use another panel do also change the panel title in the VSDGeoData.xml.</p>
+
+      <p>To use another panel also change the panel title in the VSDGeoData.xml.</p>
 
       <p>Routes, Signals and Dispatcher are not tested.</p>
-      <p><em>Note 1:</em> To hear the surround sound, at least two speakers are required.</p>
-      <p><em>Note 2:</em> A turntable must have a ray track at a 180 degree offset for each ray
-      track. The turntable support started with JMRI Test Release 5.5.2.</p>
- 
-      <p><strong>And here is the old setup version of Advanced Location Following.</strong></p>
+
+      <div class="note">
+        <i class="fa fa-info-circle" aria-hidden="true"></i>
+        <div>
+          <p><strong>Note 1:</strong> To hear the surround sound, at least two speakers are required.</p>
+          <p><strong>Note 2:</strong> A turntable must have a ray track at a 180 degree offset for each ray
+          track. The turntable support started with JMRI Test Release 5.5.2.</p>
+        </div>
+      </div>
+
+      <h3 id="advanced_setup_old">The old setup version of Advanced Location Following <span class="since">since 4.13.2</span></h3>
 
       <p><em>Note:</em> JMRI Test Release 4.13.2 or newer required.</p>
 
@@ -279,67 +596,66 @@
 
       <p>Here is an example of a VSDGeoData.xml with one location (geodataset):</p>
 
-      <pre>
-        &lt;?xml version="1.0" encoding="UTF-8"?&gt;
-        &lt;vsdecoder-geodata xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"&gt;
-           &lt;layout-scale&gt;N&lt;/layout-scale&gt;
-           &lt;check-time&gt;2000&lt;/check-time&gt;
-           &lt;setup&gt;
-              &lt;geodataset&gt;
-                 &lt;reporter-systemname&gt;LR1&lt;/reporter-systemname&gt;
-                 &lt;position&gt;(-1.5, 1.1, 0.0)&lt;/position&gt;
-                 &lt;radius&gt;0.0&lt;/radius&gt;
-                 &lt;slope&gt;0.0&lt;/slope&gt;
-                 &lt;length&gt;3.0&lt;/length&gt;
-                 &lt;end-position&gt;(1.5, 1.1, 0.0)&lt;/end-position&gt;
-              &lt;/geodataset&gt;
-           &lt;/setup&gt;
-        &lt;/vsdecoder-geodata&gt;
-      </pre>
+      <pre class="code">&lt;?xml version="1.0" encoding="UTF-8"?&gt;
+&lt;vsdecoder-geodata xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"&gt;
+   &lt;layout-scale&gt;N&lt;/layout-scale&gt;
+   &lt;check-time&gt;2000&lt;/check-time&gt;
+   &lt;setup&gt;
+      &lt;geodataset&gt;
+         &lt;reporter-systemname&gt;LR1&lt;/reporter-systemname&gt;
+         &lt;position&gt;(-1.5, 1.1, 0.0)&lt;/position&gt;
+         &lt;radius&gt;0.0&lt;/radius&gt;
+         &lt;slope&gt;0.0&lt;/slope&gt;
+         &lt;length&gt;3.0&lt;/length&gt;
+         &lt;end-position&gt;(1.5, 1.1, 0.0)&lt;/end-position&gt;
+      &lt;/geodataset&gt;
+   &lt;/setup&gt;
+&lt;/vsdecoder-geodata&gt;</pre>
+
       <p>The route in this example is defined as a straight line parallel to the X axis, with a
       length of three meters.</p>
 
       <p>The general attributes are:</p>
 
-      <ul>
-        <li>layout-scale: the scale of the layout; default: N</li>
-
-        <li>check-time: interval for calculating a new locomotive position; minimum: 500, maximum:
-        5000; default: 2000 milliseconds.</li>
-      </ul>
+      <table class="col-table">
+        <thead><tr><th>Attribute</th><th>Meaning</th></tr></thead>
+        <tbody>
+          <tr><td><code>layout-scale</code></td><td>the scale of the layout; default: N</td></tr>
+          <tr><td><code>check-time</code></td><td>interval for calculating a new locomotive position; minimum: 500, maximum:
+          5000; default: 2000 milliseconds.</td></tr>
+        </tbody>
+      </table>
 
       <p>The attributes for each location are:</p>
 
-      <ul>
-        <li>reporter-systemname: system name of the Reporter</li>
-
-        <li>position: starting point of the location</li>
-
-        <li>length: length of the location in meters</li>
-
-        <li>type of the location (only two types are supported: line or curve)<br>
-        if the location is from type line, a slope value must be provided and the radius must be
-        0.0<br>
-        if the location is from type curve, a radius value and the circle center point (rotate-xpos
-        value, rotate-ypos value) must be provided</li>
-
-        <li>end-position: endpoint of the location (last location only)<br>
-        if the locomotive is running in a circle, the starting point of the first location and the
-        endpoint must be identical</li>
-      </ul>
+      <table class="col-table">
+        <thead><tr><th>Attribute</th><th>Meaning</th></tr></thead>
+        <tbody>
+          <tr><td><code>reporter-systemname</code></td><td>system name of the Reporter</td></tr>
+          <tr><td><code>position</code></td><td>starting point of the location</td></tr>
+          <tr><td><code>length</code></td><td>length of the location in meters</td></tr>
+          <tr><td><code>radius / slope</code></td><td>type of the location (only two types are supported: line or curve)<br>
+          if the location is of type line, a slope value must be provided and the radius must be
+          0.0<br>
+          if the location is of type curve, a radius value and the circle center point (rotate-xpos
+          value, rotate-ypos value) must be provided</td></tr>
+          <tr><td><code>end-position</code></td><td>endpoint of the location (last location only)<br>
+          if the locomotive is running in a circle, the starting point of the first location and the
+          endpoint must be identical</td></tr>
+        </tbody>
+      </table>
 
       <p>Example for curve attributes:</p>
 
-      <pre>
-        ...
-        &lt;radius&gt;1.18&lt;/radius&gt;
-        &lt;rotate-xpos&gt;0.0&lt;/rotate-xpos&gt;
-        &lt;rotate-ypos&gt;0.83&lt;/rotate-ypos&gt;
-        ...
-      </pre>
+      <pre class="code">...
+&lt;radius&gt;1.18&lt;/radius&gt;
+&lt;rotate-xpos&gt;0.0&lt;/rotate-xpos&gt;
+&lt;rotate-ypos&gt;0.83&lt;/rotate-ypos&gt;
+...</pre>
+
       <p>The location (geodataset) sequence defined in VSDGeoData.xml describes a route on a
       layout. The described route should go away from the left to the right in forward direction,
-      or in case of a circle, in clock-wise forward direction.</p>
+      or in case of a circle, in clockwise forward direction.</p>
 
       <p>The Advanced Location Following allows up to eight locomotives. Normally only one
       locomotive can be detected in a tracking section. If you want to run more than one
@@ -349,15 +665,17 @@
       button on each VSDecoder. There you can select a JMRI Train and accordingly a Route. Please
       note that you need a setup section in your VSDGeoData.xml for each Route you want to use.</p>
 
+      <h3 id="simulator_test">Testing with the LocoNet Simulator</h3>
+
       <p>How to run a test with the <strong>JMRI LocoNet Simulator</strong> (without a connection
       to your layout):</p>
 
-      <ol>
+      <ol class="steps">
         <li>Make sure a Reporter named "LR1" is available after PanelPro has started (follow the
         directions appropriate to your hardware system for <a href="../Reporters.shtml">setting
         up Reporters</a>)</li>
 
-        <li>Create a XML file named VSDGeoData.xml (take the example mentioned above) and store the
+        <li>Create an XML file named VSDGeoData.xml (take the example mentioned above) and store the
         file to the "Users Files Location" (JMRI\&lt;Railroad Name&gt;)<br>
         <strong><em>Note:</em> Please make sure that there are no leading spaces in the first line
         of the file!</strong></li>
@@ -384,34 +702,33 @@
         <li>Run the locomotive and hear the sound wandering from the left to the right</li>
       </ol>
 
-      <p><em>Note:</em> If you choose a Diesel VSD file you might want to add a
-      <strong>top-speed</strong> element in the config.xml. Please see the config.xml of a Steam
-      VSD file for the syntax and the right place.</p>
+      <div class="note">
+        <i class="fa fa-info-circle" aria-hidden="true"></i>
+        <p><strong>Note:</strong> If you choose a Diesel VSD file you might want to add a
+        <strong>top-speed</strong> element in the config.xml. Please see the config.xml of a Steam
+        VSD file for the syntax and the right place.</p>
+      </div>
 
-      <p>During the setting up and test process I recommend to open a JMRI system console, which
+      <h3 id="troubleshooting">Troubleshooting</h3>
+
+      <p>During the setting up and test process I recommend opening a JMRI system console, which
       might provide helpful information: <strong>Help &rArr; System Console</strong>.</p>
 
-      <p>You might also enrich the logging information ( see <a 
-       href="../../apps/Debug.shtml">Debugging and System Logging</a> ), by adding the Logger Category Name
-      <br><code>jmri.jmrit.vsdecoder.VSDGeoFile</code> at DEBUG level.</p>
+      <p>You might also enrich the logging information (see <a
+       href="../../apps/Debug.shtml">Debugging and System Logging</a>), by adding the Logger Category Name
+      <code>jmri.jmrit.vsdecoder.VSDGeoFile</code> at DEBUG level.</p>
 
       <p>Once you have a working setup, you can activate an option in your VSD configuration file
       to print the calculated position points describing the route of your locomotive. Please see
       the "Create XY coordinates output in console for a VSDecoder" option <a href=
       "VSDFileAndConfig.shtml#xy">for details</a>.</p>
 
-      <p>For questions, please contact me on the <a href="https://groups.io/g/jmriusers">JMRI users
-      Groups.io group</a>.</p>
+      <p>For questions, please contact me on the <a href="https://groups.io/g/jmriusers">JMRI users Groups.io group</a>.</p>
 
-      <div class="dp-right">
-        <p><a href="index.shtml">Back</a>
-        </p>
-      </div>
       <!--#include virtual="/help/en/parts/Footer.shtml" -->
-    </div>
-    <!-- closes #mainContent-->
+    </main>
+    <!-- closes main -->
   </div>
-  <!-- closes #mBody-->
-  <script src="/js/help.js"></script>
+  <!-- closes layout -->
 </body>
 </html>
