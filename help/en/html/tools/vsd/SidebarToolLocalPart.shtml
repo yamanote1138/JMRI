@@ -1,0 +1,15 @@
+<!-- SidebarToolLocalPart.shtml -->
+<!-- This is the local part sidebar definition for html/tools/vsd pages -->
+
+        <dt><a href="/help/en/html/tools/vsd/index.shtml">Virtual Sound Decoder</a></dt>
+        <dd>Locomotive sounds from your computer speakers:
+          <ul>
+            <li><a href="/help/en/html/tools/vsd/VSDMain.shtml">Main page and introduction</a>
+            <li><a href="/help/en/html/tools/vsd/VSDManager.shtml">VSDecoder Manager</a>
+            <li><a href="/help/en/html/tools/vsd/VSDLocationsMgr.shtml">Sound Locations</a>
+            <li><a href="/help/en/html/tools/vsd/VSDFileAndConfig.shtml">VSD File and Configuration</a>
+            <li><a href="/help/en/html/tools/vsd/VSDHeadless.shtml">Headless Mode</a>
+          </ul>
+        </dd>
+
+<!-- /SidebarToolLocalPart.shtml -->
