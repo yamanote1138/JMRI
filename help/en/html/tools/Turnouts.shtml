@@ -1,73 +1,299 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta name="generator" content="HTML Tidy for HTML5 for Apple macOS version 5.8.0">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>JMRI: Turnout Documentation</title>
   <meta name="author" content="Bob Jacobsen">
   <meta name="keywords" content="turnout model railroad JMRI Turnouts PanelPro">
-  <!--#include virtual="/help/en/parts/Style.shtml" -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+  <link rel="icon" href="/images/jmri.ico" type="image/png">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="/js/help.js"></script>
+  <style>
+    /* Base */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; font-family: Verdana, sans-serif; font-size: 90%; color: #1e293b; }
+    a:link { color: #554FA0; }
+    a:visited { color: #090051; }
+    a:hover { color: #7b74c8; }
+    .skipLink { position: absolute; left: -999px; width: 990px; }
+
+    /* Fixed nav bar — styles Header.shtml's markup */
+    #mainNav {
+      background: #554FA0;
+      color: white;
+      width: 100%;
+      position: fixed;
+      top: 0;
+      height: 64px;
+      z-index: 50;
+      display: flex;
+      align-items: center;
+      padding: 0 8px;
+      overflow: visible;
+    }
+    .button {
+      color: white;
+      background: transparent;
+      border: none;
+      padding: 8px 14px;
+      cursor: pointer;
+      text-decoration: none;
+      white-space: nowrap;
+      font-family: inherit;
+      font-size: 0.85rem;
+      vertical-align: middle;
+    }
+    #mainNav a:link, #mainNav a:visited { color: white; text-decoration: none; }
+    .button:hover { background: rgba(255,255,255,0.12); border-radius: 6px; }
+    .inline { display: inline-flex; align-items: center; }
+    .xlarge { font-size: 1.3rem; }
+    #mainNav .floatRight { margin-left: auto; }
+    .dropdown { position: relative; }
+    .dropdown-content {
+      position: absolute;
+      top: 100%;
+      right: 0;
+      background: #3c3880;
+      min-width: 170px;
+      z-index: 100;
+      box-shadow: 0 4px 12px rgba(0,0,0,.3);
+      border-radius: 0 0 8px 8px;
+    }
+    .dropdown-menuitem {
+      display: block;
+      padding: 9px 16px;
+      color: white;
+      text-decoration: none;
+      white-space: nowrap;
+      font-size: 0.82rem;
+    }
+    .dropdown-menuitem:hover { background: rgba(255,255,255,0.12); }
+    @media (max-width: 1024px) { #hor-nav { display: none; } }
+    @media (min-width: 1025px) { #drop-nav, #show-side { display: none; } }
+
+    /* Sidebar — matches homepage and Acknowledgements page */
+    #side {
+      position: sticky;
+      top: 64px;
+      width: 220px;
+      flex-shrink: 0;
+      align-self: flex-start;
+      max-height: calc(100vh - 64px);
+      overflow-y: auto;
+      background: #fff;
+      border-right: 1px solid rgba(119,136,153,0.15);
+      box-shadow: 2px 0 12px rgba(0,0,0,0.04);
+      padding: 0 0 2rem 0;
+    }
+    #side > div[style*="text-align: center"],
+    #side > div#manual {
+      background: #554FA0;
+      color: white !important;
+      font-weight: 600;
+      font-size: 0.78rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 0.65rem 1rem;
+      margin: 0;
+    }
+    #side dl { padding: 0.25rem 0.75rem 0 0.75rem; margin: 0; }
+    #side dt {
+      font-size: 0.82rem;
+      font-weight: 700;
+      margin: 0.65rem 0 0.1rem 0;
+      padding: 0;
+      color: #554FA0;
+      border: none;
+    }
+    #side dt a, #side dt a:visited { color: #554FA0 !important; font-weight: 700; }
+    #side dd {
+      font-size: 0.72rem;
+      color: #555;
+      line-height: 1.45;
+      margin: 0 0 0.35rem 0;
+      padding: 0 0 0.45rem 0;
+      border-bottom: 1px solid rgba(119,136,153,0.1);
+    }
+    #side dd a, #side dd a:visited { color: #554FA0 !important; font-weight: normal; }
+    #side h3 {
+      font-size: 0.72rem !important;
+      font-weight: 700 !important;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: #778899 !important;
+      padding: 0.85rem 0.75rem 0.25rem 0.75rem !important;
+      margin: 0 !important;
+      border: none !important;
+      background: none;
+    }
+    #side h4 {
+      font-size: 0.72rem !important;
+      color: #778899 !important;
+      font-weight: 600 !important;
+      padding: 0.35rem 0 0.1rem 0.4rem !important;
+      margin: 0 !important;
+      border: none !important;
+    }
+    #side ul { padding: 0 0 0 0.4rem; margin: 0; }
+    #side li { font-size: 0.74rem; padding: 0.12rem 0 0.12rem 0.3rem; border: none; color: #444; list-style: none; }
+    #side li a, #side li a:visited { color: #554FA0 !important; font-weight: normal; }
+    #side p { font-size: 0.72rem; color: #555; margin: 0.1rem 0 0.25rem 0; line-height: 1.4; }
+
+    /* Turnouts page styles */
+    html { scroll-behavior: smooth; }
+    main h2 {
+      font-size: 1.15rem; font-weight: 800; color: #3c3880;
+      margin: 32px 0 12px; padding-bottom: 8px; border-bottom: 2px solid #e2e8f0;
+      scroll-margin-top: 80px;
+    }
+    main p, main li { font-size: 0.85rem; color: #374151; line-height: 1.7; }
+    main p { margin: 0 0 12px; }
+    .hero-pill {
+      border: 1.5px solid rgba(255,255,255,0.55); color: white !important; font-size: 0.78rem;
+      padding: 6px 14px; border-radius: 8px; text-decoration: none; font-weight: 500;
+      background: rgba(255,255,255,0.1);
+    }
+    .hero-pill:hover { background: rgba(255,255,255,0.22); }
+    .hero-pill.primary { background: #FFD700; color: #3c3880 !important; font-weight: 700; border-color: #FFD700; }
+    .callout {
+      display: flex; gap: 14px; align-items: flex-start; background: #f1f0fa;
+      border-left: 4px solid #554FA0; border-radius: 8px; padding: 16px 18px;
+    }
+    .callout .fa { color: #554FA0; font-size: 1.4rem; margin-top: 2px; }
+    .callout h2 { margin: 0 0 6px; padding: 0; border: none; font-size: 1rem; }
+    .callout p { margin: 0; }
+    .card-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 14px; }
+    .card {
+      border: 1px solid #e2e8f0; border-top: 4px solid #554FA0; border-radius: 10px;
+      background: #fff; padding: 16px 18px; scroll-margin-top: 80px;
+    }
+    .card h3 { font-size: 0.95rem; font-weight: 800; color: #554FA0; margin: 0 0 8px; display: flex; align-items: center; gap: 8px; }
+    .card p { font-size: 0.8rem; margin: 0 0 8px; }
+    .state-card { display: flex; gap: 16px; align-items: center; }
+    .state-card svg { width: 96px; height: 56px; flex-shrink: 0; }
+    .state-name { font-weight: 800; font-size: 1rem; color: #3c3880; margin-bottom: 2px; }
+    .state-desc { font-size: 0.78rem; color: #4b5563; margin: 0; line-height: 1.5; }
+    .chip-row { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 4px; }
+    .chip {
+      font-size: 0.76rem; color: #554FA0 !important; text-decoration: none; padding: 4px 11px;
+      border: 1px solid #e2e8f0; border-radius: 6px; background: #f8f7fd;
+    }
+    .chip:hover { background: #f1f0fa; }
+    .steps-wrap { display: flex; gap: 24px; align-items: flex-start; flex-wrap: wrap; }
+    .steps { counter-reset: step; list-style: none; margin: 0; padding: 0; flex: 1 1 380px; min-width: 0; }
+    .steps li { counter-increment: step; position: relative; padding: 0 0 14px 46px; }
+    .steps li::before {
+      content: counter(step); position: absolute; left: 0; top: 0; width: 30px; height: 30px; border-radius: 50%;
+      background: #554FA0; color: white; font-weight: 800; font-size: 0.85rem;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .steps li::after { content: ""; position: absolute; left: 14px; top: 34px; bottom: 4px; width: 2px; background: #e2e8f0; }
+    .steps li:last-child::after { display: none; }
+    .steps li p { margin: 4px 0 0; }
+    .shot { flex: 0 1 380px; margin: 0; position: sticky; top: 84px; }
+    .shot img { width: 100%; height: auto; border-radius: 8px; border: 1px solid #e2e8f0; box-shadow: 0 4px 18px rgba(0,0,0,0.08); display: block; }
+    .shot figcaption { font-size: 0.72rem; color: #778899; text-align: center; margin-top: 8px; }
+    @media (max-width: 900px) { .shot { position: static; } }
+  </style>
 </head>
 <body>
-  <div id="container">
-    <!--#include virtual="/help/en/parts/Header.shtml" -->
+  <!--#include virtual="/help/en/parts/Header.shtml" -->
 
-    <div id="mBody">
-      <!--#include virtual="Sidebar.shtml" -->
+  <div style="display: flex; padding-top: 64px; min-height: calc(100vh - 64px);">
+    <!--#include virtual="Sidebar.shtml" -->
 
-      <div id="mainContent">
-        <!-- Page Body -->
+    <main style="flex: 1; min-width: 0; padding: 32px 24px 48px;">
+      <!-- Purple hero -->
+      <div style="background: linear-gradient(135deg, #554FA0 0%, #3c3880 100%); border-radius: 12px; padding: 32px 36px; margin-bottom: 28px;">
+        <h1 style="color: white; font-size: 1.75rem; font-weight: 800; margin: 0 0 10px; line-height: 1.2; border: none; text-align: left;">JMRI&reg; Turnouts</h1>
+        <p style="color: rgba(255,255,255,0.88); font-size: 0.88rem; margin: 0 0 20px; line-height: 1.65; max-width: 520px;">
+          Setting up, controlling and saving Turnouts &mdash; the outputs JMRI sends to your layout.
+        </p>
+        <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+          <a class="hero-pill primary" href="#add">Add a Turnout &rarr;</a>
+          <a class="hero-pill" href="../../package/jmri/jmrit/beantable/TurnoutTable.shtml">Turnout Table</a>
+          <a class="hero-pill" href="../apps/LoadStoreWork.shtml">Loading &amp; storing</a>
+        </div>
+      </div>
 
-        <h1>JMRI: Turnouts Documentation</h1>
+      <div class="callout">
+        <i class="fa fa-info-circle" aria-hidden="true"></i>
+        <div>
+          <h2>What are Turnouts?</h2>
+          <p>JMRI calls just about any output to the layout a "Turnout". Originally, JMRI controlled
+          just Turnouts via DCC accessory decoders. As time went on, JMRI added more capability, but
+          has kept that name. Now, for example, the individual output pins on a C/MRI system are also
+          referenced via the "Turnout" name.</p>
+        </div>
+      </div>
 
-        <h2>What are Turnouts?</h2>
+      <h2 id="control">Controlling a Turnout</h2>
+      <p>The two states of the output are called "Closed" and "Thrown".</p>
+      <div class="card-grid" style="margin-bottom: 14px;">
+        <div class="card state-card">
+          <svg viewBox="0 0 96 56" aria-hidden="true">
+              <line x1="6" y1="40" x2="34" y2="40" stroke="#554FA0" stroke-width="6" stroke-linecap="round"/>
+              <line x1="34" y1="40" x2="90" y2="40" stroke="#554FA0" stroke-width="6" stroke-linecap="round"/>
+              <path d="M34,40 C54,40 66,14 90,12" fill="none" stroke="#cbd5e1" stroke-width="6" stroke-linecap="round"/>
+              <line x1="6" y1="40" x2="34" y2="40" stroke="#554FA0" stroke-width="6" stroke-linecap="round"/>
+            </svg>
+          <div>
+            <div class="state-name">Closed</div>
+            <p class="state-desc">The off, inactive, not commanded state.</p>
+          </div>
+        </div>
+        <div class="card state-card">
+          <svg viewBox="0 0 96 56" aria-hidden="true">
+              <line x1="6" y1="40" x2="34" y2="40" stroke="#554FA0" stroke-width="6" stroke-linecap="round"/>
+              <line x1="34" y1="40" x2="90" y2="40" stroke="#cbd5e1" stroke-width="6" stroke-linecap="round"/>
+              <path d="M34,40 C54,40 66,14 90,12" fill="none" stroke="#554FA0" stroke-width="6" stroke-linecap="round"/>
+              <line x1="6" y1="40" x2="34" y2="40" stroke="#554FA0" stroke-width="6" stroke-linecap="round"/>
+            </svg>
+          <div>
+            <div class="state-name">Thrown</div>
+            <p class="state-desc">The on, active, commanded state.</p>
+          </div>
+        </div>
+      </div>
+      <p>In most cases, you can just operate a Turnout and JMRI will figure out what you mean.
+      For example, you can open the "Turnout Control" tool from the "Tools" menu, enter a Turnout
+      number (DCC or C/MRI address number), and click Thrown or Closed. JMRI will take it from
+      there.</p>
 
-        <p>JMRI calls just about any output to the layout a "Turnout". Originally, JMRI controlled
-        just Turnouts via DCC accessory decoders. As time went on, JMRI added more capability, but
-        has kept that name. Now, for example, the individual output pins on a C/MRI system are also
-        referenced via the "Turnout" name.</p>
+      <h2 id="setup">How to setup Turnouts</h2>
+      <div class="card-grid">
+        <div class="card">
+          <h3><i class="fa fa-table" aria-hidden="true"></i> Turnout Properties</h3>
+          <p>Turnouts are created and edited in the <a href="../../package/jmri/jmrit/beantable/TurnoutTable.shtml">Turnout Table</a>.
+          A range of columns shows the settings for each Turnout. Along the bottom are checkboxes to
+          display additional columns.</p>
+          <div class="chip-row">
+            <a class="chip" href="../../package/jmri/jmrit/beantable/TurnoutTable.shtml">Turnout Table</a>
+            <a class="chip" href="../../package/jmri/jmrit/beantable/TurnoutTable.shtml#columns">Columns</a>
+            <a class="chip" href="../../package/jmri/jmrit/beantable/TurnoutTable.shtml#controls">Checkboxes</a>
+          </div>
+        </div>
+        <div class="card">
+          <h3><i class="fa fa-floppy-o" aria-hidden="true"></i> Saving Turnout configuration to disk</h3>
+          <p>The Turnout definitions are kept in your <em>layout configuration</em>, along with
+          Sensors, Signal Heads, control panel setup etc. To store this information on disk, allowing
+          you to <a href="../../package/jmri/jmrit/display/PanelMenuHelp.shtml">reload it</a> next
+          time you run JMRI, see <a href="../apps/LoadStoreWork.shtml">Loading and Storing Your
+          Work</a>.</p>
+        </div>
+      </div>
 
-        <h2>How to setup Turnouts</h2>
-
-        <h3>Turnout Properties</h3>
-
-        <p>Turnouts are created and edited in the <a href=
-        "../../package/jmri/jmrit/beantable/TurnoutTable.shtml">Turnout Table</a>.<br>
-        A range of <a href=
-        "../../package/jmri/jmrit/beantable/TurnoutTable.shtml#columns">columns</a> shows the
-        settings for each Turnout.<br>
-        Along the bottom are <a href=
-        "../../package/jmri/jmrit/beantable/TurnoutTable.shtml#controls">checkboxes</a> to display
-        additional columns.</p>
-
-        <h3>Controlling a Turnout</h3>
-
-        <p>The two states of the output are called "Closed" and "Thrown". "Closed" is the off,
-        inactive, not commanded state. "Thrown" is the on, active, commanded state.</p>
-
-        <p>In most cases, you can just operate a Turnout and JMRI will figure out what you mean.
-        For example, you can open the "Turnout Control" tool from the "Tools" menu, enter a Turnout
-        number (DCC or C/MRI address number), and click Thrown or Closed. JMRI will take it from
-        there.</p>
-
-        <h3>Saving Turnout configuration to disk</h3>
-
-        <p>The Turnout definitions are kept in your <em>layout configuration</em>, along with
-        Sensors, Signal Heads, control panel setup etc. To store this information on disk, allowing
-        you to <a href="../../package/jmri/jmrit/display/PanelMenuHelp.shtml">reload it</a> next
-        time you run JMRI, see <a href="../apps/LoadStoreWork.shtml">Loading and Storing Your
-        Work</a>.</p>
-
-        <h3 id="add">Adding a new Turnout</h3>
-
-        <p>To fully configure a new Turnout, follow this procedure:</p>
-
-        <ol>
+      <h2 id="add">Adding a new Turnout</h2>
+      <p>To fully configure a new Turnout, follow this procedure:</p>
+      <div class="steps-wrap">
+        <ol class="steps">
           <li>
             <p>Click <strong>Tables</strong> &rArr; <strong>Turnouts</strong> in the
-            <strong>Tools</strong> menu to bring up the <a href=
-            "../../package/jmri/jmrit/beantable/TurnoutTable.shtml">Turnout Table</a>, and click
-            the <strong>Add...</strong> button at the bottom of the pane to bring up the <a href=
-            "../../package/jmri/jmrit/beantable/TurnoutAddEdit.shtml">Add/Edit Turnout
+            <strong>Tools</strong> menu to bring up the <a href="../../package/jmri/jmrit/beantable/TurnoutTable.shtml">Turnout Table</a>,
+            and click the <strong>Add...</strong> button at the bottom of the pane to bring up the
+            <a href="../../package/jmri/jmrit/beantable/TurnoutAddEdit.shtml">Add/Edit Turnout
             pane</a>.</p>
           </li>
 
@@ -106,13 +332,15 @@
             clicking its <strong>Cmd</strong> button.</p>
           </li>
         </ol>
-        <!--#include virtual="/help/en/parts/Footer.shtml" -->
+        <figure class="shot">
+          <a href="../../package/jmri/jmrit/beantable/TurnoutAddEdit.shtml"><img src="../../package/jmri/jmrit/beantable/images/AddTurnout.png" alt="The Add New Turnout pane"></a>
+          <figcaption>The Add New Turnout pane</figcaption>
+        </figure>
       </div>
-      <!-- closes #mainContent-->
-    </div>
-    <!-- closes #mBody-->
+      <!--#include virtual="/help/en/parts/Footer.shtml" -->
+    </main>
+    <!-- closes main -->
   </div>
-  <!-- closes #container -->
-  <script src="/js/help.js"></script>
+  <!-- closes layout -->
 </body>
 </html>
