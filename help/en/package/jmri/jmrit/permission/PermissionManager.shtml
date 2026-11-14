@@ -1,162 +1,426 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta name="generator" content="HTML Tidy for HTML5 for Apple macOS version 5.8.0">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>JMRI: Permissions</title>
-  <!--#include virtual="/help/en/parts/Style.shtml" -->
+
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+  <link rel="icon" href="/images/jmri.ico" type="image/png">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="/js/help.js"></script>
+  <style>
+    /* Base */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; font-family: Verdana, sans-serif; font-size: 90%; color: #1e293b; }
+    a:link { color: #554FA0; }
+    a:visited { color: #090051; }
+    a:hover { color: #7b74c8; }
+    .skipLink { position: absolute; left: -999px; width: 990px; }
+
+    /* Fixed nav bar — styles Header.shtml's markup */
+    #mainNav {
+      background: #554FA0;
+      color: white;
+      width: 100%;
+      position: fixed;
+      top: 0;
+      height: 64px;
+      z-index: 50;
+      display: flex;
+      align-items: center;
+      padding: 0 8px;
+      overflow: visible;
+    }
+    .button {
+      color: white;
+      background: transparent;
+      border: none;
+      padding: 8px 14px;
+      cursor: pointer;
+      text-decoration: none;
+      white-space: nowrap;
+      font-family: inherit;
+      font-size: 0.85rem;
+      vertical-align: middle;
+    }
+    #mainNav a:link, #mainNav a:visited { color: white; text-decoration: none; }
+    .button:hover { background: rgba(255,255,255,0.12); border-radius: 6px; }
+    .inline { display: inline-flex; align-items: center; }
+    .xlarge { font-size: 1.3rem; }
+    #mainNav .floatRight { margin-left: auto; }
+    .dropdown { position: relative; }
+    .dropdown-content {
+      position: absolute;
+      top: 100%;
+      right: 0;
+      background: #3c3880;
+      min-width: 170px;
+      z-index: 100;
+      box-shadow: 0 4px 12px rgba(0,0,0,.3);
+      border-radius: 0 0 8px 8px;
+    }
+    .dropdown-menuitem {
+      display: block;
+      padding: 9px 16px;
+      color: white;
+      text-decoration: none;
+      white-space: nowrap;
+      font-size: 0.82rem;
+    }
+    .dropdown-menuitem:hover { background: rgba(255,255,255,0.12); }
+    @media (max-width: 1024px) { #hor-nav { display: none; } }
+    @media (min-width: 1025px) { #drop-nav, #show-side { display: none; } }
+
+    /* Sidebar — matches homepage and Acknowledgements page */
+    #side {
+      position: sticky;
+      top: 64px;
+      width: 220px;
+      flex-shrink: 0;
+      align-self: flex-start;
+      max-height: calc(100vh - 64px);
+      overflow-y: auto;
+      background: #fff;
+      border-right: 1px solid rgba(119,136,153,0.15);
+      box-shadow: 2px 0 12px rgba(0,0,0,0.04);
+      padding: 0 0 2rem 0;
+    }
+    #side > div[style*="text-align: center"],
+    #side > div#manual {
+      background: #554FA0;
+      color: white !important;
+      font-weight: 600;
+      font-size: 0.78rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 0.65rem 1rem;
+      margin: 0;
+    }
+    #side dl { padding: 0.25rem 0.75rem 0 0.75rem; margin: 0; }
+    #side dt {
+      font-size: 0.82rem;
+      font-weight: 700;
+      margin: 0.65rem 0 0.1rem 0;
+      padding: 0;
+      color: #554FA0;
+      border: none;
+    }
+    #side dt a, #side dt a:visited { color: #554FA0 !important; font-weight: 700; }
+    #side dd {
+      font-size: 0.72rem;
+      color: #555;
+      line-height: 1.45;
+      margin: 0 0 0.35rem 0;
+      padding: 0 0 0.45rem 0;
+      border-bottom: 1px solid rgba(119,136,153,0.1);
+    }
+    #side dd a, #side dd a:visited { color: #554FA0 !important; font-weight: normal; }
+    #side h3 {
+      font-size: 0.72rem !important;
+      font-weight: 700 !important;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: #778899 !important;
+      padding: 0.85rem 0.75rem 0.25rem 0.75rem !important;
+      margin: 0 !important;
+      border: none !important;
+      background: none;
+    }
+    #side h4 {
+      font-size: 0.72rem !important;
+      color: #778899 !important;
+      font-weight: 600 !important;
+      padding: 0.35rem 0 0.1rem 0.4rem !important;
+      margin: 0 !important;
+      border: none !important;
+    }
+    #side ul { padding: 0 0 0 0.4rem; margin: 0; }
+    #side li { font-size: 0.74rem; padding: 0.12rem 0 0.12rem 0.3rem; border: none; color: #444; list-style: none; }
+    #side li a, #side li a:visited { color: #554FA0 !important; font-weight: normal; }
+    #side p { font-size: 0.72rem; color: #555; margin: 0.1rem 0 0.25rem 0; line-height: 1.4; }
+
+    /* Facelift content styles */
+    html { scroll-behavior: smooth; }
+    main h2 {
+      font-size: 1.15rem; font-weight: 800; color: #3c3880;
+      margin: 36px 0 12px; padding-bottom: 8px; border-bottom: 2px solid #e2e8f0;
+      scroll-margin-top: 80px;
+    }
+    main h3 { font-size: 0.95rem; font-weight: 800; color: #554FA0; margin: 20px 0 8px; scroll-margin-top: 80px; }
+    main p, main li { font-size: 0.85rem; color: #374151; line-height: 1.7; }
+    main p { margin: 0 0 12px; }
+    main ul.prose, main ol.prose { margin: 0 0 12px; padding-left: 1.4rem; }
+    main ul.prose { list-style: disc; }
+    main ol.prose { list-style: decimal; }
+    main code { font-size: 0.8em; background: #f1f0fa; color: #3c3880; padding: 1px 5px; border-radius: 4px; }
+    .hero { background: linear-gradient(135deg, #554FA0 0%, #3c3880 100%); border-radius: 12px; padding: 32px 36px; margin-bottom: 28px; }
+    .hero h1 { color: white; font-size: 1.75rem; font-weight: 800; margin: 0 0 10px; line-height: 1.2; border: none; text-align: left; }
+    .hero h1 .fa { color: #FFD700; margin-right: 10px; }
+    .hero p { color: rgba(255,255,255,0.88); font-size: 0.88rem; margin: 0 0 20px; line-height: 1.65; max-width: 560px; }
+    .hero p a { color: #FFD700; }
+    .hero-pills { display: flex; gap: 8px; flex-wrap: wrap; }
+    .hero-pill {
+      border: 1.5px solid rgba(255,255,255,0.55); color: white !important; font-size: 0.78rem;
+      padding: 6px 14px; border-radius: 8px; text-decoration: none; font-weight: 500;
+      background: rgba(255,255,255,0.1);
+    }
+    .hero-pill:hover { background: rgba(255,255,255,0.22); }
+    .hero-pill.primary { background: #FFD700; color: #3c3880 !important; font-weight: 700; border-color: #FFD700; }
+    .callout {
+      display: flex; gap: 14px; align-items: flex-start; background: #f1f0fa;
+      border-left: 4px solid #554FA0; border-radius: 8px; padding: 16px 18px; margin-bottom: 14px;
+    }
+    .callout > .fa { color: #554FA0; font-size: 1.4rem; margin-top: 2px; }
+    .callout h2 { margin: 0 0 6px; padding: 0; border: none; font-size: 1rem; }
+    .callout p:last-child { margin-bottom: 0; }
+    .note {
+      display: flex; gap: 12px; align-items: flex-start; background: #fff8db;
+      border-left: 4px solid #e0b100; border-radius: 8px; padding: 12px 16px; font-size: 0.82rem !important;
+    }
+    .note > .fa { color: #b38b00; font-size: 1.1rem; margin-top: 3px; }
+    .card-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 12px; margin-bottom: 14px; }
+    .card {
+      border: 1px solid #e2e8f0; border-top: 4px solid #554FA0; border-radius: 10px;
+      background: #fff; padding: 14px 16px; scroll-margin-top: 80px;
+    }
+    .card h3 { margin: 0 0 8px; display: flex; align-items: center; gap: 8px; }
+    .card p, .card li { font-size: 0.8rem; }
+    .card > :last-child { margin-bottom: 0; }
+    .chip-row { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 14px; padding: 0; list-style: none; }
+    .chip-row li, a.chip {
+      display: inline-flex; align-items: center; gap: 7px; font-size: 0.78rem; color: #3c3880 !important;
+      padding: 5px 12px; border: 1px solid #e2e8f0; border-radius: 999px; background: #f8f7fd; text-decoration: none;
+    }
+    a.chip:hover { background: #f1f0fa; }
+    .chip-row .fa { color: #554FA0; }
+    .col-table { width: 100%; max-width: 680px; border-collapse: collapse; font-size: 0.8rem; margin: 4px 0 14px; }
+    .col-table th { background: #f1f0fa; color: #554FA0; font-weight: 700; padding: 7px 12px; text-align: left; border: 1px solid #e2e8f0; }
+    .col-table td { padding: 6px 12px; border: 1px solid #e2e8f0; color: #374151; vertical-align: top; }
+    .col-table td:first-child { font-weight: 700; color: #3c3880; white-space: nowrap; }
+    .col-table tr:nth-child(even) td { background: #fafafa; }
+    .steps-wrap { display: flex; gap: 24px; align-items: flex-start; flex-wrap: wrap; }
+    .steps { counter-reset: step; list-style: none; margin: 0 0 12px; padding: 0; flex: 1 1 380px; min-width: 0; }
+    .steps > li { counter-increment: step; position: relative; padding: 4px 0 14px 46px; }
+    .steps > li::before {
+      content: counter(step); position: absolute; left: 0; top: 0; width: 30px; height: 30px; border-radius: 50%;
+      background: #554FA0; color: white; font-weight: 800; font-size: 0.85rem;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .steps > li::after { content: ""; position: absolute; left: 14px; top: 34px; bottom: 4px; width: 2px; background: #e2e8f0; }
+    .steps > li:last-child::after { display: none; }
+    .shot { flex: 0 1 380px; margin: 0; }
+    .shot.sticky { position: sticky; top: 84px; }
+    .shot img { width: 100%; height: auto; border-radius: 8px; border: 1px solid #e2e8f0; box-shadow: 0 4px 18px rgba(0,0,0,0.08); display: block; }
+    .shot figcaption { font-size: 0.72rem; color: #778899; text-align: center; margin-top: 8px; }
+    @media (max-width: 900px) { .shot.sticky { position: static; } }
+    .split { display: flex; gap: 24px; align-items: flex-start; flex-wrap: wrap; }
+    .split > .split-main { flex: 1 1 380px; min-width: 0; }
+    .link-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 10px; margin-bottom: 14px; }
+    .link-card {
+      display: flex; align-items: center; gap: 10px; padding: 12px 14px; font-size: 0.82rem; font-weight: 700;
+      border: 1px solid #e2e8f0; border-left: 4px solid #554FA0; border-radius: 8px; background: #fff;
+      color: #554FA0 !important; text-decoration: none;
+    }
+    .link-card:hover { box-shadow: 0 2px 12px rgba(85,79,160,0.12); }
+    .link-card small { display: block; font-weight: 400; color: #4b5563; font-size: 0.74rem; margin-top: 2px; }
+    .topic-card {
+      display: flex; gap: 14px; align-items: flex-start; padding: 14px 16px;
+      border: 1px solid #e2e8f0; border-left: 4px solid #554FA0; border-radius: 10px;
+      background: #fff; text-decoration: none; color: inherit !important;
+    }
+    a.topic-card:hover { box-shadow: 0 2px 14px rgba(85,79,160,0.14); border-left-color: #3c3880; }
+    .topic-icon {
+      width: 40px; height: 40px; flex-shrink: 0; border-radius: 10px; display: flex; align-items: center; justify-content: center;
+      background: linear-gradient(135deg, #554FA0 0%, #3c3880 100%); color: white; font-size: 1.1rem;
+    }
+    .topic-name { font-weight: 800; color: #554FA0; font-size: 0.88rem; margin: 1px 0 4px; }
+    .topic-desc { font-size: 0.77rem !important; color: #4b5563 !important; line-height: 1.5 !important; margin: 0 !important; }
+    .diagram { background: #fff; border: 1px solid #e2e8f0; border-radius: 10px; padding: 14px 16px; margin: 0; }
+    .diagram svg { width: 100%; height: auto; display: block; }
+    .diagram figcaption { font-size: 0.72rem; color: #778899; text-align: center; margin-top: 6px; }
+    .card-grid.fit { grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); }
+    main .since { display: inline-block; font-size: 0.66rem; font-weight: 700; color: #554FA0; background: #f1f0fa; border: 1px solid #d9d6f0;
+      border-radius: 999px; padding: 0 8px; margin: 0 4px; vertical-align: middle; line-height: 1.6; }
+    pre.code { font-size: 0.76rem; background: #f1f0fa; color: #3c3880; border-radius: 8px; padding: 10px 14px; overflow-x: auto; margin: 0 0 12px; }
+    .tag { display: inline-block; font-size: 0.66rem; font-weight: 700; border-radius: 999px; padding: 0 8px; line-height: 1.7; }
+    .tag.ok { background: #dcfce7; color: #166534; }
+    .tag.maybe { background: #fef9c3; color: #854d0e; }
+    .tag.no { background: #fee2e2; color: #991b1b; }
+    .toc-chips { margin: 4px 0 8px; }
+    .toc-chips .fa { margin-right: 4px; }
+    .card pre.code { margin: 0 0 10px; }
+    .note + p, .note + h2 { margin-top: 14px; }
+  </style>
+  <!--#include virtual="/help/en/parts/FaceliftSidebar.shtml" -->
 </head>
 <body>
   <!--#include virtual="/help/en/parts/Header.shtml" -->
 
-  <div id="mBody">
-    <!--#include virtual="/Sidebar.shtml" -->
+  <div style="display: flex; padding-top: 64px; min-height: calc(100vh - 64px);">
+    <!--#include virtual="/help/en/html/tools/Sidebar.shtml" -->
 
-    <div id="mainContent">
-      <span class="since">since 5.9.3</span>
-      <h1>Permissions</h1>
-
-      <p><strong>Permissions</strong> is used to protect sensitive parts of JMRI, for example
+    <main style="flex: 1; min-width: 0; padding: 32px 24px 48px;">
+      <div class="hero">
+        <h1 id="TopOfPage"><i class="fa fa-lock" aria-hidden="true"></i>Permissions</h1>
+        <p><strong>Permissions</strong> is used to protect sensitive parts of JMRI, for example
       preventing the loading and storing of the <em>table content and panels</em> file by
       unauthorized users.</p>
+        <div class="hero-pills">
+          <a class="hero-pill primary" href="#settings">Settings &rarr;</a>
+          <a class="hero-pill" href="#defaultpermissions">Default permissions</a>
+          <a class="hero-pill" href="#lockedout">Locked out?</a>
+          <a class="hero-pill" href="/help/en/html/tools/index.shtml">All tools</a>
+        </div>
+      </div>
 
-      <ul>
-        <li><a href="#settings">Settings</a></li>
-        <li><a href="#defaultusers">Default users</a></li>
-        <li><a href="#defaultpermissions">Default permissions</a></li>
-        <li><a href="#lockedout">I have locked myself out! What do I do?</a></li>
-        <li><a href="#securingpreferences">Securing the preferences</a></li>
-        <li><a href="#connectionfailure">Connection failure during startup of JMRI</a></li>
-        <li><a href="#panelproshutdown">Permission failure during PanelPro shutdown</a></li>
-      </ul>
+      <p><span class="since">since 5.9.3</span></p>
+
+      <div class="chip-row toc-chips">
+        <a class="chip" href="#settings"><i class="fa fa-sliders" aria-hidden="true"></i> Settings</a>
+        <a class="chip" href="#defaultusers"><i class="fa fa-users" aria-hidden="true"></i> Default users</a>
+        <a class="chip" href="#defaultpermissions"><i class="fa fa-key" aria-hidden="true"></i> Default permissions</a>
+        <a class="chip" href="#lockedout"><i class="fa fa-lock" aria-hidden="true"></i> I have locked myself out! What do I do?</a>
+        <a class="chip" href="#securingpreferences"><i class="fa fa-shield" aria-hidden="true"></i> Securing the preferences</a>
+        <a class="chip" href="#connectionfailure"><i class="fa fa-plug" aria-hidden="true"></i> Connection failure during startup of JMRI</a>
+        <a class="chip" href="#panelproshutdown"><i class="fa fa-power-off" aria-hidden="true"></i> Permission failure during PanelPro shutdown</a>
+      </div>
 
       <h2 id="settings">Settings</h2>
 
       <p><strong>Edit &rArr; Preferences &rArr; Permissions</strong> has the configuration for the
       permission manager.</p>
 
-      <div style="margin-left: 2em">
-        <a href="images/permission-preferences.png"><img src="images/permission-preferences.png"
-         alt="permissions preferences dialog"></a>
-      </div>
+      <figure class="shot" style="max-width: 541px; margin-bottom: 16px;">
+        <a href="images/permission-preferences.png"><img src="images/permission-preferences.png" alt="permissions preferences dialog"></a>
+      </figure>
 
       <h3>Options</h3>
-      <dl>
-        <dt>Enable permission manager</dt>
-          <dd>If selected, the permission manager will be active. You need to restart JMRI for the
-          login/logout menu items to be available on the <strong>File</strong> menu. By default, the
-          permission manager is disabled.</dd>
-          <dd>Enabling the permissions manager will affect all profiles.</dd>
 
-        <dt>Allow empty passwords</dt>
-          <dd>If selected, empty passwords are allowed. By default, empty passwords are not allowed.</dd>
-      </dl>
+      <table class="col-table">
+        <thead><tr><th>Option</th><th>Description</th></tr></thead>
+        <tbody>
+          <tr><td>Enable permission manager</td><td>If selected, the permission manager will be active. You need to restart JMRI for the
+          login/logout menu items to be available on the <strong>File</strong> menu. By default, the
+          permission manager is disabled.<br>
+          Enabling the permissions manager will affect all profiles.</td></tr>
+          <tr><td>Allow empty passwords</td><td>If selected, empty passwords are allowed. By default, empty passwords are not allowed.</td></tr>
+        </tbody>
+      </table>
 
       <h2 id="defaultusers">Default users</h2>
 
       <h3>The current default users are</h3>
-      <table>
-          <tr><th>User</th><th>Role</th><th>Default Password</th></tr>
-          <tr><td>admin</td><td>Administrator</td><td>jmri</td></tr>
+
+      <table class="col-table" style="max-width: 520px;">
+        <thead><tr><th>User</th><th>Role</th><th>Default Password</th></tr></thead>
+        <tbody>
+          <tr><td>admin</td><td>Administrator</td><td><code>jmri</code></td></tr>
           <tr><td>guest</td><td>Guest</td><td>n/a</td></tr>
           <tr><td>remote guest</td><td>Remote guest</td><td>n/a</td></tr>
+        </tbody>
       </table>
+
       <p>These three users cannot be deleted. If you don't want to use the <strong>admin</strong> user,
       you can unselect all the roles. It will then not have any permissions at all.</p>
 
       <p>New users will get the <strong>Standard user</strong> role when created.</p>
 
-      <p>Note that the <strong>guest</strong> and <strong>remote guest</strong> users cannot have a
-      password.</p>
+      <div class="note">
+        <i class="fa fa-info-circle" aria-hidden="true"></i>
+        <p>Note that the <strong>guest</strong> and <strong>remote guest</strong> users cannot have a
+        password.</p>
+      </div>
 
       <h2 id="defaultpermissions">Default permissions</h2>
+
       <h3>The current permissions are</h3>
-      <table>
-        <tr><th>Permission</th><th>Roles with this permission as standard</th></tr>
-        <tr><td>Change user's own password</td><td><strong>Administrator</strong> and <strong>Standard user</strong></td></tr>
-        <tr><td>Edit preferences</td><td><strong>Administrator</strong></td></tr>
-        <tr><td>Edit permissions</td><td><strong>Administrator</strong></td></tr>
 
-        <tr><td>Edit Added Roster Columns</td><td><strong>Administrator</strong></td></tr>
-        <tr><td>Program on Programming Track</td><td><strong>Administrator</strong></td></tr>
-        <tr><td>Program on Main</td><td><strong>Administrator</strong></td></tr>
-
-        <tr><td>Load table content and panels file</td><td><strong>Administrator</strong></td></tr>
-        <tr><td>Store table content and panels file</td><td><strong>Administrator</strong></td></tr>
+      <table class="col-table">
+        <thead><tr><th>Permission</th><th>Roles with this permission as standard</th></tr></thead>
+        <tbody>
+          <tr><td>Change user's own password</td><td><strong>Administrator</strong> and <strong>Standard user</strong></td></tr>
+          <tr><td>Edit preferences</td><td><strong>Administrator</strong></td></tr>
+          <tr><td>Edit permissions</td><td><strong>Administrator</strong></td></tr>
+          <tr><td>Edit Added Roster Columns</td><td><strong>Administrator</strong></td></tr>
+          <tr><td>Program on Programming Track</td><td><strong>Administrator</strong></td></tr>
+          <tr><td>Program on Main</td><td><strong>Administrator</strong></td></tr>
+          <tr><td>Load table content and panels file</td><td><strong>Administrator</strong></td></tr>
+          <tr><td>Store table content and panels file</td><td><strong>Administrator</strong></td></tr>
+        </tbody>
       </table>
 
-      <h3><span class="since">since 5.9.5</span>Panels</h3>
+      <h3>Panels <span class="since">since 5.9.5</span></h3>
 
       <p>The <strong>Panels</strong> permission can provide control of a set of panel actions.</p>
 
-      <p class="noted">The <strong>Panels</strong> permission is currently applied to all panels.
-      Future changes will include the ability assign specific roles to a panel.</p>
+      <div class="note">
+        <i class="fa fa-info-circle" aria-hidden="true"></i>
+        <p>The <strong>Panels</strong> permission is currently applied to all panels.
+        Future changes will include the ability to assign specific roles to a panel.</p>
+      </div>
 
-      <dl>
-        <dt>Default</dt>
-        <dd>Not implemented yet.  When selected it defaults to <strong>None</strong></dd>
-
-        <dt>None</dt>
-        <dd>Displays a panel with only <strong>Permission denied Login to view the panel</strong>".</dd>
-
-        <dt>View</dt>
-        <dd>Displays a panel.  Clicking on the panel will display a <strong>Panel is read only</strong>
-        dialog.</dd>
-
-        <dt>View and control</dt>
-        <dd>Not implemented yet.  When selected it defaults to <strong>View, control and edit</strong>.</dd>
-
-        <dt>View, control and edit</dt>
-        <dd>Full access to the panel.  This is the initial setting for all roles.</dd>
-
-      </dl>
+      <table class="col-table" style="margin-top: 14px;">
+        <thead><tr><th>Setting</th><th>Effect</th></tr></thead>
+        <tbody>
+          <tr><td>Default</td><td>Not implemented yet.  When selected it defaults to <strong>None</strong></td></tr>
+          <tr><td>None</td><td>Displays a panel with only <strong>Permission denied Login to view the panel</strong>.</td></tr>
+          <tr><td>View</td><td>Displays a panel.  Clicking on the panel will display a <strong>Panel is read only</strong>
+          dialog.</td></tr>
+          <tr><td>View and control</td><td>Not implemented yet.  When selected it defaults to <strong>View, control and edit</strong>.</td></tr>
+          <tr><td>View, control and edit</td><td>Full access to the panel.  This is the initial setting for all roles.</td></tr>
+        </tbody>
+      </table>
 
       <h2 id="lockedout">I have locked myself out! What do I do?</h2>
 
       <p>There are two options.</p>
 
-      <p>The simplest way is to delete the file <strong>.permissions.xml</strong> in the
-      PREFERENCES folder. Note: This is the <strong>Settings Location</strong> in <strong>Help &rArr;
-      File Locations</strong>.</p>
-
-      <p>By deleting the file, the permission configuration is removed.</p>
-
-      <p>The second option is to edit that file with a text editor or an xml editor. The beginning
-      of the file looks like this:</p>
-
-      <pre>
-&lt;Permissions&gt;
+      <div class="card-grid fit">
+        <div class="card">
+          <h3><i class="fa fa-trash-o" aria-hidden="true"></i> Delete the file</h3>
+          <p>The simplest way is to delete the file <strong>.permissions.xml</strong> in the
+          PREFERENCES folder. Note: This is the <strong>Settings Location</strong> in <strong>Help &rArr;
+          File Locations</strong>.</p>
+          <p>By deleting the file, the permission configuration is removed.</p>
+        </div>
+        <div class="card">
+          <h3><i class="fa fa-pencil" aria-hidden="true"></i> Edit the file</h3>
+          <p>The second option is to edit that file with a text editor or an xml editor. The beginning
+          of the file looks like this:</p>
+          <pre class="code">&lt;Permissions&gt;
   &lt;Settings&gt;
     &lt;Enabled&gt;no&lt;/Enabled&gt;
     &lt;AllowEmptyPasswords&gt;no&lt;/AllowEmptyPasswords&gt;
   &lt;/Settings&gt;
   ...
-&lt;/Permissions&gt;
-      </pre>
-
-      <p>Change <strong>&lt;Enabled&gt;yes&lt;/Enabled&gt;</strong> to
-      <strong>&lt;Enabled&gt;no&lt;/Enabled&gt;</strong>.
-      It disables permission checking but retains the permission configuration.
-      </p>
+&lt;/Permissions&gt;</pre>
+          <p>Change <strong>&lt;Enabled&gt;yes&lt;/Enabled&gt;</strong> to
+          <strong>&lt;Enabled&gt;no&lt;/Enabled&gt;</strong>.
+          It disables permission checking but retains the permission configuration.</p>
+        </div>
+      </div>
 
       <h2 id="securingpreferences">Securing the preferences</h2>
 
       <p>If an unauthorized user is able to delete or edit files on the computer running
       JMRI, he might be able to disable the permissions and then override them. See the section
-      <strong>I have locked myself out!</strong> above.</p>
+      <a href="#lockedout"><strong>I have locked myself out!</strong></a> above.</p>
 
       <p>If you want to protect from that, you could protect that file from being changed.
       On Linux, it can be done by changing the owner of the file to <strong>root</strong> and to have
       it read only for other users. This assumes that the OS user that runs JMRI does not have OS
       administrative authority.</p>
 
-      <pre>
-sudo chown root ~/.jmri/.permissions.xml
-sudo chmod 644 ~/.jmri/.permissions.xml
-      </pre>
+      <pre class="code">sudo chown root ~/.jmri/.permissions.xml
+sudo chmod 644 ~/.jmri/.permissions.xml</pre>
 
-      <p>On Linux the .permissions.xml file can deleted even when write access is denied.  To prevent
-      this, the <strong>.jmri</strong> parent directory also needs to be protected.  However, doing
-      so can result in JMRI errors.</p>
+      <div class="note">
+        <i class="fa fa-exclamation-triangle" aria-hidden="true"></i>
+        <p>On Linux the .permissions.xml file can be deleted even when write access is denied.  To prevent
+        this, the <strong>.jmri</strong> parent directory also needs to be protected.  However, doing
+        so can result in JMRI errors.</p>
+      </div>
 
       <h2 id="connectionfailure">Connection failure during startup of JMRI</h2>
 
@@ -173,10 +437,9 @@ sudo chmod 644 ~/.jmri/.permissions.xml
       change detection is enabled, changes have been made and the user is not authorized to store
       changes, a dialog is displayed.</p>
 
-      <div style="margin-left: 2em">
-        <a href="images/shutdown-abort.png"><img src="images/shutdown-abort.png"
-         alt="abort shutdown question"></a>
-      </div>
+      <figure class="shot" style="max-width: 475px; margin-bottom: 16px;">
+        <a href="images/shutdown-abort.png"><img src="images/shutdown-abort.png" alt="abort shutdown question"></a>
+      </figure>
 
       <p>If it is possible to login with the necessary authority, then click on <strong>Yes</strong>,
       login and do the store process.  If not, click on <strong>No</strong>.</p>
@@ -185,13 +448,10 @@ sudo chmod 644 ~/.jmri/.permissions.xml
       issues.  See the <a href="../../../apps/TabbedPreferences.shtml#Shutdown">Shutdown</a>
       preference.</p>
 
-
-
       <!--#include virtual="/help/en/parts/Footer.shtml" -->
-    </div>
-    <!-- closes #mainContent-->
+    </main>
+    <!-- closes main -->
   </div>
-  <!-- closes #mBody-->
-  <script src="/js/help.js"></script>
+  <!-- closes layout -->
 </body>
 </html>
