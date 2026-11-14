@@ -1,33 +1,292 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta name="generator" content="HTML Tidy for HTML5 for Apple macOS version 5.8.0">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>JMRI: Route Documentation</title>
   <meta name="Author" content="Bob Jacobsen">
-  <meta name="keywords" content=
-  "hardware layout java model railroad JMRI CMRI decoderpro panelpro tools loconet lenz nce easydcc dcc nmra">
-  <!--#include virtual="/help/en/parts/Style.shtml" -->
+  <meta name="keywords" content="hardware layout java model railroad JMRI CMRI decoderpro panelpro tools loconet lenz nce easydcc dcc nmra">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+  <link rel="icon" href="/images/jmri.ico" type="image/png">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="/js/help.js"></script>
+  <style>
+    /* Base */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; font-family: Verdana, sans-serif; font-size: 90%; color: #1e293b; }
+    a:link { color: #554FA0; }
+    a:visited { color: #090051; }
+    a:hover { color: #7b74c8; }
+    .skipLink { position: absolute; left: -999px; width: 990px; }
+
+    /* Fixed nav bar — styles Header.shtml's markup */
+    #mainNav {
+      background: #554FA0;
+      color: white;
+      width: 100%;
+      position: fixed;
+      top: 0;
+      height: 64px;
+      z-index: 50;
+      display: flex;
+      align-items: center;
+      padding: 0 8px;
+      overflow: visible;
+    }
+    .button {
+      color: white;
+      background: transparent;
+      border: none;
+      padding: 8px 14px;
+      cursor: pointer;
+      text-decoration: none;
+      white-space: nowrap;
+      font-family: inherit;
+      font-size: 0.85rem;
+      vertical-align: middle;
+    }
+    #mainNav a:link, #mainNav a:visited { color: white; text-decoration: none; }
+    .button:hover { background: rgba(255,255,255,0.12); border-radius: 6px; }
+    .inline { display: inline-flex; align-items: center; }
+    .xlarge { font-size: 1.3rem; }
+    #mainNav .floatRight { margin-left: auto; }
+    .dropdown { position: relative; }
+    .dropdown-content {
+      position: absolute;
+      top: 100%;
+      right: 0;
+      background: #3c3880;
+      min-width: 170px;
+      z-index: 100;
+      box-shadow: 0 4px 12px rgba(0,0,0,.3);
+      border-radius: 0 0 8px 8px;
+    }
+    .dropdown-menuitem {
+      display: block;
+      padding: 9px 16px;
+      color: white;
+      text-decoration: none;
+      white-space: nowrap;
+      font-size: 0.82rem;
+    }
+    .dropdown-menuitem:hover { background: rgba(255,255,255,0.12); }
+    @media (max-width: 1024px) { #hor-nav { display: none; } }
+    @media (min-width: 1025px) { #drop-nav, #show-side { display: none; } }
+
+    /* Sidebar — matches homepage and Acknowledgements page */
+    #side {
+      position: sticky;
+      top: 64px;
+      width: 220px;
+      flex-shrink: 0;
+      align-self: flex-start;
+      max-height: calc(100vh - 64px);
+      overflow-y: auto;
+      background: #fff;
+      border-right: 1px solid rgba(119,136,153,0.15);
+      box-shadow: 2px 0 12px rgba(0,0,0,0.04);
+      padding: 0 0 2rem 0;
+    }
+    #side > div[style*="text-align: center"],
+    #side > div#manual {
+      background: #554FA0;
+      color: white !important;
+      font-weight: 600;
+      font-size: 0.78rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 0.65rem 1rem;
+      margin: 0;
+    }
+    #side dl { padding: 0.25rem 0.75rem 0 0.75rem; margin: 0; }
+    #side dt {
+      font-size: 0.82rem;
+      font-weight: 700;
+      margin: 0.65rem 0 0.1rem 0;
+      padding: 0;
+      color: #554FA0;
+      border: none;
+    }
+    #side dt a, #side dt a:visited { color: #554FA0 !important; font-weight: 700; }
+    #side dd {
+      font-size: 0.72rem;
+      color: #555;
+      line-height: 1.45;
+      margin: 0 0 0.35rem 0;
+      padding: 0 0 0.45rem 0;
+      border-bottom: 1px solid rgba(119,136,153,0.1);
+    }
+    #side dd a, #side dd a:visited { color: #554FA0 !important; font-weight: normal; }
+    #side h3 {
+      font-size: 0.72rem !important;
+      font-weight: 700 !important;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: #778899 !important;
+      padding: 0.85rem 0.75rem 0.25rem 0.75rem !important;
+      margin: 0 !important;
+      border: none !important;
+      background: none;
+    }
+    #side h4 {
+      font-size: 0.72rem !important;
+      color: #778899 !important;
+      font-weight: 600 !important;
+      padding: 0.35rem 0 0.1rem 0.4rem !important;
+      margin: 0 !important;
+      border: none !important;
+    }
+    #side ul { padding: 0 0 0 0.4rem; margin: 0; }
+    #side li { font-size: 0.74rem; padding: 0.12rem 0 0.12rem 0.3rem; border: none; color: #444; list-style: none; }
+    #side li a, #side li a:visited { color: #554FA0 !important; font-weight: normal; }
+    #side p { font-size: 0.72rem; color: #555; margin: 0.1rem 0 0.25rem 0; line-height: 1.4; }
+
+    /* Facelift content styles */
+    html { scroll-behavior: smooth; }
+    main h2 {
+      font-size: 1.15rem; font-weight: 800; color: #3c3880;
+      margin: 36px 0 12px; padding-bottom: 8px; border-bottom: 2px solid #e2e8f0;
+      scroll-margin-top: 80px;
+    }
+    main h3 { font-size: 0.95rem; font-weight: 800; color: #554FA0; margin: 20px 0 8px; scroll-margin-top: 80px; }
+    main p, main li { font-size: 0.85rem; color: #374151; line-height: 1.7; }
+    main p { margin: 0 0 12px; }
+    main ul.prose, main ol.prose { margin: 0 0 12px; padding-left: 1.4rem; }
+    main ul.prose { list-style: disc; }
+    main ol.prose { list-style: decimal; }
+    main code { font-size: 0.8em; background: #f1f0fa; color: #3c3880; padding: 1px 5px; border-radius: 4px; }
+    .hero { background: linear-gradient(135deg, #554FA0 0%, #3c3880 100%); border-radius: 12px; padding: 32px 36px; margin-bottom: 28px; }
+    .hero h1 { color: white; font-size: 1.75rem; font-weight: 800; margin: 0 0 10px; line-height: 1.2; border: none; text-align: left; }
+    .hero h1 .fa { color: #FFD700; margin-right: 10px; }
+    .hero p { color: rgba(255,255,255,0.88); font-size: 0.88rem; margin: 0 0 20px; line-height: 1.65; max-width: 560px; }
+    .hero p a { color: #FFD700; }
+    .hero-pills { display: flex; gap: 8px; flex-wrap: wrap; }
+    .hero-pill {
+      border: 1.5px solid rgba(255,255,255,0.55); color: white !important; font-size: 0.78rem;
+      padding: 6px 14px; border-radius: 8px; text-decoration: none; font-weight: 500;
+      background: rgba(255,255,255,0.1);
+    }
+    .hero-pill:hover { background: rgba(255,255,255,0.22); }
+    .hero-pill.primary { background: #FFD700; color: #3c3880 !important; font-weight: 700; border-color: #FFD700; }
+    .callout {
+      display: flex; gap: 14px; align-items: flex-start; background: #f1f0fa;
+      border-left: 4px solid #554FA0; border-radius: 8px; padding: 16px 18px; margin-bottom: 14px;
+    }
+    .callout > .fa { color: #554FA0; font-size: 1.4rem; margin-top: 2px; }
+    .callout h2 { margin: 0 0 6px; padding: 0; border: none; font-size: 1rem; }
+    .callout p:last-child { margin-bottom: 0; }
+    .note {
+      display: flex; gap: 12px; align-items: flex-start; background: #fff8db;
+      border-left: 4px solid #e0b100; border-radius: 8px; padding: 12px 16px; font-size: 0.82rem !important;
+    }
+    .note > .fa { color: #b38b00; font-size: 1.1rem; margin-top: 3px; }
+    .card-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 12px; margin-bottom: 14px; }
+    .card {
+      border: 1px solid #e2e8f0; border-top: 4px solid #554FA0; border-radius: 10px;
+      background: #fff; padding: 14px 16px; scroll-margin-top: 80px;
+    }
+    .card h3 { margin: 0 0 8px; display: flex; align-items: center; gap: 8px; }
+    .card p, .card li { font-size: 0.8rem; }
+    .card > :last-child { margin-bottom: 0; }
+    .chip-row { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 14px; padding: 0; list-style: none; }
+    .chip-row li, a.chip {
+      display: inline-flex; align-items: center; gap: 7px; font-size: 0.78rem; color: #3c3880 !important;
+      padding: 5px 12px; border: 1px solid #e2e8f0; border-radius: 999px; background: #f8f7fd; text-decoration: none;
+    }
+    a.chip:hover { background: #f1f0fa; }
+    .chip-row .fa { color: #554FA0; }
+    .col-table { width: 100%; max-width: 680px; border-collapse: collapse; font-size: 0.8rem; margin: 4px 0 14px; }
+    .col-table th { background: #f1f0fa; color: #554FA0; font-weight: 700; padding: 7px 12px; text-align: left; border: 1px solid #e2e8f0; }
+    .col-table td { padding: 6px 12px; border: 1px solid #e2e8f0; color: #374151; vertical-align: top; }
+    .col-table td:first-child { font-weight: 700; color: #3c3880; white-space: nowrap; }
+    .col-table tr:nth-child(even) td { background: #fafafa; }
+    .steps-wrap { display: flex; gap: 24px; align-items: flex-start; flex-wrap: wrap; }
+    .steps { counter-reset: step; list-style: none; margin: 0 0 12px; padding: 0; flex: 1 1 380px; min-width: 0; }
+    .steps > li { counter-increment: step; position: relative; padding: 4px 0 14px 46px; }
+    .steps > li::before {
+      content: counter(step); position: absolute; left: 0; top: 0; width: 30px; height: 30px; border-radius: 50%;
+      background: #554FA0; color: white; font-weight: 800; font-size: 0.85rem;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .steps > li::after { content: ""; position: absolute; left: 14px; top: 34px; bottom: 4px; width: 2px; background: #e2e8f0; }
+    .steps > li:last-child::after { display: none; }
+    .shot { flex: 0 1 380px; margin: 0; }
+    .shot.sticky { position: sticky; top: 84px; }
+    .shot img { width: 100%; height: auto; border-radius: 8px; border: 1px solid #e2e8f0; box-shadow: 0 4px 18px rgba(0,0,0,0.08); display: block; }
+    .shot figcaption { font-size: 0.72rem; color: #778899; text-align: center; margin-top: 8px; }
+    @media (max-width: 900px) { .shot.sticky { position: static; } }
+    .split { display: flex; gap: 24px; align-items: flex-start; flex-wrap: wrap; }
+    .split > .split-main { flex: 1 1 380px; min-width: 0; }
+    .link-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 10px; margin-bottom: 14px; }
+    .link-card {
+      display: flex; align-items: center; gap: 10px; padding: 12px 14px; font-size: 0.82rem; font-weight: 700;
+      border: 1px solid #e2e8f0; border-left: 4px solid #554FA0; border-radius: 8px; background: #fff;
+      color: #554FA0 !important; text-decoration: none;
+    }
+    .link-card:hover { box-shadow: 0 2px 12px rgba(85,79,160,0.12); }
+    .link-card small { display: block; font-weight: 400; color: #4b5563; font-size: 0.74rem; margin-top: 2px; }
+    .topic-card {
+      display: flex; gap: 14px; align-items: flex-start; padding: 14px 16px;
+      border: 1px solid #e2e8f0; border-left: 4px solid #554FA0; border-radius: 10px;
+      background: #fff; text-decoration: none; color: inherit !important;
+    }
+    a.topic-card:hover { box-shadow: 0 2px 14px rgba(85,79,160,0.14); border-left-color: #3c3880; }
+    .topic-icon {
+      width: 40px; height: 40px; flex-shrink: 0; border-radius: 10px; display: flex; align-items: center; justify-content: center;
+      background: linear-gradient(135deg, #554FA0 0%, #3c3880 100%); color: white; font-size: 1.1rem;
+    }
+    .topic-name { font-weight: 800; color: #554FA0; font-size: 0.88rem; margin: 1px 0 4px; }
+    .topic-desc { font-size: 0.77rem !important; color: #4b5563 !important; line-height: 1.5 !important; margin: 0 !important; }
+    .diagram { background: #fff; border: 1px solid #e2e8f0; border-radius: 10px; padding: 14px 16px; margin: 0; }
+    .diagram svg { width: 100%; height: auto; display: block; }
+    .diagram figcaption { font-size: 0.72rem; color: #778899; text-align: center; margin-top: 6px; }
+    .mode-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 10px; margin: 4px 0 14px; }
+    .mode { border: 1px solid #e2e8f0; border-radius: 10px; background: #fff; padding: 12px 14px; }
+    .mode-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 6px; }
+    .mode-name { font-weight: 800; color: #3c3880; font-size: 0.85rem; }
+    .tag { font-size: 0.65rem; font-weight: 700; padding: 2px 8px; border-radius: 999px; text-transform: uppercase; letter-spacing: 0.05em; }
+    .tag.trig { background: #e9f9ef; color: #146c3a; }
+    .tag.veto { background: #fdecec; color: #a12727; }
+    .tag.def { background: #FFD700; color: #3c3880; }
+    .mode p { font-size: 0.78rem !important; margin: 0 !important; line-height: 1.55 !important; }
+    .steps > li p { margin-bottom: 8px; }
+    .steps > li p.sub { font-size: 0.78rem; color: #64748b; }
+    .since-chip { display: inline-block; font-size: 0.68rem; font-weight: 700; color: #554FA0; background: #f1f0fa; border: 1px solid #d9d6f0; border-radius: 999px; padding: 1px 9px; margin-right: 6px; }
+  </style>
 </head>
 <body>
   <!--#include virtual="/help/en/parts/Header.shtml" -->
 
-  <div id="mBody">
+  <div style="display: flex; padding-top: 64px; min-height: calc(100vh - 64px);">
     <!--#include virtual="Sidebar.shtml" -->
 
-    <div id="mainContent">
-      <h1>JMRI: Routes Documentation</h1>
+    <main style="flex: 1; min-width: 0; padding: 32px 24px 48px;">
+      <div class="hero">
+        <h1 id="TopOfPage"><i class="fa fa-random" aria-hidden="true"></i>JMRI&reg; Routes</h1>
+        <p>Routes are collections of Turnouts and/or Sensors whose states may be set all at once.</p>
+        <div class="hero-pills">
+          <a class="hero-pill primary" href="#addroute">Add a Route &rarr;</a>
+          <a class="hero-pill" href="../../package/jmri/jmrit/beantable/RouteTable.shtml">Route Table</a>
+          <a class="hero-pill" href="#setting">Setting a Route</a>
+          <a class="hero-pill" href="#sensorlogic">Sensor control</a>
+          <a class="hero-pill" href="#turnoutlogic">Turnout control</a>
+        </div>
+      </div>
 
-      <p class="noted">As of JMRI 4.19.2, the type letter for routes was changed from
+      <p class="note"><i class="fa fa-info-circle" aria-hidden="true"></i><span>As of JMRI 4.19.2, the type letter for routes was changed from
       <strong>R</strong> to <strong>O</strong>. The system name for routes now starts with
-      <strong>IO</strong>.</p>
+      <strong>IO</strong>.</span></p>
 
-      <h2>What are Routes?</h2>
+      <h2 id="what">What are Routes?</h2>
 
-      <p>[After reading this page, see also the <a href="LRoutes.shtml">LRoutes documentation</a>.
-      LRoutes offer extended routing capabilities, transparently implementing them as a series of
-      <a href="Logix.shtml">Logix conditionals</a>. LRoutes are set up similarly to and are capable
-      of performing all of the tasks of Routes - and more. They can even trigger a Route for
-      complete compatibility.]</p>
+      <div class="callout">
+        <i class="fa fa-level-up" aria-hidden="true"></i>
+        <p>After reading this page, see also the <a href="LRoutes.shtml">LRoutes documentation</a>.
+        LRoutes offer extended routing capabilities, transparently implementing them as a series of
+        <a href="Logix.shtml">Logix conditionals</a>. LRoutes are set up similarly to and are capable
+        of performing all of the tasks of Routes - and more. They can even trigger a Route for
+        complete compatibility.</p>
+      </div>
 
       <p>Routes are collections of Turnouts and/or Sensors whose states may be set all at once.
       Also when a Route is triggered, a sound may be played, or a script may be run. For example, a
@@ -51,173 +310,175 @@
       triggered, i.e. prevent it from setting its turnouts, sensors, etc. when a control sensor or
       control turnout changes.</p>
 
-      <h3>The Route Table</h3>
-      Routes can be viewed and configured using the <a href=
-      "../../package/jmri/jmrit/beantable/RouteTable.shtml">Route Table</a>. It contains the
-      following columns:
-      <ul>
-        <li>System Name</li>
+      <h3 id="table">The Route Table</h3>
 
-        <li>User Name (optional)</li>
+      <p>Routes can be viewed and configured using the <a href="../../package/jmri/jmrit/beantable/RouteTable.shtml">Route Table</a>. It contains the
+      following columns:</p>
 
-        <li>Comment (optional, double click to edit)</li>
-
-        <li>Enabled (checkbox)</li>
-
-        <li>Locked (checkbox)</li>
-      </ul>
+      <table class="col-table">
+        <thead><tr><th>Column</th><th>Notes</th></tr></thead>
+        <tbody>
+          <tr><td>System Name</td><td></td></tr>
+          <tr><td>User Name</td><td>optional</td></tr>
+          <tr><td>Comment</td><td>optional, double click to edit</td></tr>
+          <tr><td>Enabled</td><td>checkbox</td></tr>
+          <tr><td>Locked</td><td>checkbox</td></tr>
+        </tbody>
+      </table>
 
       <h3>Route Table Controls</h3>
 
-      <p>Below the table is the <a href=
-      "../../package/jmri/jmrit/beantable/RouteAddEdit.shtml"><strong>Add...</strong></a>
+      <p>Below the table is the <a href="../../package/jmri/jmrit/beantable/RouteAddEdit.shtml"><strong>Add...</strong></a>
       button.</p>
 
-      <h2>How to setup Routes</h2>
+      <h2 id="setup">How to set up Routes</h2>
 
       <p>First make sure the <a href=
       "../../package/jmri/jmrit/beantable/TurnoutTable.shtml">Turnout Table</a> contains all
       Turnouts involved in the Routes to be defined, and that the <a href=
       "../../package/jmri/jmrit/beantable/SensorTable.shtml">Sensor Table</a> contains all Sensors
-      needed.<br>
+      needed.
       Then select <strong>Tools</strong> &rArr; <strong>Tables</strong> &rArr; <strong>Routes</strong>, and
       click the <strong>Add...</strong> button at the bottom of the pane to bring up the Add/Edit
       Route pane.</p>
 
       <h3 id="addroute">Adding a new Route</h3>
 
-      <ol>
-        <li>
-          <p>Enter a System Name, such as 'IO100' - any short name can be used provided it is
-          different from the System Name of other Routes.</p>
+      <div class="steps-wrap">
+        <ol class="steps">
+          <li>
+            <p>Enter a System Name, such as 'IO100' - any short name can be used provided it is
+            different from the System Name of other Routes.</p>
+            <p class="sub">By convention, System Names usually start with "IO" for <strong>I</strong>nternal
+            R<strong>o</strong>ute.</p>
+          </li>
 
-          <p>By convention, System Names usually start with "IO" for <span class=
-          "co"><strong>I</strong></span>nternal R<span class="co"><strong>o</strong></span>ute.</p>
-        </li>
+          <li>
+            <p>Enter a User Name. Any string of characters that is different from the User Name of
+            other Routes will be accepted, but it's wise to use a string that describes the intended
+            use of the Route.</p>
+            <p class="sub">Note that before JMRI version 1.5.6, there was a bug that prevented you from having
+            more than one blank (empty) User Name. In more recent versions, you can have as many
+            Routes with blank User Names as you'd like; these have to be referenced via their System
+            Names, of course.</p>
+          </li>
 
-        <li>
-          <p>Enter a User Name. Any string of characters that is different from the User Name of
-          other Routes will be accepted, but it's wise to use a string that describes the intended
-          use of the Route.</p>
+          <li>
+            <p>Select Turnouts to be included in the new Route in the list of all defined Turnouts,
+            by clicking on the checkbox in the <strong>Include</strong> column. For each included
+            Turnout, use the combo box in the <strong>Set State</strong> column to select whether
+            that included Turnout is to be 'Set Closed', 'Set Thrown' or 'Toggle'd when the Route is
+            'Set'. Don't worry if everything isn't perfect. It's easy to edit this information
+            later.</p>
+            <p class="sub">Note that the Add/Edit Route pane allows you to display 'All' Turnouts and Sensors or
+            only the already 'Included' Turnouts and Sensors. This is only for your convenience in
+            checking that all desired Turnouts and/or Sensors have been included; it does not affect
+            entered information.</p>
+          </li>
 
-          <p>Note that before JMRI version 1.5.6, there was a bug that prevented you from having
-          more than one blank (empty) User Name. In more recent versions, you can have as many
-          Routes with blank User Names as you'd like; these have to be referenced via their System
-          Names, of course.</p>
-        </li>
+          <li>
+            <p>Similarly, select Sensors to be included in the new Route in the list of all defined
+            Sensors, by clicking on the checkbox in the <strong>Include</strong> column. For each
+            included Sensor, use the combo box in the <strong>Set State</strong> column to select
+            whether that Sensor is to be 'Set Active', 'Set Inactive' or 'Toggle'd when the Route is
+            'Set'.</p>
+          </li>
 
-        <li>
-          <p>Select Turnouts to be included in the new Route in the list of all defined Turnouts,
-          by clicking on the checkbox in the <strong>Include</strong> column. For each included
-          Turnout, use the combo box in the <strong>Set State</strong> column to select whether
-          that included Turnout is to be 'Set Closed', 'Set Thrown' or 'Toggle'd when the Route is
-          'Set'. Don't worry if everything isn't perfect. It's easy to edit this information
-          later.</p>
+          <li>
+            <p>If you want the Route to play a sound when it triggers, enter the file name of a sound
+            file in the text box following 'Play sound file'. Clicking <strong>...</strong> will
+            bring up a file selection dialog to help locate the file. Once the file is located,
+            clicking on its name in the dialog will copy it, complete with path, into the text
+            box.</p>
+          </li>
 
-          <p>Note that the Add/Edit Route pane allows you to display 'All' Turnouts and Sensors or
-          only the already 'Included' Turnouts and Sensors. This is only for your convenience in
-          checking that all desired Turnouts and/or Sensors have been included; it does not affect
-          entered information.</p>
-        </li>
+          <li>
+            <p>Similarly if you want a script to be run when the Route triggers, enter its file name
+            into the text box on the right. The <strong>...</strong> button can be used as above to
+            assist in entering script file information.</p>
+          </li>
 
-        <li>
-          <p>Similarly, select Sensors to be included in the new Route in the list of all defined
-          Sensors, by clicking on the checkbox in the <strong>Include</strong> column. For each
-          included Sensor, use the combo box in the <strong>Set State</strong> column to select
-          whether that Sensor is to be 'Set Active', 'Set Inactive' or 'Toggle'd when the Route is
-          'Set'.</p>
-        </li>
+          <li>
+            <p>If you want the setting of the Route to be controlled by one or more input Sensors,
+            enter their names (System Name or User Name) and select what kind of logic they'll obey.
+            Logic choices are described in detail <a href="#sensorlogic">below</a>.</p>
+            <p class="sub">When you save and restore your Routes using a configuration file, the Sensor name you
+            enter here is used to recreate the Route. A System Name will always be associated with
+            the same input Sensor. A User Name can be moved to another input by changing the entries
+            in the Sensor Table. For example, "East OS Occupancy" could be changed from LocoNet
+            Sensor input LS12 to LS24 by just associating that User Name with a different System
+            Name; this makes layout rewiring easy. User Names entered here must exist however; if you
+            change the Sensor's User Name from "East OS Occupancy" to "East Occupancy", the Route
+            won't load properly until you edit it to use the new name.</p>
+          </li>
 
-        <li>
-          <p>If you want the Route to play a sound when it triggers, enter the file name of a sound
-          file in the text box following 'Play sound file'. Clicking <strong>...</strong> will
-          bring up a file selection dialog to help locate the file. Once the file is located,
-          clicking on its name in the dialog will copy it, complete with path, into the text
-          box.</p>
-        </li>
+          <li>
+            <p>Also optional, if you want to enable setting of the Route when a particular Turnout
+            changes state, enter a Turnout name (System Name or User Name) and select the logic that
+            it will obey. Logic choices are explained in detail <a href=
+            "#turnoutlogic">below</a>.</p>
+            <p class="sub">When you save and restore your Routes using a configuration file, the Turnout name you
+            enter here is used to recreate the Route. A System Name will always be associated with
+            the same Turnout. A User Name can be moved to another Turnout by changing the entries in
+            the Turnout Table. For example, "Set Track 5" could be changed from LocoNet Control
+            Turnout 105 to Turnout 5 by just associating that User Name with a different System Name;
+            this makes layout rewiring easy. User Names entered here must exist however; if you
+            change the Turnout's User Name from "Set Track 5" to "Set Trk 5", the Route won't load
+            properly until you edit it to use the new name.</p>
+          </li>
 
-        <li>
-          <p>Similarly if you want a script to be run when the Route triggers, enter its file name
-          into the text box on the right. The <strong>...</strong> button can be used as above to
-          assist in entering script file information.</p>
-        </li>
+          <li>
+            <p>The "Added delay" entry is normally left at "0". When a Route sets its Turnouts, it
+            waits 250 milliseconds between Turnout control commands. If this is not enough time
+            between commands for your type of Turnout control, you can increase the time between
+            commands by entering an added delay (in milliseconds).</p>
+          </li>
 
-        <li>
-          <p>If you want the setting of the Route to be controlled by one or more input Sensors,
-          enter their names (System Name or User Name) and select what kind of logic they'll obey.
-          Logic choices are described in detail <a href="#sensorlogic">below</a>.</p>
+          <li>
+            <p>Click the <strong>Create</strong> button at the bottom of the pane. If everything
+            is fine, a message stating "New Route added ... " will be displayed in the notes box near
+            the bottom of the pane. If there is trouble with anything, an error message will be
+            displayed in the notes box; you should then correct the error and click <strong>Create</strong> again.</p>
+          </li>
+        </ol>
+        <figure class="shot sticky">
+          <a href="../../package/jmri/jmrit/beantable/RouteAddEdit.shtml"><img src="../../package/jmri/jmrit/beantable/images/RouteAddEdit.png" alt="The Add/Edit Route pane"></a>
+          <figcaption>The Add/Edit Route pane</figcaption>
+        </figure>
+      </div>
 
-          <p>When you save and restore your Routes using a configuration file, the Sensor name you
-          enter here is used to recreate the Route. A System Name will always be associated with
-          the same input Sensor. A User Name can be moved to another input by changing the entries
-          in the Sensor Table. For example, "East OS Occupancy" could be changed from LocoNet
-          Sensor input LS12 to LS24 by just associating that User Name with a different System
-          Name; this makes layout rewiring easy. User Names entered here must exist however; if you
-          change the Sensor's User Name from "East OS Occupancy" to "East Occupancy", the Route
-          won't load properly until you edit it to use the new name.</p>
-        </li>
+      <div class="callout">
+        <i class="fa fa-clone" aria-hidden="true"></i>
+        <p><span class="since since-chip">since 4.99.4</span>The <strong>Copy from...</strong> button is used to
+        copy the configuration of an existing route to a new route.  This makes it easy to make a
+        set of routes that have minor differences, such as yard ladders.</p>
+      </div>
 
-        <li>
-          <p>Also optional, if you want to enable setting of the Route when a particular Turnout
-          changes state, enter a Turnout name (System Name or User Name) and select the logic that
-          it will obey. Logic choices are explained in detail <a href=
-          "#turnoutlogic">below</a>.</p>
+      <h3 id="edit">Editing an existing Route</h3>
 
-          <p>When you save and restore your Routes using a configuration file, the Turnout name you
-          enter here is used to recreate the Route. A System Name will always be associated with
-          the same Turnout. A User Name can be moved to another Turnout by changing the entries in
-          the Turnout Table. For example, "Set Track 5" could be changed from LocoNet Control
-          Turnout 105 to Turnout 5 by just associating that User Name with a different System Name;
-          this makes layout rewiring easy. User Names entered here must exist however; if you
-          change the Turnout's User Name from "Set Track 5" to "Set Trk 5", the Route won't load
-          properly until you edit it to use the new name.</p>
-        </li>
+      <div class="steps-wrap">
+        <ol class="steps">
+          <li>Edit of an existing Route may be started
+          by clicking on a Route's <strong>Edit</strong> button in the Route Table.</li>
 
-        <li>
-          <p>The "Added delay" entry is normally left at "0". When a Route sets its Turnouts, it
-          waits 250 milliseconds between Turnout control commands. If this is not enough time
-          between commands for your type of Turnout control, you can increase the time between
-          commands by entering an added delay (in milliseconds).</p>
-        </li>
+          <li>Make whatever changes or additions you need to the information in the dialog. Note that
+          the System Name of the edited Route may not be changed, but the User Name may be changed.
+          Other items are as described <a href="#addroute">above</a>.</li>
 
-        <li>
-          <p>Click the <strong>Create</strong> button at the bottom of the pane. If everything
-          is fine, a message stating "New Route added ... " will be displayed in the notes box near
-          the bottom of the pane. If there is trouble with anything, an error message will be
-          displayed in the notes box; you should then correct the error and click <strong>
-          Create</strong> again.</p>
-        </li>
-      </ol>
+          <li>After making changes to the Route information, click <strong>Update</strong> to
+          change the selected Route.
+          If there is any trouble,
+          an error message will be displayed in the notes box, and the update is stopped for you to
+          correct the error and click <strong>Update Route</strong> again.
+          If all is OK, the Route will be updated and the window will close.</li>
 
-      <p><span class="since">since 4.99.4</span>The <strong>Copy from...</strong> button is used to
-      to copy the configuration of an existing route to a new route.  This makes it easy to make a
-      set of routes that have minor differences, such as yard ladders.</p>
+          <li>Click <strong>Cancel</strong> to exit edit mode without changing the selected Route. If
+          the Add/Edit Route window is dismissed (closed) while in edit mode, <strong>Cancel</strong>
+          is automatically selected, and no changes are made to the selected Route.</li>
+        </ol>
+      </div>
 
-      <h3>Editing an existing Route</h3>
-
-      <ol>
-        <li>Edit of an existing Route may be started 
-        by clicking on a Route's <strong>Edit</strong> button in the Route Table.</li>
-        </li>
-
-        <li>Make whatever changes or additions you need to the information in the dialog. Note that
-        the System Name of the edited Route may not be changed, but the User Name may be changed.
-        Other items are as described <a href="#addroute">above</a>.
-        </li>
-
-        <li>After making changes to the Route information, click <strong>Update</strong> to
-        change the selected Route. 
-        If there is any trouble,
-        an error message will be displayed in the notes box, and the update is stopped for you to
-        correct the error and click <strong>Update Route</strong> again.
-        If all is OK, the Route will be updated and the window will close.</li>
-
-        <li>Click <strong>Cancel</strong> to exit edit mode without changing the selected Route. If
-        the Add/Edit Route window is dismissed (closed) while in edit mode, <strong>Cancel</strong>
-        is automatically selected, and no changes are made to the selected Route.</li>
-      </ol>
-
-      <h3>Setting (trigger) a Route</h3>
+      <h3 id="setting">Setting (triggering) a Route</h3>
 
       <p>Routes may be 'set' by clicking the <strong>Set</strong> button in the State column of the
       Route Table. A Route may also be set by fascia panel buttons if Sensors for these buttons are
@@ -229,25 +490,37 @@
       logic to control your Route than provided by the Route itself, consider using a <a href=
       "Logix.shtml">Logix</a>.</p>
 
-      <p>Note that enabled/disabled and 'veto' logic discussed below for control <a href=
-      "#sensorlogic">Sensors</a> and for the control <a href="#turnoutlogic">Turnout</a> apply only
-      to a Route's automated control mechanism. Neither 'disabled' nor 'veto' logic will prevent a
-      Route from being set (triggered) using the <strong>Set</strong> button or from a Logix.</p>
+      <div class="card-grid" style="align-items: start;">
+        <div class="card">
+          <h3><i class="fa fa-ban" aria-hidden="true"></i> Disabled and veto</h3>
+          <p>Note that enabled/disabled and 'veto' logic discussed below for control <a href=
+          "#sensorlogic">Sensors</a> and for the control <a href="#turnoutlogic">Turnout</a> apply only
+          to a Route's automated control mechanism. Neither 'disabled' nor 'veto' logic will prevent a
+          Route from being set (triggered) using the <strong>Set</strong> button or from a Logix.</p>
+        </div>
+        <div class="card">
+          <h3><i class="fa fa-hourglass-half" aria-hidden="true"></i> Busy Routes</h3>
+          <p>It's also useful to note that when a Route has been triggered and is actively sending
+          commands to Turnouts, the Route is marked as busy until this operation is complete. A Route
+          cannot be triggered again while it is busy, i.e. until its current operation is complete.</p>
+        </div>
+      </div>
 
-      <p>It's also useful to note that when a Route has been triggered and is actively sending
-      commands to Turnouts, the Route is marked as busy until this operation is complete. A Route
-      cannot be triggered again while it is busy, i.e. until its current operation is complete.</p>
+      <h3 id="saving">Saving Routes to disk</h3>
 
-      <h3>Saving Routes to disk</h3>
+      <div class="callout">
+        <i class="fa fa-floppy-o" aria-hidden="true"></i>
+        <div>
+          <p>Routes are kept in your <em>layout configuration</em>, along with Turnouts, Sensors,
+          Signal Heads, Lights, control panel setup etc. To store this information on disk, allowing
+          you to <a href="../../package/jmri/jmrit/display/PanelMenuHelp.shtml">reload it</a> next time
+          you run JMRI, see <a href="../apps/LoadStoreWork.shtml">Loading and Storing Your Work</a>.</p>
+          <p>Note that the enabled/disabled state of each Route is not saved in the configuration file.
+          When Routes are loaded from a configuration file, they are all enabled.</p>
+        </div>
+      </div>
 
-      <p>Routes are kept in your <em>layout configuration</em>, along with Turnouts, Sensors,
-      Signal Heads, Lights, control panel setup etc. To store this information on disk, allowing
-      you to <a href="../../package/jmri/jmrit/display/PanelMenuHelp.shtml">reload it</a> next time
-      you run JMRI, see <a href="../apps/LoadStoreWork.shtml">Loading and Storing Your Work</a>.
-      Note that the enabled/disabled state of each Route is not saved in the configuration file.
-      When Routes are loaded from a configuration file, they are all enabled.</p>
-
-      <h3 id="sensorlogic">Controlling Routes from Sensors</h3>
+      <h2 id="sensorlogic">Controlling Routes from Sensors</h2>
 
       <p>The operation of a Route can be controlled by up to three Sensors. These can be connected
       to occupancy detectors or switches on the layout, or even just used to operate the Route from
@@ -261,120 +534,118 @@
       Turnout follow the position of a panel switch". For this, each of the three Sensors has a
       "mode" associated with it, which can be:</p>
 
-      <dl>
-        <dt>"On Active"</dt>
+      <div class="mode-grid">
+        <div class="mode">
+          <div class="mode-head"><span class="mode-name">"On Active"</span><span><span class="tag def">default</span></span></div>
+          <p>The default method, the Route is triggered when the Sensor goes Active, e.g. "Throw Turnout 12 when Sensor 12 goes Active"</p>
+        </div>
+        <div class="mode">
+          <div class="mode-head"><span class="mode-name">"On Inactive"</span><span><span class="tag trig">trigger</span></span></div>
+          <p>The Route is triggered when the Sensor goes Inactive. For example, using the Route above, plus a second Route "Close Turnout 12 when Sensor 12 goes Inactive" will have Turnout 12 follow a panel switch connected to Sensor 12 as it is flipped back and forth.</p>
+        </div>
+        <div class="mode">
+          <div class="mode-head"><span class="mode-name">"On Change"</span><span><span class="tag trig">trigger</span></span></div>
+          <p>The Route is triggered when the Sensor state changes, either from Active to Inactive or from Inactive to Active.</p>
+        </div>
+        <div class="mode">
+          <div class="mode-head"><span class="mode-name">"Veto Active"</span><span><span class="tag veto">veto</span></span></div>
+          <p>If this Sensor is Active, other Sensors set to "On Active", "On Inactive", "On Change" will be ignored, and a control Turnout set to "On Closed", "On Thrown", or "On Change" will also be ignored. This has several uses, e.g. to prevent throwing a Turnout under a train when the Block shows occupied.</p>
+        </div>
+        <div class="mode">
+          <div class="mode-head"><span class="mode-name">"Veto Inactive"</span><span><span class="tag veto">veto</span></span></div>
+          <p>Like Veto Active, but the other polarity logic.</p>
+        </div>
+      </div>
 
-        <dd>The default method, the Route is triggered when the Sensor goes Active, e.g. "Throw
-        Turnout 12 when Sensor 12 goes Active"</dd>
-
-        <dt>"On Inactive"</dt>
-
-        <dd>The Route is triggered when the Sensor goes Inactive. For example, using the Route
-        above, plus a second Route "Close Turnout 12 when Sensor 12 goes Inactive" will have
-        Turnout 12 follow a panel switch connected to Sensor 12 as it is flipped back and
-        forth.</dd>
-
-        <dt>"On Change"</dt>
-
-        <dd>The Route is triggered when the Sensor state changes, either from Active to Inactive or
-        from Inactive to Active.</dd>
-
-        <dt>"Veto Active"</dt>
-
-        <dd>If this Sensor is Active, other Sensors set to "On Active", "On Inactive" "On Change"
-        will be ignored, and a control Turnout set to "On Closed", "On Thrown", or "On Change" will
-        also be ignored. This has several uses, e.g. to prevent throwing a Turnout under a train
-        when the Block shows occupied.</dd>
-
-        <dt>"Veto Inactive"</dt>
-
-        <dd>Like Veto Active, but the other polarity logic.</dd>
-      </dl>
-
-      <p>Note that there is an implied "and/or" here. All of the 'veto' Sensors and the 'veto'
-      Turnout, if there is one, must be in their non-veto state _and_ at least one of the
+      <p class="note"><i class="fa fa-exclamation-triangle" aria-hidden="true"></i><span>Note that there is an implied "and/or" here. All of the 'veto' Sensors and the 'veto'
+      Turnout, if there is one, must be in their non-veto state <em>and</em> at least one of the
       triggering Sensors or a triggering Turnout must see the appropriate change for the Route to
-      be set.</p>
+      be set.</span></p>
 
-      <h3 id="turnoutlogic">Controlling Routes from a Turnout</h3>
+      <h2 id="turnoutlogic">Controlling Routes from a Turnout</h2>
 
       <p>The setting (triggering) of a Route can be controlled from a Turnout. This Turnout can be
       a real physical turnout, a 'phantom' turnout (a DCC Turnout number with no corresponding
       physical turnout), or an 'internal' turnout.</p>
 
-      <ul>
-        <li>If a real turnout is used, the real turnout will receive the original activation
-        command, and then the Route will set whatever Turnout positions and/or Sensor states were
-        specified. This can be used to set multiple Turnouts to match the original real turnout, or
-        to set the turnout back to its original position (if you don't want anybody changing it),
-        etc. The Route will fire when the Turnout is set from JMRI, and/or with some DCC systems
-        (Digitrax LocoNet and Lenz XPressNet systems), it will fire when a layout operator commands
-        the Turnout to change state on a handheld throttle.</li>
-
-        <li>A 'Phantom Turnout' is a DCC Turnout that doesn't actually exist. To use one, just
-        create a Turnout entry for an address number that doesn't exist on your layout. The layout
-        operators can select that phantom Turnout number on their throttles and send commands to it
-        to cause the Route to be set. With the addition of Sensors as vetos in the Route, you can
-        do things like only allowing Operators to change Turnouts (via the Route) when the
-        Dispatcher has set a button to allow local access.</li>
-
-        <li>An 'Internal Turnout' is one that only exists within the JMRI software; it doesn't
-        correspond to any particular address on the layout, and it particularly doesn't correspond
-        to any hardware on the layout. The system name for Internal Turnouts start with "IT", e.g.
-        "IT201". JMRI knows that these are separate from the layout, so it doesn't send any
-        commands to the attached hardware when one changes. Internal Turnouts can be used with
-        Routes to build complicated logic underlying control Panels. For example, an icon on a
-        Panel can set an Internal Turnout, which in turn can set the Turnouts of an entire yard
-        ladder.</li>
-      </ul>
+      <div class="card-grid" style="align-items: start;">
+        <div class="card">
+          <h3><i class="fa fa-code-fork" aria-hidden="true"></i> Real turnout</h3>
+          <p>If a real turnout is used, the real turnout will receive the original activation
+          command, and then the Route will set whatever Turnout positions and/or Sensor states were
+          specified. This can be used to set multiple Turnouts to match the original real turnout, or
+          to set the turnout back to its original position (if you don't want anybody changing it),
+          etc. The Route will fire when the Turnout is set from JMRI, and/or with some DCC systems
+          (Digitrax LocoNet and Lenz XPressNet systems), it will fire when a layout operator commands
+          the Turnout to change state on a handheld throttle.</p>
+        </div>
+        <div class="card">
+          <h3><i class="fa fa-snapchat-ghost" aria-hidden="true"></i> Phantom Turnout</h3>
+          <p>A 'Phantom Turnout' is a DCC Turnout that doesn't actually exist. To use one, just
+          create a Turnout entry for an address number that doesn't exist on your layout. The layout
+          operators can select that phantom Turnout number on their throttles and send commands to it
+          to cause the Route to be set. With the addition of Sensors as vetos in the Route, you can
+          do things like only allowing Operators to change Turnouts (via the Route) when the
+          Dispatcher has set a button to allow local access.</p>
+        </div>
+        <div class="card">
+          <h3><i class="fa fa-microchip" aria-hidden="true"></i> Internal Turnout</h3>
+          <p>An 'Internal Turnout' is one that only exists within the JMRI software; it doesn't
+          correspond to any particular address on the layout, and it particularly doesn't correspond
+          to any hardware on the layout. The system name for Internal Turnouts start with "IT", e.g.
+          "IT201". JMRI knows that these are separate from the layout, so it doesn't send any
+          commands to the attached hardware when one changes. Internal Turnouts can be used with
+          Routes to build complicated logic underlying control Panels. For example, an icon on a
+          Panel can set an Internal Turnout, which in turn can set the Turnouts of an entire yard
+          ladder.</p>
+        </div>
+      </div>
 
       <p>Similar to the Control Sensors discussed above, the Control Turnout has a "mode"
       associated with it, which can be:</p>
 
-      <dl>
-        <dt>"On Closed"</dt>
+      <div class="mode-grid">
+        <div class="mode">
+          <div class="mode-head"><span class="mode-name">"On Closed"</span><span><span class="tag def">default</span></span></div>
+          <p>The default method, the Route is triggered when the Turnout changes to the Closed state.</p>
+        </div>
+        <div class="mode">
+          <div class="mode-head"><span class="mode-name">"On Thrown"</span><span><span class="tag trig">trigger</span></span></div>
+          <p>The Route is triggered when the Turnout changes to the Thrown state.</p>
+        </div>
+        <div class="mode">
+          <div class="mode-head"><span class="mode-name">"On Change"</span><span><span class="tag trig">trigger</span></span></div>
+          <p>The Route is triggered when the Turnout state changes, either from Closed to Thrown or from Thrown to Closed.</p>
+        </div>
+        <div class="mode">
+          <div class="mode-head"><span class="mode-name">"Veto Closed"</span><span><span class="tag veto">veto</span></span></div>
+          <p>If this Turnout is Closed, Sensors set to "On Active", "On Inactive", "On Change" will be ignored.</p>
+        </div>
+        <div class="mode">
+          <div class="mode-head"><span class="mode-name">"Veto Thrown"</span><span><span class="tag veto">veto</span></span></div>
+          <p>If this Turnout is Thrown, Sensors set to "On Active", "On Inactive", "On Change" will be ignored.</p>
+        </div>
+      </div>
 
-        <dd>The default method, the Route is triggered when the Turnout changes to the Closed
-        state.</dd>
-
-        <dt>"On Thrown"</dt>
-
-        <dd>The Route is triggered when the Turnout changes to the Thrown state.</dd>
-
-        <dt>"On Change"</dt>
-
-        <dd>The Route is triggered when the Turnout state changes, either from Closed to Thrown or
-        from Thrown to Closed.</dd>
-
-        <dt>"Veto Closed"</dt>
-
-        <dd>If this Turnout is Closed, Sensors set to "On Active", "On Inactive" "On Change" will
-        be ignored.</dd>
-
-        <dt>"Veto Thrown"</dt>
-
-        <dd>If this Turnout is Thrown, Sensors set to "On Active", "On Inactive" "On Change" will
-        be ignored.</dd>
-      </dl>
-
-      <p>A single 'veto' Turnout or 'veto' Sensor can prevent the Route from being triggered. All
+      <p class="note"><i class="fa fa-exclamation-triangle" aria-hidden="true"></i><span>A single 'veto' Turnout or 'veto' Sensor can prevent the Route from being triggered. All
       of the 'veto' Sensors and the 'veto' Turnout, if there is one, must be in their non-veto
-      state _and_ at least one of the triggering Sensors or a triggering Turnout must see the
-      appropriate change for the Route to be set.</p>
-      
+      state <em>and</em> at least one of the triggering Sensors or a triggering Turnout must see the
+      appropriate change for the Route to be set.</span></p>
+
+      <h3 id="feedback">Known or Commanded state</h3>
+
       <p>You can also specify whether the Route should respond to changes in the Known state
-        (the default) or whether it should respond to changes in the Commanded state.
-        If you are not using
-        <a href="../doc/Technical/TurnoutFeedback.shtml">turnout feedback</a>
-        these are the same.  If you do have feedback enabled, the Commanded state is what 
-        JMRI has requested will be set on the turnout, and the Known state is what
-        is returned from the feedback. Usually the default is the right choice here.
-      
+      (the default) or whether it should respond to changes in the Commanded state.
+      If you are not using
+      <a href="../doc/Technical/TurnoutFeedback.shtml">turnout feedback</a>
+      these are the same.  If you do have feedback enabled, the Commanded state is what
+      JMRI has requested will be set on the turnout, and the Known state is what
+      is returned from the feedback. Usually the default is the right choice here.</p>
+
       <!--#include virtual="/help/en/parts/Footer.shtml" -->
-    </div>
-    <!-- closes #mainContent-->
+    </main>
+    <!-- closes main -->
   </div>
-  <!-- closes #mBody-->
-  <script src="/js/help.js"></script>
+  <!-- closes layout -->
 </body>
 </html>
