@@ -1,713 +1,730 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta name="generator" content="HTML Tidy for HTML5 for Apple macOS version 5.8.0">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>JMRI: Tools</title>
   <meta name="Author" content="Bob Jacobsen">
   <meta name="keywords" content=
   "hardware layout java model railroad JMRI CMRI decoderpro panelpro tools loconet lenz nce easydcc dcc nmra">
-  <!--#include virtual="/help/en/parts/Style.shtml" -->
-</head><!-- Reorganized and expanded by @jerryg2003 2020-01-28 -->
+  <!-- Reorganized and expanded by @jerryg2003 2020-01-28 -->
 
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+  <link rel="icon" href="/images/jmri.ico" type="image/png">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="/js/help.js"></script>
+  <style>
+    /* Base */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; font-family: Verdana, sans-serif; font-size: 90%; color: #1e293b; }
+    a:link { color: #554FA0; }
+    a:visited { color: #090051; }
+    a:hover { color: #7b74c8; }
+    .skipLink { position: absolute; left: -999px; width: 990px; }
+
+    /* Fixed nav bar — styles Header.shtml's markup */
+    #mainNav {
+      background: #554FA0;
+      color: white;
+      width: 100%;
+      position: fixed;
+      top: 0;
+      height: 64px;
+      z-index: 50;
+      display: flex;
+      align-items: center;
+      padding: 0 8px;
+      overflow: visible;
+    }
+    .button {
+      color: white;
+      background: transparent;
+      border: none;
+      padding: 8px 14px;
+      cursor: pointer;
+      text-decoration: none;
+      white-space: nowrap;
+      font-family: inherit;
+      font-size: 0.85rem;
+      vertical-align: middle;
+    }
+    #mainNav a:link, #mainNav a:visited { color: white; text-decoration: none; }
+    .button:hover { background: rgba(255,255,255,0.12); border-radius: 6px; }
+    .inline { display: inline-flex; align-items: center; }
+    .xlarge { font-size: 1.3rem; }
+    #mainNav .floatRight { margin-left: auto; }
+    .dropdown { position: relative; }
+    .dropdown-content {
+      position: absolute;
+      top: 100%;
+      right: 0;
+      background: #3c3880;
+      min-width: 170px;
+      z-index: 100;
+      box-shadow: 0 4px 12px rgba(0,0,0,.3);
+      border-radius: 0 0 8px 8px;
+    }
+    .dropdown-menuitem {
+      display: block;
+      padding: 9px 16px;
+      color: white;
+      text-decoration: none;
+      white-space: nowrap;
+      font-size: 0.82rem;
+    }
+    .dropdown-menuitem:hover { background: rgba(255,255,255,0.12); }
+    @media (max-width: 1024px) { #hor-nav { display: none; } }
+    @media (min-width: 1025px) { #drop-nav, #show-side { display: none; } }
+
+    /* Sidebar — matches homepage and Acknowledgements page */
+    #side {
+      position: sticky;
+      top: 64px;
+      width: 220px;
+      flex-shrink: 0;
+      align-self: flex-start;
+      max-height: calc(100vh - 64px);
+      overflow-y: auto;
+      background: #fff;
+      border-right: 1px solid rgba(119,136,153,0.15);
+      box-shadow: 2px 0 12px rgba(0,0,0,0.04);
+      padding: 0 0 2rem 0;
+    }
+    #side > div[style*="text-align: center"],
+    #side > div#manual {
+      background: #554FA0;
+      color: white !important;
+      font-weight: 600;
+      font-size: 0.78rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 0.65rem 1rem;
+      margin: 0;
+    }
+    #side dl { padding: 0.25rem 0.75rem 0 0.75rem; margin: 0; }
+    #side dt {
+      font-size: 0.82rem;
+      font-weight: 700;
+      margin: 0.65rem 0 0.1rem 0;
+      padding: 0;
+      color: #554FA0;
+      border: none;
+    }
+    #side dt a, #side dt a:visited { color: #554FA0 !important; font-weight: 700; }
+    #side dd {
+      font-size: 0.72rem;
+      color: #555;
+      line-height: 1.45;
+      margin: 0 0 0.35rem 0;
+      padding: 0 0 0.45rem 0;
+      border-bottom: 1px solid rgba(119,136,153,0.1);
+    }
+    #side dd a, #side dd a:visited { color: #554FA0 !important; font-weight: normal; }
+    #side h3 {
+      font-size: 0.72rem !important;
+      font-weight: 700 !important;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: #778899 !important;
+      padding: 0.85rem 0.75rem 0.25rem 0.75rem !important;
+      margin: 0 !important;
+      border: none !important;
+      background: none;
+    }
+    #side h4 {
+      font-size: 0.72rem !important;
+      color: #778899 !important;
+      font-weight: 600 !important;
+      padding: 0.35rem 0 0.1rem 0.4rem !important;
+      margin: 0 !important;
+      border: none !important;
+    }
+    #side ul { padding: 0 0 0 0.4rem; margin: 0; }
+    #side li { font-size: 0.74rem; padding: 0.12rem 0 0.12rem 0.3rem; border: none; color: #444; list-style: none; }
+    #side li a, #side li a:visited { color: #554FA0 !important; font-weight: normal; }
+    #side p { font-size: 0.72rem; color: #555; margin: 0.1rem 0 0.25rem 0; line-height: 1.4; }
+
+    /* Facelift content styles */
+    html { scroll-behavior: smooth; }
+    main h2 {
+      font-size: 1.15rem; font-weight: 800; color: #3c3880;
+      margin: 36px 0 12px; padding-bottom: 8px; border-bottom: 2px solid #e2e8f0;
+      scroll-margin-top: 80px;
+    }
+    main h3 { font-size: 0.95rem; font-weight: 800; color: #554FA0; margin: 20px 0 8px; scroll-margin-top: 80px; }
+    main p, main li { font-size: 0.85rem; color: #374151; line-height: 1.7; }
+    main p { margin: 0 0 12px; }
+    main ul.prose, main ol.prose { margin: 0 0 12px; padding-left: 1.4rem; }
+    main ul.prose { list-style: disc; }
+    main ol.prose { list-style: decimal; }
+    main code { font-size: 0.8em; background: #f1f0fa; color: #3c3880; padding: 1px 5px; border-radius: 4px; }
+    .hero { background: linear-gradient(135deg, #554FA0 0%, #3c3880 100%); border-radius: 12px; padding: 32px 36px; margin-bottom: 28px; }
+    .hero h1 { color: white; font-size: 1.75rem; font-weight: 800; margin: 0 0 10px; line-height: 1.2; border: none; text-align: left; }
+    .hero h1 .fa { color: #FFD700; margin-right: 10px; }
+    .hero p { color: rgba(255,255,255,0.88); font-size: 0.88rem; margin: 0 0 20px; line-height: 1.65; max-width: 560px; }
+    .hero p a { color: #FFD700; }
+    .hero-pills { display: flex; gap: 8px; flex-wrap: wrap; }
+    .hero-pill {
+      border: 1.5px solid rgba(255,255,255,0.55); color: white !important; font-size: 0.78rem;
+      padding: 6px 14px; border-radius: 8px; text-decoration: none; font-weight: 500;
+      background: rgba(255,255,255,0.1);
+    }
+    .hero-pill:hover { background: rgba(255,255,255,0.22); }
+    .hero-pill.primary { background: #FFD700; color: #3c3880 !important; font-weight: 700; border-color: #FFD700; }
+    .callout {
+      display: flex; gap: 14px; align-items: flex-start; background: #f1f0fa;
+      border-left: 4px solid #554FA0; border-radius: 8px; padding: 16px 18px; margin-bottom: 14px;
+    }
+    .callout > .fa { color: #554FA0; font-size: 1.4rem; margin-top: 2px; }
+    .callout h2 { margin: 0 0 6px; padding: 0; border: none; font-size: 1rem; }
+    .callout p:last-child { margin-bottom: 0; }
+    .note {
+      display: flex; gap: 12px; align-items: flex-start; background: #fff8db;
+      border-left: 4px solid #e0b100; border-radius: 8px; padding: 12px 16px; font-size: 0.82rem !important;
+    }
+    .note > .fa { color: #b38b00; font-size: 1.1rem; margin-top: 3px; }
+    .card-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 12px; margin-bottom: 14px; }
+    .card {
+      border: 1px solid #e2e8f0; border-top: 4px solid #554FA0; border-radius: 10px;
+      background: #fff; padding: 14px 16px; scroll-margin-top: 80px;
+    }
+    .card h3 { margin: 0 0 8px; display: flex; align-items: center; gap: 8px; }
+    .card p, .card li { font-size: 0.8rem; }
+    .card > :last-child { margin-bottom: 0; }
+    .chip-row { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 14px; padding: 0; list-style: none; }
+    .chip-row li, a.chip {
+      display: inline-flex; align-items: center; gap: 7px; font-size: 0.78rem; color: #3c3880 !important;
+      padding: 5px 12px; border: 1px solid #e2e8f0; border-radius: 999px; background: #f8f7fd; text-decoration: none;
+    }
+    a.chip:hover { background: #f1f0fa; }
+    .chip-row .fa { color: #554FA0; }
+    .col-table { width: 100%; max-width: 680px; border-collapse: collapse; font-size: 0.8rem; margin: 4px 0 14px; }
+    .col-table th { background: #f1f0fa; color: #554FA0; font-weight: 700; padding: 7px 12px; text-align: left; border: 1px solid #e2e8f0; }
+    .col-table td { padding: 6px 12px; border: 1px solid #e2e8f0; color: #374151; vertical-align: top; }
+    .col-table td:first-child { font-weight: 700; color: #3c3880; white-space: nowrap; }
+    .col-table tr:nth-child(even) td { background: #fafafa; }
+    .steps-wrap { display: flex; gap: 24px; align-items: flex-start; flex-wrap: wrap; }
+    .steps { counter-reset: step; list-style: none; margin: 0 0 12px; padding: 0; flex: 1 1 380px; min-width: 0; }
+    .steps > li { counter-increment: step; position: relative; padding: 4px 0 14px 46px; }
+    .steps > li::before {
+      content: counter(step); position: absolute; left: 0; top: 0; width: 30px; height: 30px; border-radius: 50%;
+      background: #554FA0; color: white; font-weight: 800; font-size: 0.85rem;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .steps > li::after { content: ""; position: absolute; left: 14px; top: 34px; bottom: 4px; width: 2px; background: #e2e8f0; }
+    .steps > li:last-child::after { display: none; }
+    .shot { flex: 0 1 380px; margin: 0; }
+    .shot.sticky { position: sticky; top: 84px; }
+    .shot img { width: 100%; height: auto; border-radius: 8px; border: 1px solid #e2e8f0; box-shadow: 0 4px 18px rgba(0,0,0,0.08); display: block; }
+    .shot figcaption { font-size: 0.72rem; color: #778899; text-align: center; margin-top: 8px; }
+    @media (max-width: 900px) { .shot.sticky { position: static; } }
+    .split { display: flex; gap: 24px; align-items: flex-start; flex-wrap: wrap; }
+    .split > .split-main { flex: 1 1 380px; min-width: 0; }
+    .link-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 10px; margin-bottom: 14px; }
+    .link-card {
+      display: flex; align-items: center; gap: 10px; padding: 12px 14px; font-size: 0.82rem; font-weight: 700;
+      border: 1px solid #e2e8f0; border-left: 4px solid #554FA0; border-radius: 8px; background: #fff;
+      color: #554FA0 !important; text-decoration: none;
+    }
+    .link-card:hover { box-shadow: 0 2px 12px rgba(85,79,160,0.12); }
+    .link-card small { display: block; font-weight: 400; color: #4b5563; font-size: 0.74rem; margin-top: 2px; }
+    .topic-card {
+      display: flex; gap: 14px; align-items: flex-start; padding: 14px 16px;
+      border: 1px solid #e2e8f0; border-left: 4px solid #554FA0; border-radius: 10px;
+      background: #fff; text-decoration: none; color: inherit !important;
+    }
+    a.topic-card:hover { box-shadow: 0 2px 14px rgba(85,79,160,0.14); border-left-color: #3c3880; }
+    .topic-icon {
+      width: 40px; height: 40px; flex-shrink: 0; border-radius: 10px; display: flex; align-items: center; justify-content: center;
+      background: linear-gradient(135deg, #554FA0 0%, #3c3880 100%); color: white; font-size: 1.1rem;
+    }
+    .topic-name { font-weight: 800; color: #554FA0; font-size: 0.88rem; margin: 1px 0 4px; }
+    .topic-desc { font-size: 0.77rem !important; color: #4b5563 !important; line-height: 1.5 !important; margin: 0 !important; }
+    .diagram { background: #fff; border: 1px solid #e2e8f0; border-radius: 10px; padding: 14px 16px; margin: 0; }
+    .diagram svg { width: 100%; height: auto; display: block; }
+    .diagram figcaption { font-size: 0.72rem; color: #778899; text-align: center; margin-top: 6px; }
+    .topic-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 12px; margin-bottom: 8px; }
+    .topic-card { scroll-margin-top: 80px; }
+    .topic-name a { text-decoration: none; }
+    .sys-grid { columns: 2 340px; column-gap: 14px; }
+    .sys-card { break-inside: avoid; border: 1px solid #e2e8f0; border-radius: 12px; padding: 12px 16px 6px; margin: 0 0 14px; background: #fff; }
+    .sys-card h3 { margin: 0 0 6px !important; padding: 0 !important; font-size: 0.92rem; }
+    .sys-card h3 a { text-decoration: none; }
+    .sys-card p { font-size: 0.8rem; color: #475569; margin: 0 0 6px; }
+    .sys-card ul { margin: 0 0 6px 18px; padding: 0; font-size: 0.8rem; }
+    .sys-card li { padding: 1px 0; }
+    .callout p { margin: 0 0 8px; }
+  </style>
+  <!--#include virtual="/help/en/parts/FaceliftSidebar.shtml" -->
+</head>
 <body>
-  <div id="container">
-    <!--#include virtual="../../../../help/en/parts/Header.shtml" -->
+  <!--#include virtual="/help/en/parts/Header.shtml" -->
 
-    <div id="mBody">
-      <!--#include virtual="Sidebar.shtml" -->
+  <div style="display: flex; padding-top: 64px; min-height: calc(100vh - 64px);">
+    <!--#include virtual="Sidebar.shtml" -->
 
-      <div id="mainContent">
-        <!-- Page Body -->
-
-        <h1>JMRI: Tools</h1>
-
+    <main style="flex: 1; min-width: 0; padding: 32px 24px 48px;">
+      <div class="hero">
+        <h1 id="TopOfPage"><i class="fa fa-wrench" aria-hidden="true"></i>JMRI Tools</h1>
         <p>JMRI provides a range of powerful tools for working with your layout:</p>
+        <div class="hero-pills">
+          <a class="hero-pill primary" href="#commontools">Common Tools &rarr;</a>
+          <a class="hero-pill" href="#blocktools">Block Tools</a>
+          <a class="hero-pill" href="#routingtools">Routing and Control Tools</a>
+          <a class="hero-pill" href="#othertools">Other Tools</a>
+          <a class="hero-pill" href="#systemSpecificTools">System-specific Tools</a>
+          <a class="hero-pill" href="#scripting">Scripting JMRI</a>
+        </div>
+      </div>
 
-        <ul>
-          <!-- TOC -->
+      <p>Or create your own tools by <a href="#scripting">Scripting JMRI</a>.</p>
 
-          <li>
-            <a href="#commontools">Common Tools</a>
-          </li>
+      <h2 id="commontools">Common tools</h2>
 
-          <li>
-            <a href="#blocktools">Block Tools</a>
-          </li>
+      <p>The following tools in the Tools menu work with most DCC hardware connections:</p>
 
-          <li>
-            <a href="#routingtools">Routing and Control Tools</a>
-          </li>
-
-          <li>
-            <a href="#systemSpecificTools">System-specific Tools</a>
-          </li>
-
-          <li>
-            <a href="#othertools">Other Tools</a>
-          </li>
-        </ul>
-
-        <p>Or create your own tools by <a href="#scripting">Scripting JMRI</a>.</p>
-
-        <h2 id="commontools">Common tools</h2>
-
-        <p>The following tools in the Tools menu work with most DCC hardware connections:</p>
-
-        <dl>
-          <dd>
-            <h3><a href="throttle/ThrottleMain.shtml">Throttles</a>
-            </h3>
-          </dd>
-
-          <dd>You can open multiple software Throttles to run your DCC locomotives.</dd>
-
-          <dd>
-            <h3><a href="Turnouts.shtml">Turnouts</a>
-            </h3>
-          </dd>
-
-          <dd>
-            JMRI calls just about any output to the layout a "Turnout". The Turnout object has 2
+      <div class="topic-grid">
+        <a class="topic-card" href="throttle/ThrottleMain.shtml">
+          <div class="topic-icon"><i class="fa fa-tachometer" aria-hidden="true"></i></div>
+          <div>
+            <div class="topic-name">Throttles</div>
+            <p class="topic-desc">You can open multiple software Throttles to run your DCC locomotives.</p>
+          </div>
+        </a>
+        <div class="topic-card">
+          <div class="topic-icon"><i class="fa fa-code-fork" aria-hidden="true"></i></div>
+          <div>
+            <div class="topic-name"><a href="Turnouts.shtml">Turnouts</a></div>
+            <p class="topic-desc">JMRI calls just about any output to the layout a "Turnout". The Turnout object has 2
             states: Closed (On) and Thrown (Off).<br>
             For outputs such as <a href="#lights">Lights</a> and <a href="#signals">Signals</a>
-            JMRI provides special objects (see below).
-          </dd>
+            JMRI provides special objects (see below).</p>
+          </div>
+        </div>
+        <a class="topic-card" href="Lights.shtml" id="lights">
+          <div class="topic-icon"><i class="fa fa-lightbulb-o" aria-hidden="true"></i></div>
+          <div>
+            <div class="topic-name">Lights</div>
+            <p class="topic-desc">Lights are digital output bits that function as on/off switches. Lights were created
+            to provide easy control for fascia panel lights and scenery lighting. Lights can also be
+            used for any purpose that requires an on/off switch. A light can be used, for example, to
+            activate an electromagnetic decoupler for a pre-determined time in response to a fascia
+            panel button.</p>
+          </div>
+        </a>
+        <a class="topic-card" href="Sensors.shtml">
+          <div class="topic-icon"><i class="fa fa-dot-circle-o" aria-hidden="true"></i></div>
+          <div>
+            <div class="topic-name">Sensors</div>
+            <p class="topic-desc">A Sensor is JMRI's way of representing an input from the layout.</p>
+          </div>
+        </a>
+        <a class="topic-card" href="signaling/index.shtml" id="signals">
+          <div class="topic-icon"><i class="fa fa-map-signs" aria-hidden="true"></i></div>
+          <div>
+            <div class="topic-name">Signals</div>
+            <p class="topic-desc">Signal Heads and Signal Masts are how JMRI represents and controls signals on a
+            layout. They are a specific kind of output device that can be set to various Appearances
+            (Red, Yellow, Green, Flashing Yellow, etc.) or Aspects (Stop, Clear, Approach limited
+            etc.) following prototype rules.</p>
+          </div>
+        </a>
+        <a class="topic-card" href="consisttool/ConsistTool.shtml">
+          <div class="topic-icon"><i class="fa fa-link" aria-hidden="true"></i></div>
+          <div>
+            <div class="topic-name">Consisting</div>
+            <p class="topic-desc">JMRI provides tools for managing locomotive consists.</p>
+          </div>
+        </a>
+        <a class="topic-card" href="Reporters.shtml">
+          <div class="topic-icon"><i class="fa fa-rss" aria-hidden="true"></i></div>
+          <div>
+            <div class="topic-name">Reporters</div>
+            <p class="topic-desc">Reporters are JMRI's way of representing information reported back from the layout
+            and can contain arbitrary information.</p>
+          </div>
+        </a>
+        <a class="topic-card" href="Memories.shtml">
+          <div class="topic-icon"><i class="fa fa-database" aria-hidden="true"></i></div>
+          <div>
+            <div class="topic-name">Memory Variables</div>
+            <p class="topic-desc">A JMRI Memory Variable can hold any type of object specified by the user.</p>
+          </div>
+        </a>
+      </div>
 
-          <dd>
-            <h3><a href="Lights.shtml" id="lights">Lights</a>
-            </h3>
-          </dd>
+      <h2 id="blocktools">Block Tools</h2>
 
-          <dd>Lights are digital output bits that function as on/off switches. Lights were created
-          to provide easy control for fascia panel lights and scenery lighting. Lights can also be
-          used for any purpose that requires an on/off switch. A light can be used, for example, to
-          activate an electromagnetic decoupler for a pre-determined time in response to a fascia
-          panel button.</dd>
-
-          <dd>
-            <h3><a href="Sensors.shtml">Sensors</a>
-            </h3>
-          </dd>
-
-          <dd>A Sensor is JMRI's way of representing an input from the layout.</dd>
-
-          <dd>
-            <h3><a href="signaling/index.shtml" id="signals">Signals</a>
-            </h3>
-          </dd>
-
-          <dd>Signal Heads and Signal Masts are how JMRI represents and controls signals on a
-          layout. They are a specific kind of output device that can be set to various Appearances
-          (Red, Yellow, Green, Flashing Yellow, etc.) or Aspects (Stop, Clear, Approach limited
-          etc.) following prototype rules.</dd>
-
-          <dd>
-            <h3><a href="consisttool/ConsistTool.shtml">Consisting</a>
-            </h3>
-          </dd>
-
-          <dd>JMRI provides tools for managing locomotive consists.</dd>
-
-          <dd>
-            <h3><a href="Reporters.shtml">Reporters</a>
-            </h3>
-          </dd>
-
-          <dd>Reporters are JMRI's way of representing information reported back from the layout
-          and can contain arbitrary information.</dd>
-
-          <dd>
-            <h3><a href="Memories.shtml">Memory Variables</a>
-            </h3>
-          </dd>
-
-          <dd>A JMRI Memory Variable can hold any type of object specified by the user.</dd>
-        </dl>
-
-        <h2 id="blocktools">Block Tools</h2>
-
-        <dl>
-          <dd>
-            <h3><a href="Blocks.shtml" id="blocks">Blocks</a>
-            </h3>
-          </dd>
-
-          <dd>Blocks are sections of track whose occupancy may be individually monitored in JMRI.
-          Dividing your track into Blocks is optional. Block occupancy is indicated by the state of
-          an occupancy Sensor.</dd>
-
-          <dd>
-            <h3><a href="Sections.shtml">Sections</a>
-            </h3>
-          </dd>
-
-          <dd>
-            A <strong>Section</strong> is a group of one or more connected <a href=
+      <div class="topic-grid">
+        <a class="topic-card" href="Blocks.shtml" id="blocks">
+          <div class="topic-icon"><i class="fa fa-square-o" aria-hidden="true"></i></div>
+          <div>
+            <div class="topic-name">Blocks</div>
+            <p class="topic-desc">Blocks are sections of track whose occupancy may be individually monitored in JMRI.
+            Dividing your track into Blocks is optional. Block occupancy is indicated by the state of
+            an occupancy Sensor.</p>
+          </div>
+        </a>
+        <div class="topic-card">
+          <div class="topic-icon"><i class="fa fa-th-large" aria-hidden="true"></i></div>
+          <div>
+            <div class="topic-name"><a href="Sections.shtml">Sections</a></div>
+            <p class="topic-desc">A <strong>Section</strong> is a group of one or more connected <a href=
             "Blocks.shtml">Blocks</a> that may be allocated to a Train traveling in a given
             direction. Sections were created to solve the direction problem that can occur when
-            using Blocks directly.
-          </dd>
-
-          <dd>
-            <h3><a href="Transits.shtml">Transits</a>
-            </h3>
-          </dd>
-
-          <dd>
-            A <strong>Transit</strong> is a group of two or more connected <strong><a href=
+            using Blocks directly.</p>
+          </div>
+        </div>
+        <div class="topic-card">
+          <div class="topic-icon"><i class="fa fa-exchange" aria-hidden="true"></i></div>
+          <div>
+            <div class="topic-name"><a href="Transits.shtml">Transits</a></div>
+            <p class="topic-desc">A <strong>Transit</strong> is a group of two or more connected <strong><a href=
             "Sections.shtml">Sections</a></strong> that describes a route around the layout of a
             Train traveling in a given direction. A Section may be in multiple Transits, and may be
             in a given Transit multiple times.<br>
             Transits and Sections are essential to <a href=
-            "../../package/jmri/jmrit/dispatcher/Dispatcher.shtml">Dispatcher</a>
-          </dd>
-        </dl>
+            "../../package/jmri/jmrit/dispatcher/Dispatcher.shtml">Dispatcher</a>.</p>
+          </div>
+        </div>
+      </div>
 
-        <h2 id="routingtools">Routing and Control Tools</h2>
+      <h2 id="routingtools">Routing and Control Tools</h2>
 
-        <dl>
-          <dd>
-            <h3><a href="Routes.shtml">Routes</a>
-            </h3>
-          </dd>
+      <div class="topic-grid">
+        <a class="topic-card" href="Routes.shtml">
+          <div class="topic-icon"><i class="fa fa-random" aria-hidden="true"></i></div>
+          <div>
+            <div class="topic-name">Routes</div>
+            <p class="topic-desc">Routes are a tool for driving multiple turnouts when something happens on the layout.
+            You can have a panel switch through all the Turnouts in your yard throat, etc. They can
+            also change the status of Sensors, play sound files, and invoke scripts. They have some
+            simple logic capabilities for deciding when to set the Route's outputs.</p>
+          </div>
+        </a>
+        <a class="topic-card" href="LRoutes.shtml">
+          <div class="topic-icon"><i class="fa fa-sitemap" aria-hidden="true"></i></div>
+          <div>
+            <div class="topic-name">LRoutes</div>
+            <p class="topic-desc">LRoutes extend the capabilities of Routes by implementing them as a Logix. LRoutes
+            can be defined with an unlimited number of Sensors, Turnouts, Lights, and/or SignalHeads
+            for actions or controls. LRoutes provide an easy starting point for creating new Logix
+            since they may be extended to include any of the Logix capabilities.</p>
+          </div>
+        </a>
+        <a class="topic-card" href="EntryExit.shtml">
+          <div class="topic-icon"><i class="fa fa-arrows-h" aria-hidden="true"></i></div>
+          <div>
+            <div class="topic-name">Entry/Exit (NX) Routing</div>
+            <p class="topic-desc"><strong>NX Routing</strong> allows you to build a dynamic valid path between two
+            locations on a Layout Editor panel.</p>
+          </div>
+        </a>
+        <a class="topic-card" href="Logix.shtml">
+          <div class="topic-icon"><i class="fa fa-cogs" aria-hidden="true"></i></div>
+          <div>
+            <div class="topic-name">Logix</div>
+            <p class="topic-desc">A <strong>Logix</strong> is a tool for entering powerful logical expressions that can
+            control parts of a layout. Each one can monitor multiple inputs and logical operations
+            through containing a number of Conditional expressions, each of which can take simple
+            actions. For more powerful control, combine the logical reasoning of a Logix with the
+            powerful output controls of a Route.</p>
+          </div>
+        </a>
+        <a class="topic-card" href="logixng/LogixNG.shtml">
+          <div class="topic-icon"><i class="fa fa-microchip" aria-hidden="true"></i></div>
+          <div>
+            <div class="topic-name">LogixNG</div>
+            <p class="topic-desc">The Next Generation of Logix capabilities with a modular structure for extending and
+            the ability to create more complex logic without scripting.</p>
+          </div>
+        </a>
+      </div>
 
-          <dd>Routes are a tool for driving multiple turnouts when something happens on the layout.
-          You can have a panel switch through all the Turnouts in your yard throat, etc. They can
-          also change the status of Sensors, play sound files, and invoke scripts. They have some
-          simple logic capabilities for deciding when to set the Route's outputs.</dd>
+      <h2 id="othertools">Other Tools</h2>
 
-          <dd>
-            <h3><a href="LRoutes.shtml">LRoutes</a>
-            </h3>
-          </dd>
-
-          <dd>LRoutes extend the capabilities of Routes by implementing them as a Logix. LRoutes
-          can be defined with an unlimited number of Sensors, Turnouts, Lights, and/or SignalHeads
-          for actions or controls. LRoutes provide an easy starting point for creating new Logix
-          since they may be extended to include any of the Logix capabilities.</dd>
-
-          <dd>
-            <h3><a href="EntryExit.shtml">Entry/Exit (NX) Routing</a>
-            </h3>
-          </dd>
-
-          <dd><strong>NX Routing</strong> allows you to build a dynamic valid path between two
-          locations on a Layout Editor panel.</dd>
-
-          <dd>
-            <h3><a href="Logix.shtml">Logix</a>
-            </h3>
-          </dd>
-
-          <dd>A <strong>Logix</strong> is a tool for entering powerful logical expressions that can
-          control parts of a layout. Each one can monitor multiple inputs and logical operations
-          through containing a number of Conditional expressions, each of which can take simple
-          actions. For more powerful control, combine the logical reasoning of a Logix with the
-          powerful output controls of a Route.</dd>
-
-          <dd>
-            <h3><a href="logixng/LogixNG.shtml">LogixNG</a>
-            </h3>
-          </dd>
-
-          <dd>The Next Generation of Logix capabilities with a modular structure for extending and
-          the ability to create more complex logic without scripting.</dd>
-        </dl>
-
-        <h2 id="othertools">Other Tools</h2>
-
-        <dl>
-          <dd>
-            <h3><a href="Audio.shtml">Audio</a>
-            </h3>
-          </dd>
-
-          <dd>JMRI audio objects hold information about sounds that can be played-back by the
-          computer.</dd>
-
-          <dd>
-            <h3><a href="fastclock/index.shtml">Fast Clocks</a>
-            </h3>
-          </dd>
-
-          <dd>JMRI can both provide various types of Fast Clocks on the computer screen, and also
-          work with the fast clocks already installed on your DCC layout.</dd>
-          <!-- Add ID Tags Routing -->
-
-          <dd>
-            <h3><a href="speedometer/index.shtml">Speedometer</a>
-            </h3>
-          </dd>
-
-          <dd>A tool for determining the scale speed of your locomotives. You can use this while
-          setting them up, to catch speeders, to match the running speeds of two locomotives before
-          running them in a consist or for whatever you'd like.</dd>
-
-          <dd>
-            <h3><a href="TimeTable.shtml">Timetable</a>
-            </h3>
-          </dd>
-
-          <dd>Create a timetable to manage train movements. Display a graph that can help schedule
-          meets.</dd>
-
-          <dd>
-            <h3><a href="vsd/index.shtml">Virtual Sound Decoder</a>
-            </h3>
-          </dd>
-
-          <dd>Provides throttle-controlled locomotive sound simulation without the need of an
-          on-board sound decoder.</dd>
-
-          <dd>
-            <h3><a href="../../package/jmri/jmrit/whereused/WhereUsed.shtml">Where Used</a>
-            </h3>
-          </dd>
-
-          <dd>Search JMRI for references to a selected item based on its type. For example, see
-          where a sensor is used.</dd>
-          <!-- Are these apps? -->
-
-          <dd>
-            <h3><a href="../../package/jmri/jmrit/dispatcher/Dispatcher.shtml">Dispatcher(Pro)</a>
-            </h3>
-          </dd>
-
-          <dd>
-            The Dispatcher tool provides functions and organizes information relating to
+      <div class="topic-grid">
+        <a class="topic-card" href="Audio.shtml">
+          <div class="topic-icon"><i class="fa fa-volume-up" aria-hidden="true"></i></div>
+          <div>
+            <div class="topic-name">Audio</div>
+            <p class="topic-desc">JMRI audio objects hold information about sounds that can be played-back by the
+            computer.</p>
+          </div>
+        </a>
+        <a class="topic-card" href="fastclock/index.shtml">
+          <div class="topic-icon"><i class="fa fa-clock-o" aria-hidden="true"></i></div>
+          <div>
+            <div class="topic-name">Fast Clocks</div>
+            <p class="topic-desc">JMRI can both provide various types of Fast Clocks on the computer screen, and also
+            work with the fast clocks already installed on your DCC layout.</p>
+          </div>
+        </a>
+        <a class="topic-card" href="speedometer/index.shtml">
+          <div class="topic-icon"><i class="fa fa-dashboard" aria-hidden="true"></i></div>
+          <div>
+            <div class="topic-name">Speedometer</div>
+            <p class="topic-desc">A tool for determining the scale speed of your locomotives. You can use this while
+            setting them up, to catch speeders, to match the running speeds of two locomotives before
+            running them in a consist or for whatever you'd like.</p>
+          </div>
+        </a>
+        <a class="topic-card" href="TimeTable.shtml">
+          <div class="topic-icon"><i class="fa fa-calendar" aria-hidden="true"></i></div>
+          <div>
+            <div class="topic-name">Timetable</div>
+            <p class="topic-desc">Create a timetable to manage train movements. Display a graph that can help schedule
+            meets.</p>
+          </div>
+        </a>
+        <a class="topic-card" href="vsd/index.shtml">
+          <div class="topic-icon"><i class="fa fa-music" aria-hidden="true"></i></div>
+          <div>
+            <div class="topic-name">Virtual Sound Decoder</div>
+            <p class="topic-desc">Provides throttle-controlled locomotive sound simulation without the need of an
+            on-board sound decoder.</p>
+          </div>
+        </a>
+        <a class="topic-card" href="../../package/jmri/jmrit/whereused/WhereUsed.shtml">
+          <div class="topic-icon"><i class="fa fa-search" aria-hidden="true"></i></div>
+          <div>
+            <div class="topic-name">Where Used</div>
+            <p class="topic-desc">Search JMRI for references to a selected item based on its type. For example, see
+            where a sensor is used.</p>
+          </div>
+        </a>
+        <div class="topic-card">
+          <div class="topic-icon"><i class="fa fa-train" aria-hidden="true"></i></div>
+          <div>
+            <div class="topic-name"><a href="../../package/jmri/jmrit/dispatcher/Dispatcher.shtml">Dispatcher(Pro)</a></div>
+            <p class="topic-desc">The Dispatcher tool provides functions and organizes information relating to
             dispatching trains on a model railroad layout. Its main function is the allocation of
             sections of track to various Trains running around the layout. This set of tools has
             evolved into a full <a href="../apps/DispatcherPro/index.shtml">DispatcherPro
-            application</a>.
-          </dd>
-
-          <dd>
-            <h3><a href="../apps/OperationsPro/index.shtml">Operations(Pro)</a>
-            </h3>
-          </dd>
-
-          <dd>
-            The Operations tool has evolved to an advanced OperationsPro application, allowing you
+            application</a>.</p>
+          </div>
+        </div>
+        <div class="topic-card">
+          <div class="topic-icon"><i class="fa fa-list-alt" aria-hidden="true"></i></div>
+          <div>
+            <div class="topic-name"><a href="../apps/OperationsPro/index.shtml">Operations(Pro)</a></div>
+            <p class="topic-desc">The Operations tool has evolved to an advanced OperationsPro application, allowing you
             to generate Trains and produce computer generated Manifests and Switch Lists for your
             railroad from a roster of rolling stock, schedules and destinations. This set of tools
             has evolved into a full <a href="../apps/OperationsPro/index.shtml">OperationsPro&trade;
-            application</a>.
-          </dd>
-        </dl>
-
-        <h2 id="systemSpecificTools">System-specific Tools</h2>
-        <!-- It would be better to let each system-specific toolset land on its own index page, some tools are not so lucky, yet -->
-
-        <h3><a href="../hardware/acela/index.shtml#tools">Acela Tools</a>
-        </h3>
-
-        <p>When JMRI is connected to a layout via this system, an <strong>Acela</strong> menu is
-        shown:</p>
-
-        <ul>
-          <li>
-            <a href="../../package/jmri/jmrix/acela/acelamon/AcelaMonFrame.shtml">Acela Monitor</a>
-          </li>
-
-          <li>
-            <a href="../../package/jmri/jmrix/acela/packetgen/AcelaPacketGenFrame.shtml">Send Acela
-            Packets</a>
-          </li>
-
-          <li>
-            <a href="../../package/jmri/jmrix/acela/nodeconfig/NodeConfigFrame.shtml">Configure
-            Nodes</a>
-          </li>
-        </ul>
-
-        <h3><a href="../hardware/bachrus/index.shtml#tools">Bachrus Tools</a>
-        </h3>
-
-        <p>When JMRI is connected to Bachrus MTS-DCC, you can use the:</p>
-
-        <ul>
-          <li>
-            <a href="../hardware/bachrus/index.shtml#tools">Speedo Console</a>
-          </li>
-        </ul>
-
-        <h3><a href="../hardware/cmri/CMRI.shtml">C/MRI Tools</a>
-        </h3>
-
-        <p>When JMRI is connected to a layout via this system, a <strong>CMRI</strong> menu is
-        shown:</p>
-
-        <ul>
-          <li>
-            <a href="../hardware/cmri/CMRI.shtml#L568">CMRI Network Manager (enable/disable
-            individual nodes)</a>
-          </li>
-
-          <li>
-            <a href="../hardware/cmri/CMRI.shtml#L597">CMRI Metrics</a>
-          </li>
-
-          <li>
-            <a href="../hardware/cmri/CMRI.shtml#L580">CMRI Monitor (displays traffic sent and
-            received to CMRI nodes)</a>
-          </li>
-
-          <li>
-            <a href="../hardware/cmri/CMRI.shtml#L268">Configure C/MRI Nodes</a>
-          </li>
-
-          <li>
-            <a href="../hardware/cmri/CMRI.shtml#L609">List Assignments (lists input/output bit
-            assignments for each node)</a>
-          </li>
-
-          <li>
-            <a href="../hardware/cmri/CMRI.shtml#L624">Run Diagnostic</a>
-          </li>
-        </ul>
-
-        <h3><a href="../hardware/can/index.shtml#tools">CAN Tools</a>
-        </h3>
-
-        <p>When JMRI is connected to a layout via CAN, the <strong>CAN</strong> menu contains:</p>
-
-        <ul>
-          <li>
-            <a href="../../package/jmri/jmrix/AbstractMonFrame.shtml">Monitor tool</a>
-          </li>
-
-          <li>
-            <a href="../../package/jmri/jmrix/can/swing/send/CanSendFrame.shtml">Send Frame
-            tool</a>
-          </li>
-        </ul>
-
-        <h3><a href="../hardware/can/cbus/index.shtml#tools">MERG CBUS Tools</a>
-        </h3>
-
-        <p>When JMRI is connected to a layout via CBUS, the <strong>MERG</strong> menu is
-        shown:</p>
-
-        <ul>
-          <li>Console</li>
-
-          <li>
-            <a href=
-            "../../package/jmri/jmrix/can/cbus/swing/console/CbusConsoleFrame.shtml#cbusSend">Send
-            Frame</a>
-          </li>
-
-          <li>
-            <a href=
-            "../../package/jmri/jmrix/can/cbus/swing/configtool/ConfigToolFrame.shtml">Event
-            Capture Tool</a>
-          </li>
-
-          <li>Event Table</li>
-
-          <li>
-            <a href="../../package/jmri/jmrix/can/cbus/swing/console/CbusConsoleFrame.shtml">Node
-            Config Tool</a>
-          </li>
-        </ul>
-
-        <h3><a href="../hardware/dcc-ex/index.shtml#tools">DCC-EX Tools (including DCC-EX EX-CommandStations)</a>
-        </h3>
-
-        <p>When JMRI is connected to a layout via DCC-EX (including DCC-EX EX-CommandStations), the <strong>DCC-EX</strong> menu is
-        shown:</p>
-
-        <ul>
-          <li>DCC-EX Traffic Monitor</li>
-
-          <li>Send DCC-EX Command</li>
-
-          <li>Track Current Meter</li>
-
-          <li>Configure Sensors and Turnouts</li>
-
-          <li>Load DCC-EX over TCP Server</li>
-        </ul>
-
-        <h3><a href="../hardware/easydcc/EasyDCC.shtml#tools">EasyDCC Tools</a>
-        </h3>
-
-        <p>When JMRI is connected to a layout via EasyDCC, the <strong>EasyDCC</strong> menu is
-        shown:</p>
-
-        <ul>
-          <li>Command Monitor</li>
-
-          <li>Send Command</li>
-        </ul>
-
-        <h3><a href="../hardware/ecos/index.shtml#tools">ESU ECoS Tools</a>
-        </h3>
-
-        <ul>
-          <li>Ecos Preferences</li>
-
-          <li>Command Generator</li>
-
-          <li>Ecos Status</li>
-        </ul>
-
-        <h3><a href="../hardware/grapevine/index.shtml#tools">Grapevine Tools</a>
-        </h3>
-
-        <p>When JMRI is connected to a layout via this system, the <strong>Grapevine</strong> menu
-        gives access to:</p>
-
-        <ul>
-          <li>
-            <a href="../../package/jmri/jmrix/grapevine/nodetable/NodeTableFrame.shtml">Node
-            Table</a>
-          </li>
-
-          <li>
-            <a href="../../package/jmri/jmrix/grapevine/nodeconfig/NodeConfigFrame.shtml">Configure
-            Nodes</a>
-          </li>
-        </ul>
-
-        <h3><a href="../hardware/loconet/Digitrax.shtml#tools">LocoNet (Digitrax) Tools</a>
-        </h3>
-
-        <p>A full range of tools are available from the <strong>LocoNet</strong> menu when JMRI is
-        connected to a (Digitrax) LocoNet DCC layout.<br>
-        You may also access them by double clicking the <strong>Loco Tools</strong> icon in the
-        JMRI installation folder. To name just a few:</p>
-        <!-- No (doubling/outdated) list here, just a link to the page -->
-
-        <ul>
-          <li>
-            <a href="../../package/jmri/jmrix/loconet/ds64/DS64TabbedPanel.shtml">DS64
-            Configuration Tool</a>
-          </li>
-
-          <li>
-            <a href="../../package/jmri/jmrix/loconet/locomon/LocoMonFrame.shtml">LocoNet
-            Monitor</a>
-          </li>
-
-          <li>
-            <a href="../../package/jmri/jmrix/loconet/soundloader/LoaderFrame.shtml">Sound
-            Loader</a>
-          </li>
-
-          <li>
-            <a href="../../package/jmri/jmrix/loconet/se8/SE8Frame.shtml">SE8C Configuration
-            Tool</a>
-          </li>
-
-          <li>
-            <a href="../../package/jmri/jmrix/loconet/slotmon/SlotMonFrame.shtml">Slot Monitor</a>
-          </li>
-        </ul>
-
-        <h3><a href="../hardware/marklin/index.shtml#tools">M&auml;rklin Tools</a>
-        </h3>
-
-        <ul>
-          <li>Monitor Marklin Commands</li>
-
-          <li>Send Marklin Commands</li>
-        </ul>
-
-        <h3><a href="../hardware/nce/NCE.shtml#tools">NCE Tools</a>
-        </h3>
-
-        <p>When JMRI is connected to a layout via this system, an <strong>NCE</strong> menu is
-        shown:</p>
-
-        <ul>
-          <li>
-            <a href="../../package/jmri/jmrix/nce/packetgen/NcePacketGenFrame.shtml">Send
-            Command</a>
-          </li>
-
-          <li>Send Macro</li>
-
-          <li>
-            <a href="../../package/jmri/jmrix/nce/macro/NceMacroEditFrame.shtml">Edit Macro</a>
-          </li>
-
-          <li>
-            <a href="../../package/jmri/jmrix/nce/consist/NceConsistEditFrame.shtml">Edit
-            Consist</a>
-          </li>
-
-          <li>
-            <a href="../../package/jmri/jmrix/nce/analyzer/NcePacketMonitorFrame.shtml">DCC Packet
-            Analyzer</a>
-          </li>
-
-          <li>
-            <a href="../../package/jmri/jmrix/nce/clockmon/ClockMonFrame.shtml">Monitor Clock</a>
-          </li>
-        </ul>
-
-        <h3><a href="../hardware/openlcb/index.shtml#tools">OpenLCB Tools</a>
-        </h3>
-
-        <p>When JMRI is connected to a layout via this system, an <strong>OpenLCB</strong> menu is
-        shown:</p>
-
-        <ul>
-          <li>Traffic Monitor</li>
-
-          <li>
-            <a href="../../package/jmri/jmrix/openlcb/swing/send/OpenLcbCanSendFrame.shtml">Send
-            Frame</a>
-          </li>
-
-          <li>
-            <a href=
-            "../../package/jmri/jmrix/openlcb/swing/networktree/NetworkTreePane.shtml">Configure
-            Nodes</a>
-          </li>
-
-          <li>Start Hub</li>
-
-          <li>
-            <a href="../../package/jmri/jmrix/openlcb/swing/downloader/LoaderFrame.shtml">Firmware
-            Update</a>
-          </li>
-        </ul>
-
-        <h3><a href="../hardware/rps/index.shtml#tools">RPS Tools</a>
-        </h3>
-
-        <p>When JMRI is connected to a layout with <a href="../hardware/rps/sensors.shtml">RPS
-        Sensors</a>, an <strong>RPS</strong> menu is shown:</p>
-
-        <ul>
-          <li>RPS Monitor</li>
-
-          <li>
-            <a href="../../package/jmri/jmrix/rps/aligntable/AlignTableFrame.shtml">Receiver
-            Control</a>
-          </li>
-
-          <li>
-            <a href="../../package/jmri/jmrix/rps/swing/polling/PollTableFrame.shtml">Polling
-            Control</a>
-          </li>
-
-          <li>
-            <a href="../../package/jmri/jmrix/rps/swing/debugger/DebuggerFrame.shtml">Debugger
-            Window</a>
-          </li>
-
-          <li>
-            <a href="../../package/jmri/jmrix/rps/trackingpanel/RpsTrackingFrame.shtml">Tracking
-            Display</a>
-          </li>
-
-          <li>
-            <a href="../../package/jmri/jmrix/rps/swing/soundset/SoundSetFrame.shtml">Sound Speed
-            Control</a>
-          </li>
-
-          <li>
-            <a href="../../package/jmri/jmrix/rps/reversealign/AlignmentPanel.shtml">RPS
-            Alignment</a>
-          </li>
-        </ul>
-
-        <h3><a href="../hardware/sprog/SPROG.shtml#tools">SPROG Tools</a>
-        </h3>
-
-        <p>When JMRI is connected to a layout with <a href=
-        "../hardware/sprog/SPROG.shtml">SPROG</a>, a <strong>SPROG</strong> menu is shown:</p>
-
-        <ul>
-          <li>
-            <a href="../../package/jmri/jmrix/sprog/sprogslotmon/SprogSlotMonFrame.shtml">SPROG
-            Slots Monitor</a>
-          </li>
-
-          <li>
-            <a href="../../package/jmri/jmrix/sprog/sprogmon/SprogMonFrame.shtml">SPROG Command
-            Monitor</a>
-          </li>
-
-          <li>
-            <a href="../../package/jmri/jmrix/sprog/packetgen/SprogPacketGenFrame.shtml">Send SPROG
-            Command</a>
-          </li>
-
-          <li>
-            <a href="../../package/jmri/jmrix/sprog/console/SprogConsoleFrame.shtml">SPROG
-            Console</a>
-          </li>
-
-          <li>
-            <a href="../../package/jmri/jmrix/sprog/update/SprogVersionFrame.shtml">Get SPROG
-            Firmware Version</a>
-          </li>
-
-          <li>
-            <a href="../hardware/sprog/SPROG.shtml#tools">SPROGx Firmware Update</a>
-          </li>
-        </ul>
-
-        <h3><a href="../hardware/XBee/index.shtml#tools">XBee Tools</a>
-        </h3>
-
-        <p>When JMRI is connected to a layout with <a href="../hardware/XBee/index.shtml">XBee</a>,
-        an <strong>XBee</strong> menu is shown:</p>
-
-        <ul>
-          <li>
-            <a href="../hardware/XBee/XBeeNodeConfigurationTool.shtml">XBee Node Configuration</a>
-          </li>
-        </ul>
-
-        <h3><a href="../hardware/XPressNet/index.shtml#tools">XPressNet (Lenz) Tools</a>
-        </h3>
-
-        <p>When JMRI is connected to a layout with <a href=
-        "../hardware/XPressNet/index.shtml">XPressNet</a>, an <strong>XPressNet</strong> menu is
-        shown:</p>
-
-        <ul>
-          <li>XPressNet Monitor</li>
-
-          <li>
-            <a href="../hardware/XPressNet/LZV100Configurationtool.shtml">LZV100 Configuration
-            Tool</a>
-          </li>
-
-          <li>
-            <a href="../hardware/XPressNet/LI101Configurationtool.shtml">LI101 Configuration
-            Tool</a>
-          </li>
-
-          <li>
-            <a href="../hardware/XPressNet/XNetSystemInformationtool.shtml">XPressNet System
-            Information</a>
-          </li>
-        </ul>
-        <!-- More system tools go here -->
-
-        <h2 id="scripting"><a href="scripting/index.shtml">Scripting JMRI</a>
-        </h2>
-        If JMRI lacks a preprogrammed tool to do what you want, you can write a Script that does
-        exactly what's needed, including user interaction. Instead of defining our own language,
-        <a href="scripting/index.shtml">JMRI Scripting</a> uses the "Python" language that's
-        commonly used in web development. Although it will take a little time to get used to it, in
-        the end it provides a lot of power to control your layout anyway you'd like.
-        <p>Run your own scripts or scripts shared by other JMRI users from the
-        <strong>Scripting</strong> {<em>Old: <strong>Panels</strong></em>} <strong>&rArr; Run
-        Script...</strong> menu.</p>
-        <!--#include virtual="/help/en/parts/Footer.shtml" -->
+            application</a>.</p>
+          </div>
+        </div>
       </div>
-      <!-- closes #mainContent-->
-    </div>
-    <!-- closes #mBody-->
+
+      <h2 id="systemSpecificTools">System-specific Tools</h2>
+      <!-- It would be better to let each system-specific toolset land on its own index page, some tools are not so lucky, yet -->
+
+      <div class="sys-grid">
+        <div class="sys-card">
+          <h3><a href="../hardware/acela/index.shtml#tools">Acela Tools</a></h3>
+          <p>When JMRI is connected to a layout via this system, an <strong>Acela</strong> menu is
+          shown:</p>
+          <ul>
+            <li><a href="../../package/jmri/jmrix/acela/acelamon/AcelaMonFrame.shtml">Acela Monitor</a></li>
+            <li><a href="../../package/jmri/jmrix/acela/packetgen/AcelaPacketGenFrame.shtml">Send Acela Packets</a></li>
+            <li><a href="../../package/jmri/jmrix/acela/nodeconfig/NodeConfigFrame.shtml">Configure Nodes</a></li>
+          </ul>
+        </div>
+        <div class="sys-card">
+          <h3><a href="../hardware/bachrus/index.shtml#tools">Bachrus Tools</a></h3>
+          <p>When JMRI is connected to Bachrus MTS-DCC, you can use the:</p>
+          <ul>
+            <li><a href="../hardware/bachrus/index.shtml#tools">Speedo Console</a></li>
+          </ul>
+        </div>
+        <div class="sys-card">
+          <h3><a href="../hardware/cmri/CMRI.shtml">C/MRI Tools</a></h3>
+          <p>When JMRI is connected to a layout via this system, a <strong>CMRI</strong> menu is
+          shown:</p>
+          <ul>
+            <li><a href="../hardware/cmri/CMRI.shtml#L568">CMRI Network Manager (enable/disable individual nodes)</a></li>
+            <li><a href="../hardware/cmri/CMRI.shtml#L597">CMRI Metrics</a></li>
+            <li><a href="../hardware/cmri/CMRI.shtml#L580">CMRI Monitor (displays traffic sent and received to CMRI nodes)</a></li>
+            <li><a href="../hardware/cmri/CMRI.shtml#L268">Configure C/MRI Nodes</a></li>
+            <li><a href="../hardware/cmri/CMRI.shtml#L609">List Assignments (lists input/output bit assignments for each node)</a></li>
+            <li><a href="../hardware/cmri/CMRI.shtml#L624">Run Diagnostic</a></li>
+          </ul>
+        </div>
+        <div class="sys-card">
+          <h3><a href="../hardware/can/index.shtml#tools">CAN Tools</a></h3>
+          <p>When JMRI is connected to a layout via CAN, the <strong>CAN</strong> menu contains:</p>
+          <ul>
+            <li><a href="../../package/jmri/jmrix/AbstractMonFrame.shtml">Monitor tool</a></li>
+            <li><a href="../../package/jmri/jmrix/can/swing/send/CanSendFrame.shtml">Send Frame tool</a></li>
+          </ul>
+        </div>
+        <div class="sys-card">
+          <h3><a href="../hardware/can/cbus/index.shtml#tools">MERG CBUS Tools</a></h3>
+          <p>When JMRI is connected to a layout via CBUS, the <strong>MERG</strong> menu is
+          shown:</p>
+          <ul>
+            <li>Console</li>
+            <li><a href="../../package/jmri/jmrix/can/cbus/swing/console/CbusConsoleFrame.shtml#cbusSend">Send Frame</a></li>
+            <li><a href="../../package/jmri/jmrix/can/cbus/swing/configtool/ConfigToolFrame.shtml">Event Capture Tool</a></li>
+            <li>Event Table</li>
+            <li><a href="../../package/jmri/jmrix/can/cbus/swing/console/CbusConsoleFrame.shtml">Node Config Tool</a></li>
+          </ul>
+        </div>
+        <div class="sys-card">
+          <h3><a href="../hardware/dcc-ex/index.shtml#tools">DCC-EX Tools (including DCC-EX EX-CommandStations)</a></h3>
+          <p>When JMRI is connected to a layout via DCC-EX (including DCC-EX EX-CommandStations), the <strong>DCC-EX</strong> menu is
+          shown:</p>
+          <ul>
+            <li>DCC-EX Traffic Monitor</li>
+            <li>Send DCC-EX Command</li>
+            <li>Track Current Meter</li>
+            <li>Configure Sensors and Turnouts</li>
+            <li>Load DCC-EX over TCP Server</li>
+          </ul>
+        </div>
+        <div class="sys-card">
+          <h3><a href="../hardware/easydcc/EasyDCC.shtml#tools">EasyDCC Tools</a></h3>
+          <p>When JMRI is connected to a layout via EasyDCC, the <strong>EasyDCC</strong> menu is
+          shown:</p>
+          <ul>
+            <li>Command Monitor</li>
+            <li>Send Command</li>
+          </ul>
+        </div>
+        <div class="sys-card">
+          <h3><a href="../hardware/ecos/index.shtml#tools">ESU ECoS Tools</a></h3>
+          <ul>
+            <li>Ecos Preferences</li>
+            <li>Command Generator</li>
+            <li>Ecos Status</li>
+          </ul>
+        </div>
+        <div class="sys-card">
+          <h3><a href="../hardware/grapevine/index.shtml#tools">Grapevine Tools</a></h3>
+          <p>When JMRI is connected to a layout via this system, the <strong>Grapevine</strong> menu
+          gives access to:</p>
+          <ul>
+            <li><a href="../../package/jmri/jmrix/grapevine/nodetable/NodeTableFrame.shtml">Node Table</a></li>
+            <li><a href="../../package/jmri/jmrix/grapevine/nodeconfig/NodeConfigFrame.shtml">Configure Nodes</a></li>
+          </ul>
+        </div>
+        <div class="sys-card">
+          <h3><a href="../hardware/loconet/Digitrax.shtml#tools">LocoNet (Digitrax) Tools</a></h3>
+          <p>A full range of tools are available from the <strong>LocoNet</strong> menu when JMRI is
+          connected to a (Digitrax) LocoNet DCC layout.<br>
+          You may also access them by double clicking the <strong>Loco Tools</strong> icon in the
+          JMRI installation folder. To name just a few:</p>
+          <ul>
+            <li><a href="../../package/jmri/jmrix/loconet/ds64/DS64TabbedPanel.shtml">DS64 Configuration Tool</a></li>
+            <li><a href="../../package/jmri/jmrix/loconet/locomon/LocoMonFrame.shtml">LocoNet Monitor</a></li>
+            <li><a href="../../package/jmri/jmrix/loconet/soundloader/LoaderFrame.shtml">Sound Loader</a></li>
+            <li><a href="../../package/jmri/jmrix/loconet/se8/SE8Frame.shtml">SE8C Configuration Tool</a></li>
+            <li><a href="../../package/jmri/jmrix/loconet/slotmon/SlotMonFrame.shtml">Slot Monitor</a></li>
+          </ul>
+        </div>
+        <div class="sys-card">
+          <h3><a href="../hardware/marklin/index.shtml#tools">M&auml;rklin Tools</a></h3>
+          <ul>
+            <li>Monitor Marklin Commands</li>
+            <li>Send Marklin Commands</li>
+          </ul>
+        </div>
+        <div class="sys-card">
+          <h3><a href="../hardware/nce/NCE.shtml#tools">NCE Tools</a></h3>
+          <p>When JMRI is connected to a layout via this system, an <strong>NCE</strong> menu is
+          shown:</p>
+          <ul>
+            <li><a href="../../package/jmri/jmrix/nce/packetgen/NcePacketGenFrame.shtml">Send Command</a></li>
+            <li>Send Macro</li>
+            <li><a href="../../package/jmri/jmrix/nce/macro/NceMacroEditFrame.shtml">Edit Macro</a></li>
+            <li><a href="../../package/jmri/jmrix/nce/consist/NceConsistEditFrame.shtml">Edit Consist</a></li>
+            <li><a href="../../package/jmri/jmrix/nce/analyzer/NcePacketMonitorFrame.shtml">DCC Packet Analyzer</a></li>
+            <li><a href="../../package/jmri/jmrix/nce/clockmon/ClockMonFrame.shtml">Monitor Clock</a></li>
+          </ul>
+        </div>
+        <div class="sys-card">
+          <h3><a href="../hardware/openlcb/index.shtml#tools">OpenLCB Tools</a></h3>
+          <p>When JMRI is connected to a layout via this system, an <strong>OpenLCB</strong> menu is
+          shown:</p>
+          <ul>
+            <li>Traffic Monitor</li>
+            <li><a href="../../package/jmri/jmrix/openlcb/swing/send/OpenLcbCanSendFrame.shtml">Send Frame</a></li>
+            <li><a href="../../package/jmri/jmrix/openlcb/swing/networktree/NetworkTreePane.shtml">Configure Nodes</a></li>
+            <li>Start Hub</li>
+            <li><a href="../../package/jmri/jmrix/openlcb/swing/downloader/LoaderFrame.shtml">Firmware Update</a></li>
+          </ul>
+        </div>
+        <div class="sys-card">
+          <h3><a href="../hardware/rps/index.shtml#tools">RPS Tools</a></h3>
+          <p>When JMRI is connected to a layout with <a href="../hardware/rps/sensors.shtml">RPS
+          Sensors</a>, an <strong>RPS</strong> menu is shown:</p>
+          <ul>
+            <li>RPS Monitor</li>
+            <li><a href="../../package/jmri/jmrix/rps/aligntable/AlignTableFrame.shtml">Receiver Control</a></li>
+            <li><a href="../../package/jmri/jmrix/rps/swing/polling/PollTableFrame.shtml">Polling Control</a></li>
+            <li><a href="../../package/jmri/jmrix/rps/swing/debugger/DebuggerFrame.shtml">Debugger Window</a></li>
+            <li><a href="../../package/jmri/jmrix/rps/trackingpanel/RpsTrackingFrame.shtml">Tracking Display</a></li>
+            <li><a href="../../package/jmri/jmrix/rps/swing/soundset/SoundSetFrame.shtml">Sound Speed Control</a></li>
+            <li><a href="../../package/jmri/jmrix/rps/reversealign/AlignmentPanel.shtml">RPS Alignment</a></li>
+          </ul>
+        </div>
+        <div class="sys-card">
+          <h3><a href="../hardware/sprog/SPROG.shtml#tools">SPROG Tools</a></h3>
+          <p>When JMRI is connected to a layout with <a href=
+          "../hardware/sprog/SPROG.shtml">SPROG</a>, a <strong>SPROG</strong> menu is shown:</p>
+          <ul>
+            <li><a href="../../package/jmri/jmrix/sprog/sprogslotmon/SprogSlotMonFrame.shtml">SPROG Slots Monitor</a></li>
+            <li><a href="../../package/jmri/jmrix/sprog/sprogmon/SprogMonFrame.shtml">SPROG Command Monitor</a></li>
+            <li><a href="../../package/jmri/jmrix/sprog/packetgen/SprogPacketGenFrame.shtml">Send SPROG Command</a></li>
+            <li><a href="../../package/jmri/jmrix/sprog/console/SprogConsoleFrame.shtml">SPROG Console</a></li>
+            <li><a href="../../package/jmri/jmrix/sprog/update/SprogVersionFrame.shtml">Get SPROG Firmware Version</a></li>
+            <li><a href="../hardware/sprog/SPROG.shtml#tools">SPROGx Firmware Update</a></li>
+          </ul>
+        </div>
+        <div class="sys-card">
+          <h3><a href="../hardware/XBee/index.shtml#tools">XBee Tools</a></h3>
+          <p>When JMRI is connected to a layout with <a href="../hardware/XBee/index.shtml">XBee</a>,
+          an <strong>XBee</strong> menu is shown:</p>
+          <ul>
+            <li><a href="../hardware/XBee/XBeeNodeConfigurationTool.shtml">XBee Node Configuration</a></li>
+          </ul>
+        </div>
+        <div class="sys-card">
+          <h3><a href="../hardware/XPressNet/index.shtml#tools">XPressNet (Lenz) Tools</a></h3>
+          <p>When JMRI is connected to a layout with <a href=
+          "../hardware/XPressNet/index.shtml">XPressNet</a>, an <strong>XPressNet</strong> menu is
+          shown:</p>
+          <ul>
+            <li>XPressNet Monitor</li>
+            <li><a href="../hardware/XPressNet/LZV100Configurationtool.shtml">LZV100 Configuration Tool</a></li>
+            <li><a href="../hardware/XPressNet/LI101Configurationtool.shtml">LI101 Configuration Tool</a></li>
+            <li><a href="../hardware/XPressNet/XNetSystemInformationtool.shtml">XPressNet System Information</a></li>
+          </ul>
+        </div>
+      </div>
+      <!-- More system tools go here -->
+
+      <h2 id="scripting"><a href="scripting/index.shtml">Scripting JMRI</a></h2>
+
+      <div class="callout">
+        <i class="fa fa-code" aria-hidden="true"></i>
+        <div>
+          <p>If JMRI lacks a preprogrammed tool to do what you want, you can write a Script that does
+          exactly what's needed, including user interaction. Instead of defining our own language,
+          <a href="scripting/index.shtml">JMRI Scripting</a> uses the "Python" language that's
+          commonly used in web development. Although it will take a little time to get used to it, in
+          the end it provides a lot of power to control your layout any way you'd like.</p>
+          <p>Run your own scripts or scripts shared by other JMRI users from the
+          <strong>Scripting</strong> {<em>Old: <strong>Panels</strong></em>} <strong>&rArr; Run
+          Script...</strong> menu.</p>
+        </div>
+      </div>
+
+      <!--#include virtual="/help/en/parts/Footer.shtml" -->
+    </main>
+    <!-- closes main -->
   </div>
-  <!-- closes #container -->
-  <script src="/js/help.js"></script>
+  <!-- closes layout -->
 </body>
 </html>
