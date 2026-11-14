@@ -1,26 +1,295 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta name="generator" content="HTML Tidy for HTML5 for Apple macOS version 5.8.0">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>JMRI: Entry/Exit (NX) Documentation</title>
   <meta name="author" content="Kevin Dickerson">
-  <meta name="keywords" content=
-  "hardware layout java model railroad JMRI nx entryexit entry exit routing interlocking">
-  <!--#include virtual="/help/en/parts/Style.shtml" -->
+  <meta name="keywords" content="hardware layout java model railroad JMRI nx entryexit entry exit routing interlocking">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+  <link rel="icon" href="/images/jmri.ico" type="image/png">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="/js/help.js"></script>
+  <style>
+    /* Base */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; font-family: Verdana, sans-serif; font-size: 90%; color: #1e293b; }
+    a:link { color: #554FA0; }
+    a:visited { color: #090051; }
+    a:hover { color: #7b74c8; }
+    .skipLink { position: absolute; left: -999px; width: 990px; }
+
+    /* Fixed nav bar — styles Header.shtml's markup */
+    #mainNav {
+      background: #554FA0;
+      color: white;
+      width: 100%;
+      position: fixed;
+      top: 0;
+      height: 64px;
+      z-index: 50;
+      display: flex;
+      align-items: center;
+      padding: 0 8px;
+      overflow: visible;
+    }
+    .button {
+      color: white;
+      background: transparent;
+      border: none;
+      padding: 8px 14px;
+      cursor: pointer;
+      text-decoration: none;
+      white-space: nowrap;
+      font-family: inherit;
+      font-size: 0.85rem;
+      vertical-align: middle;
+    }
+    #mainNav a:link, #mainNav a:visited { color: white; text-decoration: none; }
+    .button:hover { background: rgba(255,255,255,0.12); border-radius: 6px; }
+    .inline { display: inline-flex; align-items: center; }
+    .xlarge { font-size: 1.3rem; }
+    #mainNav .floatRight { margin-left: auto; }
+    .dropdown { position: relative; }
+    .dropdown-content {
+      position: absolute;
+      top: 100%;
+      right: 0;
+      background: #3c3880;
+      min-width: 170px;
+      z-index: 100;
+      box-shadow: 0 4px 12px rgba(0,0,0,.3);
+      border-radius: 0 0 8px 8px;
+    }
+    .dropdown-menuitem {
+      display: block;
+      padding: 9px 16px;
+      color: white;
+      text-decoration: none;
+      white-space: nowrap;
+      font-size: 0.82rem;
+    }
+    .dropdown-menuitem:hover { background: rgba(255,255,255,0.12); }
+    @media (max-width: 1024px) { #hor-nav { display: none; } }
+    @media (min-width: 1025px) { #drop-nav, #show-side { display: none; } }
+
+    /* Sidebar — matches homepage and Acknowledgements page */
+    #side {
+      position: sticky;
+      top: 64px;
+      width: 220px;
+      flex-shrink: 0;
+      align-self: flex-start;
+      max-height: calc(100vh - 64px);
+      overflow-y: auto;
+      background: #fff;
+      border-right: 1px solid rgba(119,136,153,0.15);
+      box-shadow: 2px 0 12px rgba(0,0,0,0.04);
+      padding: 0 0 2rem 0;
+    }
+    #side > div[style*="text-align: center"],
+    #side > div#manual {
+      background: #554FA0;
+      color: white !important;
+      font-weight: 600;
+      font-size: 0.78rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 0.65rem 1rem;
+      margin: 0;
+    }
+    #side dl { padding: 0.25rem 0.75rem 0 0.75rem; margin: 0; }
+    #side dt {
+      font-size: 0.82rem;
+      font-weight: 700;
+      margin: 0.65rem 0 0.1rem 0;
+      padding: 0;
+      color: #554FA0;
+      border: none;
+    }
+    #side dt a, #side dt a:visited { color: #554FA0 !important; font-weight: 700; }
+    #side dd {
+      font-size: 0.72rem;
+      color: #555;
+      line-height: 1.45;
+      margin: 0 0 0.35rem 0;
+      padding: 0 0 0.45rem 0;
+      border-bottom: 1px solid rgba(119,136,153,0.1);
+    }
+    #side dd a, #side dd a:visited { color: #554FA0 !important; font-weight: normal; }
+    #side h3 {
+      font-size: 0.72rem !important;
+      font-weight: 700 !important;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: #778899 !important;
+      padding: 0.85rem 0.75rem 0.25rem 0.75rem !important;
+      margin: 0 !important;
+      border: none !important;
+      background: none;
+    }
+    #side h4 {
+      font-size: 0.72rem !important;
+      color: #778899 !important;
+      font-weight: 600 !important;
+      padding: 0.35rem 0 0.1rem 0.4rem !important;
+      margin: 0 !important;
+      border: none !important;
+    }
+    #side ul { padding: 0 0 0 0.4rem; margin: 0; }
+    #side li { font-size: 0.74rem; padding: 0.12rem 0 0.12rem 0.3rem; border: none; color: #444; list-style: none; }
+    #side li a, #side li a:visited { color: #554FA0 !important; font-weight: normal; }
+    #side p { font-size: 0.72rem; color: #555; margin: 0.1rem 0 0.25rem 0; line-height: 1.4; }
+
+    /* Facelift content styles */
+    html { scroll-behavior: smooth; }
+    main h2 {
+      font-size: 1.15rem; font-weight: 800; color: #3c3880;
+      margin: 36px 0 12px; padding-bottom: 8px; border-bottom: 2px solid #e2e8f0;
+      scroll-margin-top: 80px;
+    }
+    main h3 { font-size: 0.95rem; font-weight: 800; color: #554FA0; margin: 20px 0 8px; scroll-margin-top: 80px; }
+    main p, main li { font-size: 0.85rem; color: #374151; line-height: 1.7; }
+    main p { margin: 0 0 12px; }
+    main ul.prose, main ol.prose { margin: 0 0 12px; padding-left: 1.4rem; }
+    main ul.prose { list-style: disc; }
+    main ol.prose { list-style: decimal; }
+    main code { font-size: 0.8em; background: #f1f0fa; color: #3c3880; padding: 1px 5px; border-radius: 4px; }
+    .hero { background: linear-gradient(135deg, #554FA0 0%, #3c3880 100%); border-radius: 12px; padding: 32px 36px; margin-bottom: 28px; }
+    .hero h1 { color: white; font-size: 1.75rem; font-weight: 800; margin: 0 0 10px; line-height: 1.2; border: none; text-align: left; }
+    .hero h1 .fa { color: #FFD700; margin-right: 10px; }
+    .hero p { color: rgba(255,255,255,0.88); font-size: 0.88rem; margin: 0 0 20px; line-height: 1.65; max-width: 560px; }
+    .hero p a { color: #FFD700; }
+    .hero-pills { display: flex; gap: 8px; flex-wrap: wrap; }
+    .hero-pill {
+      border: 1.5px solid rgba(255,255,255,0.55); color: white !important; font-size: 0.78rem;
+      padding: 6px 14px; border-radius: 8px; text-decoration: none; font-weight: 500;
+      background: rgba(255,255,255,0.1);
+    }
+    .hero-pill:hover { background: rgba(255,255,255,0.22); }
+    .hero-pill.primary { background: #FFD700; color: #3c3880 !important; font-weight: 700; border-color: #FFD700; }
+    .callout {
+      display: flex; gap: 14px; align-items: flex-start; background: #f1f0fa;
+      border-left: 4px solid #554FA0; border-radius: 8px; padding: 16px 18px; margin-bottom: 14px;
+    }
+    .callout > .fa { color: #554FA0; font-size: 1.4rem; margin-top: 2px; }
+    .callout h2 { margin: 0 0 6px; padding: 0; border: none; font-size: 1rem; }
+    .callout p:last-child { margin-bottom: 0; }
+    .note {
+      display: flex; gap: 12px; align-items: flex-start; background: #fff8db;
+      border-left: 4px solid #e0b100; border-radius: 8px; padding: 12px 16px; font-size: 0.82rem !important;
+    }
+    .note > .fa { color: #b38b00; font-size: 1.1rem; margin-top: 3px; }
+    .card-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 12px; margin-bottom: 14px; }
+    .card {
+      border: 1px solid #e2e8f0; border-top: 4px solid #554FA0; border-radius: 10px;
+      background: #fff; padding: 14px 16px; scroll-margin-top: 80px;
+    }
+    .card h3 { margin: 0 0 8px; display: flex; align-items: center; gap: 8px; }
+    .card p, .card li { font-size: 0.8rem; }
+    .card > :last-child { margin-bottom: 0; }
+    .chip-row { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 14px; padding: 0; list-style: none; }
+    .chip-row li, a.chip {
+      display: inline-flex; align-items: center; gap: 7px; font-size: 0.78rem; color: #3c3880 !important;
+      padding: 5px 12px; border: 1px solid #e2e8f0; border-radius: 999px; background: #f8f7fd; text-decoration: none;
+    }
+    a.chip:hover { background: #f1f0fa; }
+    .chip-row .fa { color: #554FA0; }
+    .col-table { width: 100%; max-width: 680px; border-collapse: collapse; font-size: 0.8rem; margin: 4px 0 14px; }
+    .col-table th { background: #f1f0fa; color: #554FA0; font-weight: 700; padding: 7px 12px; text-align: left; border: 1px solid #e2e8f0; }
+    .col-table td { padding: 6px 12px; border: 1px solid #e2e8f0; color: #374151; vertical-align: top; }
+    .col-table td:first-child { font-weight: 700; color: #3c3880; white-space: nowrap; }
+    .col-table tr:nth-child(even) td { background: #fafafa; }
+    .steps-wrap { display: flex; gap: 24px; align-items: flex-start; flex-wrap: wrap; }
+    .steps { counter-reset: step; list-style: none; margin: 0 0 12px; padding: 0; flex: 1 1 380px; min-width: 0; }
+    .steps > li { counter-increment: step; position: relative; padding: 4px 0 14px 46px; }
+    .steps > li::before {
+      content: counter(step); position: absolute; left: 0; top: 0; width: 30px; height: 30px; border-radius: 50%;
+      background: #554FA0; color: white; font-weight: 800; font-size: 0.85rem;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .steps > li::after { content: ""; position: absolute; left: 14px; top: 34px; bottom: 4px; width: 2px; background: #e2e8f0; }
+    .steps > li:last-child::after { display: none; }
+    .shot { flex: 0 1 380px; margin: 0; }
+    .shot.sticky { position: sticky; top: 84px; }
+    .shot img { width: 100%; height: auto; border-radius: 8px; border: 1px solid #e2e8f0; box-shadow: 0 4px 18px rgba(0,0,0,0.08); display: block; }
+    .shot figcaption { font-size: 0.72rem; color: #778899; text-align: center; margin-top: 8px; }
+    @media (max-width: 900px) { .shot.sticky { position: static; } }
+    .split { display: flex; gap: 24px; align-items: flex-start; flex-wrap: wrap; }
+    .split > .split-main { flex: 1 1 380px; min-width: 0; }
+    .link-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 10px; margin-bottom: 14px; }
+    .link-card {
+      display: flex; align-items: center; gap: 10px; padding: 12px 14px; font-size: 0.82rem; font-weight: 700;
+      border: 1px solid #e2e8f0; border-left: 4px solid #554FA0; border-radius: 8px; background: #fff;
+      color: #554FA0 !important; text-decoration: none;
+    }
+    .link-card:hover { box-shadow: 0 2px 12px rgba(85,79,160,0.12); }
+    .link-card small { display: block; font-weight: 400; color: #4b5563; font-size: 0.74rem; margin-top: 2px; }
+    .topic-card {
+      display: flex; gap: 14px; align-items: flex-start; padding: 14px 16px;
+      border: 1px solid #e2e8f0; border-left: 4px solid #554FA0; border-radius: 10px;
+      background: #fff; text-decoration: none; color: inherit !important;
+    }
+    a.topic-card:hover { box-shadow: 0 2px 14px rgba(85,79,160,0.14); border-left-color: #3c3880; }
+    .topic-icon {
+      width: 40px; height: 40px; flex-shrink: 0; border-radius: 10px; display: flex; align-items: center; justify-content: center;
+      background: linear-gradient(135deg, #554FA0 0%, #3c3880 100%); color: white; font-size: 1.1rem;
+    }
+    .topic-name { font-weight: 800; color: #554FA0; font-size: 0.88rem; margin: 1px 0 4px; }
+    .topic-desc { font-size: 0.77rem !important; color: #4b5563 !important; line-height: 1.5 !important; margin: 0 !important; }
+    .diagram { background: #fff; border: 1px solid #e2e8f0; border-radius: 10px; padding: 14px 16px; margin: 0; }
+    .diagram svg { width: 100%; height: auto; display: block; }
+    .diagram figcaption { font-size: 0.72rem; color: #778899; text-align: center; margin-top: 6px; }
+    .fig { margin: 0 0 14px; }
+    .fig img { max-width: 100%; height: auto; border-radius: 8px; border: 1px solid #e2e8f0; box-shadow: 0 4px 18px rgba(0,0,0,0.08); display: block; }
+    .fig figcaption { font-size: 0.72rem; color: #778899; margin-top: 6px; }
+    .gallery { display: flex; gap: 16px; flex-wrap: wrap; align-items: flex-start; margin: 0 0 14px; }
+    .gallery .fig { margin: 0; flex: 0 1 auto; }
+    .card .fig { margin: 12px auto 0; }
+    .card .fig figcaption { text-align: center; }
+    .steps > li .fig { margin: 4px 0 6px; }
+    .steps-title { display: block; font-weight: 800; color: #3c3880; font-size: 0.88rem; margin-bottom: 4px; }
+    .matrix { border-collapse: collapse; font-size: 0.8rem; margin: 4px 0 16px; width: 100%; max-width: 640px; }
+    .matrix th { background: #f1f0fa; color: #554FA0; font-weight: 700; padding: 8px 10px; border: 1px solid #e2e8f0; text-align: center; }
+    .matrix th:first-child { text-align: left; }
+    .matrix td { padding: 7px 10px; border: 1px solid #e2e8f0; text-align: center; color: #374151; }
+    .matrix td:first-child { text-align: left; font-weight: 700; color: #3c3880; }
+    .matrix .y { color: #16a34a; font-size: 1rem; }
+    .matrix .n { color: #cbd5e1; }
+    .card .lvl { font-size: 0.65rem; font-weight: 800; color: white; background: #554FA0; border-radius: 999px; width: 22px; height: 22px;
+      display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; }
+    .since-chip { display: inline-block; font-size: 0.68rem; font-weight: 700; color: #554FA0; background: #f1f0fa; border: 1px solid #d9d6f0; border-radius: 999px; padding: 1px 9px; margin-right: 6px; }
+    .opt-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 10px; margin: 0 0 14px; }
+    .opt { border: 1px solid #e2e8f0; border-radius: 10px; padding: 12px 14px; background: #fff; }
+    .opt-name { display: inline-block; font-size: 0.75rem; font-weight: 700; color: #3c3880; background: #f1f0fa; border: 1px solid #d9d6f0; border-radius: 6px; padding: 2px 10px; margin-bottom: 6px; }
+    .opt p { font-size: 0.78rem !important; margin: 0 !important; line-height: 1.55 !important; }
+    .nx-diagram text { font-family: Verdana, sans-serif; }
+  </style>
 </head>
 <body>
   <!--#include virtual="/help/en/parts/Header.shtml" -->
 
-  <div id="mBody">
+  <div style="display: flex; padding-top: 64px; min-height: calc(100vh - 64px);">
     <!--#include virtual="Sidebar.shtml" -->
 
-    <div id="mainContent">
-      <h1>JMRI: Entry/Exit (NX) Routing Documentation</h1>
+    <main style="flex: 1; min-width: 0; padding: 32px 24px 48px;">
+      <div class="hero">
+        <h1 id="TopOfPage"><i class="fa fa-crosshairs" aria-hidden="true"></i>JMRI&reg; Entry/Exit (NX) Routing</h1>
+        <p>NX Routing builds a dynamic valid path between two locations on a Layout Editor panel.</p>
+        <div class="hero-pills">
+          <a class="hero-pill primary" href="#nxtypes">NX types &rarr;</a>
+          <a class="hero-pill" href="#setup">Setting up</a>
+          <a class="hero-pill" href="#generate">Generating pairs</a>
+          <a class="hero-pill" href="#usage">Usage</a>
+          <a class="hero-pill" href="#stacking">Route stacking</a>
+          <a class="hero-pill" href="#logix">Logix/LogixNG</a>
+        </div>
+      </div>
 
-      <p>Note: References to "<strong>turnout</strong>" in this documentation include all types,
-      including slips and cross-overs.</p>
+      <p class="note"><i class="fa fa-info-circle" aria-hidden="true"></i><span>Note: References to "<strong>turnout</strong>" in this documentation include all types,
+      including slips and cross-overs.</span></p>
 
-      <h2>Overview</h2>
+      <h2 id="overview">Overview</h2>
 
       <p>NX Routing builds a dynamic valid path between two locations on a Layout Editor panel. The
       path can traverse a number of Turnouts and different <a href="Blocks.shtml">Blocks</a>.
@@ -31,178 +300,221 @@
       sensors was created with the type set to <strong>Full Interlock</strong>, then the blocks
       will be reserved and will display a different track color.</p>
 
+      <figure class="diagram" style="max-width: 640px; margin-bottom: 16px;">
+          <svg class="nx-diagram" viewBox="0 0 600 120" role="img" aria-label="Select an entry sensor, then an exit sensor; JMRI finds a clear path and sets the turnouts">
+            <path d="M150,70 L200,32 H360 L410,70" fill="none" stroke="#cbd5e1" stroke-width="5"/>
+            <circle cx="410" cy="70" r="5" fill="#3c3880"/>
+            <line x1="40" y1="70" x2="560" y2="70" stroke="#554FA0" stroke-width="6" stroke-linecap="round"/>
+            <line x1="150" y1="70" x2="300" y2="70" stroke="#FFD700" stroke-width="6"/>
+            <line x1="300" y1="70" x2="460" y2="70" stroke="#FFD700" stroke-width="6"/>
+            <g stroke="#1f2937" stroke-width="2"><line x1="100" y1="60" x2="100" y2="80"/><line x1="460" y1="60" x2="460" y2="80"/></g>
+            <rect x="88" y="84" width="24" height="16" rx="3" fill="#43d17a" stroke="#16a34a"/>
+            <rect x="448" y="84" width="24" height="16" rx="3" fill="#43d17a" stroke="#16a34a"/>
+            <text x="100" y="116" font-size="11" text-anchor="middle" fill="#146c3a" font-weight="bold">1. Entry</text>
+            <text x="460" y="116" font-size="11" text-anchor="middle" fill="#146c3a" font-weight="bold">2. Exit</text>
+            <text x="300" y="98" font-size="10" text-anchor="middle" fill="#3c3880">3. clear path found, turnouts set</text>
+            <text x="280" y="22" font-size="10" text-anchor="middle" fill="#94a3b8">alternative path (used if the main one is occupied)</text>
+            <circle cx="150" cy="70" r="5" fill="#3c3880"/>
+          </svg>
+        <figcaption>Pick an entry, then an exit: JMRI finds the route and sets it</figcaption>
+      </figure>
+
       <p>If there are multiple paths between two locations, then the system will use the path with
       the smallest cost or number of different Blocks. If one of the Blocks on the path is already
       occupied and there is a valid alternative path, then this will be taken.</p>
 
-      <p>The two sensors are referred to as a <strong>NX Pair</strong>.</p>
-
-      <p><span class="since">since 4.11.1</span><em>It is also possible to define a NX pair where
-      the destination sensor is on another panel. This requires that the panels are linked using
-      <strong>Edge Connectors</strong>.</em></p>
+      <div class="callout">
+        <i class="fa fa-link" aria-hidden="true"></i>
+        <div>
+          <p>The two sensors are referred to as a <strong>NX Pair</strong>.</p>
+          <p><span class="since since-chip">since 4.11.1</span><em>It is also possible to define a NX pair where
+          the destination sensor is on another panel. This requires that the panels are linked using
+          <strong>Edge Connectors</strong>.</em></p>
+        </div>
+      </div>
 
       <h3 id="nxtypes">Entry/Exit Types</h3>
 
       <p>There are three different types of Entry/Exit pairs that can be configured.</p>
 
-      <ul>
-        <li>Turnout Only</li>
+      <table class="matrix">
+        <thead><tr><th></th><th>Sets turnouts</th><th>SignalMast Logic</th><th>Reserves blocks</th></tr></thead>
+        <tbody>
+          <tr><td>Turnout Only</td><td><span class="y">&#10003;</span></td><td><span class="n">&mdash;</span></td><td><span class="n">&mdash;</span></td></tr>
+          <tr><td>Turnout and SignalMast Logic</td><td><span class="y">&#10003;</span></td><td><span class="y">&#10003;</span></td><td><span class="n">&mdash;</span></td></tr>
+          <tr><td>Full Interlocking</td><td><span class="y">&#10003;</span></td><td><span class="y">&#10003;</span></td><td><span class="y">&#10003;</span></td></tr>
+        </tbody>
+      </table>
 
-        <li>Turnout and SignalMast Logic</li>
-
-        <li>Full Interlocking</li>
-      </ul>
-
-      <p><strong>Turnout Only</strong> &mdash; With turnout only, the NX Pair will only set the turnouts
-      to the correct state for that route. If a block is already showing as occupied or reserved
-      within that route, and an alternative one is available then the alternative route will be
-      set, otherwise the route will not be set.</p>
-
-      <p><strong>Turnout and SignalMast Logic</strong> &mdash; This option includes what is covered by
-      "Turnout Only" and will also generate the SignalMast Logic for that route. The logic will
-      include the turnout states and the blocks that are within that route. For this to work,
-      SignalMasts must also be placed at the same boundary points as the sensors working in the
-      same direction. The SignalMast logic will remain for the duration of the operating session,
-      however it is not saved and will be re-created the next time the panel is opened. When there
-      is no route set then the SignalMast will be placed in a held state if the <strong><em>Use ABS
-      Signal Mode</em></strong> option is not selected.</p>
-
-      <p><strong>Full Interlocking</strong> &mdash; This covers the same things as the other two items
-      above. In addition, it will also "reserve" or "lock out" each block in the route so that no
-      other conflicting route can be set. If block occupancy detection is being used the route will
-      automatically be cleared down. If no block occupancy is being used, then it is possible to
-      manually clear the route down by selecting the corresponding NX pair, it will leave the last
-      block as showing occupied, as if the train had travelled the route and was now sitting
-      waiting at the next signal. If there are no Signalmasts configured between the NX pair, then
-      the route will still be set and reserved, but no SignalMast Logic will be generated. The
-      route will stay active, until either a train has passed through the blocks and they have
-      returned to an unoccupied state, the route has been manually cleared down, or has been
-      cancelled. The normal mode for related signal mast is to keep the mast in a Held state until
-      a route has been created, at which time the hold is released. When the first block becomes
-      occupied the hold is set. If the <strong><em>Use ABS Signal Mode</em></strong> option is
-      selected, the signal masts will not be held.  If all of the NX Pairs related to a source mast
-      are disabled, then the hold for the mast is released, effectively setting the mast to ABS mode.</p>
+      <div class="card-grid" style="align-items: start;">
+        <div class="card">
+          <h3><span class="lvl">1</span> Turnout Only</h3>
+          <p>With turnout only, the NX Pair will only set the turnouts
+          to the correct state for that route. If a block is already showing as occupied or reserved
+          within that route, and an alternative one is available then the alternative route will be
+          set, otherwise the route will not be set.</p>
+        </div>
+        <div class="card">
+          <h3><span class="lvl">2</span> Turnout and SignalMast Logic</h3>
+          <p>This option includes what is covered by
+          "Turnout Only" and will also generate the SignalMast Logic for that route. The logic will
+          include the turnout states and the blocks that are within that route. For this to work,
+          SignalMasts must also be placed at the same boundary points as the sensors working in the
+          same direction. The SignalMast logic will remain for the duration of the operating session,
+          however it is not saved and will be re-created the next time the panel is opened. When there
+          is no route set then the SignalMast will be placed in a held state if the <strong><em>Use ABS
+          Signal Mode</em></strong> option is not selected.</p>
+        </div>
+      </div>
+      <div class="card" style="margin-bottom: 14px;">
+        <h3><span class="lvl">3</span> Full Interlocking</h3>
+        <p>This covers the same things as the other two items
+        above. In addition, it will also "reserve" or "lock out" each block in the route so that no
+        other conflicting route can be set. If block occupancy detection is being used the route will
+        automatically be cleared down. If no block occupancy is being used, then it is possible to
+        manually clear the route down by selecting the corresponding NX pair, it will leave the last
+        block as showing occupied, as if the train had traveled the route and was now sitting
+        waiting at the next signal. If there are no Signalmasts configured between the NX pair, then
+        the route will still be set and reserved, but no SignalMast Logic will be generated. The
+        route will stay active, until either a train has passed through the blocks and they have
+        returned to an unoccupied state, the route has been manually cleared down, or has been
+        cancelled.</p>
+        <p>The normal mode for related signal mast is to keep the mast in a Held state until
+        a route has been created, at which time the hold is released. When the first block becomes
+        occupied the hold is set. If the <strong><em>Use ABS Signal Mode</em></strong> option is
+        selected, the signal masts will not be held.  If all of the NX Pairs related to a source mast
+        are disabled, then the hold for the mast is released, effectively setting the mast to ABS mode.</p>
+      </div>
 
       <p>For the second and third types, if the signal mast logic has already been created,
       temporary signal mast logic will not be created.</p>
 
-      <h2>How to set up for Entry Exit Routing</h2>
-      Entry/Exit routing requires a representation of the layout using Layout Editor panels. If
+      <h2 id="setup">How to set up for Entry Exit Routing</h2>
+
+      <p>Entry/Exit routing requires a representation of the layout using Layout Editor panels. If
       desired, multiple panels can be used that are linked using Edge Connectors. For Layout Editor
       details, see <a href="../../package/jmri/jmrit/display/LayoutEditor.shtml">Layout Editor</a>.
-      <a href="Blocks.shtml">Blocks</a> will also need be assigned to all of the controlled track
-      components so that <a href="Sensors.shtml">Sensors</a> can be assigned to their boundaries.
-      <h3>Placing Sensors</h3>
+      <a href="Blocks.shtml">Blocks</a> will also need to be assigned to all of the controlled track
+      components so that <a href="Sensors.shtml">Sensors</a> can be assigned to their boundaries.</p>
+
+      <h3 id="placing">Placing Sensors</h3>
 
       <p>Sensors, along with Signal Heads and Signal Masts, can be added at <strong>Block
       Boundaries</strong>. Block boundaries can occur at <strong>Anchor Points</strong>,
       <strong>Turnouts</strong>, <strong>Level Crossings</strong> and <strong>End Bumpers</strong>.
       <strong>Edge Connectors</strong> are always a block boundary.</p>
 
-      <p>Sensors are assigned to anchor points, end bumpers and edge connectors by right clicking
-      on the small colored box that represents the point and select <strong>Set
-      Sensors...</strong>. For end bumpers there will be one choice to make. Anchor points and edge
-      connectors provide two choices.</p>
+      <div class="card-grid" style="grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); align-items: start;">
+        <div class="card">
+          <h3><i class="fa fa-anchor" aria-hidden="true"></i> Anchor points, end bumpers &amp; edge connectors</h3>
+          <p>Sensors are assigned to anchor points, end bumpers and edge connectors by right clicking
+          on the small colored box that represents the point and select <strong>Set
+          Sensors...</strong>. For end bumpers there will be one choice to make. Anchor points and edge
+          connectors provide two choices.</p>
 
-      <div style="margin-left: 1em"><img src="images/EntryExitAnchorPoint.png" height="512" width=
-      "364" alt="Anchor Point Dialog">
+          <p>Select the sensor name that will be used to protect the desired block. This becomes the
+          entry sensor for routes starting with this block. It is also the exit sensor for routes that
+          end before the desired block.</p>
+          <p class="note"><i class="fa fa-exclamation-triangle" aria-hidden="true"></i><span><strong>Note:</strong> For edge connectors, ignore the East and
+          West reference. Use only the <strong>Protecting Block</strong> to determine which section to
+          use.</span></p>
+        <figure class="fig" style="max-width: 280px;">
+          <img src="images/EntryExitAnchorPoint.png" width="364" height="512" alt="Anchor Point Dialog">
+          <figcaption>Anchor point: Set Sensors...</figcaption>
+        </figure>
+        </div>
+        <div class="card">
+          <h3><i class="fa fa-code-fork" aria-hidden="true"></i> Turnouts &amp; level crossings</h3>
+          <p>Turnouts and level crossings can have from zero to four block boundaries. If a track
+          segment is attached to a turnout leg and it has been assigned the same block as the turnout
+          itself, there will not be a boundary for that leg.</p>
+
+          <p>Right click the turnout or level crossing and select <strong>Set Sensors...</strong>.</p>
+
+          <p>For turnouts and level crossings, the <strong>protected block</strong> is the block that
+          contains the turnout or level crossing. In other words, sensors are for the boundary going
+          <em>into</em> the turnout or crossing. It is not possible to add a sensor for the boundary
+          going <em>out</em> from the turnout or crossing.</p>
+        <figure class="fig" style="max-width: 300px;">
+          <img src="images/EntryExitTurnout.png" width="484" height="518" alt="Turnout Dialog">
+          <figcaption>Turnout: Set Sensors...</figcaption>
+        </figure>
+        </div>
       </div>
 
-      <p>Select the sensor name that will be used to protect the desired block. This becomes the
-      entry sensor for routes starting with this block. It is also the exit sensor for routes that
-      end before the desired block. <strong>Note:</strong> For edge connectors, ignore the East and
-      West reference. Use only the <strong>Protecting Block</strong> to determine which section to
-      use.</p>
-
-      <p>Turnouts and level crossings can have from zero to four block boundaries. If a track
-      segment is attached to a turnout leg and it has been assigned the same block as the turnout
-      itself, there will not be a boundary for that leg.</p>
-
-      <p>Right click the turnout or level crossing and select <strong>Set Sensors...</strong>.</p>
-
-      <div style="margin-left: 1em"><img src="images/EntryExitTurnout.png" height="518" width="484"
-      alt="Turnout Dialog">
-      </div>
-
-      <p>For turnouts and level crossings, the <strong>protected block</strong> is the block that
-      contains the turnout or level crossing. In other words, sensors are for the boundary going
-      <em>into</em> the turnout or crossing. It is not possible to add a sensor for the boundary
-      going <em>out</em> from the turnout or crossing.</p>
-
-      <h3>Removing Sensors</h3>
+      <h3 id="removing">Removing Sensors</h3>
 
       <p>Removing an Entry/Exit sensor from the Layout Editor panel requires that the Entry/Exit
       pairs that use the sensor are removed from the Entry/Exit list. If any affected Entry/Exit
       pair is being used in a Logix or LogixNG conditional, the sensor removal process is stopped.</p>
 
-      <p>The primary method for deleting an Entry/Exit sensor is to right click on the icon and
-      select <strong>Remove</strong>. A dialog box is displayed with 3 buttons.</p>
-
-      <div style="margin-left: 1em"><img src="images/EntryExitIconDelete.png" height="167" width=
-      "444" alt="Icon Delete Options">
+      <div class="steps-wrap">
+        <ol class="steps">
+          <li>
+            <span class="steps-title">Remove the icon</span>
+            <p>The primary method for deleting an Entry/Exit sensor is to right click on the icon and
+            select <strong>Remove</strong>. A dialog box is displayed with 3 buttons.</p>
+        <figure class="fig" style="max-width: 380px;">
+          <img src="images/EntryExitIconDelete.png" width="444" height="167" alt="Icon Delete Options">
+        </figure>
+            <p>Select <strong>Cancel</strong> to stop the delete process, <strong>No</strong> to delete
+            the icon but leave the sensor reference, or <strong>Yes</strong> to delete the icon and the
+            sensor reference.</p>
+            <p>The other method to delete a sensor is to use the <strong>Set Sensors...</strong> option
+            described above and select either a different sensor or the blank row at the top of the
+            sensor list.</p>
+          </li>
+          <li id="removing-logix">
+            <span class="steps-title">Logix/LogixNG Checks</span>
+            <p>Before the delete process can begin, the Entry/Exit pairs that use the selected sensor
+            cannot be used in any Logix Conditional. If any are used, a list of the Conditionals is
+            displayed and the delete process is terminated.</p>
+            <div class="gallery">
+        <figure class="fig" style="max-width: 360px;">
+          <img src="images/EntryExitConditionalList.png" alt="NX Conditional List">
+          <figcaption>Logix Conditionals using the pair</figcaption>
+        </figure>
+        <figure class="fig" style="max-width: 360px;">
+          <a href="images/EntryExitLogixNGList.png"><img src="images/EntryExitLogixNGList.png" alt="NX LogixNG List"></a>
+          <figcaption>The same check applies to LogixNG expressions and actions.</figcaption>
+        </figure>
+            </div>
+          </li>
+          <li>
+            <span class="steps-title">Entry/Exit Pair Check</span>
+            <p>The next step in the delete process will provide a list of the Entry/Exit pairs that will
+            be deleted if the sensor is deleted.</p>
+        <figure class="fig" style="max-width: 380px;">
+          <img src="images/EntryExitPairList.png" width="448" height="226" alt="NX Pair Delete List">
+        </figure>
+            <p>Select <strong>No</strong> to terminate the delete process, <strong>Yes</strong> to finish
+            the delete process.</p>
+          </li>
+        </ol>
       </div>
 
-      <p>Select <strong>Cancel</strong> to stop the delete process, <strong>No</strong> to delete
-      the icon but leave the sensor reference, or <strong>Yes</strong> to delete the icon and the
-      sensor reference.</p>
-
-      <p>The other method to delete a sensor is to use the <strong>Set Sensors...</strong> option
-      described above and select either a different sensor or the blank row at the top of the
-      sensor list.</p>
-
-      <h4>Logix/LogixNG Checks</h4>
-
-      <p>Before the delete process can begin, the Entry/Exit pairs that use the selected sensor
-      cannot be used in any Logix Conditional. If any are used, a list of the Conditionals is
-      displayed and the delete process is terminated.</p>
-
-      <div style="margin-left: 1em"><img src="images/EntryExitConditionalList.png"
-      alt="NX Conditional List">
+      <div class="card" id="blocknames" style="margin-bottom: 14px;">
+        <h3><i class="fa fa-i-cursor" aria-hidden="true"></i> Block Name Changes</h3>
+        <p>Sensor assignments define Entry/Exit locations within the layout block structure. If an
+        Entry/Exit pair contains references to the block, the block name cannot be renamed or
+        removed. The block selection field in the <strong>Edit Track</strong> dialog will be
+        disabled. A dialog box will be displayed showing the affected sensors.</p>
+        <figure class="fig" style="max-width: 560px;">
+          <img src="images/EntryExitSensorList.png" width="685" height="199" alt="NX Sensor List">
+        </figure>
       </div>
 
-      <p>The same check applies to LogixNG expressions and actions.</p>
-
-      <div style="margin-left: 1em;">
-        <a href="images/EntryExitLogixNGList.png"><img src=
-        "images/EntryExitLogixNGList.png" alt="NX LogixNG List"></a>
-      </div>
-
-      <h4>Entry/Exit Pair Check</h4>
-
-      <p>The next step in the delete process will provide a list of the Entry/Exit pairs that will
-      be deleted if the sensor is deleted.</p>
-
-      <div style="margin-left: 1em"><img src="images/EntryExitPairList.png" height="226" width=
-      "448" alt="NX Pair Delete List">
-      </div>
-
-      <p>Select <strong>No</strong> to terminate the delete process, <strong>Yes</strong> to finish
-      the delete process.</p>
-
-      <h4>Block Name Changes</h4>
-
-      <p>Sensor assignments define Entry/Exit locations within the layout block structure. If an
-      Entry/Exit pair contains references to the block, the block name cannot be renamed or
-      removed. The block selection field in the <strong>Edit Track</strong> dialog will be
-      disabled. A dialog box will be displayed showing the affected sensors.</p>
-
-      <div style="margin-left: 1em"><img src="images/EntryExitSensorList.png" height="199" width=
-      "685" alt="NX Sensor List">
-      </div>
-
-      <h3>Generating Entry Exit Pairs</h3>
+      <h3 id="generate">Generating Entry Exit Pairs</h3>
 
       <p>To access the <strong>Add Entry Exit Points</strong> panel, select <strong>Entry
       Exit</strong> from the Layout Editor <strong>Tools</strong> menu. Entry/Exit pairs can be
       created manually using the <strong>Add Pair</strong> button or automatically using the
       <strong>Auto Generate Entry-Exit Pairs</strong> button.</p>
 
-      <div style="margin-left: 1em">
-        <p><img src="../../package/jmri/jmrit/entryexit/images/EntryExitWindow.png" height="517"
-        width="896" alt="NX Window"><br>
-        For additional details, see <a href=
-        "../../package/jmri/jmrit/entryexit/EntryExitFrame.shtml">Entry/Exit (NX) Tools</a></p>
-      </div>
+        <figure class="fig" style="max-width: 896px;">
+          <img src="../../package/jmri/jmrit/entryexit/images/EntryExitWindow.png" width="896" height="517" alt="NX Window">
+          <figcaption>For additional details, see <a href="../../package/jmri/jmrit/entryexit/EntryExitFrame.shtml">Entry/Exit (NX) Tools</a></figcaption>
+        </figure>
 
       <p><strong>Auto Generate Entry-Exit Pairs</strong> will discover all the valid Entry Exit
       pairs on the Layout Editor layout. Using the combo boxes it is also possible to manually add
@@ -212,26 +524,32 @@
       <strong>Exit</strong> Sensor, the route will be set between those two points and the two
       Sensors will return back to the "Inactive" state.</p>
 
-      <p>If the <strong>Both Way</strong> option is ticked, a <strong>reversed</strong> route can be
-      selected by clicking on the <strong>Exit</strong> sensor and then the <strong>Entry</strong>
-      sensor.  Both Way cannot be selected if either block boundary also has a signal assigned or
-      the destination is at an end bumper.</p>
-
-      <p>With the manual method, it is possible to create invalid pairs. Invalid pairs will never
-      be used.</p>
-
-      <p id="validate_add_pair"><span class="since">since 5.5.7</span>The manual selections will be
-      validated after the NX pair has been added.  If the validation fails, a dialog will be displayed.</p>
-
-      <div style="margin-left: 1em;">
-        <a href="images/EntryExitValidateDialog.png"><img src=
-        "images/EntryExitValidateDialog.png" alt="NX validation dialog"></a>
+      <div class="card-grid" style="align-items: start;">
+        <div class="card">
+          <h3><i class="fa fa-arrows-h" aria-hidden="true"></i> Both Way</h3>
+          <p>If the <strong>Both Way</strong> option is ticked, a <strong>reversed</strong> route can be
+          selected by clicking on the <strong>Exit</strong> sensor and then the <strong>Entry</strong>
+          sensor.  Both Way cannot be selected if either block boundary also has a signal assigned or
+          the destination is at an end bumper.</p>
+        </div>
+        <div class="card" id="validate_add_pair">
+          <h3><i class="fa fa-check-square-o" aria-hidden="true"></i> Validating manual pairs</h3>
+          <p>With the manual method, it is possible to create invalid pairs. Invalid pairs will never
+          be used.</p>
+          <p><span class="since since-chip">since 5.5.7</span>The manual selections will be
+          validated after the NX pair has been added.  If the validation fails, a dialog will be displayed.</p>
+        </div>
       </div>
+
+        <figure class="fig" style="max-width: 420px;">
+          <a href="images/EntryExitValidateDialog.png"><img src="images/EntryExitValidateDialog.png" alt="NX validation dialog"></a>
+        </figure>
 
       <p>Click on <strong>Yes</strong> to delete the NX pair that was just added.  Click on
       <strong>No</strong> to skip the delete. This might be needed in certain cases where the
       validation detects a <strong><em>false positive</em></strong> validation failure.</p>
-      <h2>Usage</h2>
+
+      <h2 id="usage">Usage</h2>
 
       <p>Once the NX pairs have been created, a route can be set by selecting the <strong>Entry
       Sensor</strong>, followed by the <strong>Exit Sensor</strong>. When the entry sensor is
@@ -241,107 +559,104 @@
       been configured. If full interlock has been configured for the NX Pair the sensors will
       remain active and the track components will be assigned the alternate track color.</p>
 
-      <p>Whenever an entry NX Sensor has been selected, it will flash until a valid exit sensor has
+      <p class="note"><i class="fa fa-clock-o" aria-hidden="true"></i><span>Whenever an entry NX Sensor has been selected, it will flash until a valid exit sensor has
       been selected. If no valid exit sensor has been selected it will automatically be cancelled
-      after 30 seconds.</p>
+      after 30 seconds.</span></p>
 
-      <h3>Extended Route Setting</h3>
+      <h3 id="extended">Extended Route Setting</h3>
 
-      <p>Normally with the NX interlock, a route will be up by selecting the Entry/Exit sensors
+      <p>Normally with the NX interlock, a route will be set up by selecting the Entry/Exit sensors
       along a path, so for example to get from location A to D, A-B would be selected, then B-C and
       finally C-D. However the system will allow the full route to be set up by selecting A and D.
       The system will then go through and find the best valid path and set up each individual
-      interlock along the path.<br>
-      <strong>Note:</strong> If an extended route is cleared or cancelled, each segment will need
+      interlock along the path.</p>
+      <p><strong>Note:</strong> If an extended route is cleared or cancelled, each segment will need
       to be cancelled or cleared by responding to the prompt.</p>
 
-      <h3>Route Stacking &mdash; Following</h3>
+      <h3 id="stacking">Route Stacking &mdash; Following</h3>
 
       <p>When using the Full Interlock NX type, re-selecting the entry and exit sensors will
       display a dialog box:</p>
 
-      <div style="margin-left: 1em"><img src="images/EntryExitStack1.png" height="135" width="380"
-      alt="Re-select Dialog">
-      </div>
+        <figure class="fig" style="max-width: 380px;">
+          <img src="images/EntryExitStack1.png" width="380" height="135" alt="Re-select Dialog">
+        </figure>
 
       <p>Options:</p>
 
-      <ul>
-        <li>Cancel &mdash; Cancel the route. The block reservations will be released and the track
-        components will be set to the normal color.</li>
-
-        <li>Clear Down &mdash; The blocks will be set occupied and then not occupied in sequence as if a
+      <div class="opt-grid">
+        <div class="opt"><span class="opt-name">Cancel</span><p>Cancel the route. The block reservations will be released and the track
+        components will be set to the normal color.</p></div>
+        <div class="opt"><span class="opt-name">Clear Down</span><p>The blocks will be set occupied and then not occupied in sequence as if a
         train had traversed the route. The last block in the route will be left occupied. This can
         be useful for simulating train movements or for layouts that don't have block
-        detection.</li>
-
-        <li>Stack &mdash; Add this route to a pending list of routes. When the first route completes, the
+        detection.</p></div>
+        <div class="opt"><span class="opt-name">Stack</span><p>Add this route to a pending list of routes. When the first route completes, the
         next route in the list will be activated. For multiple segment routes, one segment at a
-        time will be added to the list.</li>
-
-        <li>Exit &mdash; Do nothing, close the window.</li>
-      </ul>
-
-      <p>Pending route list:</p>
-
-      <div style="margin-left: 1em"><img src="images/EntryExitStackList.png" height="225" width=
-      "269" alt="Re-select Dialog">
+        time will be added to the list.</p></div>
+        <div class="opt"><span class="opt-name">Exit</span><p>Do nothing, close the window.</p></div>
       </div>
 
+      <p>Pending route list:</p>
       <p>Once a route has been stacked, the system will check every 10 seconds to see if it is
       possible to set up that NX route. Multiple NX routes can be stacked, and they are checked in
       the order which they were stacked. An NX route cannot be stacked more than once. To cancel an
       NX route, select it in the table and click on the "Cancel" button at the bottom.</p>
+        <figure class="fig" style="max-width: 269px;">
+          <img src="images/EntryExitStackList.png" width="269" height="225" alt="Pending route list">
+        </figure>
 
-      <h3>Route Stacking &mdash; Conflicts</h3>
+      <h3 id="conflicts">Route Stacking &mdash; Conflicts</h3>
 
       <p>If a selected route tries to cross a block that is occupied or reserved and there is not
       an alternate route available, the <strong>Route Not Clear</strong> dialog box is
       displayed.</p>
 
-      <div style="margin-left: 1em"><img src="images/EntryExitStack2.png" height="167" width="485"
-      alt="Conflict Dialog">
-      </div>
+        <figure class="fig" style="max-width: 420px;">
+          <img src="images/EntryExitStack2.png" width="485" height="167" alt="Conflict Dialog">
+        </figure>
 
       <p>If Yes is selected, the route will be added to the pending route list.
       <strong>Note:</strong> Only single segment conflicts are detected. A multiple segment route
       request will not provide the stack option.</p>
 
-      <h3>Logix/LogixNG Support</h3>
-      There are two conditional variables and three actions that can be used in Logix Conditionals.
-      <ul>
-        <li>Variables
-          <ul>
-            <li>NX Pair Active &mdash; Check if a segment for the selected NX Pair is Active.</li>
+      <h3 id="logix">Logix/LogixNG Support</h3>
 
-            <li>NX Pair Inactive &mdash; Check if a segment for the selected NX Pair is Inactive.</li>
+      <p>There are two conditional variables and three actions that can be used in Logix Conditionals.</p>
+
+      <div class="card-grid" style="align-items: start;">
+        <div class="card">
+          <h3><i class="fa fa-question-circle" aria-hidden="true"></i> Variables</h3>
+          <ul class="prose">
+            <li><strong>NX Pair Active</strong> &mdash; Check if a segment for the selected NX Pair is Active.</li>
+            <li><strong>NX Pair Inactive</strong> &mdash; Check if a segment for the selected NX Pair is Inactive.</li>
           </ul>
-        </li>
-
-        <li>Actions<span class="since">since 4.11.1</span>
-          <ul>
-            <li>Set NX Pair Enabled &mdash; Enable an NX Pair. When enabled, it can used to create a
+        </div>
+        <div class="card">
+          <h3><i class="fa fa-bolt" aria-hidden="true"></i> Actions <span class="since since-chip" style="margin-left: auto;">since 4.11.1</span></h3>
+          <ul class="prose">
+            <li><strong>Set NX Pair Enabled</strong> &mdash; Enable an NX Pair. When enabled, it can be used to create a
             route.</li>
-
-            <li>Set NX Pair Disabled &mdash; Disable an NX Pair. This will prevent the use of the pair to
+            <li><strong>Set NX Pair Disabled</strong> &mdash; Disable an NX Pair. This will prevent the use of the pair to
             create a route.</li>
-
-            <li>Set NX Pair Segment Active / Inactive &mdash; If the route is not active, create the
+            <li><strong>Set NX Pair Segment Active / Inactive</strong> &mdash; If the route is not active, create the
             route, otherwise clear down, cancel or stack the route depending on the default actions
             or user response.</li>
           </ul>
-        </li>
-      </ul>
+        </div>
+      </div>
 
-      <p>For LogixNG support see <a href="logixng/reference/chapter6.shtml#EntryExitExpressions">Expressions</a>
-      and <a href="logixng/reference/chapter5.shtml#EntryExitActions">Actions</a>.</p>
+      <div class="link-grid">
+        <a class="link-card" href="logixng/reference/chapter6.shtml#EntryExitExpressions"><i class="fa fa-question-circle" aria-hidden="true"></i>
+          <span>Expressions<small>LogixNG support for Entry/Exit</small></span></a>
+        <a class="link-card" href="logixng/reference/chapter5.shtml#EntryExitActions"><i class="fa fa-bolt" aria-hidden="true"></i>
+          <span>Actions<small>LogixNG support for Entry/Exit</small></span></a>
+      </div>
 
       <!--#include virtual="/help/en/parts/Footer.shtml" -->
-
-    </div>
-    <!-- closes #mainContent-->
+    </main>
+    <!-- closes main -->
   </div>
-  <!-- closes #mBody-->
-  <script src="/js/help.js"></script>
+  <!-- closes layout -->
 </body>
 </html>
