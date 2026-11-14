@@ -1,20 +1,294 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta name="generator" content="HTML Tidy for HTML5 for Apple macOS version 5.8.0">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>JMRI: Logix Documentation</title>
   <meta name="author" content="David Duchamp">
   <meta name="keywords" content="java model railroad JMRI Logix">
-  <!--#include virtual="/help/en/parts/Style.shtml" -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+  <link rel="icon" href="/images/jmri.ico" type="image/png">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="/js/help.js"></script>
+  <style>
+    /* Base */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; font-family: Verdana, sans-serif; font-size: 90%; color: #1e293b; }
+    a:link { color: #554FA0; }
+    a:visited { color: #090051; }
+    a:hover { color: #7b74c8; }
+    .skipLink { position: absolute; left: -999px; width: 990px; }
+
+    /* Fixed nav bar — styles Header.shtml's markup */
+    #mainNav {
+      background: #554FA0;
+      color: white;
+      width: 100%;
+      position: fixed;
+      top: 0;
+      height: 64px;
+      z-index: 50;
+      display: flex;
+      align-items: center;
+      padding: 0 8px;
+      overflow: visible;
+    }
+    .button {
+      color: white;
+      background: transparent;
+      border: none;
+      padding: 8px 14px;
+      cursor: pointer;
+      text-decoration: none;
+      white-space: nowrap;
+      font-family: inherit;
+      font-size: 0.85rem;
+      vertical-align: middle;
+    }
+    #mainNav a:link, #mainNav a:visited { color: white; text-decoration: none; }
+    .button:hover { background: rgba(255,255,255,0.12); border-radius: 6px; }
+    .inline { display: inline-flex; align-items: center; }
+    .xlarge { font-size: 1.3rem; }
+    #mainNav .floatRight { margin-left: auto; }
+    .dropdown { position: relative; }
+    .dropdown-content {
+      position: absolute;
+      top: 100%;
+      right: 0;
+      background: #3c3880;
+      min-width: 170px;
+      z-index: 100;
+      box-shadow: 0 4px 12px rgba(0,0,0,.3);
+      border-radius: 0 0 8px 8px;
+    }
+    .dropdown-menuitem {
+      display: block;
+      padding: 9px 16px;
+      color: white;
+      text-decoration: none;
+      white-space: nowrap;
+      font-size: 0.82rem;
+    }
+    .dropdown-menuitem:hover { background: rgba(255,255,255,0.12); }
+    @media (max-width: 1024px) { #hor-nav { display: none; } }
+    @media (min-width: 1025px) { #drop-nav, #show-side { display: none; } }
+
+    /* Sidebar — matches homepage and Acknowledgements page */
+    #side {
+      position: sticky;
+      top: 64px;
+      width: 220px;
+      flex-shrink: 0;
+      align-self: flex-start;
+      max-height: calc(100vh - 64px);
+      overflow-y: auto;
+      background: #fff;
+      border-right: 1px solid rgba(119,136,153,0.15);
+      box-shadow: 2px 0 12px rgba(0,0,0,0.04);
+      padding: 0 0 2rem 0;
+    }
+    #side > div[style*="text-align: center"],
+    #side > div#manual {
+      background: #554FA0;
+      color: white !important;
+      font-weight: 600;
+      font-size: 0.78rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 0.65rem 1rem;
+      margin: 0;
+    }
+    #side dl { padding: 0.25rem 0.75rem 0 0.75rem; margin: 0; }
+    #side dt {
+      font-size: 0.82rem;
+      font-weight: 700;
+      margin: 0.65rem 0 0.1rem 0;
+      padding: 0;
+      color: #554FA0;
+      border: none;
+    }
+    #side dt a, #side dt a:visited { color: #554FA0 !important; font-weight: 700; }
+    #side dd {
+      font-size: 0.72rem;
+      color: #555;
+      line-height: 1.45;
+      margin: 0 0 0.35rem 0;
+      padding: 0 0 0.45rem 0;
+      border-bottom: 1px solid rgba(119,136,153,0.1);
+    }
+    #side dd a, #side dd a:visited { color: #554FA0 !important; font-weight: normal; }
+    #side h3 {
+      font-size: 0.72rem !important;
+      font-weight: 700 !important;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: #778899 !important;
+      padding: 0.85rem 0.75rem 0.25rem 0.75rem !important;
+      margin: 0 !important;
+      border: none !important;
+      background: none;
+    }
+    #side h4 {
+      font-size: 0.72rem !important;
+      color: #778899 !important;
+      font-weight: 600 !important;
+      padding: 0.35rem 0 0.1rem 0.4rem !important;
+      margin: 0 !important;
+      border: none !important;
+    }
+    #side ul { padding: 0 0 0 0.4rem; margin: 0; }
+    #side li { font-size: 0.74rem; padding: 0.12rem 0 0.12rem 0.3rem; border: none; color: #444; list-style: none; }
+    #side li a, #side li a:visited { color: #554FA0 !important; font-weight: normal; }
+    #side p { font-size: 0.72rem; color: #555; margin: 0.1rem 0 0.25rem 0; line-height: 1.4; }
+
+    /* Facelift content styles */
+    html { scroll-behavior: smooth; }
+    main h2 {
+      font-size: 1.15rem; font-weight: 800; color: #3c3880;
+      margin: 36px 0 12px; padding-bottom: 8px; border-bottom: 2px solid #e2e8f0;
+      scroll-margin-top: 80px;
+    }
+    main h3 { font-size: 0.95rem; font-weight: 800; color: #554FA0; margin: 20px 0 8px; scroll-margin-top: 80px; }
+    main p, main li { font-size: 0.85rem; color: #374151; line-height: 1.7; }
+    main p { margin: 0 0 12px; }
+    main ul.prose, main ol.prose { margin: 0 0 12px; padding-left: 1.4rem; }
+    main ul.prose { list-style: disc; }
+    main ol.prose { list-style: decimal; }
+    main code { font-size: 0.8em; background: #f1f0fa; color: #3c3880; padding: 1px 5px; border-radius: 4px; }
+    .hero { background: linear-gradient(135deg, #554FA0 0%, #3c3880 100%); border-radius: 12px; padding: 32px 36px; margin-bottom: 28px; }
+    .hero h1 { color: white; font-size: 1.75rem; font-weight: 800; margin: 0 0 10px; line-height: 1.2; border: none; text-align: left; }
+    .hero h1 .fa { color: #FFD700; margin-right: 10px; }
+    .hero p { color: rgba(255,255,255,0.88); font-size: 0.88rem; margin: 0 0 20px; line-height: 1.65; max-width: 560px; }
+    .hero p a { color: #FFD700; }
+    .hero-pills { display: flex; gap: 8px; flex-wrap: wrap; }
+    .hero-pill {
+      border: 1.5px solid rgba(255,255,255,0.55); color: white !important; font-size: 0.78rem;
+      padding: 6px 14px; border-radius: 8px; text-decoration: none; font-weight: 500;
+      background: rgba(255,255,255,0.1);
+    }
+    .hero-pill:hover { background: rgba(255,255,255,0.22); }
+    .hero-pill.primary { background: #FFD700; color: #3c3880 !important; font-weight: 700; border-color: #FFD700; }
+    .callout {
+      display: flex; gap: 14px; align-items: flex-start; background: #f1f0fa;
+      border-left: 4px solid #554FA0; border-radius: 8px; padding: 16px 18px; margin-bottom: 14px;
+    }
+    .callout > .fa { color: #554FA0; font-size: 1.4rem; margin-top: 2px; }
+    .callout h2 { margin: 0 0 6px; padding: 0; border: none; font-size: 1rem; }
+    .callout p:last-child { margin-bottom: 0; }
+    .note {
+      display: flex; gap: 12px; align-items: flex-start; background: #fff8db;
+      border-left: 4px solid #e0b100; border-radius: 8px; padding: 12px 16px; font-size: 0.82rem !important;
+    }
+    .note > .fa { color: #b38b00; font-size: 1.1rem; margin-top: 3px; }
+    .card-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 12px; margin-bottom: 14px; }
+    .card {
+      border: 1px solid #e2e8f0; border-top: 4px solid #554FA0; border-radius: 10px;
+      background: #fff; padding: 14px 16px; scroll-margin-top: 80px;
+    }
+    .card h3 { margin: 0 0 8px; display: flex; align-items: center; gap: 8px; }
+    .card p, .card li { font-size: 0.8rem; }
+    .card > :last-child { margin-bottom: 0; }
+    .chip-row { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 14px; padding: 0; list-style: none; }
+    .chip-row li, a.chip {
+      display: inline-flex; align-items: center; gap: 7px; font-size: 0.78rem; color: #3c3880 !important;
+      padding: 5px 12px; border: 1px solid #e2e8f0; border-radius: 999px; background: #f8f7fd; text-decoration: none;
+    }
+    a.chip:hover { background: #f1f0fa; }
+    .chip-row .fa { color: #554FA0; }
+    .col-table { width: 100%; max-width: 680px; border-collapse: collapse; font-size: 0.8rem; margin: 4px 0 14px; }
+    .col-table th { background: #f1f0fa; color: #554FA0; font-weight: 700; padding: 7px 12px; text-align: left; border: 1px solid #e2e8f0; }
+    .col-table td { padding: 6px 12px; border: 1px solid #e2e8f0; color: #374151; vertical-align: top; }
+    .col-table td:first-child { font-weight: 700; color: #3c3880; white-space: nowrap; }
+    .col-table tr:nth-child(even) td { background: #fafafa; }
+    .steps-wrap { display: flex; gap: 24px; align-items: flex-start; flex-wrap: wrap; }
+    .steps { counter-reset: step; list-style: none; margin: 0 0 12px; padding: 0; flex: 1 1 380px; min-width: 0; }
+    .steps > li { counter-increment: step; position: relative; padding: 4px 0 14px 46px; }
+    .steps > li::before {
+      content: counter(step); position: absolute; left: 0; top: 0; width: 30px; height: 30px; border-radius: 50%;
+      background: #554FA0; color: white; font-weight: 800; font-size: 0.85rem;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .steps > li::after { content: ""; position: absolute; left: 14px; top: 34px; bottom: 4px; width: 2px; background: #e2e8f0; }
+    .steps > li:last-child::after { display: none; }
+    .shot { flex: 0 1 380px; margin: 0; }
+    .shot.sticky { position: sticky; top: 84px; }
+    .shot img { width: 100%; height: auto; border-radius: 8px; border: 1px solid #e2e8f0; box-shadow: 0 4px 18px rgba(0,0,0,0.08); display: block; }
+    .shot figcaption { font-size: 0.72rem; color: #778899; text-align: center; margin-top: 8px; }
+    @media (max-width: 900px) { .shot.sticky { position: static; } }
+    .split { display: flex; gap: 24px; align-items: flex-start; flex-wrap: wrap; }
+    .split > .split-main { flex: 1 1 380px; min-width: 0; }
+    .link-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 10px; margin-bottom: 14px; }
+    .link-card {
+      display: flex; align-items: center; gap: 10px; padding: 12px 14px; font-size: 0.82rem; font-weight: 700;
+      border: 1px solid #e2e8f0; border-left: 4px solid #554FA0; border-radius: 8px; background: #fff;
+      color: #554FA0 !important; text-decoration: none;
+    }
+    .link-card:hover { box-shadow: 0 2px 12px rgba(85,79,160,0.12); }
+    .link-card small { display: block; font-weight: 400; color: #4b5563; font-size: 0.74rem; margin-top: 2px; }
+    .topic-card {
+      display: flex; gap: 14px; align-items: flex-start; padding: 14px 16px;
+      border: 1px solid #e2e8f0; border-left: 4px solid #554FA0; border-radius: 10px;
+      background: #fff; text-decoration: none; color: inherit !important;
+    }
+    a.topic-card:hover { box-shadow: 0 2px 14px rgba(85,79,160,0.14); border-left-color: #3c3880; }
+    .topic-icon {
+      width: 40px; height: 40px; flex-shrink: 0; border-radius: 10px; display: flex; align-items: center; justify-content: center;
+      background: linear-gradient(135deg, #554FA0 0%, #3c3880 100%); color: white; font-size: 1.1rem;
+    }
+    .topic-name { font-weight: 800; color: #554FA0; font-size: 0.88rem; margin: 1px 0 4px; }
+    .topic-desc { font-size: 0.77rem !important; color: #4b5563 !important; line-height: 1.5 !important; margin: 0 !important; }
+    .diagram { background: #fff; border: 1px solid #e2e8f0; border-radius: 10px; padding: 14px 16px; margin: 0; }
+    .diagram svg { width: 100%; height: auto; display: block; }
+    .diagram figcaption { font-size: 0.72rem; color: #778899; text-align: center; margin-top: 6px; }
+    main .since { display: inline-block; font-size: 0.66rem; font-weight: 700; color: #554FA0; background: #f1f0fa; border: 1px solid #d9d6f0;
+      border-radius: 999px; padding: 0 8px; margin: 0 4px; vertical-align: middle; line-height: 1.6; }
+    .formula { display: flex; align-items: stretch; flex-wrap: wrap; gap: 8px; margin: 4px 0 16px; font-family: Menlo, Consolas, monospace; }
+    .formula .kw { display: flex; align-items: center; font-weight: 800; color: #FFD700; background: #1e1b4b; border-radius: 8px; padding: 10px 14px; font-size: 0.9rem; }
+    .formula .part { border-radius: 8px; padding: 8px 14px; display: flex; flex-direction: column; justify-content: center; }
+    .formula .part b { font-size: 0.88rem; }
+    .formula .part small { font-family: Verdana, sans-serif; font-size: 0.68rem; opacity: 0.85; }
+    .formula .ante { background: #e9f9ef; color: #146c3a; border: 1px solid #b7e4c7; }
+    .formula .cons { background: #f1f0fa; color: #3c3880; border: 1px solid #d9d6f0; }
+    main pre.code {
+      background: #1e1b4b; color: #e0e7ff; border-radius: 10px; padding: 12px 16px; overflow-x: auto; white-space: pre-wrap;
+      font-family: Menlo, Consolas, monospace; font-size: 0.78rem; line-height: 1.6; margin: 0 0 14px;
+    }
+    main pre.code .op { color: #FFD700; font-weight: 700; }
+    .fig { margin: 0 0 14px; }
+    .fig img { max-width: 100%; height: auto; border-radius: 8px; border: 1px solid #e2e8f0; box-shadow: 0 4px 18px rgba(0,0,0,0.08); display: block; }
+    .fig figcaption { font-size: 0.72rem; color: #778899; margin-top: 6px; }
+    .card .fig { margin: 10px 0 0; }
+    .when-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 10px; margin: 0 0 14px; }
+    .when { border: 1px solid #e2e8f0; border-radius: 10px; background: #fff; padding: 10px 14px; font-size: 0.78rem; color: #374151; }
+    .when .tag { display: inline-block; font-size: 0.65rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; border-radius: 999px; padding: 2px 8px; margin-bottom: 6px; }
+    .tag.t { background: #e9f9ef; color: #146c3a; } .tag.f { background: #fdecec; color: #a12727; } .tag.c { background: #FFD700; color: #3c3880; }
+    details.faq { border: 1px solid #e2e8f0; border-left: 4px solid #554FA0; border-radius: 10px; background: #fff; margin: 0 0 10px; scroll-margin-top: 80px; }
+    details.faq > summary { cursor: pointer; list-style: none; padding: 12px 16px; font-weight: 800; color: #3c3880; font-size: 0.86rem; display: flex; gap: 10px; align-items: center; }
+    details.faq > summary::-webkit-details-marker { display: none; }
+    details.faq > summary::before { content: "\f105"; font-family: FontAwesome; color: #554FA0; transition: transform 0.15s; width: 10px; }
+    details.faq[open] > summary::before { transform: rotate(90deg); }
+    details.faq > .faq-body { padding: 0 16px 6px 36px; }
+  </style>
 </head>
 <body>
   <!--#include virtual="/help/en/parts/Header.shtml" -->
 
-  <div id="mBody">
+  <div style="display: flex; padding-top: 64px; min-height: calc(100vh - 64px);">
     <!--#include virtual="Sidebar.shtml" -->
 
-    <div id="mainContent">
-      <h1>JMRI: Logix Documentation</h1>
+    <main style="flex: 1; min-width: 0; padding: 32px 24px 48px;">
+      <div class="hero">
+        <h1 id="TopOfPage"><i class="fa fa-cogs" aria-hidden="true"></i>JMRI&reg; Logix&trade;</h1>
+        <p>Monitor one or more conditions on a layout, and take action when these conditions change in a user-specified way.</p>
+        <div class="hero-pills">
+          <a class="hero-pill primary" href="#start">Getting Started &rarr;</a>
+          <a class="hero-pill" href="../../package/jmri/jmrit/beantable/LogixTable.shtml">Logix Table</a>
+          <a class="hero-pill" href="#conditional">Conditionals</a>
+          <a class="hero-pill" href="#theactions">Actions</a>
+          <a class="hero-pill" href="#notes">FAQ</a>
+          <a class="hero-pill" href="#doclist">All Logix pages</a>
+        </div>
+      </div>
 
       <p>Logix&trade; provide a powerful capability for JMRI to monitor one or more conditions on a
       layout, and take action when these conditions change in a user-specified way. Logix can be
@@ -31,87 +305,53 @@
       Conditionals</a>, then click <a href="#start">Getting Started</a> and follow those
       instructions. Return here to read about what you did.</p>
 
-      <ul>
-        <li>
-          <a href="#intro">Introduction to Logix and Conditionals</a>
-        </li>
+      <div class="chip-row">
+        <a class="chip" href="#intro"><i class="fa fa-book" aria-hidden="true"></i> Introduction to Logix and Conditionals</a>
+        <a class="chip" href="#logix"><i class="fa fa-question-circle" aria-hidden="true"></i> What are Logix</a>
+        <a class="chip" href="#conditional"><i class="fa fa-code-fork" aria-hidden="true"></i> Conditionals</a>
+        <a class="chip" href="#editconditional"><i class="fa fa-pencil-square-o" aria-hidden="true"></i> The Edit Conditional Window</a>
+        <a class="chip" href="#logicalexpression"><i class="fa fa-filter" aria-hidden="true"></i> The Logical Expression</a>
+        <a class="chip" href="#thepolicy"><i class="fa fa-bolt" aria-hidden="true"></i> Triggering the Actions</a>
+        <a class="chip" href="#theactions"><i class="fa fa-play" aria-hidden="true"></i> The Actions</a>
+        <a class="chip" href="#start"><i class="fa fa-flag-checkered" aria-hidden="true"></i> Getting Started</a>
+        <a class="chip" href="#notes"><i class="fa fa-life-ring" aria-hidden="true"></i> Additional Notes</a>
+      </div>
 
-        <li>
-          <a href="#logix">What are Logix</a>
-        </li>
+      <div class="card-grid" style="align-items: start;">
+        <div class="card">
+          <h3><i class="fa fa-list" aria-hidden="true"></i> State Variable &amp; Action Lists</h3>
+          <p>Detail <strong>State Variable</strong> and <strong>Action</strong> Lists:</p>
+          <ul class="prose">
+            <li><a href="../../package/jmri/jmrit/conditional/StateVariableActionList.shtml#variable">State Variables</a></li>
+            <li><a href="../../package/jmri/jmrit/conditional/StateVariableActionList.shtml#action">Actions</a></li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3><i class="fa fa-pencil-square-o" aria-hidden="true"></i> Conditional Editors</h3>
+          <p><strong>Notice:</strong> The examples described in this document use the traditional
+          <strong>Conditional List</strong> editor.</p>
+          <p>Conditional Editor details:</p>
+          <ul class="prose">
+            <li><a href="../../package/jmri/jmrit/conditional/ConditionalListEditor.shtml">Conditional List Editor</a></li>
+            <li><a href="../../package/jmri/jmrit/conditional/ConditionalTreeEditor.shtml">Conditional Tree Editor</a></li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3><i class="fa fa-book" aria-hidden="true"></i> All the Logix docs</h3>
+          <p><a href="#doclist">Logical listing of all Logix documentation pages</a></p>
+        </div>
+      </div>
 
-        <li>
-          <a href="#conditional">Conditionals</a>
-        </li>
-
-        <li>
-          <a href="#editconditional">The Edit Conditional Window</a>
-        </li>
-
-        <li>
-          <a href="#logicalexpression">The Logical Expression</a>
-        </li>
-
-        <li>
-          <a href="#thepolicy">Triggering the Actions</a>
-        </li>
-
-        <li>
-          <a href="#theactions">The Actions</a>
-        </li>
-
-        <li>
-          <a href="#start">Getting Started</a>
-        </li>
-
-        <li>
-          <a href="#notes">Additional Notes</a>
-        </li>
-      </ul>
-
-      <p id="intro">Detail <strong>State Variable</strong> and <strong>Action</strong> Lists:</p>
-
-      <ul>
-        <li>
-          <a href=
-          "../../package/jmri/jmrit/conditional/StateVariableActionList.shtml#variable">State
-          Variables</a>
-        </li>
-
-        <li>
-          <a href=
-          "../../package/jmri/jmrit/conditional/StateVariableActionList.shtml#action">Actions</a>
-        </li>
-      </ul>
-
-      <p><strong>Notice:</strong> The examples described in this document use the traditional
-      <strong>Conditional List</strong> editor.</p>
-
-      <p>Conditional Editor details:</p>
-
-      <ul>
-        <li>
-          <a href="../../package/jmri/jmrit/conditional/ConditionalListEditor.shtml">Conditional
-          List Editor</a>
-        </li>
-
-        <li>
-          <a href="../../package/jmri/jmrit/conditional/ConditionalTreeEditor.shtml">Conditional
-          Tree Editor</a>
-        </li>
-      </ul>
-
-      <p><a href="#doclist">Logical listing of all Logix documentation pages</a>
-      </p>
-
-      <h2>Introduction to Logix and Conditionals</h2>
+      <h2 id="intro">Introduction to Logix and Conditionals</h2>
 
       <p>A Logix is a small group of Conditionals focused on a single task on the layout. Each
       <a href="#conditional">Conditional</a> may be viewed as a statement of the form:</p>
 
-      <div style="margin-left: 2em;">
-        <p><code>if (logical expression) then (action)</code>
-        </p>
+      <div class="formula" aria-label="if (logical expression) then (action)">
+        <span class="kw">if</span>
+        <span class="part ante"><b>(logical expression)</b><small>State Variables: the &ldquo;antecedent&rdquo;</small></span>
+        <span class="kw">then</span>
+        <span class="part cons"><b>(action)</b><small>Actions: the &ldquo;consequent&rdquo;</small></span>
       </div>
 
       <p>The "logical expression" part of a Conditional tests the state of a group of
@@ -127,11 +367,14 @@
       available. So with only one Logix, a user should be able to set up the required logic for
       setting the appearance of one signal head.</p>
 
+      <div class="callout">
+        <i class="fa fa-cubes" aria-hidden="true"></i>
       <p>Think of a Logix as a <strong>small</strong> group of one or more Conditionals that
       address a single need. Being able to group all the Conditionals that address that single need
       in one Logix simplifies things. Only one System Name is needed for all the logic addressing
       the task, and grouping all the logic for the task in one place, makes it much easier to see
       how related logical expressions might work together and how they might affect each other.</p>
+      </div>
 
       <h2 id="logix">What are Logix?</h2>
 
@@ -157,7 +400,7 @@
       next loaded from the configuration file. When a Logix that has been disabled is enabled, the
       states of all its Conditionals are set to UNKNOWN, and all Conditionals are calculated.</p>
 
-      <h3>The Logix Table</h3>
+      <h3 id="table">The Logix Table</h3>
 
       <p>A Logix is defined via the <a href=
       "../../package/jmri/jmrit/beantable/LogixTable.shtml">Logix Table</a> that can be accessed by
@@ -169,13 +412,12 @@
       and <strong>Delete</strong>. Each choice will bring up a pane for the corresponding
       operation.</p>
 
-      <h4>Logix Table controls</h4>
-
-      <ul>
-        <li>Below the Logix Table is the <strong>Add...</strong> button.</li>
-
-        <li>The Options menu has three sections:
-          <ul>
+      <div class="card-grid" style="align-items: start;">
+        <div class="card">
+          <h3><i class="fa fa-sliders" aria-hidden="true"></i> Logix Table controls</h3>
+          <p>Below the Logix Table is the <strong>Add...</strong> button.</p>
+          <p>The Options menu has three sections:</p>
+          <ul class="prose">
             <li>The first section lets you <strong>Enable</strong> or <strong>Disable</strong> all
             Logixs.</li>
 
@@ -189,28 +431,24 @@
             menu for details.<span class="since">since 4.9.2</span>
             </li>
           </ul>
-        </li>
-
-        <li>The Tools menu contains five Logix maintenance tools:
-          <ul>
+        </div>
+        <div class="card">
+          <h3><i class="fa fa-wrench" aria-hidden="true"></i> Tools menu</h3>
+          <p>The Tools menu contains five Logix maintenance tools:</p>
+          <ul class="prose">
             <li>Open picklist tables</li>
-
             <li>Find orphaned items</li>
-
             <li>Find empty Conditionals</li>
-
             <li>Find Cross References</li>
-
-            <li>Conditional Variable References<span class="since">since 4.7.4</span><br>
-              <a href="../../package/jmri/jmrit/beantable/images/VariableReferences.png"><img src=
-              "../../package/jmri/jmrit/beantable/images/VariableReferences.png" alt=
-              "Variable Reference Window" height="320" width="339"></a>
-            </li>
+            <li>Conditional Variable References<span class="since">since 4.7.4</span></li>
           </ul>
-        </li>
-      </ul>
+          <figure class="fig" style="max-width: 339px;">
+            <a href="../../package/jmri/jmrit/beantable/images/VariableReferences.png"><img src="../../package/jmri/jmrit/beantable/images/VariableReferences.png" alt="Variable Reference Window" height="320" width="339"></a>
+          </figure>
+        </div>
+      </div>
 
-      <h3>Creating a new Logix</h3>
+      <h3 id="create">Creating a new Logix</h3>
 
       <p>To create a new Logix, click the <strong>Add...</strong> button at the bottom of the Logix
       Table pane. This will bring up a Create Logix window. Entering a System Name and a User Name,
@@ -237,10 +475,12 @@
       <strong>Edit</strong> button of that Conditional in the table. The User Name of the
       Conditional may be changed in the table. The User Name of a Conditional may be any useful
       text, provided it is not the same as the User Name of another Conditional in the same Logix.
-      The User Name may be the same as the User Name of a Conditional in another Logix. <em>When
+      The User Name may be the same as the User Name of a Conditional in another Logix.</p>
+
+      <p class="note"><i class="fa fa-hand-o-right" aria-hidden="true"></i><span>When
       editing the User Name (or any item in any JMRI table) please remember to move to another cell
       in the table so that the program is notified that you have finished your entry, otherwise the
-      entry may not take effect.</em></p>
+      entry may not take effect.</span></p>
 
       <p>Clicking <strong>Calculate</strong> under the Conditional Table causes all Conditionals of
       the Logix to be calculated. Resulting states are displayed in the State column of the table.
@@ -255,10 +495,10 @@
       remaining buttons change to <strong>Next</strong>. Select remaining Conditionals in desired
       order, until all buttons change back to <strong>Edit</strong>.</p>
 
-      <p>The only time when the Conditionals are evaluated in the order listed is when all of their
+      <p class="note"><i class="fa fa-random" aria-hidden="true"></i><span>The only time when the Conditionals are evaluated in the order listed is when all of their
       states are UNKNOWN, such as when the Logix is being enabled. Conditionals are evaluated when
       one of their state variables changes its state. If an entity is used as a state variable in
-      more than one conditional, it is indeterminate which conditional is evaluated first.</p>
+      more than one conditional, it is indeterminate which conditional is evaluated first.</span></p>
 
       <p>When <strong>Done</strong> is clicked at the bottom of the Edit Logix window, any change
       in the Logix User Name is checked and made. A check is made for inconsistencies in specifying
@@ -279,15 +519,14 @@
       review the entire contents of a Logix. Click on the close button to close the
       window.<span class="since">since 4.7.3</span></p>
 
-      <div style="margin-left: 2em">
-        <a href="../../package/jmri/jmrit/beantable/images/ConditionalBrowser.png"><img src=
-        "../../package/jmri/jmrit/beantable/images/ConditionalBrowser.png" alt=
-        "Conditional Browser Window" height="296" width="562"></a>
-      </div>
+      <figure class="fig" style="max-width: 562px;">
+        <a href="../../package/jmri/jmrit/beantable/images/ConditionalBrowser.png"><img src="../../package/jmri/jmrit/beantable/images/ConditionalBrowser.png" alt="Conditional Browser Window" height="296" width="562"></a>
+        <figcaption>Browse: every Conditional of a Logix at a glance</figcaption>
+      </figure>
 
       <p>Selecting the <strong>Copy</strong> item from the drop down <strong>select</strong> menu
       on the Logix Table will show a series of dialog windows that provide a way to copy the Logix
-      and any or all of its Conditional to a new or existing Logix.</p>
+      and any or all of its Conditionals to a new or existing Logix.</p>
 
       <h2 id="conditional">Conditionals</h2>
 
@@ -305,9 +544,11 @@
 
       <p>As mentioned above, Conditionals are statements of the form:</p>
 
-      <div style="margin-left: 2em;">
-        <p><code>if (antecedent) then (consequent).</code>
-        </p>
+      <div class="formula" aria-label="if (antecedent) then (consequent)">
+        <span class="kw">if</span>
+        <span class="part ante"><b>(antecedent)</b><small>logical expression of State Variables</small></span>
+        <span class="kw">then</span>
+        <span class="part cons"><b>(consequent)</b><small>Actions</small></span>
       </div>
 
       <p>Therefore a Conditional has two distinct parts: its "logical expression" and its
@@ -333,11 +574,7 @@
       expression to evaluate many situations on the layout. For example, "if block 10 and block 11
       are occupied and turnout 20 is thrown" would be set up as:</p>
 
-      <ul>
-        <li><code>Sensor "LS1020" is Sensor Active AND Sensor "LS1021" is Sensor Active AND Turnout
-        "LT20" is Turnout Thrown</code>
-        </li>
-      </ul>
+<pre class="code">Sensor "LS1020" is Sensor Active <span class="op">AND</span> Sensor "LS1021" is Sensor Active <span class="op">AND</span> Turnout "LT20" is Turnout Thrown</pre>
 
       <p>where LS1020 is a sensor that is true when block 10 is occupied (perhaps from a BDL168),
       sensor LS1021 is true when block 11 is occupied, and Turnout Thrown LT20 is true when turnout
@@ -353,17 +590,15 @@
       true, 2) the logical expression changes to false, or 3) the logical expression changes. This
       means a conditional may actually be three statements.</p>
 
-      <ul>
-        <li>if (antecedent is true) then (do "on change to true" actions)</li>
+      <div class="when-grid">
+        <div class="when"><span class="tag t">on change to true</span><br><code>if (antecedent is true) then (do "on change to true" actions)</code></div>
+        <div class="when"><span class="tag f">on change to false</span><br><code>if (antecedent is false) then (do "on change to false" actions)</code></div>
+        <div class="when"><span class="tag c">on change</span><br><code>if (antecedent state changes) then (do "on change" actions)</code></div>
+      </div>
 
-        <li>if (antecedent is false) then (do "on change to false" actions)</li>
-
-        <li>if (antecedent state changes) then (do "on change" actions)</li>
-      </ul>
-
-      <p> Note that the state of any antecedent is considered to have changed when a Logix is first enabled. This
+      <p class="note"><i class="fa fa-power-off" aria-hidden="true"></i><span>Note that the state of any antecedent is considered to have changed when a Logix is first enabled. This
       means that any "do on change" actions will be executed when a Logix is first enabled, including those that
-      are enabled when JMRI is started</p>
+      are enabled when JMRI is started.</span></p>
 
       <h3 id="editconditional">The Edit Conditional Window</h3>
 
@@ -373,7 +608,7 @@
       Edit Conditional window displays the System Name and User Name of the Conditional at the top.
       The User Name may be edited by entering/modifying the text in the User Name field. Any text
       may be used, provided it doesn't duplicate the user name of another Conditional in the same
-      Logix. Next are two sections--one for the setup of a logical expression and one for set up of
+      Logix. Next are two sections&mdash;one for the setup of a logical expression and one for set up of
       the actions.</p>
 
       <h3 id="logicalexpression">The Logical Expression</h3>
@@ -406,11 +641,11 @@
       evaluate its state. That is, such a variable state is a necessary condition, but not a
       sufficient one to cause any actions to take place.</p>
 
-      <p><strong>Note:</strong> Disabling state variable triggers should be done with caution.
+      <p class="note"><i class="fa fa-exclamation-triangle" aria-hidden="true"></i><span><strong>Note:</strong> Disabling state variable triggers should be done with caution.
       Actions are performed only when the state of the logical expression changes. Disabling a
-      trigger can prevent actions from be executed even when this state has changed.</p>
+      trigger can prevent actions from being executed even when this state has changed.</span></p>
 
-      <p>Next is a column of <strong>Edit</strong> button to modify an existing state variable. The
+      <p>Next is a column of <strong>Edit</strong> buttons to modify an existing state variable. The
       last column of the table (<strong>Delete</strong> buttons) is used to delete a state variable
       if you decide it is no longer needed.</p>
 
@@ -440,11 +675,12 @@
 
       <p>There are two policies that can be taken after a conditional's state is evaluated:</p>
 
-      <ul>
-        <li>Execute the conditional actions only if the state of the conditional has changed</li>
-
-        <li>Execute the conditional actions regardless whether the state has changed</li>
-      </ul>
+      <div class="card-grid" style="align-items: start;">
+        <div class="card"><h3><i class="fa fa-exchange" aria-hidden="true"></i> On change of state only</h3>
+          <p>Execute the conditional actions only if the state of the conditional has changed</p></div>
+        <div class="card"><h3><i class="fa fa-repeat" aria-hidden="true"></i> Whenever triggered</h3>
+          <p>Execute the conditional actions regardless whether the state has changed</p></div>
+      </div>
 
       <p>Which policy to use is chosen by the radio buttons in the middle of the Edit Conditional
       window. The <strong>Execute actions on change of state only</strong> button prevents unwanted
@@ -483,7 +719,7 @@
       install your changes, "Cancel" to close the window without any changes or "Delete" to remove
       the action entirely.</p>
 
-      <p>To change the order order of the Conditionals in a Logix, or the order of the actions in a
+      <p>To change the order of the Conditionals in a Logix, or the order of the actions in a
       conditional click the "Reorder" button. The right-most buttons in the table will then let you
       select the first one, next one, etc. Note however, this is merely the order in which the
       commands are issued but do not guarantee that their final effect will occur in the same
@@ -514,92 +750,84 @@
       <p>The following steps let you create your first Logix and become familiar with how the Logix
       user interface works.</p>
 
-      <ol>
-        <li>Select Table -&gt; <strong><a href=
+      <div class="steps-wrap">
+        <ol class="steps">
+          <li>Select Tables &rArr; <strong><a href=
         "../../package/jmri/jmrit/beantable/LogixTable.shtml">Logix</a></strong> in the
         <strong>Tools</strong> menu.</li>
-
-        <li>Click the <strong><a href=
+          <li>Click the <strong><a href=
         "../../package/jmri/jmrit/beantable/LogixAddEdit.shtml">Add...</a></strong> button below
         the Logix Table.</li>
-
-        <li>In the Create Logix window that appears, enter 6 for System Name, and "test" for User
+          <li>In the Create Logix window that appears, enter 6 for System Name, and "test" for User
         Name, then click <strong>Create Logix</strong>.</li>
-
-        <li>In the Edit Logix window that appears, click <strong>New Conditional</strong>.</li>
-
-        <li>In the Edit Conditional window that appears, click <strong>Add State Variable</strong>
+          <li>In the Edit Logix window that appears, click <strong>New Conditional</strong>.</li>
+          <li>In the Edit Conditional window that appears, click <strong>Add State Variable</strong>
         to begin defining a logical expression for the Conditional.</li>
-
-        <li>In the new window that appears, click the "Variable Type" choice box to reveal a
+          <li>In the new window that appears, click the "Variable Type" choice box to reveal a
         scrolling selection box. Select "Sensor".</li>
-
-        <li>Note that a text field appears asking for entry of a sensor name. Enter the name
+          <li>Note that a text field appears asking for entry of a sensor name. Enter the name
         (either System Name or User Name) of any of your existing sensors. (If you don't have an
         existing sensor, select <strong>Sensor Table</strong> in the <strong>Tools</strong> menu
         and create one.) Select <strong>Inactive</strong> from the Variable State drop down.</li>
-
-        <li>Click the <strong>Update</strong> button and note the row entries that appear in the
+          <li>Click the <strong>Update</strong> button and note the row entries that appear in the
         state variable table.</li>
-
-        <li>Click <strong>New State Variable</strong> to create another row in the table. Note that
+          <li>Click <strong>New State Variable</strong> to create another row in the table. Note that
         AND appears in the first column of the new row. Again select "Sensor" as the variable type,
         and enter the name and desired state of a different sensor (create it if needed).</li>
-
-        <li>Click the third column entry of the second row to reveal the selection box for NOT.
+          <li>Click the third column entry of the second row to reveal the selection box for NOT.
         Select NOT, then click <strong>Check State Variables</strong> again. Note that the State of
         the second state variable has reversed.</li>
-
-        <li>For an Action click <strong>Add Action</strong>.</li>
-
-        <li>In the new window that appears, click the "Action Type" choice box to reveal a
+          <li>For an Action click <strong>Add Action</strong>.</li>
+          <li>In the new window that appears, click the "Action Type" choice box to reveal a
         scrolling selection box. Select "Turnout", and enter the name (System Name or User Name) of
         one of your turnouts. (If you don't have any turnouts, create one using the
         <strong>Add</strong> button in the Turnout Table.) Select <strong>Set Turnout</strong> for
         the Action Type, leave the "Turnout Position" option at "Closed" and "Change Option" at "On
         Change to True".</li>
-
-        <li>Click the <strong>Update</strong> button and note the row entries that appear in the
+          <li>Click the <strong>Update</strong> button and note the row entries that appear in the
         action table.</li>
-
-        <li>For another Action - again click <strong>Add Action</strong> and select "Turnout".
+          <li>For another Action - again click <strong>Add Action</strong> and select "Turnout".
         Enter the name of the same turnout entered before. Select "On Change to False" as the
         Trigger Option, and "Thrown" as the Turnout Position.</li>
-
-        <li>Click <strong>Update</strong> to close the Edit Conditional window and return to the
+          <li>Click <strong>Update</strong> to close the Edit Conditional window and return to the
         Edit Logix window.</li>
-
-        <li>Click <strong>Done</strong> to close the Edit Logix window and activate your new Logix.
+          <li>Click <strong>Done</strong> to close the Edit Logix window and activate your new Logix.
         Click <strong>OK</strong> in the reminder-to-save dialog that appears.</li>
-      </ol>
+        </ol>
+      </div>
 
+      <div class="callout">
+        <i class="fa fa-trophy" aria-hidden="true"></i>
       <p>You'll have created a Logix to control the setting of a turnout according to the states of
       two sensors. It's as simple as that. It took you more time to read this tutorial than to
       create the Logix.</p>
+      </div>
 
-      <h3>Saving Logix to disk</h3>
+      <h3 id="saving">Saving Logix to disk</h3>
 
+      <div class="callout">
+        <i class="fa fa-floppy-o" aria-hidden="true"></i>
+        <div>
       <p>Logix are kept in your <em>layout configuration</em>, along with Turnouts, Sensors, Signal
       Heads, control panel setup etc. To store this information on disk, allowing you to <a href=
       "../../package/jmri/jmrit/display/PanelMenuHelp.shtml">reload it</a> next time you run JMRI,
       see <a href="../apps/LoadStoreWork.shtml">Loading and Storing Your Work</a>.</p>
 
       <p>Note that the enabled/disabled state of each Logix is saved in the configuration file.</p>
+        </div>
+      </div>
 
       <h2 id="notes">FAQ/Additional Notes</h2>
 
       <p>This section contains questions and answers that normally are not needed by Logix users,
       but in some cases were important or of interest for previous versions of Logix.</p>
 
-      <ul>
-        <li>
-          <p><strong>Why have a "group" of Conditionals instead of just single
-          Conditionals?</strong>
-          </p>
-
+      <details class="faq">
+        <summary>Why have a "group" of Conditionals instead of just single Conditionals?</summary>
+        <div class="faq-body">
           <p>A group of Conditionals was chosen for several reasons, including:</p>
 
-          <ol>
+          <ol class="prose">
             <li>Grouping Conditionals into a Logix, and focusing the Logix on one task should end
             up being much more user friendly. Think about one Logix with several Conditionals
             controlling one three-turnout signal head. The first Conditional could check conditions
@@ -616,15 +844,15 @@
             behind the scene listeners are needed to accomplish the same task. Even though,
             following the example above, the logic for each appearance of the signal head (each
             Conditional) may depend upon a particular sensor (a block occupancy for example), if
-            the Conditionals are combined into a single Logix, only _one_ listener for that sensor
+            the Conditionals are combined into a single Logix, only <em>one</em> listener for that sensor
             is required. This is simpler in implementation than having multiple listeners.</li>
           </ol>
-        </li>
+        </div>
+      </details>
 
-        <li>
-          <p><strong>How is a Logix started?</strong>
-          </p>
-
+      <details class="faq">
+        <summary>How is a Logix started?</summary>
+        <div class="faq-body">
           <p>Start of a Logix is similar to the way a light, a route, or other continuously running
           JMRI entity starts. Internally a Logix has an "activate" method, that is called when the
           Logix is created, after it is edited, or when it is loaded from a configuration file.
@@ -632,12 +860,12 @@
           Conditionals. When any of these listeners fires (indicating that the watched property of
           a state variable has changed), the Logix is calculated, resulting in appropriate actions
           being taken, provided the Logix is enabled.</p>
-        </li>
+        </div>
+      </details>
 
-        <li>
-          <p><strong>What is the initial state of a Logix and its Conditionals?</strong>
-          </p>
-
+      <details class="faq">
+        <summary>What is the initial state of a Logix and its Conditionals?</summary>
+        <div class="faq-body">
           <p>When a Logix is created or edited, the initial state of each Conditional is true or
           false as shown in the Edit Logix window. When a Logix is loaded from a configuration
           file, the initial state of each Conditional is UNKNOWN.</p>
@@ -647,18 +875,19 @@
           you might want to disable a Logix while you're creating and debugging it, until you're
           certain that you have it set up properly. A Logix may be enabled or disabled dynamically
           by another Logix (see allowed <a href=
-          "../../package/jmri/jmrit/beantable/ConditionalAddEdit.shtml#action">Actions</a>. ).</p>
+          "../../package/jmri/jmrit/beantable/ConditionalAddEdit.shtml#action">Actions</a>).</p>
 
           <p>When JMRI stores the layout configuration in a file, e.g. a panel file, all Logix
           information, including the enabled/disabled state of the Logix, is stored. When a Logix
           is loaded from a configuration file, its enabled or disabled status is set according to
           what was saved in the configuration file. This is done so that people can disable their
           Logix while debugging them, yet still save and restore the configuration as needed.</p>
-        </li>
+        </div>
+      </details>
 
-        <li>
-          <strong>What happens when a JMRI program starts up or when a configuration file is loaded
-          by a JMRI program?</strong>
+      <details class="faq">
+        <summary>What happens when a JMRI program starts up or when a configuration file is loaded by a JMRI program?</summary>
+        <div class="faq-body">
           <p>This is a complex question that depends upon many things, such as, how the user has
           set up for turnout feedback, block detection, etc. When a configuration file is read, the
           various entities (sensors, turnouts, signal heads, etc.) are loaded in an almost random
@@ -671,15 +900,17 @@
           Logix are calculated. The state of Conditionals changes from UNKNOWN to true or false.
           But will the calculated state of the Conditional be "correct" if one or more of the state
           variables is evaluated from an entity in an UNKNOWN state? For example, think of a
-          turnout in an UNKNOWN state--Turnout Thrown and Turnout Closed will both evaluate to
+          turnout in an UNKNOWN state&mdash;Turnout Thrown and Turnout Closed will both evaluate to
           false. As listeners continue to fire for state variables, eventually every entity has its
           correct current state and the Logix will work fine. You can monitor this action by
           watching states in the Sensor Table, the Turnout Table, etc. Conditions at start up
           certainly are something to keep in mind when setting up a Logix.</p>
-        </li>
+        </div>
+      </details>
 
-        <li>
-          <strong>When should Triggers Calculation be unchecked in a state variable?</strong>
+      <details class="faq">
+        <summary>When should Triggers Calculation be unchecked in a state variable?</summary>
+        <div class="faq-body">
           <p>Normally Triggers Calculation should be checked in all state variables, so a change in
           any of its state variable will trigger calculation of a Logix. This results in the Logix
           quickly reacting to changes on the layout, and maintaining the status of signals,
@@ -703,10 +934,12 @@
           if a Conditional turns on something as its first action, and sets a Delayed Set Sensor as
           its second action to turn off that something after a specified time provided certain
           conditions are met.</p>
-        </li>
+        </div>
+      </details>
 
-        <li>
-          <strong>What is a "logic loop" and how can it be avoided?</strong>
+      <details class="faq">
+        <summary>What is a "logic loop" and how can it be avoided?</summary>
+        <div class="faq-body">
           <p>A "logic loop" results when the program appears to slow down significantly or lock up
           as multiple Logixs are continuously triggered by changing references to each other. The
           best way to avoid a "logic loop" is to be aware of situations that can lead to a loop,
@@ -727,10 +960,12 @@
           triggering chains (loops) involving three or more Logixs, and even to interactions
           between Logixs and Routes. There is no test in the program to warn about loops involving
           multiple Logixs. (To develop such a test would be very difficult.)</p>
-        </li>
+        </div>
+      </details>
 
-        <li id="LogixLogicLoop">
-          <strong>What should I do if I think I have a "logic loop"?</strong>
+      <details class="faq" id="LogixLogicLoop">
+        <summary>What should I do if I think I have a "logic loop"?</summary>
+        <div class="faq-body">
           <p>When they do occur, "logic loops" can be a bit scary to trouble shoot. Your computer
           may appear to be locked up, or slowed to a crawl as the loop uses up most of the
           available computer time. Fortunately JMRI provides tools to help in design and debugging.
@@ -757,15 +992,15 @@
           responsible for the problem. At this point you should restart the program with all Logixs
           disabled, and fix or delete the Logix you identified.</p>
 
-          <p><strong>CAUTION:</strong> <strong>It's wise to save your panel file frequently when
+      <p class="note"><i class="fa fa-exclamation-triangle" aria-hidden="true"></i><span><strong>CAUTION:</strong> <strong>It's wise to save your panel file frequently when
           entering Logixs.</strong> If a logic loop occurs, it may be difficult, if not impossible,
           to save your panel file before shutting down the program. Remember that a Logix is
           activated as soon as you click <strong>Done</strong> in the Edit Logix window. Also,
           remember that hitting an <strong>Edit</strong> button in the Logix Table deactivates the
           selected Logix before opening it for editing, offering a possible way to break into a
-          logic loop without restarting the program.</p>
-        </li>
-      </ul>
+          logic loop without restarting the program.</span></p>
+        </div>
+      </details>
 
       <h2 id="doclist">Logix Documentation Pages Logically Listed</h2>
 
@@ -773,50 +1008,29 @@
       via links in various places, not all are easy to find (perhaps three links down). They are
       additionally listed here for convenience.</p>
 
-      <ul>
-        <li>
-          <a href="Logix.shtml">Main Logix description and explanation</a> [this page]
-        </li>
+      <div class="link-grid">
+        <a class="link-card" href="Logix.shtml"><i class="fa fa-file-text-o" aria-hidden="true"></i><span>Main Logix description and explanation<small>[this page]</small></span></a>
+        <a class="link-card" href="Logix.shtml#notes"><i class="fa fa-life-ring" aria-hidden="true"></i><span>FAQ<small>[section on this page]</small></span></a>
+        <a class="link-card" href="../../package/jmri/jmrit/beantable/LogixTable.shtml"><i class="fa fa-table" aria-hidden="true"></i><span>Description of Logix Table contents and usage</span></a>
+        <a class="link-card" href="../../package/jmri/jmrit/beantable/LogixAddEdit.shtml"><i class="fa fa-plus-circle" aria-hidden="true"></i><span>Logix Table add and edit action description</span></a>
+        <a class="link-card" href="../../package/jmri/jmrit/conditional/StateVariableActionList.shtml"><i class="fa fa-list" aria-hidden="true"></i><span>Enumeration of Logix conditionals state variables and actions</span></a>
+        <a class="link-card" href="../../package/jmri/jmrit/conditional/ConditionalListEditor.shtml"><i class="fa fa-list-ul" aria-hidden="true"></i><span>Logix conditionals list editor instructions</span></a>
+        <a class="link-card" href="../../package/jmri/jmrit/conditional/ConditionalTreeEditor.shtml"><i class="fa fa-sitemap" aria-hidden="true"></i><span>Logix conditionals tree editor instructions</span></a>
+        <a class="link-card" href="../../package/jmri/jmrit/conditional/ConditionalCopy.shtml"><i class="fa fa-clone" aria-hidden="true"></i><span>Logix conditionals copy instructions</span></a>
+      </div>
 
-        <li>
-          <a href="Logix.shtml#notes">FAQ</a> [section on this page]
-        </li>
+      <script>
+        // Open a collapsed FAQ when a link targets it.
+        (function () {
+          function openTarget() { var el = location.hash && document.getElementById(location.hash.slice(1)); if (el && el.tagName === 'DETAILS') { el.open = true; el.scrollIntoView(); } }
+          window.addEventListener('hashchange', openTarget); openTarget();
+        })();
+      </script>
 
-        <li>
-          <a href="../../package/jmri/jmrit/beantable/LogixTable.shtml">Description of Logix Table
-          contents and usage</a>
-        </li>
-
-        <li>
-          <a href="../../package/jmri/jmrit/beantable/LogixAddEdit.shtml">Logix Table add and edit
-          action description</a>
-        </li>
-
-        <li>
-          <a href="../../package/jmri/jmrit/conditional/StateVariableActionList.shtml">Enumeration
-          of Logix conditionals state variables and actions</a>
-        </li>
-
-        <li>
-          <a href="../../package/jmri/jmrit/conditional/ConditionalListEditor.shtml">Logix
-          conditionals list editor instructions</a>
-        </li>
-
-        <li>
-          <a href="../../package/jmri/jmrit/conditional/ConditionalTreeEditor.shtml">Logix
-          conditionals tree editor instructions</a>
-        </li>
-
-        <li>
-          <a href="../../package/jmri/jmrit/conditional/ConditionalCopy.shtml">Logix conditionals
-          copy instructions</a>
-        </li>
-      </ul>
       <!--#include virtual="/help/en/parts/Footer.shtml" -->
-    </div>
-    <!-- closes #mainContent-->
+    </main>
+    <!-- closes main -->
   </div>
-  <!-- closes #mBody-->
-  <script src="/js/help.js"></script>
+  <!-- closes layout -->
 </body>
 </html>
