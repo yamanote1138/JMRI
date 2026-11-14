@@ -187,6 +187,7 @@
     .top-link { display: inline-block; font-size: 0.72rem; color: #778899 !important; text-decoration: none; margin: 4px 0 8px; }
     .top-link:hover { color: #554FA0 !important; }
   </style>
+  <!--#include virtual="/help/en/parts/FaceliftSidebar.shtml" -->
 </head><!-- Reorg and additions by @jerryg2003 2020-04-25 -->
 
 <body>
@@ -241,11 +242,11 @@
             </li>
 
             <li>
-              <a href="dcc-ex/index.shtml">DCC-EX EX-CommandStation&lt; (Arduino)</a>
+              <a href="dcc-ex/index.shtml">DCC-EX EX-CommandStation (Arduino)</a>
             </li>
 
             <li>
-              <a href="dccpp/index.shtml">DCC++&lt; (Arduino) - deprecated</a>
+              <a href="dccpp/index.shtml">DCC++ (Arduino) - deprecated</a>
             </li>
 
             <li>
