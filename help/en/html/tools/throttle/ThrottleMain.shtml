@@ -1,89 +1,317 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta name="generator" content="HTML Tidy for HTML5 for Apple macOS version 5.8.0">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>JMRI Throttles Documentation</title>
   <meta name="keywords" content="JMRI decoderpro dcc nmra throttle throttlepro">
   <meta name="description" content="Throttle documentation for JMRI project">
   <meta name="author" content="Paul Fraker (paul@frakers.com)">
-  <!--#include virtual="/help/en/parts/Style.shtml" -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+  <link rel="icon" href="/images/jmri.ico" type="image/png">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="/js/help.js"></script>
+  <style>
+    /* Base */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; font-family: Verdana, sans-serif; font-size: 90%; color: #1e293b; }
+    a:link { color: #554FA0; }
+    a:visited { color: #090051; }
+    a:hover { color: #7b74c8; }
+    .skipLink { position: absolute; left: -999px; width: 990px; }
+
+    /* Fixed nav bar — styles Header.shtml's markup */
+    #mainNav {
+      background: #554FA0;
+      color: white;
+      width: 100%;
+      position: fixed;
+      top: 0;
+      height: 64px;
+      z-index: 50;
+      display: flex;
+      align-items: center;
+      padding: 0 8px;
+      overflow: visible;
+    }
+    .button {
+      color: white;
+      background: transparent;
+      border: none;
+      padding: 8px 14px;
+      cursor: pointer;
+      text-decoration: none;
+      white-space: nowrap;
+      font-family: inherit;
+      font-size: 0.85rem;
+      vertical-align: middle;
+    }
+    #mainNav a:link, #mainNav a:visited { color: white; text-decoration: none; }
+    .button:hover { background: rgba(255,255,255,0.12); border-radius: 6px; }
+    .inline { display: inline-flex; align-items: center; }
+    .xlarge { font-size: 1.3rem; }
+    #mainNav .floatRight { margin-left: auto; }
+    .dropdown { position: relative; }
+    .dropdown-content {
+      position: absolute;
+      top: 100%;
+      right: 0;
+      background: #3c3880;
+      min-width: 170px;
+      z-index: 100;
+      box-shadow: 0 4px 12px rgba(0,0,0,.3);
+      border-radius: 0 0 8px 8px;
+    }
+    .dropdown-menuitem {
+      display: block;
+      padding: 9px 16px;
+      color: white;
+      text-decoration: none;
+      white-space: nowrap;
+      font-size: 0.82rem;
+    }
+    .dropdown-menuitem:hover { background: rgba(255,255,255,0.12); }
+    @media (max-width: 1024px) { #hor-nav { display: none; } }
+    @media (min-width: 1025px) { #drop-nav, #show-side { display: none; } }
+
+    /* Sidebar — matches homepage and Acknowledgements page */
+    #side {
+      position: sticky;
+      top: 64px;
+      width: 220px;
+      flex-shrink: 0;
+      align-self: flex-start;
+      max-height: calc(100vh - 64px);
+      overflow-y: auto;
+      background: #fff;
+      border-right: 1px solid rgba(119,136,153,0.15);
+      box-shadow: 2px 0 12px rgba(0,0,0,0.04);
+      padding: 0 0 2rem 0;
+    }
+    #side > div[style*="text-align: center"],
+    #side > div#manual {
+      background: #554FA0;
+      color: white !important;
+      font-weight: 600;
+      font-size: 0.78rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 0.65rem 1rem;
+      margin: 0;
+    }
+    #side dl { padding: 0.25rem 0.75rem 0 0.75rem; margin: 0; }
+    #side dt {
+      font-size: 0.82rem;
+      font-weight: 700;
+      margin: 0.65rem 0 0.1rem 0;
+      padding: 0;
+      color: #554FA0;
+      border: none;
+    }
+    #side dt a, #side dt a:visited { color: #554FA0 !important; font-weight: 700; }
+    #side dd {
+      font-size: 0.72rem;
+      color: #555;
+      line-height: 1.45;
+      margin: 0 0 0.35rem 0;
+      padding: 0 0 0.45rem 0;
+      border-bottom: 1px solid rgba(119,136,153,0.1);
+    }
+    #side dd a, #side dd a:visited { color: #554FA0 !important; font-weight: normal; }
+    #side h3 {
+      font-size: 0.72rem !important;
+      font-weight: 700 !important;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: #778899 !important;
+      padding: 0.85rem 0.75rem 0.25rem 0.75rem !important;
+      margin: 0 !important;
+      border: none !important;
+      background: none;
+    }
+    #side h4 {
+      font-size: 0.72rem !important;
+      color: #778899 !important;
+      font-weight: 600 !important;
+      padding: 0.35rem 0 0.1rem 0.4rem !important;
+      margin: 0 !important;
+      border: none !important;
+    }
+    #side ul { padding: 0 0 0 0.4rem; margin: 0; }
+    #side li { font-size: 0.74rem; padding: 0.12rem 0 0.12rem 0.3rem; border: none; color: #444; list-style: none; }
+    #side li a, #side li a:visited { color: #554FA0 !important; font-weight: normal; }
+    #side p { font-size: 0.72rem; color: #555; margin: 0.1rem 0 0.25rem 0; line-height: 1.4; }
+
+    /* Throttle page styles */
+    html { scroll-behavior: smooth; }
+    main h2 {
+      font-size: 1.15rem; font-weight: 800; color: #3c3880;
+      margin: 32px 0 12px; padding-bottom: 8px; border-bottom: 2px solid #e2e8f0;
+      scroll-margin-top: 80px;
+    }
+    main p { font-size: 0.85rem; color: #374151; line-height: 1.7; margin: 0 0 12px; }
+    .hero { background: linear-gradient(135deg, #554FA0 0%, #3c3880 100%); border-radius: 12px; padding: 28px 32px; margin-bottom: 28px;
+      display: flex; gap: 28px; align-items: center; flex-wrap: wrap; }
+    .hero-text { flex: 1 1 340px; min-width: 0; }
+    .hero-title { display: flex; align-items: center; gap: 14px; margin-bottom: 12px; }
+    .hero-title img { width: 64px; height: 64px; background: #fff; border-radius: 12px; padding: 4px; flex-shrink: 0; }
+    .hero h1 { color: white; font-size: 1.75rem; font-weight: 800; margin: 0; line-height: 1.2; border: none; text-align: left; }
+    .hero p { color: rgba(255,255,255,0.88); font-size: 0.86rem; line-height: 1.65; margin: 0 0 18px; max-width: 560px; }
+    .hero-shot { flex: 0 1 300px; margin: 0; }
+    .hero-shot img { width: 100%; height: auto; border-radius: 8px; box-shadow: 0 8px 28px rgba(0,0,0,0.35); background: #fff; display: block; }
+    .hero-shot figcaption { color: rgba(255,255,255,0.7); font-size: 0.7rem; text-align: center; margin-top: 8px; }
+    .hero-pill {
+      border: 1.5px solid rgba(255,255,255,0.55); color: white !important; font-size: 0.78rem;
+      padding: 6px 14px; border-radius: 8px; text-decoration: none; font-weight: 500;
+      background: rgba(255,255,255,0.1);
+    }
+    .hero-pill:hover { background: rgba(255,255,255,0.22); }
+    .hero-pill.primary { background: #FFD700; color: #3c3880 !important; font-weight: 700; border-color: #FFD700; }
+    .topic-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 12px; }
+    .topic-card {
+      display: flex; gap: 14px; align-items: flex-start; padding: 14px 16px;
+      border: 1px solid #e2e8f0; border-left: 4px solid #554FA0; border-radius: 10px;
+      background: #fff; text-decoration: none; color: inherit !important;
+    }
+    .topic-card:hover { box-shadow: 0 2px 14px rgba(85,79,160,0.14); border-left-color: #3c3880; }
+    .topic-icon {
+      width: 44px; height: 44px; flex-shrink: 0; border-radius: 10px; display: flex; align-items: center; justify-content: center;
+      background: linear-gradient(135deg, #554FA0 0%, #3c3880 100%); color: white; font-size: 1.25rem;
+    }
+    .topic-icon.img { background: #fff; border: 1px solid #eef0f4; }
+    .topic-icon.img img { max-width: 40px; max-height: 40px; }
+    .topic-name { font-weight: 800; color: #554FA0; font-size: 0.9rem; margin: 1px 0 4px; }
+    .topic-desc { font-size: 0.76rem; color: #4b5563; line-height: 1.5; margin: 0; }
+    .legacy-link {
+      display: inline-block; font-size: 0.78rem; color: #554FA0; text-decoration: none;
+      padding: 4px 12px; border: 1px solid #e2e8f0; border-radius: 6px; background: #fff;
+    }
+    .legacy-link:hover { background: #f1f0fa; }
+  </style>
 </head>
 <body>
   <!--#include virtual="/help/en/parts/Header.shtml" -->
 
-  <div id="mBody">
+  <div style="display: flex; padding-top: 64px; min-height: calc(100vh - 64px);">
     <!--#include virtual="Sidebar.shtml" -->
 
-    <div id="mainContent">
-      <h1>JMRI: Throttles Documentation</h1>
+    <main style="flex: 1; min-width: 0; padding: 32px 24px 48px;">
+      <!-- Purple hero with throttle screenshot -->
+      <div class="hero">
+        <div class="hero-text">
+          <div class="hero-title">
+            <img src="/resources/Throttles.gif" alt="">
+            <h1>JMRI&reg; Throttles</h1>
+          </div>
+          <p>The <strong>JMRI Throttle Tool</strong> is just one of the many digital railroading tools
+          that are part of the <strong>JMRI Project</strong>. It has the ability to run a DCC decoder
+          equipped Locomotive around a layout using a computer keyboard and mouse for control instead
+          of a hand-held throttle. The Throttle tool offers many of the same features that can be found
+          on most hand-held throttles, including the ability to control light and sound functions.</p>
+          <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+            <a class="hero-pill primary" href="BasicThrottleWindow.shtml">Using the Throttle &rarr;</a>
+            <a class="hero-pill" href="AdvancedThrottleControl.shtml">Keyboard shortcuts</a>
+            <a class="hero-pill" href="../../../package/jmri/jmrit/withrottle/UserInterface.shtml">WiFi throttles</a>
+          </div>
+        </div>
+        <figure class="hero-shot">
+          <a href="BasicThrottleWindow.shtml"><img src="images/BasicThrottleWindow.png" width="517" height="477" alt="A JMRI throttle window"></a>
+          <figcaption>A JMRI throttle window</figcaption>
+        </figure>
+      </div>
 
-      <p>The <strong>JMRI Throttle Tool</strong> is just one of the many digital railroading tools
-      that are part of the <strong>JMRI Project</strong>. It has the ability to run a DCC decoder
-      equipped Locomotive around a layout using a computer keyboard and mouse for control instead
-      of a hand-held throttle. The Throttle tool offers many of the same features that can be found
-      on most hand-held throttles, including the ability to control light and sound functions.</p>
+      <h2 id="help">Throttle Help</h2>
+      <div class="topic-grid">
+        <a class="topic-card" href="ToolsMenuThrottleEntry.shtml">
+          <div class="topic-icon"><i class="fa fa-bars" aria-hidden="true"></i></div>
+          <div>
+            <div class="topic-name">Throttle menu</div>
+            <p class="topic-desc">The Tools &gt; Throttles menu: open new throttles and save or load throttle layouts.</p>
+          </div>
+        </a>
+        <a class="topic-card" href="BasicThrottleWindow.shtml">
+          <div class="topic-icon"><i class="fa fa-tachometer" aria-hidden="true"></i></div>
+          <div>
+            <div class="topic-name">The Throttle</div>
+            <p class="topic-desc">Using the throttle window and its control, function and address panels.</p>
+          </div>
+        </a>
+        <a class="topic-card" href="ThrottleWindowMenus.shtml">
+          <div class="topic-icon"><i class="fa fa-list" aria-hidden="true"></i></div>
+          <div>
+            <div class="topic-name">Throttle menus</div>
+            <p class="topic-desc">Every entry in the menus at the top of a throttle window.</p>
+          </div>
+        </a>
+        <a class="topic-card" href="ThrottleToolBar.shtml">
+          <div class="topic-icon"><i class="fa fa-sliders" aria-hidden="true"></i></div>
+          <div>
+            <div class="topic-name">Throttle pane toolbar</div>
+            <p class="topic-desc">Host several throttles in one window and flip between them.</p>
+          </div>
+        </a>
+        <a class="topic-card" href="AdvancedThrottleControl.shtml">
+          <div class="topic-icon"><i class="fa fa-keyboard-o" aria-hidden="true"></i></div>
+          <div>
+            <div class="topic-name">Controls &amp; keyboard shortcuts</div>
+            <p class="topic-desc">Drive with the keyboard, plus USB devices, Wiimotes and other controllers.</p>
+          </div>
+        </a>
+        <a class="topic-card" href="ThrottlesListWindow.shtml">
+          <div class="topic-icon"><i class="fa fa-th-list" aria-hidden="true"></i></div>
+          <div>
+            <div class="topic-name">Throttles List</div>
+            <p class="topic-desc">See and manage all open throttles in one place.</p>
+          </div>
+        </a>
+        <a class="topic-card" href="ThrottlesPreferencesPane.shtml">
+          <div class="topic-icon"><i class="fa fa-cog" aria-hidden="true"></i></div>
+          <div>
+            <div class="topic-name">Throttles Preferences</div>
+            <p class="topic-desc">Tune the throttle user interface to suit how you run.</p>
+          </div>
+        </a>
+      </div>
 
-      <h2>Throttle Help</h2>
+      <h2 id="seealso">See Also</h2>
+      <div class="topic-grid">
+        <a class="topic-card" href="RostersMediaPane.shtml">
+          <div class="topic-icon"><i class="fa fa-picture-o" aria-hidden="true"></i></div>
+          <div>
+            <div class="topic-name">Media &amp; function labels</div>
+            <p class="topic-desc">Set roster images and function labels in DecoderPro to show up on your throttles.</p>
+          </div>
+        </a>
+        <a class="topic-card" href="../scripting/Jynstruments.shtml">
+          <div class="topic-icon img"><img src="/jython/Jynstruments/Test.jyn/jython.png" alt=""></div>
+          <div>
+            <div class="topic-name">Jynstruments</div>
+            <p class="topic-desc">Extend and customize the throttle with Jython-powered add-ons.</p>
+          </div>
+        </a>
+        <a class="topic-card" href="HowToJMRIOrientedThrottle.shtml">
+          <div class="topic-icon"><i class="fa fa-wrench" aria-hidden="true"></i></div>
+          <div>
+            <div class="topic-name">Build a throttle-oriented JMRI</div>
+            <p class="topic-desc">A how-to for experienced users setting JMRI up mainly for running trains.</p>
+          </div>
+        </a>
+        <a class="topic-card" href="../../../package/jmri/jmrit/withrottle/UserInterface.shtml">
+          <div class="topic-icon"><i class="fa fa-wifi" aria-hidden="true"></i></div>
+          <div>
+            <div class="topic-name">WiFi throttles</div>
+            <p class="topic-desc">Run trains from your phone or tablet with WiFi throttle apps.</p>
+          </div>
+        </a>
+      </div>
 
-      <ul>
-        <li>The <a href="ToolsMenuThrottleEntry.shtml">JMRI Throttle menu</a>
-        </li>
-
-        <li>The <a href="BasicThrottleWindow.shtml">Throttle</a>
-        </li>
-
-        <li>The <a href="ThrottleWindowMenus.shtml">Throttle menus</a>
-        </li>
-
-        <li>The <a href="ThrottleToolBar.shtml">Throttle pane toolbar</a>
-        </li>
-
-        <li>The <a href="AdvancedThrottleControl.shtml">Throttle controls</a>
-        </li>
-
-        <li>The <a href="AdvancedThrottleControl.shtml">Throttle keyboard shortcuts</a>
-        </li>
-
-        <li>The <a href="ThrottlesListWindow.shtml">Throttles List</a>
-        </li>
-
-        <li>The <a href="ThrottlesPreferencesPane.shtml">Throttles Preferences</a>
-        </li>
-      </ul>
-
-      <p>See also:</p>
-
-      <ul>
-        <li>The <a href="RostersMediaPane.shtml">Media and Function label panels in DecoderPro</a>
-        </li>
-
-        <li>
-          <a href="../scripting/Jynstruments.shtml">Jynstruments</a>
-        </li>
-
-        <li>
-          <a href="HowToJMRIOrientedThrottle.shtml">How to build a Throttle oriented JMRI</a>
-        </li>
-      </ul>
-
-      <p>And for a related topic:</p>
-
-      <ul>
-        <li>Using <a href="../../../package/jmri/jmrit/withrottle/UserInterface.shtml">WiFi
-        Throttles with JMRI</a>
-        </li>
-        <!-- Prior href will need to be changted when referenced page is split into a help page and a package page @jerryg2003 01-29-2020 -->
-      </ul>
-
-      <hr>
-
-      <p><a href="ThrottleChapter1.shtml">Throttles Help for JMRI v 1.x/2.x</a>
+      <p style="margin-top: 28px;">
+        <a class="legacy-link" href="ThrottleChapter1.shtml">Throttles Help for JMRI v 1.x/2.x &rarr;</a>
       </p>
       <!--#include virtual="/help/en/parts/Footer.shtml" -->
-    </div>
-    <!-- closes #mainContent-->
+    </main>
+    <!-- closes main -->
   </div>
-  <!-- closes #mBody-->
-  <script src="/js/help.js"></script>
+  <!-- closes layout -->
 </body>
 </html>
