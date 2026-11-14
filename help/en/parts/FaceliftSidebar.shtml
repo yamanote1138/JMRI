@@ -65,7 +65,7 @@
 
       // highlight the current page wherever it's listed
       side.querySelectorAll('a[href]').forEach(function (a) {
-        if (a.host === location.host && norm(a.pathname) === here) {
+        if (a.host === location.host && norm(a.pathname) === here && !a.hash) {
           var host = a.closest('li, dt');
           if (host) host.classList.add('is-current');
         }
