@@ -1,30 +1,285 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta name="generator" content="HTML Tidy for HTML5 for Apple macOS version 5.8.0">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>JMRI: Dispatcher Options Help</title>
   <meta name="author" content="Dave Duchamp">
   <meta name="keywords" content="JMRI help Dispatcher Options">
-  <!--#include virtual="/help/en/parts/Style.shtml" -->
+
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+  <link rel="icon" href="/images/jmri.ico" type="image/png">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="/js/help.js"></script>
+  <style>
+    /* Base */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; font-family: Verdana, sans-serif; font-size: 90%; color: #1e293b; }
+    a:link { color: #554FA0; }
+    a:visited { color: #090051; }
+    a:hover { color: #7b74c8; }
+    .skipLink { position: absolute; left: -999px; width: 990px; }
+
+    /* Fixed nav bar — styles Header.shtml's markup */
+    #mainNav {
+      background: #554FA0;
+      color: white;
+      width: 100%;
+      position: fixed;
+      top: 0;
+      height: 64px;
+      z-index: 50;
+      display: flex;
+      align-items: center;
+      padding: 0 8px;
+      overflow: visible;
+    }
+    .button {
+      color: white;
+      background: transparent;
+      border: none;
+      padding: 8px 14px;
+      cursor: pointer;
+      text-decoration: none;
+      white-space: nowrap;
+      font-family: inherit;
+      font-size: 0.85rem;
+      vertical-align: middle;
+    }
+    #mainNav a:link, #mainNav a:visited { color: white; text-decoration: none; }
+    .button:hover { background: rgba(255,255,255,0.12); border-radius: 6px; }
+    .inline { display: inline-flex; align-items: center; }
+    .xlarge { font-size: 1.3rem; }
+    #mainNav .floatRight { margin-left: auto; }
+    .dropdown { position: relative; }
+    .dropdown-content {
+      position: absolute;
+      top: 100%;
+      right: 0;
+      background: #3c3880;
+      min-width: 170px;
+      z-index: 100;
+      box-shadow: 0 4px 12px rgba(0,0,0,.3);
+      border-radius: 0 0 8px 8px;
+    }
+    .dropdown-menuitem {
+      display: block;
+      padding: 9px 16px;
+      color: white;
+      text-decoration: none;
+      white-space: nowrap;
+      font-size: 0.82rem;
+    }
+    .dropdown-menuitem:hover { background: rgba(255,255,255,0.12); }
+    @media (max-width: 1024px) { #hor-nav { display: none; } }
+    @media (min-width: 1025px) { #drop-nav, #show-side { display: none; } }
+
+    /* Sidebar — matches homepage and Acknowledgements page */
+    #side {
+      position: sticky;
+      top: 64px;
+      width: 220px;
+      flex-shrink: 0;
+      align-self: flex-start;
+      max-height: calc(100vh - 64px);
+      overflow-y: auto;
+      background: #fff;
+      border-right: 1px solid rgba(119,136,153,0.15);
+      box-shadow: 2px 0 12px rgba(0,0,0,0.04);
+      padding: 0 0 2rem 0;
+    }
+    #side > div[style*="text-align: center"],
+    #side > div#manual {
+      background: #554FA0;
+      color: white !important;
+      font-weight: 600;
+      font-size: 0.78rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 0.65rem 1rem;
+      margin: 0;
+    }
+    #side dl { padding: 0.25rem 0.75rem 0 0.75rem; margin: 0; }
+    #side dt {
+      font-size: 0.82rem;
+      font-weight: 700;
+      margin: 0.65rem 0 0.1rem 0;
+      padding: 0;
+      color: #554FA0;
+      border: none;
+    }
+    #side dt a, #side dt a:visited { color: #554FA0 !important; font-weight: 700; }
+    #side dd {
+      font-size: 0.72rem;
+      color: #555;
+      line-height: 1.45;
+      margin: 0 0 0.35rem 0;
+      padding: 0 0 0.45rem 0;
+      border-bottom: 1px solid rgba(119,136,153,0.1);
+    }
+    #side dd a, #side dd a:visited { color: #554FA0 !important; font-weight: normal; }
+    #side h3 {
+      font-size: 0.72rem !important;
+      font-weight: 700 !important;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: #778899 !important;
+      padding: 0.85rem 0.75rem 0.25rem 0.75rem !important;
+      margin: 0 !important;
+      border: none !important;
+      background: none;
+    }
+    #side h4 {
+      font-size: 0.72rem !important;
+      color: #778899 !important;
+      font-weight: 600 !important;
+      padding: 0.35rem 0 0.1rem 0.4rem !important;
+      margin: 0 !important;
+      border: none !important;
+    }
+    #side ul { padding: 0 0 0 0.4rem; margin: 0; }
+    #side li { font-size: 0.74rem; padding: 0.12rem 0 0.12rem 0.3rem; border: none; color: #444; list-style: none; }
+    #side li a, #side li a:visited { color: #554FA0 !important; font-weight: normal; }
+    #side p { font-size: 0.72rem; color: #555; margin: 0.1rem 0 0.25rem 0; line-height: 1.4; }
+
+    /* Facelift content styles */
+    html { scroll-behavior: smooth; }
+    main h2 {
+      font-size: 1.15rem; font-weight: 800; color: #3c3880;
+      margin: 36px 0 12px; padding-bottom: 8px; border-bottom: 2px solid #e2e8f0;
+      scroll-margin-top: 80px;
+    }
+    main h3 { font-size: 0.95rem; font-weight: 800; color: #554FA0; margin: 20px 0 8px; scroll-margin-top: 80px; }
+    main p, main li { font-size: 0.85rem; color: #374151; line-height: 1.7; }
+    main p { margin: 0 0 12px; }
+    main ul.prose, main ol.prose { margin: 0 0 12px; padding-left: 1.4rem; }
+    main ul.prose { list-style: disc; }
+    main ol.prose { list-style: decimal; }
+    main code { font-size: 0.8em; background: #f1f0fa; color: #3c3880; padding: 1px 5px; border-radius: 4px; }
+    .hero { background: linear-gradient(135deg, #554FA0 0%, #3c3880 100%); border-radius: 12px; padding: 32px 36px; margin-bottom: 28px; }
+    .hero h1 { color: white; font-size: 1.75rem; font-weight: 800; margin: 0 0 10px; line-height: 1.2; border: none; text-align: left; }
+    .hero h1 .fa { color: #FFD700; margin-right: 10px; }
+    .hero p { color: rgba(255,255,255,0.88); font-size: 0.88rem; margin: 0 0 20px; line-height: 1.65; max-width: 560px; }
+    .hero p a { color: #FFD700; }
+    .hero-pills { display: flex; gap: 8px; flex-wrap: wrap; }
+    .hero-pill {
+      border: 1.5px solid rgba(255,255,255,0.55); color: white !important; font-size: 0.78rem;
+      padding: 6px 14px; border-radius: 8px; text-decoration: none; font-weight: 500;
+      background: rgba(255,255,255,0.1);
+    }
+    .hero-pill:hover { background: rgba(255,255,255,0.22); }
+    .hero-pill.primary { background: #FFD700; color: #3c3880 !important; font-weight: 700; border-color: #FFD700; }
+    .callout {
+      display: flex; gap: 14px; align-items: flex-start; background: #f1f0fa;
+      border-left: 4px solid #554FA0; border-radius: 8px; padding: 16px 18px; margin-bottom: 14px;
+    }
+    .callout > .fa { color: #554FA0; font-size: 1.4rem; margin-top: 2px; }
+    .callout h2 { margin: 0 0 6px; padding: 0; border: none; font-size: 1rem; }
+    .callout p:last-child { margin-bottom: 0; }
+    .note {
+      display: flex; gap: 12px; align-items: flex-start; background: #fff8db;
+      border-left: 4px solid #e0b100; border-radius: 8px; padding: 12px 16px; font-size: 0.82rem !important;
+    }
+    .note > .fa { color: #b38b00; font-size: 1.1rem; margin-top: 3px; }
+    .card-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 12px; margin-bottom: 14px; }
+    .card {
+      border: 1px solid #e2e8f0; border-top: 4px solid #554FA0; border-radius: 10px;
+      background: #fff; padding: 14px 16px; scroll-margin-top: 80px;
+    }
+    .card h3 { margin: 0 0 8px; display: flex; align-items: center; gap: 8px; }
+    .card p, .card li { font-size: 0.8rem; }
+    .card > :last-child { margin-bottom: 0; }
+    .chip-row { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 14px; padding: 0; list-style: none; }
+    .chip-row li, a.chip {
+      display: inline-flex; align-items: center; gap: 7px; font-size: 0.78rem; color: #3c3880 !important;
+      padding: 5px 12px; border: 1px solid #e2e8f0; border-radius: 999px; background: #f8f7fd; text-decoration: none;
+    }
+    a.chip:hover { background: #f1f0fa; }
+    .chip-row .fa { color: #554FA0; }
+    .col-table { width: 100%; max-width: 680px; border-collapse: collapse; font-size: 0.8rem; margin: 4px 0 14px; }
+    .col-table th { background: #f1f0fa; color: #554FA0; font-weight: 700; padding: 7px 12px; text-align: left; border: 1px solid #e2e8f0; }
+    .col-table td { padding: 6px 12px; border: 1px solid #e2e8f0; color: #374151; vertical-align: top; }
+    .col-table td:first-child { font-weight: 700; color: #3c3880; white-space: nowrap; }
+    .col-table tr:nth-child(even) td { background: #fafafa; }
+    .steps-wrap { display: flex; gap: 24px; align-items: flex-start; flex-wrap: wrap; }
+    .steps { counter-reset: step; list-style: none; margin: 0 0 12px; padding: 0; flex: 1 1 380px; min-width: 0; }
+    .steps > li { counter-increment: step; position: relative; padding: 4px 0 14px 46px; }
+    .steps > li::before {
+      content: counter(step); position: absolute; left: 0; top: 0; width: 30px; height: 30px; border-radius: 50%;
+      background: #554FA0; color: white; font-weight: 800; font-size: 0.85rem;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .steps > li::after { content: ""; position: absolute; left: 14px; top: 34px; bottom: 4px; width: 2px; background: #e2e8f0; }
+    .steps > li:last-child::after { display: none; }
+    .shot { flex: 0 1 380px; margin: 0; }
+    .shot.sticky { position: sticky; top: 84px; }
+    .shot img { width: 100%; height: auto; border-radius: 8px; border: 1px solid #e2e8f0; box-shadow: 0 4px 18px rgba(0,0,0,0.08); display: block; }
+    .shot figcaption { font-size: 0.72rem; color: #778899; text-align: center; margin-top: 8px; }
+    @media (max-width: 900px) { .shot.sticky { position: static; } }
+    .split { display: flex; gap: 24px; align-items: flex-start; flex-wrap: wrap; }
+    .split > .split-main { flex: 1 1 380px; min-width: 0; }
+    .link-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 10px; margin-bottom: 14px; }
+    .link-card {
+      display: flex; align-items: center; gap: 10px; padding: 12px 14px; font-size: 0.82rem; font-weight: 700;
+      border: 1px solid #e2e8f0; border-left: 4px solid #554FA0; border-radius: 8px; background: #fff;
+      color: #554FA0 !important; text-decoration: none;
+    }
+    .link-card:hover { box-shadow: 0 2px 12px rgba(85,79,160,0.12); }
+    .link-card small { display: block; font-weight: 400; color: #4b5563; font-size: 0.74rem; margin-top: 2px; }
+    .topic-card {
+      display: flex; gap: 14px; align-items: flex-start; padding: 14px 16px;
+      border: 1px solid #e2e8f0; border-left: 4px solid #554FA0; border-radius: 10px;
+      background: #fff; text-decoration: none; color: inherit !important;
+    }
+    a.topic-card:hover { box-shadow: 0 2px 14px rgba(85,79,160,0.14); border-left-color: #3c3880; }
+    .topic-icon {
+      width: 40px; height: 40px; flex-shrink: 0; border-radius: 10px; display: flex; align-items: center; justify-content: center;
+      background: linear-gradient(135deg, #554FA0 0%, #3c3880 100%); color: white; font-size: 1.1rem;
+    }
+    .topic-name { font-weight: 800; color: #554FA0; font-size: 0.88rem; margin: 1px 0 4px; }
+    .topic-desc { font-size: 0.77rem !important; color: #4b5563 !important; line-height: 1.5 !important; margin: 0 !important; }
+    .diagram { background: #fff; border: 1px solid #e2e8f0; border-radius: 10px; padding: 14px 16px; margin: 0; }
+    .diagram svg { width: 100%; height: auto; display: block; }
+    .diagram figcaption { font-size: 0.72rem; color: #778899; text-align: center; margin-top: 6px; }
+    table.dt { width: 100%; max-width: none !important; }
+    table.dt td:first-child { width: 200px; font-weight: 700; color: #3c3880; vertical-align: top; }
+    table.dt td p { margin: 0 0 6px; }
+    table.dt td ul { margin: 4px 0 4px 18px; padding: 0; }
+    table.dt td ul li { padding: 1px 0; }
+    .note + p, .note + h2, .callout + p, .callout + h2 { margin-top: 14px; }
+    main .since { font-size: 0.62rem; font-weight: 700; color: #554FA0; background: #f1f0fa; border: 1px solid #d9d6f0; border-radius: 999px; padding: 1px 7px; vertical-align: middle; }
+  </style>
+  <!--#include virtual="/help/en/parts/FaceliftSidebar.shtml" -->
 </head>
 <body>
   <!--#include virtual="/help/en/parts/Header.shtml" -->
 
-  <div id="mBody">
-    <div id="mainContent" class="no-sidebar">
-      <h1>JMRI: Dispatcher Options</h1>
+  <div style="display: flex; padding-top: 64px; min-height: calc(100vh - 64px);">
+    <!--#include virtual="/help/en/html/tools/Sidebar.shtml" -->
 
-      <h2>Introduction</h2>
-
-      <p>The <strong>Dispatcher Options</strong> pane provides for tailoring <strong><a href=
+    <main style="flex: 1; min-width: 0; padding: 32px 24px 48px;">
+      <div class="hero">
+        <h1 id="TopOfPage"><i class="fa fa-sliders" aria-hidden="true"></i>Dispatcher Options</h1>
+        <p>The <strong>Dispatcher Options</strong> pane provides for tailoring <strong><a href=
       "Dispatcher.shtml">Dispatcher</a></strong> according to user needs and preferences. The
       <strong>Options</strong> menu provides access to these options and to another choice for
       saving Dispatcher Options to disk for later use. Both are described below.</p>
+        <div class="hero-pills">
+          <a class="hero-pill primary" href="#using">Using Dispatcher Options &rarr;</a>
+          <a class="hero-pill" href="#menu">The Options Menu</a>
+          <a class="hero-pill" href="#saveoptions">Saving Options</a>
+          <a class="hero-pill" href="Dispatcher.shtml">Back to Dispatcher</a>
+        </div>
+      </div>
 
-      <h2>Using Dispatcher Options</h2>
-      <img src="images/OptionsWindow.png" alt="Options window" style="float:right;margin:2em;">
+      <h2 id="using">Using Dispatcher Options</h2>
+
+      <figure class="shot" style="max-width: 484px">
+        <a href="images/OptionsWindow.png"><img src="images/OptionsWindow.png" alt="Options window"></a>
+      </figure>
+
       <p>Selecting <strong>Dispatcher Options...</strong> in the <strong>Options</strong> menu of
-      the Dispatcher window brings up the pane shown at right.</p>
+      the Dispatcher window brings up the pane shown above.</p>
 
       <p>This window shows options currently set for Dispatcher. To change Dispatcher Options,
       change to the desired option configuration, and click the <strong>Apply</strong> button. All
@@ -32,9 +287,10 @@
       close this pane without changing any options, click <strong>Cancel</strong>.<br>
       The available options are:</p>
 
-      <ul>
-        <li>
-          <p>Check <strong>Use connectivity from Layout Editor panels</strong> if you have one or
+      <table class="col-table dt">
+        <thead><tr><th>Option</th><th>Description</th></tr></thead>
+        <tbody>
+          <tr><td>Use connectivity from Layout Editor panels</td><td><p>Check <strong>Use connectivity from Layout Editor panels</strong> if you have one or
           more Layout Editor panels that fully describe your layout, including blocks and turnouts,
           and would like Dispatcher to make use of this connectivity. Uncheck this item if no
           Layout Editor panels with connectivity are available. If this item is checked, Dispatcher
@@ -53,15 +309,9 @@
             associated Signal Mast Logic</li>
 
             <li><strong>No Signals</strong> - Do not use signals for train speed and control.</li>
-          </ul>
-        </li>
-
-        <li>
-          <p>Select one of these three options for Dispatcher to select Trains from when creating
+          </ul></td></tr>
+          <tr><td>Train source</td><td><p>Select one of these three options for Dispatcher to select Trains from when creating
           Active Trains:</p>
-        </li>
-
-        <li style="list-style: none">
           <ul>
             <li><strong>Trains from Roster</strong> - Dispatcher will list all trains in the JMRI
             Roster that are not currently in Active Trains.</li>
@@ -73,18 +323,12 @@
             selection box in the <strong><a href="NewTrain.shtml">Activate New Train</a></strong>
             window with two entry fields allowing the user to enter a train name and a dcc
             Address.</li>
-          </ul>
-        </li>
-
-        <li>
-          <p>Check <strong>Layout has block detection hardware</strong> if block occupancy
+          </ul></td></tr>
+          <tr><td>Layout has block detection hardware</td><td><p>Check <strong>Layout has block detection hardware</strong> if block occupancy
           detection is available from the layout. Uncheck if the layout does not have block
           occupancy detection, or if Dispatcher should not make use of block occupancy detection.
-          Block detection hardware is required for automatic running of trains.</p>
-        </li>
-
-        <li>
-          <p>Check <strong>Automatically allocate Sections to Active Trains</strong> to activate
+          Block detection hardware is required for automatic running of trains.</p></td></tr>
+          <tr><td>Automatically allocate Sections to Active Trains</td><td><p>Check <strong>Automatically allocate Sections to Active Trains</strong> to activate
           automated allocation. Uncheck to deactivate automated allocation. This item is equivalent
           to the <strong>Auto Allocate</strong> option check box in Dispatcher's window above the
           <strong>Allocated Sections</strong> table. It is also equivalent to <strong>Auto
@@ -92,11 +336,8 @@
           saving Dispatcher Options (see below) will select Auto Allocate and Auto Release when
           Dispatcher is started. <strong>Note: The current version of Dispatcher provides limited
           support for automated allocation of Sections</strong>. Support will be enhanced in future
-          versions.</p>
-        </li>
-
-        <li>
-          <p>Check <strong>Automatically set turnouts when a Section is allocated</strong> to
+          versions.</p></td></tr>
+          <tr><td>Automatically set turnouts when a Section is allocated</td><td><p>Check <strong>Automatically set turnouts when a Section is allocated</strong> to
           activate automatic setting of turnouts. Uncheck to deactivate automatic setting of
           turnouts. This item is equivalent to <strong>Auto Set Turnouts</strong> in Dispatcher's
           <strong>Options</strong> menu. This item requires that <strong>Use connectivity from
@@ -107,130 +348,84 @@
           not wait for turnouts to actually change. This item is required for automatic running of
           trains.<br>
           Note that signals dependent on those turnouts will not change until the turnout is
-          changed, so Dispatcher may (indirectly) wait for turnouts to align.</p>
-        </li>
-
-        <li>
-          <p>Check <strong>Trust Known State of Turnouts?</strong> to suppress sending of turnout
+          changed, so Dispatcher may (indirectly) wait for turnouts to align.</p></td></tr>
+          <tr><td>Trust Known State of Turnouts</td><td><p>Check <strong>Trust Known State of Turnouts?</strong> to suppress sending of turnout
           commands if the known state already matches the desired state. This can be used where
-          reliable turnout feedback is in place.</p>
-        </li>
-
-        <li>
-          <p>Check <strong>Use short Active Train names</strong> to use the train name as the
+          reliable turnout feedback is in place.</p></td></tr>
+          <tr><td>Use short Active Train names</td><td><p>Check <strong>Use short Active Train names</strong> to use the train name as the
           Active Train name in tables and selection boxes where Active Trains are referenced.
-          Uncheck to use the full Active Train name in those locations.</p>
-        </li>
-
-        <li>
-          <p>Check <strong>Place train name in starting Block</strong> to request that Dispatcher
+          Uncheck to use the full Active Train name in those locations.</p></td></tr>
+          <tr><td>Place train name in starting Block</td><td><p>Check <strong>Place train name in starting Block</strong> to request that Dispatcher
           set the "value" of the starting Block to the train name when creating a new Active Train.
           Uncheck to suppress setting the starting Block value to the train name. This feature is
-          designed to facilitate Train Tracking in Layout Editor panels.</p>
-        </li>
-
-        <li>
-          <p>Check <strong>Place Roster Entry in starting Block</strong> to request that Dispatcher
+          designed to facilitate Train Tracking in Layout Editor panels.</p></td></tr>
+          <tr><td>Place Roster Entry in starting Block</td><td><p>Check <strong>Place Roster Entry in starting Block</strong> to request that Dispatcher
           set the "value" of the starting Block to the roster entry when creating a new Active
           Train. Uncheck to suppress setting the starting Block value to the roster entry. This
-          feature is designed to facilitate Train Tracking in Layout Editor panels.</p>
-        </li>
-
-        <li>
-          <p>Check <strong>Use alternate color for allocated Blocks</strong> to use the Layout
+          feature is designed to facilitate Train Tracking in Layout Editor panels.</p></td></tr>
+          <tr><td>Use alternate color for allocated Blocks</td><td><p>Check <strong>Use alternate color for allocated Blocks</strong> to use the Layout
           Editor alternate unoccupied color for allocated Blocks in Layout Editor panels. This
           option is designed to make it easier for the dispatcher to see which Sections have been
-          allocated.</p>
-        </li>
-
-        <li>
-          <p>Check <strong>Place train name in allocated Blocks</strong> to place the name of the
+          allocated.</p></td></tr>
+          <tr><td>Place train name in allocated Blocks</td><td><p>Check <strong>Place train name in allocated Blocks</strong> to place the name of the
           Active Train to which a Section is allocated as the value of Blocks of the Allocated
           Section. This feature, coupled with the above alternate color option, makes it easy for
           the dispatcher to see which Allocated Section is allocated to which Active Train when
-          viewing a Layout Editor panel.</p>
-        </li>
-
-        <li>
-          <p>Check <strong>Support Virtual Sound Decoder Positioning</strong> to help position
-          train sounds when using Virtual Sound Decoders.</p>
-        </li>
-
-        <li>
-          <p>Select layout scale in the <strong>Layout Scale</strong> selection box. The selected
-          scale is used to convert Block length as used in automatic running of trains.</p>
-        </li>
-
-        <li>
-          <p>Select the preferred <strong>Units</strong>, either <strong>Scale Feet</strong> or
+          viewing a Layout Editor panel.</p></td></tr>
+          <tr><td>Support Virtual Sound Decoder Positioning</td><td><p>Check <strong>Support Virtual Sound Decoder Positioning</strong> to help position
+          train sounds when using Virtual Sound Decoders.</p></td></tr>
+          <tr><td>Layout Scale</td><td><p>Select layout scale in the <strong>Layout Scale</strong> selection box. The selected
+          scale is used to convert Block length as used in automatic running of trains.</p></td></tr>
+          <tr><td>Units</td><td><p>Select the preferred <strong>Units</strong>, either <strong>Scale Feet</strong> or
           <strong>Scale Meters</strong> for referencing train length and block length in
-          Dispatcher.</p>
-        </li>
-
-        <li>
-          <p>Select the preferred <strong>Stopping Speed</strong>. This will be the speed to stop a
-          train when the previous block becomes unoccupied.</p>
-        </li>
-
-        <li>
-          <p><strong>Minimum Throttle Interval</strong> is used to manage throttle traffic, by
+          Dispatcher.</p></td></tr>
+          <tr><td>Stopping Speed</td><td><p>Select the preferred <strong>Stopping Speed</strong>. This will be the speed to stop a
+          train when the previous block becomes unoccupied.</p></td></tr>
+          <tr><td>Minimum Throttle Interval</td><td><p><strong>Minimum Throttle Interval</strong> is used to manage throttle traffic, by
           sending throttle commands no more often than this value. Increasing this value reduces
-          traffic on your DCC bus, but will affect "smoothness" of speed changes.</p>
-        </li>
-
-        <li>
-          <span class="since">since 4.3.7</span>
-          <p><strong>Time to Fully Ramp</strong> is used to calculate the Ramping values.
+          traffic on your DCC bus, but will affect "smoothness" of speed changes.</p></td></tr>
+          <tr><td>Time to Fully Ramp <span class="since">since 4.3.7</span></td><td><p><strong>Time to Fully Ramp</strong> is used to calculate the Ramping values.
           Specifically, it is how long (in milliseconds) it would take to go from 0% to 100%.
-          Increasing this value causes ramping operations to take longer.</p>
-        </li>
-
-        <li>
-          <span class="since">since 3.4</span>
-          <p>Check the <strong>Open Dispatcher with Panel</strong> to open up the Dispatcher window
+          Increasing this value causes ramping operations to take longer.</p></td></tr>
+          <tr><td>Open Dispatcher with Panel <span class="since">since 3.4</span></td><td><p>Check the <strong>Open Dispatcher with Panel</strong> to open up the Dispatcher window
           when the panel file is loaded. Please note that this option is saved when the panel file
-          itself and is saved and not when the "Save Options" is selected.</p>
-        </li>
-      </ul>
+          itself is saved and not when the "Save Options" is selected.</p></td></tr>
+        </tbody>
+      </table>
 
-      <p><strong>Important Note: Remember to save your Options</strong> (see below). If new
+      <div class="callout">
+        <i class="fa fa-floppy-o" aria-hidden="true"></i>
+        <div><p><strong>Important Note: Remember to save your Options</strong> (see <a href="#saveoptions">below</a>). If new
       Dispatcher Options are not saved, they revert to the previous values the next time Dispatcher
-      is run.</p>
+      is run.</p></div>
+      </div>
 
-      <h2>Using the Options Menu</h2>
+      <h2 id="menu">Using the Options Menu</h2>
 
       <p>The <strong>Options</strong> menu is used to access, edit, and save Dispatcher options.
       Items in this menu and their use are explained below:</p>
 
-      <ul>
-        <li>
-          <p><strong>Auto Allocate</strong> - This check box is used to turn automated allocation
+      <table class="col-table dt">
+        <thead><tr><th>Menu item</th><th>Description</th></tr></thead>
+        <tbody>
+          <tr><td>Auto Allocate</td><td><p>This check box is used to turn automated allocation
           functions on (checked) or off (unchecked). This item is equivalent to the <strong>Auto
           Allocate</strong> option check box in Dispatcher's window above the <strong>Allocated
-          Sections</strong> table. It is also is equivalent to an item in the <strong>Options
+          Sections</strong> table. It is also equivalent to an item in the <strong>Options
           Window</strong>. Automated dispatching may be turned on or off at any time. The item is
           repeated here for convenience of the dispatcher. <strong>Note: Automated allocation of
-          Sections has limited support in the current version of Dispatcher.</strong></p>
-        </li>
-
-        <li>
-          <p><strong>Auto Set Turnouts</strong> - This check box is used to turn on (checked) or
+          Sections has limited support in the current version of Dispatcher.</strong></p></td></tr>
+          <tr><td>Auto Set Turnouts</td><td><p>This check box is used to turn on (checked) or
           off (unchecked) automatic setting of turnouts when Sections are allocated. This item is
           equivalent to an item in the Options Window. Automatic setting of turnouts may be turned
           on or off at any time, except for automatically running Active Trains. The item is
-          repeated here for the convenience of the dispatcher.</p>
-        </li>
-
-        <li>
-          <p><strong>Options Window...</strong> - Selecting this item brings up the Options Window
-          described above.</p>
-        </li>
-
-        <li>
-          <p><strong>Save Options...</strong> - Selecting this item saves Dispatcher Options to
-          disk.</p>
-        </li>
-      </ul>
+          repeated here for the convenience of the dispatcher.</p></td></tr>
+          <tr><td>Options Window...</td><td><p>Selecting this item brings up the Options Window
+          described above.</p></td></tr>
+          <tr><td>Save Options...</td><td><p>Selecting this item saves Dispatcher Options to
+          disk.</p></td></tr>
+        </tbody>
+      </table>
 
       <h2 id="saveoptions">Saving Dispatcher Options</h2>
 
@@ -238,28 +433,30 @@
       from the <strong>Options</strong> menu.  A small XML file, <em>dispatcheroptions.xml</em>, will be
       created and saved in the <strong>dispatcher</strong> directory within the user files location.
       <strong>Note: Dispatcher Options are not saved automatically.</strong> Saving Dispatcher
-      Options is optional. Selecting this menu item is the only way to save Dispatcher Options.
-      </p>
+      Options is optional. Selecting this menu item is the only way to save Dispatcher Options.</p>
 
       <p>When Dispatcher is started, the <em>dispatcheroptions.xml</em> file will be loaded to set
-      the options for the current Panelpro session.</p>
+      the options for the current PanelPro session.</p>
 
       <p>If the file is not present when Dispatcher is started, default options are used.
       </p>
 
-      <p class="noted">Prior to JMRI 5.13.7, the <em>dispatcheroptions.xml</em> file was stored at
+      <div class="note">
+        <i class="fa fa-history" aria-hidden="true"></i>
+        <p>Prior to JMRI 5.13.7, the <em>dispatcheroptions.xml</em> file was stored at
       the user files location. The options file location file has been changed to the
       <strong>dispatcher</strong> directory which also contains the train info files.  The result is
       that the Dispatcher configuration data is in a single location.  The file at the old location,
       if it exists, will continue to be updated when options are updated. The "change" occurs when
       options have been saved the first time after a JMRI upgrade to 5.13.7 or later.</p>
+      </div>
 
-      <p>Back to <a href="Dispatcher.shtml">Dispatcher</a> help.</p>
+      
+
       <!--#include virtual="/help/en/parts/Footer.shtml" -->
-    </div>
-    <!-- closes #mainContent-->
+    </main>
+    <!-- closes main -->
   </div>
-  <!-- closes #mBody-->
-  <script src="/js/help.js"></script>
+  <!-- closes layout -->
 </body>
 </html>
