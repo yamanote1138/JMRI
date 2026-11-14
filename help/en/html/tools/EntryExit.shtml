@@ -275,7 +275,7 @@
 
     <main style="flex: 1; min-width: 0; padding: 32px 24px 48px;">
       <div class="hero">
-        <h1 id="TopOfPage"><i class="fa fa-crosshairs" aria-hidden="true"></i>JMRI&reg; Entry/Exit (NX) Routing</h1>
+        <h1 id="TopOfPage"><i class="fa fa-crosshairs" aria-hidden="true"></i>Entry/Exit (NX) Routing</h1>
         <p>NX Routing builds a dynamic valid path between two locations on a Layout Editor panel.</p>
         <div class="hero-pills">
           <a class="hero-pill primary" href="#nxtypes">NX types &rarr;</a>

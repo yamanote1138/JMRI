@@ -260,7 +260,7 @@
 
     <main style="flex: 1; min-width: 0; padding: 32px 24px 48px;">
       <div class="hero">
-        <h1 id="TopOfPage"><i class="fa fa-map-signs" aria-hidden="true"></i>JMRI&reg; Transits</h1>
+        <h1 id="TopOfPage"><i class="fa fa-map-signs" aria-hidden="true"></i>Transits</h1>
         <p>This document describes the characteristics of Transits. Sections and Transits provide the foundation for the Dispatcher tool.</p>
         <div class="hero-pills">
           <a class="hero-pill primary" href="../../package/jmri/jmrit/beantable/TransitTable.shtml">Transit Table &rarr;</a>

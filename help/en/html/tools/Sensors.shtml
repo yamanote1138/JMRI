@@ -251,7 +251,7 @@
 
     <main style="flex: 1; min-width: 0; padding: 32px 24px 48px;">
       <div class="hero">
-        <h1 id="TopOfPage"><i class="fa fa-dot-circle-o" aria-hidden="true"></i>JMRI&reg; Sensors</h1>
+        <h1 id="TopOfPage"><i class="fa fa-dot-circle-o" aria-hidden="true"></i>Sensors</h1>
         <p>A Sensor is JMRI's way of representing an input from the layout.</p>
         <div class="hero-pills">
           <a class="hero-pill primary" href="#add">Add a Sensor &rarr;</a>

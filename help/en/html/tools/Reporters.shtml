@@ -275,7 +275,7 @@
 
     <main style="flex: 1; min-width: 0; padding: 32px 24px 48px;">
       <div class="hero">
-        <h1 id="TopOfPage"><i class="fa fa-rss" aria-hidden="true"></i>JMRI&reg; Reporters</h1>
+        <h1 id="TopOfPage"><i class="fa fa-rss" aria-hidden="true"></i>Reporters</h1>
         <p>A Reporter is JMRI's way of representing information reported back from the layout.</p>
         <div class="hero-pills">
           <a class="hero-pill primary" href="#table">Reporter Table &rarr;</a>

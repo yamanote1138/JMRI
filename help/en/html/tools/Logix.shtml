@@ -279,7 +279,7 @@
 
     <main style="flex: 1; min-width: 0; padding: 32px 24px 48px;">
       <div class="hero">
-        <h1 id="TopOfPage"><i class="fa fa-cogs" aria-hidden="true"></i>JMRI&reg; Logix&trade;</h1>
+        <h1 id="TopOfPage"><i class="fa fa-cogs" aria-hidden="true"></i>Logix<sup style="font-size: 0.5em;">&trade;</sup></h1>
         <p>Monitor one or more conditions on a layout, and take action when these conditions change in a user-specified way.</p>
         <div class="hero-pills">
           <a class="hero-pill primary" href="#start">Getting Started &rarr;</a>

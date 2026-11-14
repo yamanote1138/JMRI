@@ -264,7 +264,7 @@
 
     <main style="flex: 1; min-width: 0; padding: 32px 24px 48px;">
       <div class="hero">
-        <h1 id="TopOfPage"><i class="fa fa-exchange" aria-hidden="true"></i>JMRI&reg; StringIOs</h1>
+        <h1 id="TopOfPage"><i class="fa fa-exchange" aria-hidden="true"></i>StringIOs</h1>
         <span class="since since-badge">since 5.11.2</span>
         <p>A JMRI StringIO object usually connects to some ability of a hardware system to get and put strings.</p>
         <div class="hero-pills">

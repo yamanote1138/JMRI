@@ -251,7 +251,7 @@
 
     <main style="flex: 1; min-width: 0; padding: 32px 24px 48px;">
       <div class="hero">
-        <h1 id="TopOfPage"><i class="fa fa-th-large" aria-hidden="true"></i>JMRI&reg; CTC Tools</h1>
+        <h1 id="TopOfPage"><i class="fa fa-th-large" aria-hidden="true"></i>CTC Tools</h1>
         <p>JMRI has two CTC tools.</p>
         <div class="hero-pills">
           <a class="hero-pill primary" href="../../package/jmri/jmrit/ctc/CTC.shtml">GUI based CTC &rarr;</a>

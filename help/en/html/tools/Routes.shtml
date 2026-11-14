@@ -263,7 +263,7 @@
 
     <main style="flex: 1; min-width: 0; padding: 32px 24px 48px;">
       <div class="hero">
-        <h1 id="TopOfPage"><i class="fa fa-random" aria-hidden="true"></i>JMRI&reg; Routes</h1>
+        <h1 id="TopOfPage"><i class="fa fa-random" aria-hidden="true"></i>Routes</h1>
         <p>Routes are collections of Turnouts and/or Sensors whose states may be set all at once.</p>
         <div class="hero-pills">
           <a class="hero-pill primary" href="#addroute">Add a Route &rarr;</a>

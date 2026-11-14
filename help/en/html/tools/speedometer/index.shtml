@@ -255,7 +255,7 @@
 
     <main style="flex: 1; min-width: 0; padding: 32px 24px 48px;">
       <div class="hero">
-        <h1 id="TopOfPage"><i class="fa fa-tachometer" aria-hidden="true"></i>JMRI&reg; Speedometer</h1>
+        <h1 id="TopOfPage"><i class="fa fa-tachometer" aria-hidden="true"></i>Speedometer</h1>
         <p>JMRI contains a Speedometer tool that you can use directly from the screen or build into your own applications (see <a href="../../../../../jython/SpeedometerInitExample.py">example</a>).</p>
         <div class="hero-pills">
           <a class="hero-pill primary" href="#block">Block occupancy sensors &rarr;</a>

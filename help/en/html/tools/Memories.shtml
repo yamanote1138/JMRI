@@ -264,7 +264,7 @@
 
     <main style="flex: 1; min-width: 0; padding: 32px 24px 48px;">
       <div class="hero">
-        <h1 id="TopOfPage"><i class="fa fa-database" aria-hidden="true"></i>JMRI&reg; Memory Variables</h1>
+        <h1 id="TopOfPage"><i class="fa fa-database" aria-hidden="true"></i>Memory Variables</h1>
         <p>A JMRI memory variable can hold any type of object. It's really up to user code what to put in them, and how to manipulate them.</p>
         <div class="hero-pills">
           <a class="hero-pill primary" href="../../package/jmri/jmrit/beantable/MemoryTable.shtml">Memory Table &rarr;</a>

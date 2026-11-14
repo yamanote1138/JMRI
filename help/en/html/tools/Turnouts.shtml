@@ -208,7 +208,7 @@
     <main style="flex: 1; min-width: 0; padding: 32px 24px 48px;">
       <!-- Purple hero -->
       <div style="background: linear-gradient(135deg, #554FA0 0%, #3c3880 100%); border-radius: 12px; padding: 32px 36px; margin-bottom: 28px;">
-        <h1 style="color: white; font-size: 1.75rem; font-weight: 800; margin: 0 0 10px; line-height: 1.2; border: none; text-align: left;">JMRI&reg; Turnouts</h1>
+        <h1 style="color: white; font-size: 1.75rem; font-weight: 800; margin: 0 0 10px; line-height: 1.2; border: none; text-align: left;">Turnouts</h1>
         <p style="color: rgba(255,255,255,0.88); font-size: 0.88rem; margin: 0 0 20px; line-height: 1.65; max-width: 520px;">
           Setting up, controlling and saving Turnouts &mdash; the outputs JMRI sends to your layout.
         </p>

@@ -263,7 +263,7 @@
 
     <main style="flex: 1; min-width: 0; padding: 32px 24px 48px;">
       <div class="hero">
-        <h1 id="TopOfPage"><i class="fa fa-link" aria-hidden="true"></i>JMRI&reg; Consisting Tool</h1>
+        <h1 id="TopOfPage"><i class="fa fa-link" aria-hidden="true"></i>Consisting Tool</h1>
         <p>Run several Locomotives together as one consist: the types of consist, how JMRI manages them, and how to use the Consist Tool.</p>
         <div class="hero-pills">
           <a class="hero-pill primary" href="#tool">Using the Consist Tool &rarr;</a>

@@ -259,7 +259,7 @@
 
     <main style="flex: 1; min-width: 0; padding: 32px 24px 48px;">
       <div class="hero">
-        <h1 id="TopOfPage"><i class="fa fa-clock-o" aria-hidden="true"></i>JMRI&reg; Fast Clocks</h1>
+        <h1 id="TopOfPage"><i class="fa fa-clock-o" aria-hidden="true"></i>Fast Clocks</h1>
         <p>JMRI provides two kinds of Fast Clock capability:</p>
         <div class="hero-pills">
           <a class="hero-pill primary" href="../../../package/jmri/jmrit/simpleclock/SimpleClockFrame.shtml">Set up Fast Clock &rarr;</a>

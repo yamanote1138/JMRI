@@ -251,7 +251,7 @@
 
     <main style="flex: 1; min-width: 0; padding: 32px 24px 48px;">
       <div class="hero">
-        <h1 id="TopOfPage"><i class="fa fa-th-large" aria-hidden="true"></i>JMRI&reg; Blocks</h1>
+        <h1 id="TopOfPage"><i class="fa fa-th-large" aria-hidden="true"></i>Blocks</h1>
         <p>Blocks are sections of track whose occupancy may be individually monitored.</p>
         <div class="hero-pills">
           <a class="hero-pill primary" href="../../package/jmri/jmrit/beantable/BlockTable.shtml">Block Table &rarr;</a>

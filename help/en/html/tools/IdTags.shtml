@@ -253,7 +253,7 @@
 
     <main style="flex: 1; min-width: 0; padding: 32px 24px 48px;">
       <div class="hero">
-        <h1 id="TopOfPage"><i class="fa fa-tag" aria-hidden="true"></i>JMRI&reg; ID Tags</h1>
+        <h1 id="TopOfPage"><i class="fa fa-tag" aria-hidden="true"></i>ID Tags</h1>
         <p>An ID Tag is JMRI's way of representing information about ID Tags that can be attached to, for example, various items of rolling stock.</p>
         <div class="hero-pills">
           <a class="hero-pill primary" href="../../package/jmri/jmrit/beantable/IdTagTable.shtml">ID Tag Table &rarr;</a>

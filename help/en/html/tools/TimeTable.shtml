@@ -258,7 +258,7 @@
 
     <main style="flex: 1; min-width: 0; padding: 32px 24px 48px;">
       <div class="hero">
-        <h1 id="TopOfPage"><i class="fa fa-calendar" aria-hidden="true"></i>JMRI&reg; Timetable <span class="since">since 4.13.4</span></h1>
+        <h1 id="TopOfPage"><i class="fa fa-calendar" aria-hidden="true"></i>Timetable <span class="since">since 4.13.4</span></h1>
         <p>A timetable describes the timing of trains running on a railroad. This information is used by train crews and dispatchers to prevent collisions. This also applies to model railroads, especially those using timetable and train order dispatching.</p>
         <div class="hero-pills">
           <a class="hero-pill primary" href="#data">Manage data &rarr;</a>

@@ -274,7 +274,7 @@
 
     <main style="flex: 1; min-width: 0; padding: 32px 24px 48px;">
       <div class="hero">
-        <h1 id="TopOfPage"><i class="fa fa-sitemap" aria-hidden="true"></i>JMRI&reg; LRoutes</h1>
+        <h1 id="TopOfPage"><i class="fa fa-sitemap" aria-hidden="true"></i>LRoutes</h1>
         <p>LRoutes extend the capabilities of Routes, and are implemented as a group of Conditionals in a Logix.</p>
         <div class="hero-pills">
           <a class="hero-pill primary" href="#addroute">Add an LRoute &rarr;</a>
