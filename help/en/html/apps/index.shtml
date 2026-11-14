@@ -188,6 +188,7 @@
     }
     .feature-link:hover { background: #f1f0fa; }
   </style>
+  <!--#include virtual="/help/en/parts/FaceliftSidebar.shtml" -->
 </head>
 <body>
   <!--#include virtual="/help/en/parts/Header.shtml" -->
