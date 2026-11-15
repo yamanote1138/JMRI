@@ -1,40 +1,319 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta name="generator" content="HTML Tidy for HTML5 for Apple macOS version 5.8.0">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>JMRI Hardware Support - Digitrax LocoNet</title>
   <meta name="keywords" content=
   "Digitrax LocoNet LocoBuffer LocoBuffer-II LocoBuffer-USB LocoBuffer-NG MS100 PR2 PR3 PR4 DCS210 DCS240 DCS100 DCS240 DCS50 DCS51 DB150 JMRI DCS210Plus">
-  <!--#include virtual="/help/en/parts/Style.shtml" -->
 
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+  <link rel="icon" href="/images/jmri.ico" type="image/png">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="/js/help.js"></script>
   <style>
-    .ctr {
-        text-align: center;
-    }
+    /* Base */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; font-family: Verdana, sans-serif; font-size: 90%; color: #1e293b; }
+    a:link { color: #554FA0; }
+    a:visited { color: #090051; }
+    a:hover { color: #7b74c8; }
+    .skipLink { position: absolute; left: -999px; width: 990px; }
 
-    table {
-        border: 3px solid;
+    /* Fixed nav bar — styles Header.shtml's markup */
+    #mainNav {
+      background: #554FA0;
+      color: white;
+      width: 100%;
+      position: fixed;
+      top: 0;
+      height: 64px;
+      z-index: 50;
+      display: flex;
+      align-items: center;
+      padding: 0 8px;
+      overflow: visible;
     }
+    .button {
+      color: white;
+      background: transparent;
+      border: none;
+      padding: 8px 14px;
+      cursor: pointer;
+      text-decoration: none;
+      white-space: nowrap;
+      font-family: inherit;
+      font-size: 0.85rem;
+      vertical-align: middle;
+    }
+    #mainNav a:link, #mainNav a:visited { color: white; text-decoration: none; }
+    .button:hover { background: rgba(255,255,255,0.12); border-radius: 6px; }
+    .inline { display: inline-flex; align-items: center; }
+    .xlarge { font-size: 1.3rem; }
+    #mainNav .floatRight { margin-left: auto; }
+    .dropdown { position: relative; }
+    .dropdown-content {
+      position: absolute;
+      top: 100%;
+      right: 0;
+      background: #3c3880;
+      min-width: 170px;
+      z-index: 100;
+      box-shadow: 0 4px 12px rgba(0,0,0,.3);
+      border-radius: 0 0 8px 8px;
+    }
+    .dropdown-menuitem {
+      display: block;
+      padding: 9px 16px;
+      color: white;
+      text-decoration: none;
+      white-space: nowrap;
+      font-size: 0.82rem;
+    }
+    .dropdown-menuitem:hover { background: rgba(255,255,255,0.12); }
+    @media (max-width: 1024px) { #hor-nav { display: none; } }
+    @media (min-width: 1025px) { #drop-nav, #show-side { display: none; } }
 
-    th {
-        border: 1px solid;
+    /* Sidebar — matches homepage and Acknowledgements page */
+    #side {
+      position: sticky;
+      top: 64px;
+      width: 220px;
+      flex-shrink: 0;
+      align-self: flex-start;
+      max-height: calc(100vh - 64px);
+      overflow-y: auto;
+      background: #fff;
+      border-right: 1px solid rgba(119,136,153,0.15);
+      box-shadow: 2px 0 12px rgba(0,0,0,0.04);
+      padding: 0 0 2rem 0;
     }
+    #side > div[style*="text-align: center"],
+    #side > div#manual {
+      background: #554FA0;
+      color: white !important;
+      font-weight: 600;
+      font-size: 0.78rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 0.65rem 1rem;
+      margin: 0;
+    }
+    #side dl { padding: 0.25rem 0.75rem 0 0.75rem; margin: 0; }
+    #side dt {
+      font-size: 0.82rem;
+      font-weight: 700;
+      margin: 0.65rem 0 0.1rem 0;
+      padding: 0;
+      color: #554FA0;
+      border: none;
+    }
+    #side dt a, #side dt a:visited { color: #554FA0 !important; font-weight: 700; }
+    #side dd {
+      font-size: 0.72rem;
+      color: #555;
+      line-height: 1.45;
+      margin: 0 0 0.35rem 0;
+      padding: 0 0 0.45rem 0;
+      border-bottom: 1px solid rgba(119,136,153,0.1);
+    }
+    #side dd a, #side dd a:visited { color: #554FA0 !important; font-weight: normal; }
+    #side h3 {
+      font-size: 0.72rem !important;
+      font-weight: 700 !important;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: #778899 !important;
+      padding: 0.85rem 0.75rem 0.25rem 0.75rem !important;
+      margin: 0 !important;
+      border: none !important;
+      background: none;
+    }
+    #side h4 {
+      font-size: 0.72rem !important;
+      color: #778899 !important;
+      font-weight: 600 !important;
+      padding: 0.35rem 0 0.1rem 0.4rem !important;
+      margin: 0 !important;
+      border: none !important;
+    }
+    #side ul { padding: 0 0 0 0.4rem; margin: 0; }
+    #side li { font-size: 0.74rem; padding: 0.12rem 0 0.12rem 0.3rem; border: none; color: #444; list-style: none; }
+    #side li a, #side li a:visited { color: #554FA0 !important; font-weight: normal; }
+    #side p { font-size: 0.72rem; color: #555; margin: 0.1rem 0 0.25rem 0; line-height: 1.4; }
 
-    td {
-        border: 1px solid;
+    /* Facelift content styles */
+    html { scroll-behavior: smooth; }
+    main h2 {
+      font-size: 1.15rem; font-weight: 800; color: #3c3880;
+      margin: 36px 0 12px; padding-bottom: 8px; border-bottom: 2px solid #e2e8f0;
+      scroll-margin-top: 80px;
     }
+    main h3 { font-size: 0.95rem; font-weight: 800; color: #554FA0; margin: 20px 0 8px; scroll-margin-top: 80px; }
+    main p, main li { font-size: 0.85rem; color: #374151; line-height: 1.7; }
+    main p { margin: 0 0 12px; }
+    main ul.prose, main ol.prose { margin: 0 0 12px; padding-left: 1.4rem; }
+    main ul.prose { list-style: disc; }
+    main ol.prose { list-style: decimal; }
+    main code { font-size: 0.8em; background: #f1f0fa; color: #3c3880; padding: 1px 5px; border-radius: 4px; }
+    .hero { background: linear-gradient(135deg, #554FA0 0%, #3c3880 100%); border-radius: 12px; padding: 32px 36px; margin-bottom: 28px; }
+    .hero h1 { color: white; font-size: 1.75rem; font-weight: 800; margin: 0 0 10px; line-height: 1.2; border: none; text-align: left; }
+    .hero h1 .fa { color: #9ACD32; margin-right: 10px; }
+    .hero p { color: rgba(255,255,255,0.88); font-size: 0.88rem; margin: 0 0 20px; line-height: 1.65; max-width: 560px; }
+    .hero p a { color: #9ACD32; }
+    .hero-pills { display: flex; gap: 8px; flex-wrap: wrap; }
+    .hero-pill {
+      border: 1.5px solid rgba(255,255,255,0.55); color: white !important; font-size: 0.78rem;
+      padding: 6px 14px; border-radius: 8px; text-decoration: none; font-weight: 500;
+      background: rgba(255,255,255,0.1);
+    }
+    .hero-pill:hover { background: rgba(255,255,255,0.22); }
+    .hero-pill.primary { background: #9ACD32; color: #3c3880 !important; font-weight: 700; border-color: #9ACD32; }
+    .callout {
+      display: flex; gap: 14px; align-items: flex-start; background: #f1f0fa;
+      border-left: 4px solid #554FA0; border-radius: 8px; padding: 16px 18px; margin-bottom: 14px;
+    }
+    .callout > .fa { color: #554FA0; font-size: 1.4rem; margin-top: 2px; }
+    .callout h2 { margin: 0 0 6px; padding: 0; border: none; font-size: 1rem; }
+    .callout p:last-child { margin-bottom: 0; }
+    .note {
+      display: flex; gap: 12px; align-items: flex-start; background: #fff8db;
+      border-left: 4px solid #e0b100; border-radius: 8px; padding: 12px 16px; font-size: 0.82rem !important;
+    }
+    .note > .fa { color: #b38b00; font-size: 1.1rem; margin-top: 3px; }
+    .card-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 12px; margin-bottom: 14px; }
+    .card {
+      border: 1px solid #e2e8f0; border-top: 4px solid #554FA0; border-radius: 10px;
+      background: #fff; padding: 14px 16px; scroll-margin-top: 80px;
+    }
+    .card h3 { margin: 0 0 8px; display: flex; align-items: center; gap: 8px; }
+    .card p, .card li { font-size: 0.8rem; }
+    .card > :last-child { margin-bottom: 0; }
+    .chip-row { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 14px; padding: 0; list-style: none; }
+    .chip-row li, a.chip {
+      display: inline-flex; align-items: center; gap: 7px; font-size: 0.78rem; color: #3c3880 !important;
+      padding: 5px 12px; border: 1px solid #e2e8f0; border-radius: 999px; background: #f8f7fd; text-decoration: none;
+    }
+    a.chip:hover { background: #f1f0fa; }
+    .chip-row .fa { color: #554FA0; }
+    .col-table { width: 100%; max-width: 680px; border-collapse: collapse; font-size: 0.8rem; margin: 4px 0 14px; }
+    .col-table th { background: #f1f0fa; color: #554FA0; font-weight: 700; padding: 7px 12px; text-align: left; border: 1px solid #e2e8f0; }
+    .col-table td { padding: 6px 12px; border: 1px solid #e2e8f0; color: #374151; vertical-align: top; }
+    .col-table td:first-child { font-weight: 700; color: #3c3880; white-space: nowrap; }
+    .col-table tr:nth-child(even) td { background: #fafafa; }
+    .steps-wrap { display: flex; gap: 24px; align-items: flex-start; flex-wrap: wrap; }
+    .steps { counter-reset: step; list-style: none; margin: 0 0 12px; padding: 0; flex: 1 1 380px; min-width: 0; }
+    .steps > li { counter-increment: step; position: relative; padding: 4px 0 14px 46px; }
+    .steps > li::before {
+      content: counter(step); position: absolute; left: 0; top: 0; width: 30px; height: 30px; border-radius: 50%;
+      background: #554FA0; color: white; font-weight: 800; font-size: 0.85rem;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .steps > li::after { content: ""; position: absolute; left: 14px; top: 34px; bottom: 4px; width: 2px; background: #e2e8f0; }
+    .steps > li:last-child::after { display: none; }
+    .shot { flex: 0 1 380px; margin: 0; }
+    .shot.sticky { position: sticky; top: 84px; }
+    .shot img { width: 100%; height: auto; border-radius: 8px; border: 1px solid #e2e8f0; box-shadow: 0 4px 18px rgba(0,0,0,0.08); display: block; }
+    .shot figcaption { font-size: 0.72rem; color: #778899; text-align: center; margin-top: 8px; }
+    @media (max-width: 900px) { .shot.sticky { position: static; } }
+    .split { display: flex; gap: 24px; align-items: flex-start; flex-wrap: wrap; }
+    .split > .split-main { flex: 1 1 380px; min-width: 0; }
+    .link-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 10px; margin-bottom: 14px; }
+    .link-card {
+      display: flex; align-items: center; gap: 10px; padding: 12px 14px; font-size: 0.82rem; font-weight: 700;
+      border: 1px solid #e2e8f0; border-left: 4px solid #554FA0; border-radius: 8px; background: #fff;
+      color: #554FA0 !important; text-decoration: none;
+    }
+    .link-card:hover { box-shadow: 0 2px 12px rgba(85,79,160,0.12); }
+    .link-card small { display: block; font-weight: 400; color: #4b5563; font-size: 0.74rem; margin-top: 2px; }
+    .topic-card {
+      display: flex; gap: 14px; align-items: flex-start; padding: 14px 16px;
+      border: 1px solid #e2e8f0; border-left: 4px solid #554FA0; border-radius: 10px;
+      background: #fff; text-decoration: none; color: inherit !important;
+    }
+    a.topic-card:hover { box-shadow: 0 2px 14px rgba(85,79,160,0.14); border-left-color: #3c3880; }
+    .topic-icon {
+      width: 40px; height: 40px; flex-shrink: 0; border-radius: 10px; display: flex; align-items: center; justify-content: center;
+      background: linear-gradient(135deg, #554FA0 0%, #3c3880 100%); color: white; font-size: 1.1rem;
+    }
+    .topic-name { font-weight: 800; color: #554FA0; font-size: 0.88rem; margin: 1px 0 4px; }
+    .topic-desc { font-size: 0.77rem !important; color: #4b5563 !important; line-height: 1.5 !important; margin: 0 !important; }
+    .diagram { background: #fff; border: 1px solid #e2e8f0; border-radius: 10px; padding: 14px 16px; margin: 0; }
+    .diagram svg { width: 100%; height: auto; display: block; }
+    .diagram figcaption { font-size: 0.72rem; color: #778899; text-align: center; margin-top: 6px; }
+    main ul.prose { margin: 4px 0 14px 20px; padding: 0 0 0 4px; }
+    main ul.prose > li { display: list-item; list-style: disc; padding: 2px 0; }
+    main ul.prose ul { margin: 4px 0 4px 18px; }
+    main ul.prose ul > li { display: list-item; list-style: circle; }
+    .ext-links { display: flex; flex-direction: column; gap: 8px; margin: 0 0 14px; }
+    .ext-link { display: flex; gap: 12px; align-items: center; padding: 10px 14px; border: 1px solid #e2e8f0; border-radius: 10px; background: #fff; font-size: 0.82rem; }
+    .ext-link > .fa { color: #554FA0; font-size: 1.05rem; width: 20px; text-align: center; flex: none; }
+    .ext-link p { margin: 0 !important; }
+    .empty { color: #94a3b8; font-style: italic; }
+    main h4 { font-size: 0.86rem; font-weight: 800; color: #3c3880; margin: 16px 0 8px; }
+    .shot { margin: 4px 0 16px; }
+    .steps .shot { margin: 10px 0 8px; }
+    .shot figcaption { text-align: left; }
+    .note { margin: 0 0 14px; }
+    .note p { margin: 0 !important; }
+    .steps p.sub { margin: 6px 0 0 !important; }
+    .steps ul.prose { margin: 6px 0 4px 20px; }
+    .steps ul.prose > li { padding: 3px 0; }
+    nav.toc { columns: 2 280px; column-gap: 28px; background: #f8f7fd; border: 1px solid #e2e8f0; border-radius: 12px; padding: 14px 18px; margin: 0 0 20px; font-size: 0.8rem; }
+    nav.toc > ul { margin: 0; padding: 0; list-style: none; }
+    nav.toc > ul > li { break-inside: avoid; margin: 0 0 10px; }
+    nav.toc > ul > li > a { font-weight: 800; color: #3c3880; }
+    nav.toc ul ul { margin: 3px 0 0 12px; padding: 0; list-style: none; }
+    nav.toc ul ul li { padding: 1px 0; color: #64748b; }
+    nav.toc ul ul ul { margin-left: 12px; }
+    main ul.prose.cols { columns: 2 260px; column-gap: 28px; }
+    main ul.prose.cols > li { break-inside: avoid; }
+    ul.links { columns: 2 280px; column-gap: 28px; list-style: none; margin: 0 0 16px; padding: 12px 16px; background: #fff; border: 1px solid #e2e8f0; border-radius: 10px; font-size: 0.8rem; }
+    ul.links > li { break-inside: avoid; padding: 3px 0 3px 16px; position: relative; }
+    ul.links > li::before { content: "\203A"; position: absolute; left: 2px; color: #9ACD32; font-weight: 800; }
+    ul.links ul.prose { margin: 2px 0 0 14px; }
+    .modes { display: flex; flex-direction: column; border: 1px solid #e2e8f0; border-radius: 10px; overflow: hidden; margin: 0 0 16px; background: #fff; }
+    .mode { display: grid; grid-template-columns: 200px 1fr; gap: 4px 16px; padding: 10px 14px; border-top: 1px solid #eef0f4; font-size: 0.8rem; }
+    .mode:first-child { border-top: 0; }
+    .mode-name { font-weight: 800; color: #3c3880; }
+    .mode-body p { margin: 0 !important; }
+    @media (max-width: 640px) { .mode { grid-template-columns: 1fr; } }
+    .table-wrap { overflow-x: auto; margin: 0 0 16px; }
+    .table-wrap .col-table { margin: 0; max-width: none; }
+    .col-table.boardid td:first-child { text-align: center; }
+    .col-table.boardid td.ctr { text-align: center; }
+    .col-table.boardid td { font-weight: 400; color: #374151; white-space: normal; }
+    .col-table.boardid td:first-child { font-weight: 700; color: #3c3880; white-space: nowrap; }
+    .col-table.boardid td.plain { font-weight: 400; color: #374151; text-align: left; white-space: normal; }
+    .col-table.boardid ul { margin: 6px 0 0 18px; }
+    .col-table.boardid li { list-style: disc; padding: 2px 0; }
+    p.tm { font-size: 0.72rem; color: #64748b; }
   </style>
+  <!--#include virtual="/help/en/parts/FaceliftSidebar.shtml" -->
 </head>
 <body>
   <!--#include virtual="/help/en/parts/Header.shtml" -->
 
-  <div id="mBody">
+  <div style="display: flex; padding-top: 64px; min-height: calc(100vh - 64px);">
     <!--#include virtual="Sidebar.shtml" -->
 
-    <div id="mainContent">
-      <h1>Support: Digitrax LocoNet&reg;</h1>
+    <main style="flex: 1; min-width: 0; padding: 32px 24px 48px;">
+      <div class="hero">
+        <h1 id="TopOfPage"><i class="fa fa-train" aria-hidden="true"></i>Digitrax LocoNet<sup style="font-size: 0.5em; line-height: 0; vertical-align: baseline; position: relative; top: -0.85em;">&reg;</sup></h1>
+        <p>Hardware Support</p>
+        <div class="hero-pills">
+          <a class="hero-pill primary" href="#hardware">Hardware &rarr;</a>
+          <a class="hero-pill" href="#Limitation">Limitations</a>
+          <a class="hero-pill" href="#Setup">Connecting</a>
+          <a class="hero-pill" href="#Using">Using LocoNet</a>
+          <a class="hero-pill" href="#Debugging">Debugging</a>
+          <a class="hero-pill" href="#SeeAlso">Tools &amp; info</a>
+          <a class="hero-pill" href="#Support">Support</a>
+          <a class="hero-pill" href="../index.shtml">All hardware</a>
+        </div>
+      </div>
 
-      <div class="toc">
+      <nav class="toc" aria-label="Page contents">
         <ul>
           <li>
             <a href="#LocoNetConnect">Supported Hardware</a>
@@ -132,7 +411,8 @@
             <a href="#Support">Support</a>
           </li>
         </ul>
-      </div>
+      </nav>
+
       <a id="LocoNetConnect"></a>
       <h2 id="hardware">Supported Hardware</h2>
 
@@ -140,11 +420,11 @@
       to program decoders. To do this, it communicates with the command station over the LocoNet&reg;
       using one of several types of <a href="#adapters">adapter</a>.</p>
 
-      <h3>Command Stations</h3>
+      <h3 id="commandstations">Command Stations</h3>
 
       <p>JMRI software supports the following LocoNet-based command stations:</p>
 
-      <ul>
+      <ul class="prose cols">
         <li>Zephyr Starter Set</li>
 
         <li>Zephyr Xtra Starter Set</li>
@@ -186,8 +466,9 @@
 
       <p>For systems which do not provide a real LocoNet Command Station, two additional options
       are supported. When a layout uses LocoNet peripheral devices but not a LocoNet-based command
-      station, a "<a href="StandaloneLocoNet.shtml">Standalone LocoNet</a>" is used.<br>
-      In addition, JMRI software may be configured to use a simulated LocoNet connection instead of
+      station, a "<a href="StandaloneLocoNet.shtml">Standalone LocoNet</a>" is used.</p>
+
+      <p>In addition, JMRI software may be configured to use a simulated LocoNet connection instead of
       a real LocoNet connection. This is the "<a href="LocoNetSim.shtml">LocoNet&reg;
       Simulator</a>".</p>
 
@@ -196,7 +477,7 @@
       <p>To connect your computer to the LocoNet, and hence to the command station, you need one of
       the following adapters:</p>
 
-      <ul>
+      <ul class="prose cols">
         <li>
           <a title="RR-CirKits USB interface" href="LocoBufferUSB.shtml">LocoBuffer-NG</a>
         </li>
@@ -229,69 +510,71 @@
         </li>
       </ul>
 
-      <p>(Note: The Digitrax DSC240 has a built-in adapter that's similar to the Digitrax PR4; if
-      you have a DCS240 and connect the computer via the DCS240's integrated USB interface, see
-      <a href="DCS240.shtml">this DCS240 page</a>.  (Note that the DCS240+ is thought to be similar
-      to the DCS240, so those DCS240 comments should likely work for the DCS240+.)
-      Similarly, the Digitrax DSC52 has a built-in
-      adapter that's similar to the Digitrax PR4; if you have a DCS52 and connect the computer via
-      the DCS52's integrated USB interface, see <a href="DCS52.shtml">this DCS52 page</a>.</p>
+      <div class="note">
+        <i class="fa fa-usb" aria-hidden="true"></i>
+        <p><strong>Note:</strong> The Digitrax DCS240 has a built-in adapter that's similar to the Digitrax PR4; if you have a DCS240 and connect the computer via the DCS240's integrated USB interface, see <a href="DCS240.shtml">this DCS240 page</a>. (Note that the DCS240+ is thought to be similar to the DCS240, so those DCS240 comments should likely work for the DCS240+.) Similarly, the Digitrax DCS52 has a built-in adapter that's similar to the Digitrax PR4; if you have a DCS52 and connect the computer via the DCS52's integrated USB interface, see <a href="DCS52.shtml">this DCS52 page</a>.</p>
+      </div>
 
       <p>Generally, any of these can be used with any type of computer to communicate with any type
-      of command station. Currently, the LocoBuffer-NG , PR3, and PR4 are the recommended computer
+      of command station. Currently, the LocoBuffer-NG, PR3, and PR4 are the recommended computer
       interface solutions. The LocoBuffer II and original LocoBuffer are no longer commercially
       available; their primary advantage now is that they use a traditional serial port, which may
       be the only suitable connection type available on some older computers.</p>
 
-      <p>The MS100 is <em>not</em> recommended; it sometimes fails to provide reliable
+      <div class="note">
+        <i class="fa fa-exclamation-triangle" aria-hidden="true"></i>
+        <p>The MS100 is <em>not</em> recommended; it sometimes fails to provide reliable
       communications, and it cannot be used with JMRI if you are using Mac OS X or on most Windows
       Vista machines. If you have problems with the MS100, you might not be able to fix them, and
       nobody may be able to help you.</p>
+      </div>
 
-      <p>The Uhlenbrock Intellibox command stations can also be controlled directly through it's
+      <p>The Uhlenbrock Intellibox command stations can also be controlled directly through its
       serial port or USB connection; there's a <a href="Uhlenbrock.shtml">separate page</a> on how
       to do this.</p>
 
       <h4 id="Programmer">PR2, PR3, and PR4 acting as Decoder Programmers</h4>
-      JMRI can also use a <a title="Digitrax programmer" href="PR2.shtml">Digitrax PR2</a>, the
+
+      <p>JMRI can also use a <a title="Digitrax programmer" href="PR2.shtml">Digitrax PR2</a>, the
       <a title="Digitrax Programmer/USB interface" href="PR3.shtml">Digitrax PR3</a>, or the
-      <a title="PR4.shtml">Digitrax PR4</a> to program and test decoders. The PR2 is a stand-alone
+      <a title="Digitrax PR4 USB interface" href="PR4.shtml">Digitrax PR4</a> to program and test decoders. The PR2 is a stand-alone
       decoder programming unit which does not connect to the rest of the layout, the command
       station, nor to a LocoNet. For more information on using a PR2 with DecoderPro, please see
       the <a href="PR2.shtml">PR2 setup page</a>. The PR3 and PR4 devices can be configured in JMRI
-      to operate as either a stand- alone programmer, or as an interface to to a LocoNet. There is
+      to operate as either a stand-alone programmer, or as an interface to a LocoNet. There is
       more information on the <a href="PR3.shtml">PR3 setup page</a> and the <a href=
-      "PR4.shtml">PR4 setup page</a>.
+      "PR4.shtml">PR4 setup page</a>.</p>
+
       <h2 id="Limitation">Hardware Interface and Command Station Limitations</h2>
 
-      <p><strong>Uhlenbrock Intellibox</strong> - The Intellibox has two LocoNet connections,
-      called LocoNet-T and LocoNet-B. The LocoNet-T connection can drive more devices, but does not
-      provide the Rail-Synch signals that some LocoNet devices (particularly boosters and the
-      BDL16, BDL162 and BDL168) require. A LocoBuffer should be connected to the LocoNet-T
-      connection.</p>
+      <div class="modes">
+        <div class="mode">
+          <div class="mode-name">Uhlenbrock Intellibox</div>
+          <div class="mode-body"><p>The Intellibox has two LocoNet connections, called LocoNet-T and LocoNet-B. The LocoNet-T connection can drive more devices, but does not provide the Rail-Synch signals that some LocoNet devices (particularly boosters and the BDL16, BDL162 and BDL168) require. A LocoBuffer should be connected to the LocoNet-T connection.</p></div>
+        </div>
+        <div class="mode">
+          <div class="mode-name">Uhlenbrock Intellibox II and IB-Com</div>
+          <div class="mode-body"><p>The Intellibox II and IB-Com have two LocoNet connections, called LocoNet-T and LocoNet-B. The LocoNet-T connection can drive more devices, but does not provide the Rail-Synch signals that some LocoNet devices (particularly boosters and the BDL16, BDL162 and BDL168) require. A LocoBuffer should be connected to the LocoNet-T connection.</p></div>
+        </div>
+        <div class="mode">
+          <div class="mode-name">PR-1 not supported</div>
+          <div class="mode-body"><p>Note that DecoderPro cannot directly program decoders via a PR1 programmer. JMRI supports decoder programming either via the PR3 as a stand-alone programmer or via a command station.</p></div>
+        </div>
+        <div class="mode">
+          <div class="mode-name">Mac OS X and the MS100</div>
+          <div class="mode-body"><p>Because Mac OS X can't communicate at the special baud rate used by the MS100, the MS100 won't work with Mac OS X. You should get a LocoBuffer-NG or LocoBuffer-USB instead.</p></div>
+        </div>
+        <div class="mode">
+          <div class="mode-name">Microsoft Vista and the MS100</div>
+          <div class="mode-body"><p>It has been reported that Vista does not support the special baud rate used by the MS100. If you find that your MS100 does not work on your Vista machine you should get a LocoBuffer-NG, LocoBuffer-USB, PR3, or PR4 instead.</p></div>
+        </div>
+      </div>
 
-      <p><strong>Uhlenbrock Intellibox II and IB-Com</strong> - The Intellibox II and IB-Com have
-      two LocoNet connections, called LocoNet-T and LocoNet-B. The LocoNet-T connection can drive
-      more devices, but does not provide the Rail-Synch signals that some LocoNet devices
-      (particularly boosters and the BDL16, BDL162 and BDL168) require. A LocoBuffer should be
-      connected to the LocoNet-T connection.</p>
-
-      <p><strong>PR-1 not supported</strong> - Note that DecoderPro cannot directly program
-      decoders via a PR1 programmer. JMRI supports decoder programming either via the PR3 as a
-      stand-alone programmer or via a command station.</p>
-
-      <p><strong>Mac OS X and the MS100</strong> - Because Mac OS X can't communicate at the
-      special baud rate used by the MS100, the MS100 won't work with Mac OS X. You should get a
-      LocoBuffer-NG or LocoBuffer-USB instead.</p>
-
-      <p><strong>Microsoft Vista and the MS100</strong> - It has been reported that Vista does not
-      support the special baud rate used by the MS100. If you find that your MS100 does not work on
-      your Vista machine you should get a LocoBuffer-NG, LocoBuffer-USB, PR3, or PR4 instead.</p>
       <a id="Setup"></a>
       <h2 id="ConnectingAdapter">Connecting</h2>
 
       <p>To connect your computer to a Digitrax DCC system, you need either a USB-equipped Command
-      station (DCS240/DSC240+ or DCS52), or a computer-to-LocoNet adapter device such as a <a title=
+      station (DCS240/DCS240+ or DCS52), or a computer-to-LocoNet adapter device such as a <a title=
       "RR-CirKits USB interface" href="LocoBufferUSB.shtml">LocoBuffer-NG</a>, <a title=
       "Digitrax PR3 USB interface" href="PR3.shtml">PR3</a>, <a title="Digitrax PR4 USB interface"
       href="PR4.shtml">PR4</a>, <a title="RR-CirKits Serial interface" href=
@@ -310,7 +593,7 @@
       programming track connected to a PR3 or PR4 when operating in stand-alone programming
       mode.</p>
 
-      <h3>Basic steps to connect to LocoNet</h3>
+      <h3 id="basicsteps">Basic steps to connect to LocoNet</h3>
 
       <p>If connecting to a DCS240/DCS240+ command station via its integrated USB port, see these
       instructions for configuring JMRI for <a href="DCS240.shtml#ConnectingDCS240">the
@@ -323,7 +606,7 @@
       <p>The steps below show how to add a connection to JMRI (DecoderPro, PanelPro, etc.) for a
       LocoNet-based system.</p>
 
-      <ol>
+      <ol class="steps">
         <li>If using a LocoNet adapter, connect your adapter to the LocoNet, and connect your
         computer to it with the appropriate serial or USB cable.</li>
 
@@ -359,14 +642,14 @@
         for your particular situation.</li>
 
         <li>Select the appropriate "Command Station Type":
-          <p>When the "Connection Type" is set for the PR3 or PR4, the "Command Station Type" can
+          <p class="sub">When the "Connection Type" is set for the PR3 or PR4, the "Command Station Type" can
           be set to "PRx in stand-alone programming mode" or set to one of the command station
           types. When set for stand-alone programming, the PR3/PR4 will not communicate with
           LocoNet. When set for a specific command station type, the PR3/PR4 programming track is
           not used; instead, decoder programming is done through the mechanisms provided by the
           selected command station, and its programming track connections.</p>
 
-          <p>When "DB150 (Empire Builder)" is selected, JMRI decoder programming is done via the
+          <p class="sub">When "DB150 (Empire Builder)" is selected, JMRI decoder programming is done via the
           DB150 programming mechanisms. The DB150 is not capable of reading decoder CV values, so
           JMRI will not be able to read decoder CV values via the DB150 programming mechanisms.
           Empire Builder users can use a PR3/PR4 in stand-alone programmer mode, instead of the
@@ -383,9 +666,9 @@
         "connections" to layout hardware. Each "connection" must have a unique identifier, which is
         specified as the "Connection Prefix". By default, the first LocoNet connection is given a
         prefix of "L", and additional LocoNet are given prefixes like "L1", "L2", ... Most users
-        should be able to use the default "Connection Prefix" value provided by the JMRI tools.<br>
-        It is recommended that all connections for LocoNet hardware use a prefix that begins with
-        "L", as other characters are normally associated with other hardware connection types.</li>
+        should be able to use the default "Connection Prefix" value provided by the JMRI tools.
+          <p class="sub">It is recommended that all connections for LocoNet hardware use a prefix that begins with
+        "L", as other characters are normally associated with other hardware connection types.</p></li>
 
         <li>When a JMRI tool is configured for more than one connection, each connection gets a
         menu item on the main JMRI tool window. To help users differentiate between their different
@@ -393,34 +676,32 @@
         associated menu item on the main JMRI tool window. Users may change the "Connection Name"
         for any connection to suit their needs.</li>
 
-        <li>Some adapters may have addition configuration options, which appear by checking the
+        <li>Some adapters may have additional configuration options, which appear by checking the
         "Additional Connection Settings". This may show additional settings applicable for some
-        adapter types. These include, but are not limited to, the options listed here.<br>
-          <img src="images/LoconetAdditionalSettings.png" alt=
-          "Connection Settings Additional settings" width="515" height="219">
-          <ul>
+        adapter types. These include, but are not limited to, the options listed here.
+          <figure class="shot" style="max-width: 515px"><img src="images/LoconetAdditionalSettings.png" alt="Connection Settings Additional settings"></figure>
+          <ul class="prose">
             <li>The "Baud rate" setting. When multiple settings are available, this must be set to
             match the needs of the particular hardware adapter specified in the "System Connection"
-            setting. This setting will be pre-set and unchangeable you have selected a
+            setting. This setting will be pre-set and unchangeable if you have selected a
             LocoBuffer-NG, LocoBuffer-USB, PR3, PR4, or MS100 "System Connection". There are two speed choices for
             the LocoBuffer and LocoBuffer-II; select the one that corresponds to the jumper
             settings on your LocoBuffer unit. We recommend that you start with the 19,200 choice
             for the LocoBuffer or LocoBuffer-II; see the <a href=
             "LocoBufferII.shtml">LocoBuffer-II</a> and <a href="LocoBuffer.shtml">LocoBuffer</a>
-            pages for more information.
-            </li>
+            pages for more information.</li>
 
             <li>The "(Serial) Connection Uses" selection determines how "flow control" is
             implemented in software. This selection should be configured for "hardware flow
             control" unless you later consistently get a JMRI console message about the LocoBuffer
             control leads being improperly set up, in which case you might want to try to bypass
-            that by selecting "no flow control".<br>
+            that by selecting "no flow control".
             This box will be blank if you've selected LocoBuffer-NG, LocoBuffer-USB, PR3, PR4 or MS100.</li>
 
-            <li>Interrogate Sensors, Turnouts On Start. If set to "No" then JMRI will not attempt
-            to probe DS52s, 64s,74s, BDL16x etc. for the current state of their sensors.</li>
+            <li><strong>Interrogate Sensors, Turnouts On Start.</strong> If set to "No" then JMRI will not attempt
+            to probe DS52s, 64s, 74s, BDL16x etc. for the current state of their sensors.</li>
 
-            <li>Expanded Protocol(XP Slots) if set to "No" then JMRI will only use the original LocoNet
+            <li><strong>Expanded Protocol (XP Slots):</strong> if set to "No" then JMRI will only use the original LocoNet
             messages to control locomotives, but, slots greater than 120 in the DCS240/DCS240+ will not be accessed.
             If set to "Auto" JMRI will use the Expanded LocoNet protocol used by Evolution series Command
             Stations (DCS52,210,210+,240,240+) if available. If mixing older throttles, such as the UT4 or
@@ -428,27 +709,25 @@
             used on a newer throttle or on JMRI may result in confusion and delay until the slots have been
             cleared.</li>
 
-            <li>Packetizer Type lets you choose "Normal" (recommended) or "Strict". The strict packetizer places
-            each LocoNet message on the wire and does not send the next one until its "sees" the first one
+            <li><strong>Packetizer Type</strong> lets you choose "Normal" (recommended) or "Strict". The strict packetizer places
+            each LocoNet message on the wire and does not send the next one until it "sees" the first one
             echoed back. It also waits
             for a response for those packets that are supposed to have a response. It will try 5 attempts
             before giving up. It "backs off" sending more packets on receiving "Busy" messages.
             It will help situations where packets appear to get lost during busy moments. When using "Strict"
             it is best to have the command station powered up with track power "On" before starting JMRI.</li>
 
-
-            <li>"Transponding Present" allows you indicate whether certain special hardware is
+            <li>"Transponding Present" allows you to indicate whether certain special hardware is
             present and configured. If you have LocoNet-attached boards that configure in "ops
             mode", or if you have Digitrax Transponding installed, set this to "Yes". Otherwise,
             set it to "No".</li>
 
             <li>The <a href="#TurnoutCmdHandling">"Command Station Turnout Command Rejection and
             JMRI Turnout Command Handling"</a> settings are described <a href=
-            "#TurnoutCmdHandling">below</a>.
-            </li>
+            "#TurnoutCmdHandling">below</a>.</li>
 
-            <li>Output Interval sets a configurable (minimum) interval for all turnout outputs that
-            are part of a Route or Output Matrix Signal Mast on this same connection.<br>
+            <li><strong>Output Interval</strong> sets a configurable (minimum) interval for all turnout outputs that
+            are part of a Route or Output Matrix Signal Mast on this same connection.
             Use the [Reset] button to restore the default of 250 ms. No restart is required after a
             change.</li>
           </ul>
@@ -456,8 +735,10 @@
 
         <li>Click "Save". You'll be asked if it's OK for the program to quit, click "Yes".</li>
 
-        <li style="text-align:left;">Restart JMRI. You should be up and running.<br></li>
+        <li>Restart JMRI. You should be up and running.</li>
       </ol>
+
+      <h3 id="metering">Turnout command metering</h3>
 
       <p>If you are going to control Turnouts, Signals or other devices on your layout from JMRI or
       another program, we recommend that you disable, where available, the command station's "Meter
@@ -474,25 +755,42 @@
       handling) when OpSw31="t" and others when OpSw31="c". Here's a list of command stations and
       the OpSw31 setting which will speed-up command station turnout command handling:</p>
 
-      <ul>
-        <li>DCS100/DCS200 - OpSw31="t" for faster turnout command handling (i.e. disables
-        metering)</li>
+      <div class="modes opsw">
+        <div class="mode">
+          <div class="mode-name">DCS100/DCS200</div>
+          <div class="mode-body"><p>OpSw31="t" for faster turnout command handling (i.e. disables metering)</p></div>
+        </div>
+        <div class="mode">
+          <div class="mode-name">DCS240/DCS240+</div>
+          <div class="mode-body"><p>OpSw31="c" for faster turnout command handling (i.e. disables metering)</p></div>
+        </div>
+        <div class="mode">
+          <div class="mode-name">DCS210/DCS210+</div>
+          <div class="mode-body"><p>OpSw31="c" for faster turnout command handling (i.e. disables metering)</p></div>
+        </div>
+        <div class="mode">
+          <div class="mode-name">DB150</div>
+          <div class="mode-body"><p>does not provide a way to control "metering"</p></div>
+        </div>
+        <div class="mode">
+          <div class="mode-name">DCS50</div>
+          <div class="mode-body"><p>does not provide a way to control "metering"</p></div>
+        </div>
+        <div class="mode">
+          <div class="mode-name">DCS51</div>
+          <div class="mode-body"><p>does not provide a way to control "metering"</p></div>
+        </div>
+        <div class="mode">
+          <div class="mode-name">DCS52</div>
+          <div class="mode-body"><p>OpSw31="c" for faster turnout command handling (i.e. disables metering)</p></div>
+        </div>
+        <div class="mode">
+          <div class="mode-name">DT200 acting as command station with DB100</div>
+          <div class="mode-body"><p>does not provide a way to control "metering"</p></div>
+        </div>
+      </div>
 
-        <li>DCS240/DCS240+ - OpSw31="c" for faster turnout command handling (i.e. disables metering)</li>
-
-        <li>DCS210/DCS210+ - OpSw31="c" for faster turnout command handling(i.e. disables metering)</li>
-
-        <li>DB150 - does not provide a way to control "metering"</li>
-
-        <li>DCS50 - does not provide a way to control "metering"</li>
-
-        <li>DCS51 - does not provide a way to control "metering"</li>
-
-        <li>DCS52 - OpSw31="c" for faster turnout command handling (i.e. disables metering)</li>
-
-        <li>DT200 acting as command station with DB100 - does not provide a way to control
-        "metering"</li>
-      </ul>
+      <h3 id="defaults">Multiple connections</h3>
 
       <p>If you have multiple connections, the "Defaults" tab in the "Preferences" panel may
       be used to direct certain types of operations to different connections. A good example of
@@ -502,8 +800,9 @@
       and the other LocoNet connection for "Throttles", "Power Control", and "Command Station".</p>
 
       <h2 id="Using">Using JMRI with LocoNet&reg;</h2>
-      JMRI provides a number of features which allow it to interact with LocoNet. Some key things
-      to know about are included here.
+
+      <p>JMRI provides a number of features which allow it to interact with LocoNet. Some key things
+      to know about are included here.</p>
       <h3 id="LocoNetAddressing">LocoNet Device Addressing</h3>
 
       <p>Many LocoNet devices can be directly addressed by JMRI, such as the individual turnout
@@ -517,13 +816,15 @@
       on these tools can be found at the <a href="LocoNetTools.shtml">LocoNet&reg; tools page</a>.</p>
 
       <h2 id="Network">Networked Computers and LocoNet&reg;</h2>
-      There are several mechanisms available to allow multiple computers to communicate with
+
+      <p>There are several mechanisms available to allow multiple computers to communicate with
       LocoNet. These communicate via standard TCP/IP protocols, and can even work remotely. At
       least one of the networked computers must have a functioning LocoNet interface. See <a href=
-      "LocoNetworking.shtml">this page</a> for more information.
+      "LocoNetworking.shtml">this page</a> for more information.</p>
+
       <h2 id="Debugging">Debugging</h2>
 
-      <ul>
+      <ul class="prose">
         <li>When using the LocoBuffer or LocoBuffer-II, be sure that the JMRI preferences for the
         connection are set to use the same Baud rate as the LocoBuffer or LocoBuffer-II.</li>
 
@@ -548,9 +849,9 @@
         known-good USB cable.</li>
       </ul>
 
-      <h4 id="ErraticReadback">Erratic or Non-Functioning CV Readback</h4>
+      <h3 id="ErraticReadback">Erratic or Non-Functioning CV Readback</h3>
 
-      <ul>
+      <ul class="prose">
         <li>Some mobile decoders will only allow proper Readback of CV values when there is a
         sufficient electrical load connected to the F0F (front headlamp) output connections or the
         motor connections. This means that an incandescent lamp or LED is properly connected to the
@@ -563,7 +864,7 @@
         mobile decoders but is unable to reliably read and/or write CVs for other mobile decoders.
         This problem is most obvious with sound decoders from some manufacturers. Some suggestions
         are listed here.
-          <ul>
+          <ul class="prose">
             <li>When using a Zephyr (DCS50) or Zephyr Xtra (DCS51), enable its "Blast Mode"
             programming feature. This will often allow correct writing of mobile decoder CV
             values.</li>
@@ -588,8 +889,8 @@
         </li>
       </ul>
 
-      <h4 id="TurnoutCmdHandling">Command Station Turnout Command Rejection and JMRI Turnout
-      Command Handling</h4>
+      <h3 id="TurnoutCmdHandling">Command Station Turnout Command Rejection and JMRI Turnout
+      Command Handling</h3>
 
       <p>Digitrax command stations pass LocoNet switch command messages to the DCC track signal so
       that track-connected accessory decoders can receive the switch commands. Digitrax command
@@ -599,285 +900,269 @@
       traffic, can overflow. When this happens, the command station will respond with a message (a
       <code>\&lt;LONG_ACK\&gt;</code> opcode) saying that it rejected (did not accept) the switch
       command. When the command station gives this response, the switch command is not placed into
-      the buffer and is forgotten.<br>
-      This can be problematic, depending on how the device which sent the switch command responds
+      the buffer and is forgotten.</p>
+
+      <p>This can be problematic, depending on how the device which sent the switch command responds
       to the rejection message on LocoNet. Many LocoNet devices do not notice the rejection
       message, so do not attempt to re-send the switch command. Other LocoNet devices can pay
       attention to the rejection message and can wait a while before re-sending the message. Some
       LocoNet devices can be programmed either to resend the switch command if the rejection
-      message is seen, or to not resend if the rejection message is seen.<br>
-      This wide variety of behaviors can cause inconsistent or unreliable behavior of any device
+      message is seen, or to not resend if the rejection message is seen.</p>
+
+      <p>This wide variety of behaviors can cause inconsistent or unreliable behavior of any device
       which relies on stationary decoder messages on the DCC track signal. Note that this can
       include devices which connect to LocoNet and which monitor the DCC track signal which is
       available on the LocoNet cable "RailSync" wires.</p>
 
-      <ul>
-        <li>
-          <a id="turncmdhandsettings">Turnout Command Handling Settings</a>
-          <p>JMRI has various mechanisms to help handle these temporary LocoNet switch command
-          buffer overloads. These mechanisms are controlled by the "Turnout Command Handling"
-          option for each LocoNet-based connection. The four JMRI Turnout Command Handling options
-          are described below.</p>
+      <h4 id="turncmdhandsettings">Turnout Command Handling Settings</h4>
 
-          <ul>
-            <li>Normal - the default setting, is recommended for the vast majority of layouts. In
-            this mode of operation, JMRI will quickly retry the last LocoNet switch command seen
-            before the command station's switch command rejection message, and will continue to
-            repeat the switch command until a switch command is accepted by the command station.
-            This quick retry can cause extremely high levels of activity on LocoNet.</li>
+      <p>JMRI has various mechanisms to help handle these temporary LocoNet switch command
+      buffer overloads. These mechanisms are controlled by the "Turnout Command Handling"
+      option for each LocoNet-based connection. The four JMRI Turnout Command Handling options
+      are described below.</p>
 
-            <li>Spread - This mode is the same as "Normal", described above, except that JMRI
-            implements additional delay between any switch commands which it sends to LocoNet. This
-            should reduce the likelihood that JMRI commands would cause an overflow of the Digitrax
-            command station switch command buffer, but does not have any effect on other LocoNet
-            devices which generate LocoNet switch commands. The retry mechanism described above for
-            the "Normal" mode is enabled.</li>
+      <div class="modes">
+        <div class="mode">
+          <div class="mode-name">Normal</div>
+          <div class="mode-body"><p>The default setting, is recommended for the vast majority of layouts. In this mode of operation, JMRI will quickly retry the last LocoNet switch command seen before the command station's switch command rejection message, and will continue to repeat the switch command until a switch command is accepted by the command station. This quick retry can cause extremely high levels of activity on LocoNet.</p></div>
+        </div>
+        <div class="mode">
+          <div class="mode-name">Spread</div>
+          <div class="mode-body"><p>This mode is the same as "Normal", described above, except that JMRI implements additional delay between any switch commands which it sends to LocoNet. This should reduce the likelihood that JMRI commands would cause an overflow of the Digitrax command station switch command buffer, but does not have any effect on other LocoNet devices which generate LocoNet switch commands. The retry mechanism described above for the "Normal" mode is enabled.</p></div>
+        </div>
+        <div class="mode">
+          <div class="mode-name">One Only</div>
+          <div class="mode-body"><p>This disables the JMRI retry mechanism for rejected switch commands. JMRI will not retry any LocoNet switch command messages. The amount of delay between any two JMRI-generated switch commands sent to LocoNet is the same as "Normal" mode.</p></div>
+        </div>
+        <div class="mode">
+          <div class="mode-name">Both</div>
+          <div class="mode-body"><p>This option both disables the JMRI rejected switch command retry mechanism and increases the delay between any two switch commands sent by JMRI to LocoNet.</p></div>
+        </div>
+      </div>
 
-            <li>One Only - This disables the JMRI retry mechanism for rejected switch commands.
-            JMRI will not retry any LocoNet switch command messages. The amount of delay between
-            any two JMRI-generated switch commands sent to LocoNet is the same as "Normal"
-            mode.</li>
+      <p>These options do not take effect until the preferences are saved and JMRI is
+      restarted.
+      None of these options can <em>guarantee</em> that <em>all</em> LocoNet switch messages
+      <em>will</em> be passed to the DCC track signal.</p>
 
-            <li>Both - This option both disables the JMRI rejected switch command retry mechanism
-            and increases the delay between any two switch commands sent by JMRI to LocoNet.</li>
-          </ul>
+      <h4 id="alternatives">Command Station Turnout Command Rejection Avoidance Strategies</h4>
 
-          <p>These options do not take effect until the preferences are saved and JMRI is
-          restarted.<br>
-          None of these options can <em>guarantee</em> that <em>all</em> LocoNet switch messages
-          <em>will</em> be passed to the DCC track signal.</p>
+      <p>There are a number of strategies which can be used to avoid the "turnout command retry
+      storms" which can occur with JMRI.</p>
+
+      <ul class="prose">
+        <li>Do not use "flashing" signal aspects when signal hardware does not provide the
+        flashing mechanism. When the hardware does not provide an appropriate flashing
+        mechanism, JMRI must manually change the signal head aspect from "a lit color" to
+        "dark" and repeat for the duration that the signal head displays a flashing aspect.
+        This is a problem that occurs with JMRI when using SE8C signal heads, and can occur
+        with other signal head types.
+          <p>Alternatively, in some cases it may be possible to configure the signaling
+          hardware so that JMRI need not send frequent individual turnout commands to implement
+          flashing aspects. While this option may be useful with some signaling hardware, this
+          option does not apply to JMRI when using SE8C signal heads.</p>
         </li>
 
-        <li>
-          <a id="alternatives">Command Station Turnout Command Rejection Avoidance Strategies</a>
-          <p>There are a number of strategies which can be used to avoid the "turnout command retry
-          storms" which can occur with JMRI.</p>
+        <li>Some users find it possible to take advantage of the JMRI "automation" feature
+        which uses a different mechanism to control switches. With a LocoNet connection, this
+        mechanism uses LocoNet messages which are specifically sent to the DCC track signal.
+        These messages are neither the "normal" LocoNet turnout control messages nor the
+        "alternate" LocoNet turnout control messages used with the command station "Bushby"
+        feature, described below.
+          <p>See <a href=
+          "../../../package/jmri/jmrit/beantable/TurnoutTable.shtml#automation">Turnout Table
+          "automation"</a> help for more information on this mechanism.</p>
 
-          <ul>
-            <li>Do not use "flashing" signal aspects when signal hardware does not provide the
-            flashing mechanism. When the hardware does not provide an appropriate flashing
-            mechanism, JMRI must manually change the signal head aspect from "a lit color" to
-            "dark" and repeat for the duration that the signal head displays a flashing aspect.
-            This is a problem that occurs with JMRI when using SE8C signal heads, and can occur
-            with other signal head types.
-              <p>Alternatively, in some cases it may be possible to configure the signaling
-              hardware so that JMRI need not send frequent individual turnout commands to implement
-              flashing aspects. While this option may be useful with some signaling hardware, this
-              option does not apply to JMRI when using SE8C signal heads.</p>
+          <p>When using this mechanism with LocoNet connections, the turnout must not be
+          configured for "MONITORING" feedback mode, as the messaging used with this mechanism
+          does not use the messages required by "MONITORING" feedback mode. This may be done in
+          the JMRI <a href="../../../package/jmri/jmrit/beantable/TurnoutTable.shtml">"Turnout
+          Table"</a> by setting a turnout's "Feedback" mode to one of "Direct", "OneSensor",
+          "TwoSensor", "Indirect" or "Exact" (choose one depending on the usable mode), and
+          then configure the "Turnout Automation" mode to "RAW".</p>
+
+          <p>The image below shows one possible configuration which takes advantage of this
+          JMRI feature for a LocoNet turnout.</p>
+
+          <figure class="shot" style="max-width: 558px"><a href="images/LnTurnoutFeedbackAutomationSettings.png"><img src="images/LnTurnoutFeedbackAutomationSettings.png" alt="Image showing JMRI turnout entry with feedback and automation settings visible"></a>
+            <figcaption>(Click the image for a larger version of the image.)</figcaption></figure>
+
+          <p>The effect of this setting is to (potentially) reduce the maximum rate at which
+          the command station must forward LocoNet turnout control messages to the DCC track
+          signal. This (potentially) reduces the demands on the command station's buffering,
+          thus potentially reducing the likelihood of the command station's buffer filling.</p>
+
+          <p>When this mode is used for a given turnout, JMRI does not make any use of the
+          "Bypass Bushby Bit" or the "Send ON and OFF" configuration information.</p>
+
+          <p>This type of JMRI configuration does not affect those LocoNet turnout control
+          messages generated by other LocoNet devices.</p>
+
+          <p>There is some question about how Digitrax command stations handle the messages
+          associated with this mechanism, which must be buffered by the command station, and
+          whether that command station buffering is any different than the buffering used with
+          "normal" and "alternate" LocoNet turnout messages.</p>
+        </li>
+
+        <li>JMRI normally sends an "ON" LocoNet message followed by an "OFF" LocoNet message
+        when controlling switches, just like Digitrax throttles do. <span class="since">Since
+        <a href="https://www.jmri.org/releasenotes/jmri4.15.7.shtml" target="_blank">JMRI
+        4.15.7</a></span>, it is possible to configure JMRI to send only "ON" messages to
+        turnouts, without sending "OFF" messages. Many accessory decoders work well when only
+        receiving "ON" messages.
+          <p>Using this JMRI feature reduces the number of LocoNet switch control messages
+          which need to be forwarded to the DCC track signal, which reduces the probability
+          that any given LocoNet switch command will arrive at the command station when its
+          buffer is already full.</p>
+
+          <p>To configure this JMRI operating mode, it is necessary to configure each
+          individual JMRI turnout, via the JMRI <a href=
+          "../../../package/jmri/jmrit/beantable/TurnoutTable.shtml">"Turnout Table"</a>. The
+          image below shows that turnouts LT10 and LT12 are configured to send both "ON" and
+          "OFF" messages - each of these turnouts have the "Send ON and OFF" checkbox checked.
+          In the image, turnouts LT11 and LT13 have the checkbox unchecked, so JMRI will only
+          send "ON" messages when JMRI controls these turnouts.</p>
+
+          <figure class="shot" style="max-width: 499px"><a href="images/LnTurnoutBushbySettings.png"><img src="images/LnTurnoutBushbySettings.png" alt="sample display of LocoNet turnouts configured for various JMRI Bushby modes"></a>
+            <figcaption>(Click the image for a larger version of the image.)</figcaption></figure>
+
+          <p>If the "Send ON and OFF" column is not visible, you may check the "Show
+          System-specific columns" checkbox at the bottom of the window, or you may
+          "right-click" while pointing to any visible header and then check the "Send ON and
+          OFF" checkbox.</p>
+
+          <p>When a new JMRI turnout is created, the "Send ON and OFF" checkbox is checked by
+          default.</p>
+
+          <p>Note that the "Send ON and OFF" checkbox settings have no effect on LocoNet switch
+          control messages sent by other LocoNet agents.</p>
+        </li>
+
+        <li>It is possible to configure Digitrax command stations so that they do not forward
+        <em>"regular"</em> LocoNet turnout control messages to the DCC track signal (and
+        RailSync wires on the LocoNet cable). This may be done by enabling the command
+        station's "Bushby" feature, typically done by configuring the command station's OpSw27
+        to "c"losed. JMRI provides two methods for modifying Digitrax command station OpSw
+        settings. Both are described in this <a href="CommandStationConfig.shtml">Command
+        Station Configuration</a> help page.
+          <p>When the command station "Bushby" feature is enabled, only turnout commands using
+          a special LocoNet message type will be forwarded to the DCC track signal. This can be
+          used in a few different ways.</p>
+
+          <ul class="prose">
+            <li>Some users simply enable the command station "Bushby" feature, without
+            re-configuring any LocoNet device or JMRI features. In this case, no turnout
+            control messages are forwarded to the DCC track signal by the command station, and
+            those devices which get their control information from turnout commands on the DCC
+            track signal (or the low-power version on the RailSync wires on the LocoNet cable)
+            will not be controllable.
+              <p>This option is only suitable for layouts where there are no devices which are
+              controlled solely by the DCC track signal (or its low-power equivalent on the
+              LocoNet cable).</p>
+
+              <p>Note that some devices get their control messages from the low-power DCC track
+              signal on the LocoNet RailSync wires <em>or</em> from the LocoNet Data wires. If
+              this type of device must be controllable when the command station's Bushby
+              feature is enabled, the device must be configured to get control messages from
+              the LocoNet Data wires. An example is the SE8C, which defaults to receive control
+              messages from the low-power DCC track signal on the LocoNet cable. To configure
+              the SE8C to be controlled by LocoNet messages, set the SE8C OpSw14 to "C"losed.
+              Other device types may require similar re-configuration to be controllable.</p>
             </li>
 
-            <li>Some users find it possible to take advantage of the JMRI "automation" feature
-            which uses a different mechanism to control switches. With a LocoNet connection, this
-            mechanism uses LocoNet messages which are specifically sent to the DCC track signal.
-            These messages are neither the "normal" LocoNet turnout control messages nor the
-            "alternate" LocoNet turnout control messages used with the command station "Bushby"
-            feature, described below.
-              <p>See <a href=
-              "../../../package/jmri/jmrit/beantable/TurnoutTable.shtml#automation">Turnout Table
-              "automation"</a>help for more information on this mechanism.</p>
+            <li>
+              <span class="since">Since <a href=
+              "https://www.jmri.org/releasenotes/jmri4.15.7.shtml" target="_blank">JMRI
+              4.15.7</a></span>, JMRI provides a feature which "bypasses" the command station's
+              "Bushby" feature and therefore allows JMRI to control those devices which are
+              controlled by turnout control information on the DCC track signal. This requires
+              configuration of individual JMRI Turnouts (via the <a href=
+              "../../../package/jmri/jmrit/beantable/TurnoutTable.shtml">"Turnout Table"</a>)
+              to have their "Bypass Bushby Bit" checkbox checked. This enables JMRI to send
+              "alternate" LocoNet Turnout control messages to the command station, and these
+              "alternate" messages will be buffered so that they may be passed to the DCC track
+              signal, regardless of the state of the command station's "Bushby" feature.
+              <p>To configure this JMRI feature for a turnout, define the turnout (if
+              necessary) in the JMRI <a href=
+              "../../../package/jmri/jmrit/beantable/TurnoutTable.shtml">"Turnout Table"</a>,
+              and place a check in the turnout's "Bypass Bushby Bit" checkbox. If the "Bypass
+              Bushby Bit" column is not visible in the table, you may right-click on the table
+              column header row and check "Bypass Bushby Bit", or check the "Show
+              system-specific settings" checkbox at the bottom of the window.</p>
 
-              <p>When using this mechanism with LocoNet connections, the turnout must not be
-              configured for "MONITORING" feedback mode, as the messaging used with this mechanism
-              does not use the messages required by "MONITORING" feedback mode. This may be done in
-              the JMRI <a href="../../../package/jmri/jmrit/beantable/TurnoutTable.shtml">"Turnout
-              Table"</a> by setting a turnout's "Feedback" mode to one of "Direct", "OneSensor",
-              "TwoSensor", "Indirect" or "Exact" (choose one depending on the usable mode), and
-              then configure the "Turnout Automation" mode to "RAW".</p>
+              <p>In the image above, turnouts LT12 and LT13 show the "Bypass Bushby Bit"
+              checked. When JMRI attempts to control either of these two turnouts, JMRI will
+              send an alternate LocoNet turnout control message ("OPC_SW_ACK"), which will
+              bypass the command station's "Bushby" blocking of "regular" LocoNet turnout
+              control messages ("OPC_SW_REQ").</p>
 
-              <p>The image below shows one possible configuration which takes advantage of this
-              JMRI feature for a LocoNet turnout.</p>
+              <p>Note that the command station still buffers the "alternate" LocoNet turnout
+              control messages, and turnout message rejection can occur. As such, it is
+              important to configure the "Bypass Bushby Bit" option only on those turnouts
+              which require control via the DCC track signal or the low-power version that is
+              available on the LocoNet cable's RailSync wires.</p>
 
-              <p><a href="images/LnTurnoutFeedbackAutomationSettings.png"><img width="558" src=
-              "images/LnTurnoutFeedbackAutomationSettings.png" alt=
-              "Image showing JMRI turnout entry with feecback and automation settings visible"></a>
-              </p>
-
-              <p>(Click the image for a larger version of the image.)</p>
-
-              <p>The effect of this setting is to (potentially) reduce the maximum rate at which
-              the command station must forward LocoNet turnout control messages to the DCC track
-              signal. This (potentially) reduces the demands on the command station's buffering,
-              thus potentially reducing the likelihood of the command station's buffer filling.</p>
-
-              <p>When this mode is used for a given turnout, JMRI does not make any use of the
-              "Bypass Bushby Bit" or the "Send ON and OFF" configuration information.</p>
-
-              <p>This type of JMRI configuration does not affect those LocoNet turnout control
-              messages generated by other LocoNet devices.</p>
-
-              <p>There is some question about how Digitrax command stations handle the messages
-              associated with this mechanism, which must be buffered by the command station, and
-              whether that command station buffering is any different than the buffering used with
-              "normal" and "alternate" LocoNet turnout messages.</p>
+              <p>Also note that setting the JMRI "Bushby Bit Bypass" feature for a given turnout
+              does <em>not</em> affect how turnout control messages from other LocoNet devices are
+              encoded. Unless another LocoNet device uses the "alternate" LocoNet turnout
+              control message, that LocoNet device will not be able to pass turnout control
+              messages to the DCC track signal when the command station "Bushby" feature is
+              enabled.</p>
             </li>
 
-            <li>JMRI normally sends an "ON" LocoNet message followed by an "OFF" LocoNet message
-            when controlling switches, just like Digitrax throttles do. <span class="since">Since
-            <a href="https://www.jmri.org/releasenotes/jmri4.15.7.shtml" target="_blank">JMRI
-            4.15.7</a></span>, it is possible to configure JMRI to send only "ON" messages to
-            turnouts, without sending "OFF" messages. Many accessory decoders work well when only
-            receiving "ON" messages.
-              <p>Using this JMRI feature reduces the number of LocoNet switch control messages
-              which need to be forwarded to the DCC track signal, which reduces the probability
-              that any given LocoNet switch command will arrive at the command station when its
-              buffer is already full.</p>
-
-              <p>To configure this JMRI operating mode, it is necessary to configure each
-              individual JMRI turnout, via the JMRI <a href=
-              "../../../package/jmri/jmrit/beantable/TurnoutTable.shtml">"Turnout Table"</a>. The
-              image below shows that turnouts LT10 and LT12 are configured to send both "ON" and
-              "OFF" messages - each of these turnouts have the "Send ON and OFF" checkbox checked.
-              In the image, turnouts LT11 and LT13 have the checkbox unchecked, so JMRI will only
-              send "ON" messages when JMRI controls these turnouts.</p>
-
-              <p><a href="images/LnTurnoutBushbySettings.png"><img src=
-              "images/LnTurnoutBushbySettings.png" alt=
-              "sample display of LocoNet turnouts configured for various JMRI Bushby modes" width=
-              "499"></a>.</p>
-
-              <p>(Click the image for a larger version of the image.)</p>
-
-              <p>If the "Send ON and OFF" column is not visible, you may check the "Show
-              System-specific columns" checkbox at the bottom of the window, or you may
-              "right-click" while pointing to any visible header and then check the "Send ON and
-              OFF" checkbox.</p>
-
-              <p>When a new JMRI turnout is created, the "Send ON and OFF" checkbox is checked by
-              default.</p>
-
-              <p>Note that the "Send ON and OFF" checkbox settings have no effect LocoNet switch
-              control messages sent by other LocoNet agents.</p>
-            </li>
-
-            <li>It is possible to configure Digitrax command stations so that they do not forward
-            <em>"regular"</em> LocoNet turnout control messages to the DCC track signal (and
-            RailSync wires on the LocoNet cable). This may be done by enabling the command
-            station's "Bushby" feature, typically done by configuring the command station's OpSw27
-            to "c"losed. JMRI provides two methods for modifying Digitrax command station OpSw
-            settings. Both are described in this <a href="CommandStationConfig.shtml">Command
-            Station Configuration</a> help page.
-              <p>When the command station "Bushby" feature is enabled, only turnout commands using
-              a special LocoNet message type will be forwarded to the DCC track signal. This can be
-              used in a few different ways.</p>
-
-              <ul>
-                <li>Some users simply enable the command station "Bushby" feature, without
-                re-configuring any LocoNet device or JMRI features. In this case, no turnout
-                control messages are forwarded to the DCC track signal by the command station, and
-                those devices which get their control information from turnout commands on the DCC
-                track signal (or the low-power version on the RailSync wires on the LocoNet cable)
-                will not be controllable.
-                  <p>This option is only suitable for layouts where there are no devices which are
-                  controlled solely by the DCC track signal (or its low-power equivalent on the
-                  LocoNet cable.</p>
-
-                  <p>Note that some devices get their control messages from the low-power DCC track
-                  signal on the LocoNet RailSync wires <em>or</em> from the LocoNet Data wires. If
-                  this type of device must be controllable when the command station's Bushby
-                  feature is enabled, the device must be configured to get control messages from
-                  the LocoNet Data wires. An example is the SE8C, which defaults to receive control
-                  messages from the low-power DCC track signal on the LocoNet cable. To configure
-                  the SE8C to be controlled by LocoNet messages, set the SE8C OpSw14 to "C"losed.
-                  Other device types may require similar re-configuration to be controllable.</p>
-                </li>
-
-                <li>
-                  <span class="since">Since <a href=
-                  "https://www.jmri.org/releasenotes/jmri4.15.7.shtml" target="_blank">JMRI
-                  4.15.7</a></span>, JMRI provides a feature which "bypasses" the command station's
-                  "Bushby" feature and therefore allows JMRI to control those devices which are
-                  controlled by turnout control information on the DCC track signal. This requires
-                  configuration of individual JMRI Turnouts (via the <a href=
-                  "../../../package/jmri/jmrit/beantable/TurnoutTable.shtml">"Turnout Table"</a>)
-                  to have their "Bypass Bushby Bit" checkbox checked. This enables JMRI to send
-                  "alternate" LocoNet Turnout control messages to the command station, and these
-                  "alternate" messages will be buffered so that they may be passed to the DCC track
-                  signal, regardless of the state of the command station's "Bushby" feature.
-                  <p>To configure this JMRI feature for a turnout, define the turnout (if
-                  necessary) in the JMRI <a href=
-                  "../../../package/jmri/jmrit/beantable/TurnoutTable.shtml">"Turnout Table"</a>,
-                  and place a check in the turnout's "Bypass Bushby Bit" checkbox. If the "Bypass
-                  Bushby Bit" column is not visible in the table, you may right-click on the table
-                  column header row and check "Bypass Bushby Bit", or check the "Show
-                  system-specific settings" checkbox at the bottom of the window.</p>
-
-                  <p>In the image above, turnouts LT12 and LT13 show the "Bypass Bushby Bit"
-                  checked. When JMRI attempts to control either of these two turnouts, JMRI will
-                  send an alternate LocoNet turnout control message ("OPC_SW_ACK"), which will
-                  bypass the command station's "Bushby" blocking of "regular" LocoNet turnout
-                  control messages ("OPC_SW_REQ").</p>
-
-                  <p>Note that the command station still buffers the "alternate" LocoNet turnout
-                  control messages, and turnout message rejection can occur. As such, it is
-                  important to configure the "Bypass Bushby Bit" option only on those turnouts
-                  which require conrol via the DCC track signal or the low-power version that is
-                  available on the LocoNet cable's RailSync wires.</p>
-
-                  <p>Also note that setting the JMRI "Bushby Bit Bypass" feature a given turnout
-                  does <em>not</em> affect how turnout control messages from other LocoNet are
-                  encoded. Unless another LocoNet device uses the "alternate" LocoNet turnout
-                  control message, that LocoNet device will not be able to pass turnout control
-                  messages to the DCC track signal when the command station "Bushby" feature is
-                  enabled.</p>
-                </li>
-
-                <li>
-                  <span class="since">Since <a href=
-                  "https://www.jmri.org/releasenotes/jmri4.25.2.shtml" target="_blank">JMRI
-                  4.25.2</a></span>, JMRI includes a simple script to provide forwarding of
-                  "normal" LocoNet turnout control messages, for certain user-defined addresses, as
-                  equivalent "special" LocoNet turnout control messages. This can be useful when
-                  the command station's Bushby feature is enabled, and certain devices get their
-                  control messages from the DCC track signal or from the "RailSync" signals. See
-                  the <a href=
-                  "../../../html/scripthelp/LnBushbyForwarder/LnBushbyForwarder.shtml">LnBushbyForwarder.py</a>
-                  script help page for details and information on how to configure it for your
-                  layout.
-                </li>
-              </ul>
-            </li>
-
-            <li>The best turnout command rejection avoidance strategy is one in which the command
-            station never even sees the LocoNet turnout control messages. This can be done by using
-            only devices which send and/or receive switch control messages via the LocoNet data
-            bus, and placing all of those devices on a <em>"Standalone"</em> LocoNet for use by
-            those devices. This standalone LocoNet can be separately connected to JMRI (on a second
-            connection) so that JMRI can access the command station, throttles, fast clock, and
-            other resources via one LocoNet connection, and access signals and turnouts via another
-            LocoNet connection. This requires a separate LocoNet interface device for each
-            connection.
-              <p>See the JMRI <a href="StandaloneLocoNet.shtml">Standalone LocoNet&reg;</a> page for
-              background, ideas, and suggestions for implementing a Standalone LocoNet.</p>
+            <li>
+              <span class="since">Since <a href=
+              "https://www.jmri.org/releasenotes/jmri4.25.2.shtml" target="_blank">JMRI
+              4.25.2</a></span>, JMRI includes a simple script to provide forwarding of
+              "normal" LocoNet turnout control messages, for certain user-defined addresses, as
+              equivalent "special" LocoNet turnout control messages. This can be useful when
+              the command station's Bushby feature is enabled, and certain devices get their
+              control messages from the DCC track signal or from the "RailSync" signals. See
+              the <a href=
+              "../../../html/scripthelp/LnBushbyForwarder/LnBushbyForwarder.shtml">LnBushbyForwarder.py</a>
+              script help page for details and information on how to configure it for your
+              layout.
             </li>
           </ul>
         </li>
 
-        <li>
-          <a id="cmdStationTrkPwrOff">Turnout command rejection when track power is off</a>
-          <p>Some more recent Digitrax command stations will refuse to accept switch commands when
-          track power is turned off. This can result in a "storm" of repeated switch messages on
-          LocoNet if track power is off when switch messages are sent. This problem can be avoided
-          by ensuring that track power is on when switch messages are to be sent.</p>
-        </li>
-
-        <li>
-          <a id="multConnTurnoutReject">Turnout command rejection and multiple active LocoNet
-          connections</a>
-          <p>When JMRI has multiple active connections to a single LocoNet, it may be necessary to
-          configure all but one of the active LocoNet connections for "Turnout Command Handling"
-          type of "Only One", with one active LocoNet connection configured for one of the other
-          "Turnout Command Handling" types. Failure to do this could cause the various JMRI LocoNet
-          connection instances to independently attempt to resolve any turnout messages which have
-          been rejected by the command station. This could result in a storm of turnout command
-          retries on LocoNet.<br>
-          Similarly, when multiple JMRI instances are working with the same LocoNet, only one JMRI
-          connection to the LocoNet should be configured for a "Turnout Command Handling" type
-          other than "Only One". Failure to do this could cause the various JMRI LocoNet connection
-          instances to independently attempt to resolve any turnout messages which have been
-          rejected by the command station. This could result in a storm of turnout command retries
-          on LocoNet.</p>
+        <li>The best turnout command rejection avoidance strategy is one in which the command
+        station never even sees the LocoNet turnout control messages. This can be done by using
+        only devices which send and/or receive switch control messages via the LocoNet data
+        bus, and placing all of those devices on a <em>"Standalone"</em> LocoNet for use by
+        those devices. This standalone LocoNet can be separately connected to JMRI (on a second
+        connection) so that JMRI can access the command station, throttles, fast clock, and
+        other resources via one LocoNet connection, and access signals and turnouts via another
+        LocoNet connection. This requires a separate LocoNet interface device for each
+        connection.
+          <p>See the JMRI <a href="StandaloneLocoNet.shtml">Standalone LocoNet&reg;</a> page for
+          background, ideas, and suggestions for implementing a Standalone LocoNet.</p>
         </li>
       </ul>
+
+      <h4 id="cmdStationTrkPwrOff">Turnout command rejection when track power is off</h4>
+
+      <p>Some more recent Digitrax command stations will refuse to accept switch commands when
+      track power is turned off. This can result in a "storm" of repeated switch messages on
+      LocoNet if track power is off when switch messages are sent. This problem can be avoided
+      by ensuring that track power is on when switch messages are to be sent.</p>
+
+      <h4 id="multConnTurnoutReject">Turnout command rejection and multiple active LocoNet connections</h4>
+
+      <p>When JMRI has multiple active connections to a single LocoNet, it may be necessary to
+      configure all but one of the active LocoNet connections for "Turnout Command Handling"
+      type of "Only One", with one active LocoNet connection configured for one of the other
+      "Turnout Command Handling" types. Failure to do this could cause the various JMRI LocoNet
+      connection instances to independently attempt to resolve any turnout messages which have
+      been rejected by the command station. This could result in a storm of turnout command
+      retries on LocoNet.</p>
+
+      <p>Similarly, when multiple JMRI instances are working with the same LocoNet, only one JMRI
+      connection to the LocoNet should be configured for a "Turnout Command Handling" type
+      other than "Only One". Failure to do this could cause the various JMRI LocoNet connection
+      instances to independently attempt to resolve any turnout messages which have been
+      rejected by the command station. This could result in a storm of turnout command retries
+      on LocoNet.</p>
 
       <h2 id="SeeAlso">JMRI information and tools for LocoNet-specific hardware and features</h2>
 
@@ -888,209 +1173,70 @@
 
       <h3 id="devicetoolhelp">JMRI LocoNet-specific Help pages</h3>
 
-      <ul>
-        <li>Computer-to-LocoNet&reg; Interface Hardware
-          <ul>
-            <li>
-              <a href="LocoBufferUSB.shtml">RR-CirKits LocoBuffer-NG</a>
-            </li>
-            <li>
-              <a href="LocoBufferUSB.shtml">RR-CirKits LocoBuffer-USB</a>
-            </li>
+      <h4>Computer-to-LocoNet&reg; Interface Hardware</h4>
 
-            <li>
-              <a href="LocoBufferII.shtml">RR-CirKits LocoBuffer-II</a>
-            </li>
+      <ul class="links">
+        <li><a href="LocoBufferUSB.shtml">RR-CirKits LocoBuffer-NG</a></li>
+        <li><a href="LocoBufferUSB.shtml">RR-CirKits LocoBuffer-USB</a></li>
+        <li><a href="LocoBufferII.shtml">RR-CirKits LocoBuffer-II</a></li>
+        <li><a href="LocoBuffer.shtml">LocoBuffer</a></li>
+        <li><a href="PR4.shtml">Digitrax PR4</a></li>
+        <li><a href="PR3.shtml">Digitrax PR3</a></li>
+        <li><a href="PR2.shtml">Digitrax PR2</a></li>
+        <li><a href="BTLocoBridge.shtml">Bluetooth LocoBridge</a></li>
+        <li><a href="MS100.shtml">Digitrax MS100</a> (Strongly not recommended)</li>
+        <li><a href="DCS52.shtml">Digitrax DCS52 via its integrated USB port</a></li>
+        <li><a href="DCS240.shtml">Digitrax DCS240/DCS240+ via its integrated USB port</a></li>
+      </ul>
 
-            <li>
-              <a href="LocoBuffer.shtml">LocoBuffer</a>
-            </li>
+      <h4 id="tools">LocoNet-related Tools</h4>
 
-            <li>
-              <a href="PR4.shtml">Digitrax PR4</a>
-            </li>
+      <ul class="links">
+        <li><a href="../../../package/jmri/jmrix/loconet/locomon/LocoMonFrame.shtml">Monitor LocoNet</a></li>
+        <li><a href="../../../package/jmri/jmrix/loconet/slotmon/SlotMonFrame.shtml">Monitor Slots</a></li>
+        <li><a href="../../../package/jmri/jmrix/loconet/clockmon/ClockMonFrame.shtml">Monitor Clock</a></li>
+        <li><a href="../../../package/jmri/jmrix/loconet/locostats/LocoStatsFrame.shtml">Monitor LocoNet Stats</a></li>
+        <li><a href="../../../package/jmri/jmrix/loconet/bdl16/BDL16Frame.shtml">Configure BDL16x</a></li>
+        <li><a href="../../../package/jmri/jmrix/loconet/ds64/DS64TabbedPanel.shtml">Configure DS64</a></li>
+        <li><a href="../../../package/jmri/jmrix/loconet/pm4/PM4Frame.shtml">Configure PM4x</a></li>
+        <li><a href="../../../package/jmri/jmrix/loconet/se8/SE8Frame.shtml">Configure SE8C</a></li>
+        <li><a href="CommandStationConfig.shtml">Roster-based Command Station Configuration</a> (recommended), or the <a href="../../../package/jmri/jmrix/loconet/cmdstnconfig/CmdStnConfigFrame.shtml">Configure Command Station Tool</a></li>
+        <li><a href="../../../package/jmri/jmrix/loconet/locoid/LocoIdFrame.shtml">Configure LocoNet ID</a></li>
+        <li><a href="../../../package/jmri/jmrix/loconet/duplexgroup/DuplexGroupTabbedPanel.shtml">Configure Duplex Group</a>. (Note that this tool can have an effect on LNWI devices.)</li>
+        <li><a href="../../../package/jmri/jmrix/loconet/swing/lncvprog/LncvProgPane.shtml">Configure LNCV Modules</a></li>
+        <li><a href="../../../package/jmri/jmrix/loconet/swing/throttlemsg/MessageFrame.shtml">Send Throttle Message</a></li>
+        <li><a href="../../../package/jmri/jmrix/loconet/locogen/LocoGenFrame.shtml">Send LocoNet Packet</a></li>
+        <li><a href="../../../package/jmri/jmrix/loconet/pr3/swing/Pr3Select.shtml">Select PR3 Mode</a></li>
+        <li><a href="../../../package/jmri/jmrix/loconet/downloader/LoaderFrame.shtml">Download Firmware</a></li>
+        <li><a href="../../../package/jmri/jmrix/loconet/soundloader/LoaderFrame.shtml">Download Sounds</a></li>
+        <li><a href="./DigitraxMeters.shtml">Voltage and Current Meters</a></li>
+      </ul>
 
-            <li>
-              <a href="PR3.shtml">Digitrax PR3</a>
-            </li>
+      <h4 id="thirdpartycs">3rd-party Command Stations</h4>
 
-            <li>
-              <a href="PR2.shtml">Digitrax PR2</a>
-            </li>
+      <ul class="links">
+        <li><a href="Fleischmann.shtml">Fleischmann Twin Centre</a></li>
+        <li><a href="Uhlenbrock.shtml">Uhlenbrock Command Station</a></li>
+      </ul>
 
-            <li>
-              <a href="BTLocoBridge.shtml">Bluetooth LocoBridge</a>
-            </li>
+      <h4>Other LocoNet-related information and features</h4>
 
-            <li>
-              <a href="MS100.shtml">Digitrax MS100</a> (Strongly not recommended)
-            </li>
-
-            <li>
-              <a href="DCS52.shtml">Digitrax DCS52 via its integrated USB port</a>
-            </li>
-
-            <li>
-              <a href="DCS240.shtml">Digitrax DCS240/DCS240+ via its integrated USB port</a>
-            </li>
-          </ul>
-        </li>
-
-        <li>
-          <a id="tools"></a>LocoNet-related Tools
-          <ul>
-            <li>
-              <a href="../../../package/jmri/jmrix/loconet/locomon/LocoMonFrame.shtml">Monitor
-              LocoNet</a>
-            </li>
-
-            <li>
-              <a href="../../../package/jmri/jmrix/loconet/slotmon/SlotMonFrame.shtml">Monitor
-              Slots</a>
-            </li>
-
-            <li>
-              <a href="../../../package/jmri/jmrix/loconet/clockmon/ClockMonFrame.shtml">Monitor
-              Clock</a>
-            </li>
-
-            <li>
-              <a href="../../../package/jmri/jmrix/loconet/locostats/LocoStatsFrame.shtml">Monitor
-              LocoNet Stats</a>
-            </li>
-
-            <li>
-              <a href="../../../package/jmri/jmrix/loconet/bdl16/BDL16Frame.shtml">Configure
-              BDL16x</a>
-            </li>
-
-            <li>
-              <a href="../../../package/jmri/jmrix/loconet/ds64/DS64TabbedPanel.shtml">Configure
-              DS64</a>
-            </li>
-
-            <li>
-              <a href="../../../package/jmri/jmrix/loconet/pm4/PM4Frame.shtml">Configure PM4x</a>
-            </li>
-
-            <li>
-              <a href="../../../package/jmri/jmrix/loconet/se8/SE8Frame.shtml">Configure SE8C</a>
-            </li>
-
-            <li>
-              <a href="CommandStationConfig.shtml">Roster-based Command Station Configuration</a>
-              (recommended), or the <a href=
-              "../../../package/jmri/jmrix/loconet/cmdstnconfig/CmdStnConfigFrame.shtml">Configure
-              Command Station Tool</a>
-            </li>
-
-            <li>
-              <a href="../../../package/jmri/jmrix/loconet/locoid/LocoIdFrame.shtml">Configure
-              LocoNet ID</a>
-            </li>
-
-            <li>
-              <a href=
-              "../../../package/jmri/jmrix/loconet/duplexgroup/DuplexGroupTabbedPanel.shtml">Configure
-              Duplex Group</a>. (Note that this tool can have an effect on LNWI devices.)
-            </li>
-
-            <li>
-              <a href="../../../package/jmri/jmrix/loconet/swing/lncvprog/LncvProgPane.shtml">Configure
-                LNCV Modules</a>
-            </li>
-
-            <li>
-              <a href=
-              "../../../package/jmri/jmrix/loconet/swing/throttlemsg/MessageFrame.shtml">Send
-              Throttle Message</a>
-            </li>
-
-            <li>
-              <a href="../../../package/jmri/jmrix/loconet/locogen/LocoGenFrame.shtml">Send LocoNet
-              Packet</a>
-            </li>
-
-            <li>
-              <a href="../../../package/jmri/jmrix/loconet/pr3/swing/Pr3Select.shtml">Select PR3
-              Mode</a>
-            </li>
-
-            <li>
-              <a href="../../../package/jmri/jmrix/loconet/downloader/LoaderFrame.shtml">Download
-              Firmware</a>
-            </li>
-
-            <li>
-              <a href="../../../package/jmri/jmrix/loconet/soundloader/LoaderFrame.shtml">Download
-              Sounds</a>
-            </li>
-
-            <li>
-              <a href="./DigitraxMeters.shtml">Voltage and Current Meters</a>
-            </li>
-          </ul>
-        </li>
-
-        <li>3rd-party Command Stations
-          <ul>
-            <li>
-              <a href="Fleischmann.shtml">Fleischmann Twin Centre</a>
-            </li>
-
-            <li>
-              <a href="Uhlenbrock.shtml">Uhlenbrock Command Station</a>
-            </li>
-          </ul>
-        </li>
-
-        <li>Other LocoNet-related information and features
-          <ul>
-            <li>
-              <a href="Addressing.shtml">JMRI addressing</a> of LocoNet&reg; Turnouts, Sensors and
-              Transponding zones
-            </li>
-
-            <li>
-              <a href="LocoNetSim.shtml">LocoNet&reg; Simulator</a>
-            </li>
-
-            <li>
-              <a href="LocoNetworking.shtml">Connecting multiple computers to a LocoNet&reg; layout</a>
-              <ul>
-                <li>
-                  <a href="LbServer.shtml">Connecting Multiple Computers to LocoNet&reg; via
-                  LBServer</a>
-                </li>
-              </ul>
-            </li>
-
-            <li>
-              <a href="StandaloneLocoNet.shtml">Standalone LocoNet</a>
-            </li>
-
-            <li>
-              <a href="LocoNetClasses.shtml">JMRI High-level Structures for LocoNet&reg;
-              Interfacing</a>
-            </li>
-
-            <li>A technically-oriented study of <a href="DigitraxPower.shtml">Power Supply
-            issues</a> in some Digitrax products
-            </li>
-          </ul>
-        </li>
+      <ul class="links">
+        <li><a href="Addressing.shtml">JMRI addressing</a> of LocoNet&reg; Turnouts, Sensors and Transponding zones</li>
+        <li><a href="LocoNetSim.shtml">LocoNet&reg; Simulator</a></li>
+        <li><a href="LocoNetworking.shtml">Connecting multiple computers to a LocoNet&reg; layout</a><ul class="prose"><li><a href="LbServer.shtml">Connecting Multiple Computers to LocoNet&reg; via LBServer</a></li></ul></li>
+        <li><a href="StandaloneLocoNet.shtml">Standalone LocoNet</a></li>
+        <li><a href="LocoNetClasses.shtml">JMRI High-level Structures for LocoNet&reg; Interfacing</a></li>
+        <li>A technically-oriented study of <a href="DigitraxPower.shtml">Power Supply issues</a> in some Digitrax products</li>
       </ul>
 
       <h3 id="locoNetRoster">Configuring LocoNet devices via "Roster" entries</h3>
 
-      <p>Some LocoNet devices can be configured via JMRI a "roster" entry. Simply select the
+      <p>Some LocoNet devices can be configured via a JMRI "roster" entry. Simply select the
       appropriate "decoder" name when creating a new roster entry. These include:</p>
 
-      <ul>
-        <li>DCS100/<wbr>DCS200/<wbr>DCS50/<wbr>DCS51/<wbr>DCS52/<wbr>DB150/
-            <wbr>DCS210/<wbr>DCS240 (probably DCS210+/DCS240+, too!) (only when acting as a
-          command
-              station)</li>
+      <ul class="prose cols">
+        <li>DCS100/<wbr>DCS200/<wbr>DCS50/<wbr>DCS51/<wbr>DCS52/<wbr>DB150/<wbr>DCS210/<wbr>DCS240 (probably DCS210+/DCS240+, too!) (only when acting as a command station)</li>
 
         <li>BDL16/BDL162/BDL168</li>
 
@@ -1133,10 +1279,10 @@
       Address). This value is typically used to influence which Turnout, Sensor, Reporter, and/or
       Power Manager section numbers are used by the device.</p>
 
-      <p>Digitrax devices which make use of "Board ID" numbers, but which cannot be programatically
+      <p>Digitrax devices which make use of "Board ID" numbers, but which cannot be programmatically
       configured, include:</p>
 
-      <ul>
+      <ul class="prose cols">
         <li>Digitrax DS64</li>
 
         <li>Digitrax BDL16, BDL162, and BDL168</li>
@@ -1158,11 +1304,12 @@
 
       <p>Below is a table showing, on the left, the Digitrax instructions copied from the BDL168
       manual, and, on the right, the instructions when using JMRI. Similar instructions may be used
-      to configure other the Board Address (Board ID) on other Digitrax devices.</p>
+      to configure the Board Address (Board ID) on other Digitrax devices.</p>
 
-      <table>
+      <div class="table-wrap">
+      <table class="col-table boardid">
         <tr>
-          <th style="width: 6%">Step/th&gt;</th>
+          <th style="width: 6%">Step</th>
           <th style="width: 47%">Digitrax Instructions for changing BDL168 Board Address</th>
           <th style="width: 47%">Instructions for changing Board Address (Board ID) when using
           JMRI</th>
@@ -1187,9 +1334,8 @@
 
         <tr>
           <td class="ctr">0.25</td>
-          <td>
-          </td>
-          <td>Configure JMRI to communicate with with your LocoNet hardware.</td>
+          <td></td>
+          <td>Configure JMRI to communicate with your LocoNet hardware.</td>
         </tr>
 
         <tr>
@@ -1204,18 +1350,18 @@
           <td rowspan="2" class="ctr">1</td>
           <td class="ctr">Note: Steps 1 thru 4 of the Digitrax instructions are from Section
           "<em>8.1 To set up the BDL168 board address</em>" of the Digitrax BDL168 manual, with
-          some comments added by JMRI developers.)</td>
+          some comments added by JMRI developers.</td>
           <td rowspan="2">Power up your layout, BDL168, and start JMRI.</td>
         </tr>
 
         <tr>
-          <td>Power up your BDL168.</td>
+          <td class="plain">Power up your BDL168.</td>
         </tr>
 
         <tr>
           <td class="ctr">2</td>
           <td>Press the switch behind the green ID LED for about 1 second, then release it. The
-          green ID LED will blink. The red option LED will not light. This let's you know that you
+          green ID LED will blink. The red option LED will not light. This lets you know that you
           are in board address set up mode.<br>
           <br>
           <em>(Note: These instructions apply to BDL16, BDL162, and BDL168 devices. Other
@@ -1240,7 +1386,7 @@
           instructions omitted here.)</em></td>
           <td>Enter the switch number which corresponds to the board address you want to set in the
           number entry box below "Turnout" at the top of the JMRI "Turnout Control" tool. As an
-          example, to set Board Address (Board ID) to 4, enter "4" (without quotes". Then activate
+          example, to set Board Address (Board ID) to 4, enter "4" (without quotes). Then activate
           the window's "Closed" button.</td>
         </tr>
 
@@ -1259,8 +1405,7 @@
 
         <tr>
           <td class="ctr">6</td>
-          <td>
-          </td>
+          <td></td>
           <td>
             Quit and Restart JMRI. See <a href="#BoardIdNote3">Note 3</a> below, for more
             information on why this can be important.
@@ -1275,7 +1420,7 @@
             Some devices, by default, get their turnout control messages from the DCC track signal,
             and rely upon the command station to forward the LocoNet turnout control messages as
             DCC track signal stationary decoder packets.
-            <ul>
+            <ul class="prose">
               <li>If you are connected via a Digitrax command station, then it may be necessary to
               turn track power "On" (and <em>not</em> "IdlE"!) before performing the steps shown
               above.</li>
@@ -1309,18 +1454,19 @@
           <td colspan="2">If JMRI has "pre-populated" the Turnouts or Sensors table with
           information about the device, it will be necessary to quit and restart JMRI so that any
           information that was "pre-populated" from the device based on its old Board ID value will
-          _not_ be remembered. Restarting JMRI causes JMRI to request the "pre-population"
+          <em>not</em> be remembered. Restarting JMRI causes JMRI to request the "pre-population"
           information, and if the device responds to the request, the device should respond with
           its information and the Turnouts and/or Sensors table should be pre-populated.</td>
         </tr>
       </table>
+      </div>
 
       <p>After completing the instructions as noted above, the device <em>should</em> be configured
       for the selected Device address.</p>
 
       <h3 id="devicetoollimits">Some JMRI LocoNet-specific device and feature limitations</h3>
 
-      <ul>
+      <ul class="prose">
         <li>
           <p>At this time, the Digitrax BXP88 and BXPA1 devices do not support a mechanism to allow
           JMRI to program individual device OpSw settings via LocoNet messaging.</p>
@@ -1357,33 +1503,20 @@
 
       <h3 id="Support">Support</h3>
 
-      <ul>
-        <li>For JMRI-specific questions, including questions about how JMRI and Digitrax hardware
-        interact, the <a href="https://groups.io/g/jmriusers">JMRI users "groups.io" group</a> is
-        very helpful. This is the first place to go for JMRI-specific help.
-        </li>
+      <div class="ext-links">
+        <div class="ext-link"><i class="fa fa-users" aria-hidden="true"></i><p>For JMRI-specific questions, including questions about how JMRI and Digitrax hardware interact, the <a href="https://groups.io/g/jmriusers">JMRI users "groups.io" group</a> is very helpful. This is the first place to go for JMRI-specific help.</p></div>
+        <div class="ext-link"><i class="fa fa-life-ring" aria-hidden="true"></i><p>Support for Digitrax hardware products is available through <a href="https://www.digitrax.com">Digitrax, Inc.</a> Digitrax product manuals may be found <a href="https://www.digitrax.com/support/manuals/">here</a>. Note that Digitrax generally does not provide support for JMRI software or third-party LocoNet devices.</p></div>
+        <div class="ext-link"><i class="fa fa-comments-o" aria-hidden="true"></i><p>Many knowledgeable Digitrax users contribute to the <a href="https://groups.io/g/Digitrax-Users">Digitrax users "groups.io" group</a>. If you have a problem with Digitrax equipment, this is a good place to pose your Digitrax-specific problems. This user's group is run by and for Digitrax users. It is not directly supported by Digitrax.</p></div>
+      </div>
 
-        <li>Support for Digitrax hardware products is available through <a href=
-        "https://www.digitrax.com">Digitrax, Inc.</a> Digitrax product manuals may be found
-          <a href="https://www.digitrax.com/support/manuals/">here</a>. Note that Digitrax generally
-          does not provide support for JMRI software or third-party LocoNet devices.
-        </li>
-
-        <li>Many knowledgeable Digitrax users contribute to the <a href=
-        "https://groups.io/g/Digitrax-Users">Digitrax users "groups.io" group</a>. If you have a
-        problem with Digitrax equipment, this is a good place to pose your Digitrax-specific
-        problems. This user's group is run by and for Digitrax users. It is not directly supported
-        by Digitrax.
-        </li>
-      </ul>
-
-      <p>LocoNet&reg; is a registered trademark of <a href="https://www.digitrax.com">Digitrax,
+      <p class="tm">LocoNet&reg; is a registered trademark of <a href="https://www.digitrax.com">Digitrax,
       Inc.</a></p>
+
+
       <!--#include virtual="/help/en/parts/Footer.shtml" -->
-    </div>
-    <!-- closes #mainContent-->
+    </main>
+    <!-- closes main -->
   </div>
-  <!-- closes #mBody-->
-  <script src="/js/help.js"></script>
+  <!-- closes layout -->
 </body>
 </html>
