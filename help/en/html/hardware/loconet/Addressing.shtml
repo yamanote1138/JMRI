@@ -1,22 +1,311 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta name="generator" content="HTML Tidy for HTML5 for Apple macOS version 5.8.0">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>JMRI Hardware Support - LocoNet&reg; Addressing</title>
   <meta name="author" content="Bob Jacobsen">
   <meta name="keywords" content="JMRI LocoNet Address Addressing Sensors Turnout">
-  <!--#include virtual="/help/en/parts/Style.shtml" -->
+
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+  <link rel="icon" href="/images/jmri.ico" type="image/png">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="/js/help.js"></script>
+  <style>
+    /* Base */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; font-family: Verdana, sans-serif; font-size: 90%; color: #1e293b; }
+    a:link { color: #554FA0; }
+    a:visited { color: #090051; }
+    a:hover { color: #7b74c8; }
+    .skipLink { position: absolute; left: -999px; width: 990px; }
+
+    /* Fixed nav bar — styles Header.shtml's markup */
+    #mainNav {
+      background: #554FA0;
+      color: white;
+      width: 100%;
+      position: fixed;
+      top: 0;
+      height: 64px;
+      z-index: 50;
+      display: flex;
+      align-items: center;
+      padding: 0 8px;
+      overflow: visible;
+    }
+    .button {
+      color: white;
+      background: transparent;
+      border: none;
+      padding: 8px 14px;
+      cursor: pointer;
+      text-decoration: none;
+      white-space: nowrap;
+      font-family: inherit;
+      font-size: 0.85rem;
+      vertical-align: middle;
+    }
+    #mainNav a:link, #mainNav a:visited { color: white; text-decoration: none; }
+    .button:hover { background: rgba(255,255,255,0.12); border-radius: 6px; }
+    .inline { display: inline-flex; align-items: center; }
+    .xlarge { font-size: 1.3rem; }
+    #mainNav .floatRight { margin-left: auto; }
+    .dropdown { position: relative; }
+    .dropdown-content {
+      position: absolute;
+      top: 100%;
+      right: 0;
+      background: #3c3880;
+      min-width: 170px;
+      z-index: 100;
+      box-shadow: 0 4px 12px rgba(0,0,0,.3);
+      border-radius: 0 0 8px 8px;
+    }
+    .dropdown-menuitem {
+      display: block;
+      padding: 9px 16px;
+      color: white;
+      text-decoration: none;
+      white-space: nowrap;
+      font-size: 0.82rem;
+    }
+    .dropdown-menuitem:hover { background: rgba(255,255,255,0.12); }
+    @media (max-width: 1024px) { #hor-nav { display: none; } }
+    @media (min-width: 1025px) { #drop-nav, #show-side { display: none; } }
+
+    /* Sidebar — matches homepage and Acknowledgements page */
+    #side {
+      position: sticky;
+      top: 64px;
+      width: 220px;
+      flex-shrink: 0;
+      align-self: flex-start;
+      max-height: calc(100vh - 64px);
+      overflow-y: auto;
+      background: #fff;
+      border-right: 1px solid rgba(119,136,153,0.15);
+      box-shadow: 2px 0 12px rgba(0,0,0,0.04);
+      padding: 0 0 2rem 0;
+    }
+    #side > div[style*="text-align: center"],
+    #side > div#manual {
+      background: #554FA0;
+      color: white !important;
+      font-weight: 600;
+      font-size: 0.78rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 0.65rem 1rem;
+      margin: 0;
+    }
+    #side dl { padding: 0.25rem 0.75rem 0 0.75rem; margin: 0; }
+    #side dt {
+      font-size: 0.82rem;
+      font-weight: 700;
+      margin: 0.65rem 0 0.1rem 0;
+      padding: 0;
+      color: #554FA0;
+      border: none;
+    }
+    #side dt a, #side dt a:visited { color: #554FA0 !important; font-weight: 700; }
+    #side dd {
+      font-size: 0.72rem;
+      color: #555;
+      line-height: 1.45;
+      margin: 0 0 0.35rem 0;
+      padding: 0 0 0.45rem 0;
+      border-bottom: 1px solid rgba(119,136,153,0.1);
+    }
+    #side dd a, #side dd a:visited { color: #554FA0 !important; font-weight: normal; }
+    #side h3 {
+      font-size: 0.72rem !important;
+      font-weight: 700 !important;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: #778899 !important;
+      padding: 0.85rem 0.75rem 0.25rem 0.75rem !important;
+      margin: 0 !important;
+      border: none !important;
+      background: none;
+    }
+    #side h4 {
+      font-size: 0.72rem !important;
+      color: #778899 !important;
+      font-weight: 600 !important;
+      padding: 0.35rem 0 0.1rem 0.4rem !important;
+      margin: 0 !important;
+      border: none !important;
+    }
+    #side ul { padding: 0 0 0 0.4rem; margin: 0; }
+    #side li { font-size: 0.74rem; padding: 0.12rem 0 0.12rem 0.3rem; border: none; color: #444; list-style: none; }
+    #side li a, #side li a:visited { color: #554FA0 !important; font-weight: normal; }
+    #side p { font-size: 0.72rem; color: #555; margin: 0.1rem 0 0.25rem 0; line-height: 1.4; }
+
+    /* Facelift content styles */
+    html { scroll-behavior: smooth; }
+    main h2 {
+      font-size: 1.15rem; font-weight: 800; color: #3c3880;
+      margin: 36px 0 12px; padding-bottom: 8px; border-bottom: 2px solid #e2e8f0;
+      scroll-margin-top: 80px;
+    }
+    main h3 { font-size: 0.95rem; font-weight: 800; color: #554FA0; margin: 20px 0 8px; scroll-margin-top: 80px; }
+    main p, main li { font-size: 0.85rem; color: #374151; line-height: 1.7; }
+    main p { margin: 0 0 12px; }
+    main ul.prose, main ol.prose { margin: 0 0 12px; padding-left: 1.4rem; }
+    main ul.prose { list-style: disc; }
+    main ol.prose { list-style: decimal; }
+    main code { font-size: 0.8em; background: #f1f0fa; color: #3c3880; padding: 1px 5px; border-radius: 4px; }
+    .hero { background: linear-gradient(135deg, #554FA0 0%, #3c3880 100%); border-radius: 12px; padding: 32px 36px; margin-bottom: 28px; }
+    .hero h1 { color: white; font-size: 1.75rem; font-weight: 800; margin: 0 0 10px; line-height: 1.2; border: none; text-align: left; }
+    .hero h1 .fa { color: #9ACD32; margin-right: 10px; }
+    .hero p { color: rgba(255,255,255,0.88); font-size: 0.88rem; margin: 0 0 20px; line-height: 1.65; max-width: 560px; }
+    .hero p a { color: #9ACD32; }
+    .hero-pills { display: flex; gap: 8px; flex-wrap: wrap; }
+    .hero-pill {
+      border: 1.5px solid rgba(255,255,255,0.55); color: white !important; font-size: 0.78rem;
+      padding: 6px 14px; border-radius: 8px; text-decoration: none; font-weight: 500;
+      background: rgba(255,255,255,0.1);
+    }
+    .hero-pill:hover { background: rgba(255,255,255,0.22); }
+    .hero-pill.primary { background: #9ACD32; color: #3c3880 !important; font-weight: 700; border-color: #9ACD32; }
+    .callout {
+      display: flex; gap: 14px; align-items: flex-start; background: #f1f0fa;
+      border-left: 4px solid #554FA0; border-radius: 8px; padding: 16px 18px; margin-bottom: 14px;
+    }
+    .callout > .fa { color: #554FA0; font-size: 1.4rem; margin-top: 2px; }
+    .callout h2 { margin: 0 0 6px; padding: 0; border: none; font-size: 1rem; }
+    .callout p:last-child { margin-bottom: 0; }
+    .note {
+      display: flex; gap: 12px; align-items: flex-start; background: #fff8db;
+      border-left: 4px solid #e0b100; border-radius: 8px; padding: 12px 16px; font-size: 0.82rem !important;
+    }
+    .note > .fa { color: #b38b00; font-size: 1.1rem; margin-top: 3px; }
+    .card-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 12px; margin-bottom: 14px; }
+    .card {
+      border: 1px solid #e2e8f0; border-top: 4px solid #554FA0; border-radius: 10px;
+      background: #fff; padding: 14px 16px; scroll-margin-top: 80px;
+    }
+    .card h3 { margin: 0 0 8px; display: flex; align-items: center; gap: 8px; }
+    .card p, .card li { font-size: 0.8rem; }
+    .card > :last-child { margin-bottom: 0; }
+    .chip-row { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 14px; padding: 0; list-style: none; }
+    .chip-row li, a.chip {
+      display: inline-flex; align-items: center; gap: 7px; font-size: 0.78rem; color: #3c3880 !important;
+      padding: 5px 12px; border: 1px solid #e2e8f0; border-radius: 999px; background: #f8f7fd; text-decoration: none;
+    }
+    a.chip:hover { background: #f1f0fa; }
+    .chip-row .fa { color: #554FA0; }
+    .col-table { width: 100%; max-width: 680px; border-collapse: collapse; font-size: 0.8rem; margin: 4px 0 14px; }
+    .col-table th { background: #f1f0fa; color: #554FA0; font-weight: 700; padding: 7px 12px; text-align: left; border: 1px solid #e2e8f0; }
+    .col-table td { padding: 6px 12px; border: 1px solid #e2e8f0; color: #374151; vertical-align: top; }
+    .col-table td:first-child { font-weight: 700; color: #3c3880; white-space: nowrap; }
+    .col-table tr:nth-child(even) td { background: #fafafa; }
+    .steps-wrap { display: flex; gap: 24px; align-items: flex-start; flex-wrap: wrap; }
+    .steps { counter-reset: step; list-style: none; margin: 0 0 12px; padding: 0; flex: 1 1 380px; min-width: 0; }
+    .steps > li { counter-increment: step; position: relative; padding: 4px 0 14px 46px; }
+    .steps > li::before {
+      content: counter(step); position: absolute; left: 0; top: 0; width: 30px; height: 30px; border-radius: 50%;
+      background: #554FA0; color: white; font-weight: 800; font-size: 0.85rem;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .steps > li::after { content: ""; position: absolute; left: 14px; top: 34px; bottom: 4px; width: 2px; background: #e2e8f0; }
+    .steps > li:last-child::after { display: none; }
+    .shot { flex: 0 1 380px; margin: 0; }
+    .shot.sticky { position: sticky; top: 84px; }
+    .shot img { width: 100%; height: auto; border-radius: 8px; border: 1px solid #e2e8f0; box-shadow: 0 4px 18px rgba(0,0,0,0.08); display: block; }
+    .shot figcaption { font-size: 0.72rem; color: #778899; text-align: center; margin-top: 8px; }
+    @media (max-width: 900px) { .shot.sticky { position: static; } }
+    .split { display: flex; gap: 24px; align-items: flex-start; flex-wrap: wrap; }
+    .split > .split-main { flex: 1 1 380px; min-width: 0; }
+    .link-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 10px; margin-bottom: 14px; }
+    .link-card {
+      display: flex; align-items: center; gap: 10px; padding: 12px 14px; font-size: 0.82rem; font-weight: 700;
+      border: 1px solid #e2e8f0; border-left: 4px solid #554FA0; border-radius: 8px; background: #fff;
+      color: #554FA0 !important; text-decoration: none;
+    }
+    .link-card:hover { box-shadow: 0 2px 12px rgba(85,79,160,0.12); }
+    .link-card small { display: block; font-weight: 400; color: #4b5563; font-size: 0.74rem; margin-top: 2px; }
+    .topic-card {
+      display: flex; gap: 14px; align-items: flex-start; padding: 14px 16px;
+      border: 1px solid #e2e8f0; border-left: 4px solid #554FA0; border-radius: 10px;
+      background: #fff; text-decoration: none; color: inherit !important;
+    }
+    a.topic-card:hover { box-shadow: 0 2px 14px rgba(85,79,160,0.14); border-left-color: #3c3880; }
+    .topic-icon {
+      width: 40px; height: 40px; flex-shrink: 0; border-radius: 10px; display: flex; align-items: center; justify-content: center;
+      background: linear-gradient(135deg, #554FA0 0%, #3c3880 100%); color: white; font-size: 1.1rem;
+    }
+    .topic-name { font-weight: 800; color: #554FA0; font-size: 0.88rem; margin: 1px 0 4px; }
+    .topic-desc { font-size: 0.77rem !important; color: #4b5563 !important; line-height: 1.5 !important; margin: 0 !important; }
+    .diagram { background: #fff; border: 1px solid #e2e8f0; border-radius: 10px; padding: 14px 16px; margin: 0; }
+    .diagram svg { width: 100%; height: auto; display: block; }
+    .diagram figcaption { font-size: 0.72rem; color: #778899; text-align: center; margin-top: 6px; }
+    main ul.prose { margin: 4px 0 14px 20px; padding: 0 0 0 4px; }
+    main ul.prose > li { display: list-item; list-style: disc; padding: 2px 0; }
+    main ul.prose ul { margin: 4px 0 4px 18px; }
+    main ul.prose ul > li { display: list-item; list-style: circle; }
+    .ext-links { display: flex; flex-direction: column; gap: 8px; margin: 0 0 14px; }
+    .ext-link { display: flex; gap: 12px; align-items: center; padding: 10px 14px; border: 1px solid #e2e8f0; border-radius: 10px; background: #fff; font-size: 0.82rem; }
+    .ext-link > .fa { color: #554FA0; font-size: 1.05rem; width: 20px; text-align: center; flex: none; }
+    .ext-link p { margin: 0 !important; }
+    .empty { color: #94a3b8; font-style: italic; }
+    main h4 { font-size: 0.86rem; font-weight: 800; color: #3c3880; margin: 16px 0 8px; }
+    .shot { margin: 4px 0 16px; }
+    .steps .shot { margin: 10px 0 8px; }
+    .shot figcaption { text-align: left; }
+    .note { margin: 0 0 14px; }
+    .note p { margin: 0 !important; }
+    .steps p.sub { margin: 6px 0 0 !important; }
+    .steps ul.prose { margin: 6px 0 4px 20px; }
+    .modes { display: flex; flex-direction: column; border: 1px solid #e2e8f0; border-radius: 10px; overflow: hidden; margin: 0 0 16px; background: #fff; }
+    .mode { display: grid; grid-template-columns: 200px 1fr; gap: 4px 16px; padding: 10px 14px; border-top: 1px solid #eef0f4; font-size: 0.8rem; }
+    .mode:first-child { border-top: 0; }
+    .mode-name { font-weight: 800; color: #3c3880; }
+    .mode-body p { margin: 0 0 6px !important; }
+    .mode-body > :last-child { margin-bottom: 0 !important; }
+    @media (max-width: 640px) { .mode { grid-template-columns: 1fr; } }
+    .table-wrap { overflow-x: auto; margin: 0 0 16px; }
+    .table-wrap .col-table { margin: 0; max-width: none; }
+    pre.code { font-size: 0.8rem; background: #f1f0fa; color: #3c3880; border-radius: 8px; padding: 8px 14px; margin: 0 0 12px; display: inline-block; font-weight: 700; }
+    p.tm { font-size: 0.72rem; color: #64748b; }
+    nav.toc { background: #f8f7fd; border: 1px solid #e2e8f0; border-radius: 12px; padding: 14px 18px; margin: 0 0 20px; font-size: 0.8rem; }
+    nav.toc > ul { margin: 0; padding: 0; list-style: none; columns: 2 280px; column-gap: 28px; }
+    nav.toc > ul > li { break-inside: avoid; margin: 0 0 8px; }
+    nav.toc > ul > li > a { font-weight: 800; color: #3c3880; }
+    nav.toc ul ul { margin: 3px 0 0 12px; padding: 0; list-style: none; }
+    nav.toc ul ul li { padding: 1px 0; color: #64748b; }
+    .col-table.nums { max-width: 480px; }
+    .col-table.nums th { text-align: center; }
+    .col-table.nums td, .col-table.nums td:first-child { font-weight: 400; color: #374151; text-align: center; white-space: nowrap; }
+    .col-table.nums tr:nth-child(even) td { background: transparent; }
+    pre.code { font-weight: 400; }
+  </style>
+  <!--#include virtual="/help/en/parts/FaceliftSidebar.shtml" -->
 </head>
 <body>
   <!--#include virtual="/help/en/parts/Header.shtml" -->
 
-  <div id="mBody">
+  <div style="display: flex; padding-top: 64px; min-height: calc(100vh - 64px);">
     <!--#include virtual="Sidebar.shtml" -->
 
-    <div id="mainContent">
-      <h1>Support: LocoNet&reg; addressing</h1>
+    <main style="flex: 1; min-width: 0; padding: 32px 24px 48px;">
+      <div class="hero">
+        <h1 id="TopOfPage"><i class="fa fa-map-signs" aria-hidden="true"></i>LocoNet<sup style="font-size: 0.5em; line-height: 0; vertical-align: baseline; position: relative; top: -0.85em;">&reg;</sup> Addressing</h1>
+        <p>Hardware Support</p>
+        <div class="hero-pills">
+          <a class="hero-pill primary" href="#general">Object addressing &rarr;</a>
+          <a class="hero-pill" href="#turnouts">Turnouts</a>
+          <a class="hero-pill" href="#sensor">Sensors</a>
+          <a class="hero-pill" href="#transponding">Transponding</a>
+          <a class="hero-pill" href="#deviceProg">Device programming</a>
+          <a class="hero-pill" href="Digitrax.shtml">Digitrax LocoNet</a>
+          <a class="hero-pill" href="../index.shtml">All hardware</a>
+        </div>
+      </div>
 
-      <ul class="snav">
+      <nav class="toc" aria-label="Page contents">
+        <ul>
         <li>
           <a href="#general">General LocoNet Object Types and Addressing: "System Names" and "User
           Names"</a>
@@ -56,15 +345,15 @@
             </li>
           </ul>
         </li>
-        <!-- h2 TOC -->
-      </ul>
+        </ul>
+      </nav>
 
-      <h1 id="general">General LocoNet Object Types and Addressing: "System Names" and "User
-      Names"</h1>
+      <h2 id="general">General LocoNet Object Types and Addressing: "System Names" and "User
+      Names"</h2>
 
       <p>LocoNet&reg; systems provide "general purpose inputs" via LocoNet "Sensors", provide "general
       purpose outputs" via either LocoNet-connected or DCC-connected "Turnouts", and provide
-      "Reporter zone" numbers via LocoNet "Transponding zones". Each of these object types use
+      "Reporter zone" numbers via LocoNet "Transponding zones". Each of these object types uses
       independent addressing within LocoNet messaging.</p>
 
       <p>There is a direct relationship between an object's LocoNet address and one of two ways in
@@ -79,10 +368,9 @@
       <p>Use of these descriptive "User Names" to reference objects within JMRI can simplify
       development and debugging of JMRI "Signaling" configurations and "Logix Conditionals". JMRI
       developers <strong>suggest</strong> that users make use of object "User Names" wherever
-      possible. Additional general information on JMRI "System Names" and "User Names" may be found
-      <a href="../../doc/Technical/Names.shtml">here.</a></p>
+      possible. Additional general information on JMRI "System Names" and "User Names" may be found <a href="../../doc/Technical/Names.shtml">here</a>.</p>
 
-      <h2>System Names and LocoNet</h2>
+      <h3>System Names and LocoNet</h3>
 
       <p>JMRI communicates with the individual physical turnouts, sensors, reporters and other
       physical objects via individual "system names". Each physical object which JMRI interacts
@@ -106,10 +394,10 @@
       The unique prefixes are used in the JMRI system names to indicate which LocoNet connection
       the object refers to. "LT5" refers to switch 5 on a system connection with prefix "L", while
       "L2T5" refers to switch 5 on a different system which has a prefix of "L2". Those two
-      independent system names denote two independently-controlled and independently- controllable
+      independent system names denote two independently-controlled and independently-controllable
       turnouts on the two independent communication channels.</p>
 
-      <h2 id="tables">JMRI Sensor, Turnout, and Reporter Tables</h2>
+      <h3 id="tables">JMRI Sensor, Turnout, and Reporter Tables</h3>
 
       <p>For user monitoring of these objects, and, as appropriate, user control of these objects,
       JMRI provides a "table" for each of these object types. These tables list all of the objects
@@ -124,13 +412,13 @@
       to these tables may be made manually by the user, or automatically when JMRI "sees" a LocoNet
       message which implies an object which is not already in the appropriate table. A sample of a
       JMRI Sensor Table is shown below.</p>
-      <img src="images/SensorTable.png" alt=
-      "An image showing a screen-capture of a sample Sensor Table" width="500">
-      <h3 id="SaveYourWork">Saving your changes</h3>
+      <figure class="shot" style="max-width: 500px"><img src="images/SensorTable.png" alt="An image showing a screen-capture of a sample Sensor Table"></figure>
+
+      <h4 id="SaveYourWork">Saving your changes</h4>
 
       <p>See <a href="../../apps/LoadStoreWork.shtml">Loading and Storing Your Work</a>.</p>
 
-      <h3>Adding an item to the table</h3>
+      <h4>Adding an item to the table</h4>
 
       <p>From the Tables window, with the "object type" selected in the list at the left
       ("Turnouts", for example), select the "Add..." button which is found near the bottom of the
@@ -145,8 +433,7 @@
       "Turnout Table" by pressing the "Add..." button at the bottom of the table, then entering the
       information shown here.</p>
 
-      <p><img src="images/AddNewTurnout.png" alt="Adding a LocoNet Turnout" width="550">
-      </p>
+      <figure class="shot" style="max-width: 550px"><img src="images/AddNewTurnout.png" alt="Adding a LocoNet Turnout"></figure>
 
       <p>Activate the "Create" button to add the new entry into the "Turnout Table".</p>
 
@@ -158,17 +445,17 @@
       <p>Because an object's System Name must be unique, the tool will report an error message if
       you enter information which would duplicate a pre-existing object's System Name.</p>
 
-      <h2 id="turnouts">&gt;Addressing LocoNet Turnouts</h2>
+      <h3 id="turnouts">Addressing LocoNet Turnouts</h3>
 
       <p>Digitrax throttles and JMRI use identical numbering for LocoNet turnouts. The "Hardware
       Address" number JMRI uses to refer to a turnout is exactly the same number as used when using
       a Digitrax throttle to control a "Switch". Digitrax documentation describes LocoNet turnout
       numbers as having a range from 1 to 2048. JMRI uses a "System Name" to refer to the hardware
-      object, and the "System Connetion Prefix" and "object type character" must be used in
+      object, and the "System Connection Prefix" and "object type character" must be used in
       conjunction with the "Hardware Address" number to make a complete System Name for a LocoNet
       Turnout.</p>
 
-      <p>For example, if a JMRI is configured for a single LocoNet connection, and that connection
+      <p>For example, if JMRI is configured for a single LocoNet connection, and that connection
       has the default "System Prefix" of "L", and a turnout on that LocoNet connection has an
       address of 12, then the associated JMRI System Name would be "LT12", where
       "<strong>L</strong>" is the "system connection prefix", "<strong>T</strong>" represents a
@@ -185,14 +472,13 @@
       considered entirely separate from the turnout referred to by the object with system name
       "GRAPET12".</p>
 
-      <h3>The Turnout Table</h3>
+      <h4>The Turnout Table</h4>
 
       <p>The JMRI Turnout Table shows a list of all Turnouts JMRI is aware of. Every time JMRI sees
       a LocoNet message which specifies a Turnout, JMRI updates the "known state" of an existing
       entry in the Turnout Table or JMRI creates a new entry if one does not already exist. When
       JMRI automatically adds a Turnout Table entry in this way, it does so with a blank "User
-      Name". Users may update the "User Names" in the Turnout Table. As noted <a href=
-      "#SaveYourWork">above</a>, it is helpful to save your Turnout Table changes so that you may
+      Name". Users may update the "User Names" in the Turnout Table. As noted <a href="#SaveYourWork">above</a>, it is helpful to save your Turnout Table changes so that you may
       re-load those updates into JMRI at a future time.</p>
 
       <p>The Turnout Table provides a useful snapshot of the current state of all Turnouts "known
@@ -201,7 +487,7 @@
       <p>Additional information on Turnouts and the Turnout Table may be found at the main JMRI
       <a href="../../tools/Turnouts.shtml">Turnouts</a> page.</p>
 
-      <h3>JMRI "Lights"</h3>
+      <h4>JMRI "Lights"</h4>
 
       <p>JMRI provides an object-type called "Lights". For some DCC systems, "Light" objects are
       defined and addressed separately from "Turnout" objects. LocoNet does not define a separate
@@ -215,7 +501,7 @@
       <p>Additional information on Lights and the Light Table may be found at the main JMRI
       <a href="../../tools/Lights.shtml">Lights</a> page.</p>
 
-      <h2 id="sensor">Addressing LocoNet Sensors</h2>
+      <h3 id="sensor">Addressing LocoNet Sensors</h3>
 
       <p>Digitrax throttles and JMRI use identical numbering for LocoNet sensors. The "Hardware
       Address" number JMRI uses to refer to a sensor is exactly the same number as is reported by
@@ -225,7 +511,7 @@
       Connection Prefix" and "object type character" must be used in conjunction with the "Hardware
       Address" number to make a complete System Name for a LocoNet Sensor.</p>
 
-      <p>For example, if a JMRI is configured for a single LocoNet connection, and that connection
+      <p>For example, if JMRI is configured for a single LocoNet connection, and that connection
       has the default "System Prefix" of "L", and a sensor on that LocoNet connection has an
       address of 12, then the associated JMRI System Name would be "LS12", where
       "<strong>L</strong>" is the "system connection prefix", "<strong>S</strong>" represents a
@@ -237,14 +523,12 @@
       connection prefix", "<strong>S</strong>" represents a "Sensor" object type, and
       "<strong>12</strong>" is the "Hardware Address" of the sensor. Note that if JMRI is
       configured for two connections, one with system connection prefix "L" and the other with
-      system connection prefix "GRAPE", the JMRI system name "LT12" refers to a sensor object which
-      is considered entirely separate from the turnout referred to by the object with system name
+      system connection prefix "GRAPE", the JMRI system name "LS12" refers to a sensor object which is considered entirely separate from the sensor referred to by the object with system name
       "GRAPES12".</p>
 
       <p>The simplest way to find the correct number for a given Sensor is to open a JMRI "LocoNet
       monitor" window, and watch the window while causing a change to be reported by the sensor.
-      Look for an entry which shows a changing state which matches the activity. For sensor which
-      is used to detect block occupancy, remove all detectable equipment, then place a locomotive
+      Look for an entry which shows a changing state which matches the activity. For a sensor which is used to detect block occupancy, remove all detectable equipment, then place a locomotive
       onto the chunk of track which is monitored by the block occupancy detector. Watch the
       messages in the monitor for a sensor message. Then remove the equipment from the block to see
       the sensor change state again. Confirm that the sensor number is consistent.</p>
@@ -252,13 +536,13 @@
       <p>The message shown in the LocoNet Monitor window will typically look something like
       this:</p>
 
-      <pre>Sensor LS514 is High</pre>
-      <p>This message is interpreted to mean that The sensor with "System Name" of "LS514" and an
+      <pre class="code">Sensor LS514 is High</pre>
+      <p>This message is interpreted to mean that the sensor with "System Name" of "LS514" and an
       undefined (empty) "user name" is currently "High". In this particular case, the sensor is
       being used to report block occupancy detection, and "High" means that the block is
       "occupied".</p>
 
-      <h3>The Sensor Table</h3>
+      <h4>The Sensor Table</h4>
 
       <p>The JMRI Sensor Table shows a list of all Sensors of which JMRI is aware. Every time JMRI
       sees a LocoNet message which specifies a Sensor, JMRI updates an existing entry in the Sensor
@@ -273,7 +557,7 @@
       <p>Additional information on Sensors and the Sensor Table may be found at the main JMRI
       <a href="../../tools/Sensors.shtml">Sensors</a> page.</p>
 
-      <h2 id="transponding">Addressing LocoNet Transponding Zones</h2>
+      <h3 id="transponding">Addressing LocoNet Transponding Zones</h3>
 
       <p>Digitrax Transponding is handled via the Reporter mechanism in JMRI. Reporters gather
       information from the layout and make it available when it changes. JMRI typically refers to
@@ -284,24 +568,23 @@
 
       <p>Within JMRI, <em>Transponding Zones</em> are numbered sequentially from 1 to 4096. This
       differs from the way Digitrax throttles report Transponding zones. If the "Find" feature is
-      activated on a DT300x, DT40xx, or DT500x throtte, the display will report zones between 0 and
+      activated on a DT300x, DT40xx, or DT500x throttle, the display will report zones between 0 and
       4095. <strong>When comparing JMRI transponding zone numbers and Digitrax throttle-reported
       zone numbers, the JMRI transponding zone number is always one higher than the number reported
       by the Digitrax throttle</strong>.</p>
 
       <p>Current BDL16x hardware implements only odd-numbered Transponding zones. The first
-      Transponding zone of a BDL16x board is reported as JMRI Reporter number <span style=
-      "font-family: monospace">(1 +(board address -1) * 16)</span>. The second Transponding zone of
-      a BDL16x board is reported as Reporter number <span style="font-family: monospace">(1 +(board
-      address -1) * 16) + 2</span>.</p>
+      Transponding zone of a BDL16x board is reported as JMRI Reporter number <code>(1 +(board address -1) * 16)</code>. The second Transponding zone of
+      a BDL16x board is reported as Reporter number <code>(1 +(board address -1) * 16) + 2</code>.</p>
 
       <p>Reporter numbering is summarized in the table below:</p>
 
-      <table border="2" style="text-align: center">
+      <div class="table-wrap">
+      <table class="col-table nums">
         <tr>
-          <td>BDL16x Board Address</td>
-          <td>Zone</td>
-          <td>Reporter Number</td>
+          <th>BDL16x Board Address</th>
+          <th>Zone</th>
+          <th>Reporter Number</th>
         </tr>
 
         <tr>
@@ -451,23 +734,23 @@
           <td>LR4095</td>
         </tr>
       </table>
+      </div>
 
       <p id="BDL16xReporter">BXP88 devices implement sequential Transponding zone numbers. The
-      first Transponding zone of a BXP88 is reported as JMRI reporter number <span style=
-      "font-family: monospace">(8 * (board address -1)) + 1</span>, and the last Transponding zone
-      of a BXP88 is reported as JMRI reporter number <span style="font-family: monospace">(8 *
-      (board address -1)) + 8</span>. This numbering happens to match the BXP88 block occupancy
+      first Transponding zone of a BXP88 is reported as JMRI reporter number <code>(8 * (board address -1)) + 1</code>, and the last Transponding zone
+      of a BXP88 is reported as JMRI reporter number <code>(8 * (board address -1)) + 8</code>. This numbering happens to match the BXP88 block occupancy
       Sensor numbering. If a BXP88 detection section reports its block occupancy via JMRI's LS45,
       then the transponding zone for that section will be via JMRI's LR45.</p>
 
       <p>BXP88 Reporter numbering is summarized in the table below:</p>
 
-      <table border="2" style="text-align: center">
+      <div class="table-wrap">
+      <table class="col-table nums">
         <tr>
-          <td>BXP88 Board ID</td>
-          <td>Detection Section</td>
-          <td>Reporter Number</td>
-          <td>Detection Sensor</td>
+          <th>BXP88 Board ID</th>
+          <th>Detection Section</th>
+          <th>Reporter Number</th>
+          <th>Detection Sensor</th>
         </tr>
 
         <tr>
@@ -590,6 +873,7 @@
           <td>LS2048</td>
         </tr>
       </table>
+      </div>
 
       <p id="BXP88Reporter">BXPA1 devices implement a single Transponding zone. That zone is
       numbered as being equal to its Board ID value. For a BXPA1 with Board ID set to <em>N</em>,
@@ -598,12 +882,13 @@
 
       <p>BXPA1 Reporter numbering is summarized in the table below:</p>
 
-      <table border="2" style="text-align: center">
+      <div class="table-wrap">
+      <table class="col-table nums">
         <tr>
-          <td>BXPA1 Board ID</td>
-          <td>Detection Section</td>
-          <td>Reporter Number</td>
-          <td>Detection Sensor</td>
+          <th>BXPA1 Board ID</th>
+          <th>Detection Section</th>
+          <th>Reporter Number</th>
+          <th>Detection Sensor</th>
         </tr>
 
         <tr>
@@ -652,8 +937,9 @@
           <td>LS2047</td>
         </tr>
       </table>
+      </div>
 
-      <h3 id="BXPA1Reporter">The Reporter Table</h3>
+      <h4 id="BXPA1Reporter">The Reporter Table</h4>
 
       <p>The JMRI Reporter Table shows a list of all Reporters JMRI is aware of. JMRI creates an
       entry in this table for each new Transponding zone for which it sees a Transponding message.
@@ -672,12 +958,12 @@
       <p>Additional information on Reporters and the Reporter Table may be found at the main JMRI
       <a href="../../tools/Reporters.shtml">Reporter</a> page.</p>
 
-      <h1 id="deviceProg">Addressing for LocoNet Device Programming</h1>
+      <h2 id="deviceProg">Addressing for LocoNet Device Programming</h2>
 
       <p>JMRI's LocoNet implementation makes use of a variety of other LocoNet-specific addressing
       schemes for programming LocoNet-based devices.</p>
 
-      <h2 id="boardId">Device "Board ID"</h2>
+      <h3 id="boardId">Device "Board ID"</h3>
 
       <p>Some LocoNet-based devices may be configured with a "Board ID" number which allows
       computer-based device programming and often influences which LocoNet addressing a device
@@ -687,27 +973,21 @@
       "Board ID" 2 will default its outputs to be controlled by LocoNet turnouts at addresses 5
       thru 8. Within JMRI, the turnouts would be controlled by System Names LT5, LT6, LT7, and LT8.
       When properly configured, the DS64's inputs will default to act as LocoNet "General Sensor"
-      values at sensor addresses 9 thru 16 (and JMRI LS9 thru LS17), or as LocoNet "Turnout
+      values at sensor addresses 9 thru 16 (and JMRI LS9 thru LS16), or as LocoNet "Turnout
       Feedback" values for turnout addresses 5 thru 8.</p>
 
       <p>JMRI requires use of Board ID value when configuring "Op Switch" values in BDL16x, DS64,
       PM4x, and SE8C devices. This allows the JMRI device programming mechanisms to program only a
       single device, selected based on the device's Board ID value.</p>
 
-      <p><strong>NOTE</strong> - Board ID values have independent addressing ranges for each device
-      type. Board ID values for DS64 devices are independent from Board ID values for BDL16x
-      devices, Board ID values for PM4x devices, and Board ID values for SE8C devices. You may have
-      one LocoNet which uses Board ID 2 for a PM42 device and a BDL16x device and a DS64 device and
-      a SE8C device. In this case, JMRI's device configuration tools will be able to configure the
-      devices independently. But the sensor, turnout, reporter, etc. objects of the devices
-      <strong>may overlap</strong> each other. Be careful to choose Board ID values for each device
-      such that no two devices implement addressed objects which overlap addressed objects of the
-      same type but implemented on another LocoNet device.</p>
+      <div class="note">
+        <i class="fa fa-exclamation-triangle" aria-hidden="true"></i>
+        <p>Board ID values have independent addressing ranges for each device type. Board ID values for DS64 devices are independent from Board ID values for BDL16x devices, Board ID values for PM4x devices, and Board ID values for SE8C devices. You may have one LocoNet which uses Board ID 2 for a PM42 device and a BDL16x device and a DS64 device and an SE8C device. In this case, JMRI's device configuration tools will be able to configure the devices independently. But the sensor, turnout, reporter, etc. objects of the devices <strong>may overlap</strong> each other. Be careful to choose Board ID values for each device such that no two devices implement addressed objects which overlap addressed objects of the same type but implemented on another LocoNet device.</p>
+      </div>
 
-      <h2 id="SVs">Addressing LocoNet Device "System Variables" (SVs)</h2>
+      <h3 id="SVs">Addressing LocoNet Device "System Variables" (SVs)</h3>
 
-      <p>(The following was first fully available in <a href=
-      "https://www.jmri.org/releasenotes/jmri4.1.2.shtml">JMRI 4.1.2</a>. Versions before that may not
+      <p>(The following was first fully available in <a href="https://www.jmri.org/releasenotes/jmri4.1.2.shtml">JMRI 4.1.2</a>. Versions before that may not
       be complete).</p>
 
       <p>Like decoders store Configuration Variables (CVs) to hold their settings, some
@@ -725,7 +1005,7 @@
       <p>SVs are numbered from 1 to 127 for version 1 hardware and from 1 to 65,535 for version 2
       hardware. Their names can be written in several formats:</p>
 
-      <ul>
+      <ul class="prose">
         <li>nnnn, e.g. 12345 - Like regular CVs, this is the format to read and write an entire
         byte.</li>
 
@@ -734,28 +1014,19 @@
         overlapping CVs that point to the same memory: having CV10L and CV12L present will cause
         confusion, as will having both CV12L and CV13 present.</li>
 
-        <li>nnnn^HH, e.g. 123^80 - (version 2 only) This means a masked write. Only the bits marked
+        <li><p>nnnn^HH, e.g. 123^80 - (version 2 only) This means a masked write. Only the bits marked
         with a 1 in the two hex digits after the "^" character will be written to the device. In
         the example case, that means just the most-significant bit will be written. The values of
         the other bits currently in the device are not changed. This is a bit subtle, so we provide
-        some examples.
-          <table border="2">
+        some examples.</p>
+          <div class="table-wrap">
+      <table class="col-table nums">
             <tr>
-              <th>CV<br>
-              Number</th>
-              <th>Prior<br>
-              Content</th>
-              <th>Value<br>
-              Written</th>
-              <th>Masked<br>
-              Value</th>
-              <th>New<br>
-              Content</th>
-            </tr>
-
-            <tr>
-              <td>
-              </td>
+              <th>CV<br>Number</th>
+              <th>Prior<br>Content</th>
+              <th>Value<br>Written</th>
+              <th>Masked<br>Value</th>
+              <th>New<br>Content</th>
             </tr>
 
             <tr>
@@ -798,19 +1069,17 @@
               <td>0x37</td>
             </tr>
           </table>
-          Note that, unlike the JMRI "mask" attribute, the value is not shifted over to match the
-          mask bits. This is perhaps best used for single bit values via enum variables, where the
-          specified choices can have the right bit coding. Or don't use it at all, and rely on
-          DecoderPro to write the combined values of full words properly.
+      </div>
+          <p>Note that, unlike the JMRI "mask" attribute, the value is not shifted over to match the mask bits. This is perhaps best used for single bit values via enum variables, where the specified choices can have the right bit coding. Or don't use it at all, and rely on DecoderPro to write the combined values of full words properly.</p>
         </li>
       </ul>
 
-      <h3>SV version 1 board addressing</h3>
-      In some documentation, the SV version 1 protocol uses a two part address: 83/1, for example.
-      (SV version 2 uses a single number with up to 14 bits; 0 is not used) There doesn't seem to
-      be a standard way to map that to a single number. JMRI maps A/B to (B-1)*256+A. Most boards
-      seem to use N/1 addresses, so this makes that correspond to just N in JMRI. To summarize:
-      <table border="2">
+      <h4>SV version 1 board addressing</h4>
+
+      <p>In some documentation, the SV version 1 protocol uses a two part address: 83/1, for example. (SV version 2 uses a single number with up to 14 bits; 0 is not used) There doesn't seem to be a standard way to map that to a single number. JMRI maps A/B to (B-1)*256+A. Most boards seem to use N/1 addresses, so this makes that correspond to just N in JMRI. To summarize:</p>
+
+      <div class="table-wrap">
+      <table class="col-table nums">
         <tr>
           <th>Old Style</th>
           <th>JMRI Number</th>
@@ -836,18 +1105,17 @@
           <td>-173</td>
         </tr>
       </table>
-      Note that N/0 addresses do special operations, and aren't really addresses: They turn the
-      programming messages into commands. They're available using negative numbers as above, but
-      they're really not recommended!
-      <h3>Using this in a DecoderPro "board" definition</h3>
+      </div>
+
+      <p>Note that N/0 addresses do special operations, and aren't really addresses: They turn the programming messages into commands. They're available using negative numbers as above, but they're really not recommended!</p>
+
+      <h4>Using this in a DecoderPro "board" definition</h4>
 
       <p>You can use all of the DecoderPro tools to manage a board using the LocoNet SV protocol if
       you provide an appropriate definition file. These are in the same format as a decoder
-      definition file, except that to specify the LocoNet SV Version 2 protocol you modify the
-      "programming" element to looks like:</p>
+      definition file, except that to specify the LocoNet SV Version 2 protocol you modify the "programming" element to look like:</p>
 
-      <pre style="font-family: monospace;">
-    &lt;programming direct="no" paged="no" register="no" ops="no"&gt;
+      <pre class="code">    &lt;programming direct="no" paged="no" register="no" ops="no"&gt;
         &lt;mode&gt;LOCONETSV2MODE&lt;/mode&gt;
     &lt;/programming&gt;
 </pre>
@@ -857,10 +1125,9 @@
       definition for a board that can use both, you should skip version 1 by providing just the
       LOCONETSV2MODE option.</p>
 
-      <h2 id="boards">Addressing "Op Switches" in Digitrax boards</h2>
+      <h3 id="boards">Addressing "Op Switches" in Digitrax boards</h3>
 
-      <p>(The following was first fully available in <a href=
-      "https://www.jmri.org/releasenotes/jmri4.9.7.shtml">JMRI 4.9.7</a>. Versions before that may not
+      <p>(The following was first fully available in <a href="https://www.jmri.org/releasenotes/jmri4.9.7.shtml">JMRI 4.9.7</a>. Versions before that may not
       be complete).</p>
 
       <p>Digitrax PM4, BDL168, SE8c and DS64 boards use a special messaging protocol to program
@@ -876,10 +1143,9 @@
       is a reference to a BDL16x device (i.e. 113), OpSw 7. You may ignore the "device type number"
       when referencing CV numbers shown in the JMRI "Symbolic Programmer".</p>
 
-      <h2 id="CommandStationOpSw">Addressing "Op Switches" in Digitrax command stations</h2>
+      <h3 id="CommandStationOpSw">Addressing "Op Switches" in Digitrax command stations</h3>
 
-      <p>(The following was first fully available in <a href=
-      "https://www.jmri.org/releasenotes/jmri4.9.7.shtml">JMRI 4.9.7</a>. Versions before that may not
+      <p>(The following was first fully available in <a href="https://www.jmri.org/releasenotes/jmri4.9.7.shtml">JMRI 4.9.7</a>. Versions before that may not
       be complete).</p>
 
       <p>Digitrax command stations use a special messaging protocol to program their Op Switches.
@@ -887,19 +1153,20 @@
       in much the same way as you treat mobile decoders in your locomotives - you may program them
       using the JMRI "Symbolic" programmers (i.e. the Roster).</p>
 
-      <p>Within the JMRI "Symbolic" programmer, the "decoder address" is ignored, since there can
-      only no more than one command station on a given LocoNet at a given time. The individual "Op
+      <p>Within the JMRI "Symbolic" programmer, the "decoder address" is ignored, since there can be no more than one command station on a given LocoNet at a given time. The individual "Op
       Switches" are referenced using a designator which specifies a "command station OpSw" access
       type and an Op Switch number, with the two parts of the designator separated by a ".". For
       example, a CV numbered as "csOpSw.007" is a reference to a "command station OpSw" numbered
       "7".</p>
 
-      <p>LocoNet&reg; is a registered trademark of <a href="https://www.digitrax.com/">Digitrax,
+      <p class="tm">LocoNet&reg; is a registered trademark of <a href="https://www.digitrax.com/">Digitrax,
       Inc.</a></p>
+
+
       <!--#include virtual="/help/en/parts/Footer.shtml" -->
-    </div>
-    <!-- closes #mainContent-->
+    </main>
+    <!-- closes main -->
   </div>
-  <!-- closes #mBody-->
+  <!-- closes layout -->
 </body>
 </html>
