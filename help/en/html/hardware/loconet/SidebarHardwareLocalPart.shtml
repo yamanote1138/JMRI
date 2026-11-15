@@ -1,18 +1,19 @@
-<!-- SidebarToolLocalPart.shtml - part of Sidebar for loconet -->
+<!-- SidebarHardwareLocalPart.shtml - part of Sidebar for loconet -->
 
 		<dt><a href="Digitrax.shtml"> Digitrax LocoNet&reg;</a></dt>
 		<dd>
 		  <ul>
                     <li><a href="LocoNetTools.shtml">LocoNet Tools</a></li>
                     <li><a href="LocoNetSim.shtml">LocoNet Simulator</a></li>
-                    <li>Command Stations</li>
+                    <li>Command Stations
                     <ul>
                         <li><a href="DCS52.shtml">DCS52</a></li>
                         <li><a href="DCS240.shtml">DCS240</a></li>
                         <li><a href="Digitrax.shtml#Setup">Other Command Stations</a></li>
                         <li><a href="CommandStationConfig.shtml">OpSw Configuration</a></li>
                     </ul>
-                    <li>Programmers &amp; Adapters</li>
+                    </li>
+                    <li>Programmers &amp; Adapters
                     <ul>
                         <li><a href="PR2.shtml">PR2</a></li>
                         <li><a href="PR3.shtml">PR3</a></li>
@@ -24,20 +25,23 @@
                         <li><a href="MS100.shtml">MS100</a></li>
                         <li><a href="KeyspanUSB.shtml">Keyspan USB Adapter</a></li>
                     </ul>
-                    <li>Networking</li>
+                    </li>
+                    <li>Networking
                     <ul>
                         <li><a href="LbServer.shtml">LocoNetOverTCP LbServer</a></li>
                         <li><a href="BTLocoBridge.shtml">LocoBridge Adapter</a></li>
-                        <li><a href="StandaloneLocoNet.shtml">Standalone LocoNet</a>
+                        <li><a href="StandaloneLocoNet.shtml">Standalone LocoNet</a></li>
                     </ul>
-                    <li>Technical</li>
+                    </li>
+                    <li>Technical
                     <ul>
                         <li><a href="Addressing.shtml">Addressing</a></li>
                         <li><a href="LocoNetClasses.shtml">Implementation</a></li>
                         <li><a href="DigitraxPower.shtml">LocoNet Power Issues</a></li>
                         <li><a href="EnhancedSlots.shtml">Enhanced Slots</a></li>
                     </ul>
+                    </li>
                 </ul>
 		</dd>
 
-    <!-- /SidebarToolLocalPart.shtml -->
+    <!-- /SidebarHardwareLocalPart.shtml -->
