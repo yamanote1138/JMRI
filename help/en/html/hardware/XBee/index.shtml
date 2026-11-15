@@ -1,71 +1,315 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta name="generator" content="HTML Tidy for HTML5 for Apple macOS version 5.8.0">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>JMRI Hardware Support - Digi XBee Network</title>
   <meta name="author" content="Paul Bender">
   <meta name="keywords" content="XBee Configuration Information for JMRI">
-  <!--#include virtual="/help/en/parts/Style.shtml" -->
+
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+  <link rel="icon" href="/images/jmri.ico" type="image/png">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="/js/help.js"></script>
+  <style>
+    /* Base */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; font-family: Verdana, sans-serif; font-size: 90%; color: #1e293b; }
+    a:link { color: #554FA0; }
+    a:visited { color: #090051; }
+    a:hover { color: #7b74c8; }
+    .skipLink { position: absolute; left: -999px; width: 990px; }
+
+    /* Fixed nav bar — styles Header.shtml's markup */
+    #mainNav {
+      background: #554FA0;
+      color: white;
+      width: 100%;
+      position: fixed;
+      top: 0;
+      height: 64px;
+      z-index: 50;
+      display: flex;
+      align-items: center;
+      padding: 0 8px;
+      overflow: visible;
+    }
+    .button {
+      color: white;
+      background: transparent;
+      border: none;
+      padding: 8px 14px;
+      cursor: pointer;
+      text-decoration: none;
+      white-space: nowrap;
+      font-family: inherit;
+      font-size: 0.85rem;
+      vertical-align: middle;
+    }
+    #mainNav a:link, #mainNav a:visited { color: white; text-decoration: none; }
+    .button:hover { background: rgba(255,255,255,0.12); border-radius: 6px; }
+    .inline { display: inline-flex; align-items: center; }
+    .xlarge { font-size: 1.3rem; }
+    #mainNav .floatRight { margin-left: auto; }
+    .dropdown { position: relative; }
+    .dropdown-content {
+      position: absolute;
+      top: 100%;
+      right: 0;
+      background: #3c3880;
+      min-width: 170px;
+      z-index: 100;
+      box-shadow: 0 4px 12px rgba(0,0,0,.3);
+      border-radius: 0 0 8px 8px;
+    }
+    .dropdown-menuitem {
+      display: block;
+      padding: 9px 16px;
+      color: white;
+      text-decoration: none;
+      white-space: nowrap;
+      font-size: 0.82rem;
+    }
+    .dropdown-menuitem:hover { background: rgba(255,255,255,0.12); }
+    @media (max-width: 1024px) { #hor-nav { display: none; } }
+    @media (min-width: 1025px) { #drop-nav, #show-side { display: none; } }
+
+    /* Sidebar — matches homepage and Acknowledgements page */
+    #side {
+      position: sticky;
+      top: 64px;
+      width: 220px;
+      flex-shrink: 0;
+      align-self: flex-start;
+      max-height: calc(100vh - 64px);
+      overflow-y: auto;
+      background: #fff;
+      border-right: 1px solid rgba(119,136,153,0.15);
+      box-shadow: 2px 0 12px rgba(0,0,0,0.04);
+      padding: 0 0 2rem 0;
+    }
+    #side > div[style*="text-align: center"],
+    #side > div#manual {
+      background: #554FA0;
+      color: white !important;
+      font-weight: 600;
+      font-size: 0.78rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 0.65rem 1rem;
+      margin: 0;
+    }
+    #side dl { padding: 0.25rem 0.75rem 0 0.75rem; margin: 0; }
+    #side dt {
+      font-size: 0.82rem;
+      font-weight: 700;
+      margin: 0.65rem 0 0.1rem 0;
+      padding: 0;
+      color: #554FA0;
+      border: none;
+    }
+    #side dt a, #side dt a:visited { color: #554FA0 !important; font-weight: 700; }
+    #side dd {
+      font-size: 0.72rem;
+      color: #555;
+      line-height: 1.45;
+      margin: 0 0 0.35rem 0;
+      padding: 0 0 0.45rem 0;
+      border-bottom: 1px solid rgba(119,136,153,0.1);
+    }
+    #side dd a, #side dd a:visited { color: #554FA0 !important; font-weight: normal; }
+    #side h3 {
+      font-size: 0.72rem !important;
+      font-weight: 700 !important;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: #778899 !important;
+      padding: 0.85rem 0.75rem 0.25rem 0.75rem !important;
+      margin: 0 !important;
+      border: none !important;
+      background: none;
+    }
+    #side h4 {
+      font-size: 0.72rem !important;
+      color: #778899 !important;
+      font-weight: 600 !important;
+      padding: 0.35rem 0 0.1rem 0.4rem !important;
+      margin: 0 !important;
+      border: none !important;
+    }
+    #side ul { padding: 0 0 0 0.4rem; margin: 0; }
+    #side li { font-size: 0.74rem; padding: 0.12rem 0 0.12rem 0.3rem; border: none; color: #444; list-style: none; }
+    #side li a, #side li a:visited { color: #554FA0 !important; font-weight: normal; }
+    #side p { font-size: 0.72rem; color: #555; margin: 0.1rem 0 0.25rem 0; line-height: 1.4; }
+
+    /* Facelift content styles */
+    html { scroll-behavior: smooth; }
+    main h2 {
+      font-size: 1.15rem; font-weight: 800; color: #3c3880;
+      margin: 36px 0 12px; padding-bottom: 8px; border-bottom: 2px solid #e2e8f0;
+      scroll-margin-top: 80px;
+    }
+    main h3 { font-size: 0.95rem; font-weight: 800; color: #554FA0; margin: 20px 0 8px; scroll-margin-top: 80px; }
+    main p, main li { font-size: 0.85rem; color: #374151; line-height: 1.7; }
+    main p { margin: 0 0 12px; }
+    main ul.prose, main ol.prose { margin: 0 0 12px; padding-left: 1.4rem; }
+    main ul.prose { list-style: disc; }
+    main ol.prose { list-style: decimal; }
+    main code { font-size: 0.8em; background: #f1f0fa; color: #3c3880; padding: 1px 5px; border-radius: 4px; }
+    .hero { background: linear-gradient(135deg, #554FA0 0%, #3c3880 100%); border-radius: 12px; padding: 32px 36px; margin-bottom: 28px; }
+    .hero h1 { color: white; font-size: 1.75rem; font-weight: 800; margin: 0 0 10px; line-height: 1.2; border: none; text-align: left; }
+    .hero h1 .fa { color: #9ACD32; margin-right: 10px; }
+    .hero p { color: rgba(255,255,255,0.88); font-size: 0.88rem; margin: 0 0 20px; line-height: 1.65; max-width: 560px; }
+    .hero p a { color: #9ACD32; }
+    .hero-pills { display: flex; gap: 8px; flex-wrap: wrap; }
+    .hero-pill {
+      border: 1.5px solid rgba(255,255,255,0.55); color: white !important; font-size: 0.78rem;
+      padding: 6px 14px; border-radius: 8px; text-decoration: none; font-weight: 500;
+      background: rgba(255,255,255,0.1);
+    }
+    .hero-pill:hover { background: rgba(255,255,255,0.22); }
+    .hero-pill.primary { background: #9ACD32; color: #3c3880 !important; font-weight: 700; border-color: #9ACD32; }
+    .callout {
+      display: flex; gap: 14px; align-items: flex-start; background: #f1f0fa;
+      border-left: 4px solid #554FA0; border-radius: 8px; padding: 16px 18px; margin-bottom: 14px;
+    }
+    .callout > .fa { color: #554FA0; font-size: 1.4rem; margin-top: 2px; }
+    .callout h2 { margin: 0 0 6px; padding: 0; border: none; font-size: 1rem; }
+    .callout p:last-child { margin-bottom: 0; }
+    .note {
+      display: flex; gap: 12px; align-items: flex-start; background: #fff8db;
+      border-left: 4px solid #e0b100; border-radius: 8px; padding: 12px 16px; font-size: 0.82rem !important;
+    }
+    .note > .fa { color: #b38b00; font-size: 1.1rem; margin-top: 3px; }
+    .card-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 12px; margin-bottom: 14px; }
+    .card {
+      border: 1px solid #e2e8f0; border-top: 4px solid #554FA0; border-radius: 10px;
+      background: #fff; padding: 14px 16px; scroll-margin-top: 80px;
+    }
+    .card h3 { margin: 0 0 8px; display: flex; align-items: center; gap: 8px; }
+    .card p, .card li { font-size: 0.8rem; }
+    .card > :last-child { margin-bottom: 0; }
+    .chip-row { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 14px; padding: 0; list-style: none; }
+    .chip-row li, a.chip {
+      display: inline-flex; align-items: center; gap: 7px; font-size: 0.78rem; color: #3c3880 !important;
+      padding: 5px 12px; border: 1px solid #e2e8f0; border-radius: 999px; background: #f8f7fd; text-decoration: none;
+    }
+    a.chip:hover { background: #f1f0fa; }
+    .chip-row .fa { color: #554FA0; }
+    .col-table { width: 100%; max-width: 680px; border-collapse: collapse; font-size: 0.8rem; margin: 4px 0 14px; }
+    .col-table th { background: #f1f0fa; color: #554FA0; font-weight: 700; padding: 7px 12px; text-align: left; border: 1px solid #e2e8f0; }
+    .col-table td { padding: 6px 12px; border: 1px solid #e2e8f0; color: #374151; vertical-align: top; }
+    .col-table td:first-child { font-weight: 700; color: #3c3880; white-space: nowrap; }
+    .col-table tr:nth-child(even) td { background: #fafafa; }
+    .steps-wrap { display: flex; gap: 24px; align-items: flex-start; flex-wrap: wrap; }
+    .steps { counter-reset: step; list-style: none; margin: 0 0 12px; padding: 0; flex: 1 1 380px; min-width: 0; }
+    .steps > li { counter-increment: step; position: relative; padding: 4px 0 14px 46px; }
+    .steps > li::before {
+      content: counter(step); position: absolute; left: 0; top: 0; width: 30px; height: 30px; border-radius: 50%;
+      background: #554FA0; color: white; font-weight: 800; font-size: 0.85rem;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .steps > li::after { content: ""; position: absolute; left: 14px; top: 34px; bottom: 4px; width: 2px; background: #e2e8f0; }
+    .steps > li:last-child::after { display: none; }
+    .shot { flex: 0 1 380px; margin: 0; }
+    .shot.sticky { position: sticky; top: 84px; }
+    .shot img { width: 100%; height: auto; border-radius: 8px; border: 1px solid #e2e8f0; box-shadow: 0 4px 18px rgba(0,0,0,0.08); display: block; }
+    .shot figcaption { font-size: 0.72rem; color: #778899; text-align: center; margin-top: 8px; }
+    @media (max-width: 900px) { .shot.sticky { position: static; } }
+    .split { display: flex; gap: 24px; align-items: flex-start; flex-wrap: wrap; }
+    .split > .split-main { flex: 1 1 380px; min-width: 0; }
+    .link-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 10px; margin-bottom: 14px; }
+    .link-card {
+      display: flex; align-items: center; gap: 10px; padding: 12px 14px; font-size: 0.82rem; font-weight: 700;
+      border: 1px solid #e2e8f0; border-left: 4px solid #554FA0; border-radius: 8px; background: #fff;
+      color: #554FA0 !important; text-decoration: none;
+    }
+    .link-card:hover { box-shadow: 0 2px 12px rgba(85,79,160,0.12); }
+    .link-card small { display: block; font-weight: 400; color: #4b5563; font-size: 0.74rem; margin-top: 2px; }
+    .topic-card {
+      display: flex; gap: 14px; align-items: flex-start; padding: 14px 16px;
+      border: 1px solid #e2e8f0; border-left: 4px solid #554FA0; border-radius: 10px;
+      background: #fff; text-decoration: none; color: inherit !important;
+    }
+    a.topic-card:hover { box-shadow: 0 2px 14px rgba(85,79,160,0.14); border-left-color: #3c3880; }
+    .topic-icon {
+      width: 40px; height: 40px; flex-shrink: 0; border-radius: 10px; display: flex; align-items: center; justify-content: center;
+      background: linear-gradient(135deg, #554FA0 0%, #3c3880 100%); color: white; font-size: 1.1rem;
+    }
+    .topic-name { font-weight: 800; color: #554FA0; font-size: 0.88rem; margin: 1px 0 4px; }
+    .topic-desc { font-size: 0.77rem !important; color: #4b5563 !important; line-height: 1.5 !important; margin: 0 !important; }
+    .diagram { background: #fff; border: 1px solid #e2e8f0; border-radius: 10px; padding: 14px 16px; margin: 0; }
+    .diagram svg { width: 100%; height: auto; display: block; }
+    .diagram figcaption { font-size: 0.72rem; color: #778899; text-align: center; margin-top: 6px; }
+    main ul.prose { margin: 4px 0 14px 20px; padding: 0 0 0 4px; }
+    main ul.prose > li { display: list-item; list-style: disc; padding: 2px 0; }
+    main ul.prose ul { margin: 4px 0 4px 18px; }
+    main ul.prose ul > li { display: list-item; list-style: circle; }
+    .ext-links { display: flex; flex-direction: column; gap: 8px; margin: 0 0 14px; }
+    .ext-link { display: flex; gap: 12px; align-items: center; padding: 10px 14px; border: 1px solid #e2e8f0; border-radius: 10px; background: #fff; font-size: 0.82rem; }
+    .ext-link > .fa { color: #554FA0; font-size: 1.05rem; width: 20px; text-align: center; flex: none; }
+    .ext-link p { margin: 0 !important; }
+    .empty { color: #94a3b8; font-style: italic; }
+    main h4 { font-size: 0.86rem; font-weight: 800; color: #3c3880; margin: 16px 0 8px; }
+    .note { margin: 0 0 14px; }
+    .note p { margin: 0 !important; }
+    .steps p.sub { margin: 6px 0 0 !important; }
+    .steps ul.prose { margin: 6px 0 4px 20px; }
+    pre.code { font-size: 0.8rem; background: #f1f0fa; color: #3c3880; border-radius: 8px; padding: 8px 14px; margin: 0 0 12px; display: inline-block; font-weight: 700; }
+    main p code { font-size: 0.85em; background: #f1f0fa; color: #3c3880; border-radius: 4px; padding: 1px 5px; word-break: break-all; }
+    .table-wrap { overflow-x: auto; margin: 0 0 16px; }
+    .table-wrap .col-table { margin: 0; max-width: none; width: auto; }
+    .modes { display: flex; flex-direction: column; border: 1px solid #e2e8f0; border-radius: 10px; overflow: hidden; margin: 0 0 16px; background: #fff; }
+    .mode { display: grid; grid-template-columns: 190px 1fr; gap: 4px 16px; padding: 10px 14px; border-top: 1px solid #eef0f4; font-size: 0.8rem; }
+    .mode:first-child { border-top: 0; }
+    .mode-name { font-weight: 800; color: #3c3880; }
+    .mode-body p { margin: 0 !important; }
+    @media (max-width: 640px) { .mode { grid-template-columns: 1fr; } }
+  </style>
+  <!--#include virtual="/help/en/parts/FaceliftSidebar.shtml" -->
 </head>
 <body>
   <!--#include virtual="/help/en/parts/Header.shtml" -->
 
-  <div id="mBody">
+  <div style="display: flex; padding-top: 64px; min-height: calc(100vh - 64px);">
     <!--#include virtual="Sidebar.shtml" -->
 
-    <div id="mainContent">
-      <!-- Page Body -->
+    <main style="flex: 1; min-width: 0; padding: 32px 24px 48px;">
+      <div class="hero">
+        <h1 id="TopOfPage"><i class="fa fa-wifi" aria-hidden="true"></i>Digi XBee Network</h1>
+        <p>The <a href="https://www.digi.com/xbee">Digi International XBee Modules</a> are a family of wireless communication devices that have their own microcontroller and IO pins that make them useful for many distributed control networks, including on model railroads.</p>
+        <div class="hero-pills">
+          <a class="hero-pill primary" href="#hardware">Hardware &rarr;</a>
+          <a class="hero-pill" href="#connecting">Connecting</a>
+          <a class="hero-pill" href="#tools">Tools</a>
+          <a class="hero-pill" href="#documentation">Documentation</a>
+          <a class="hero-pill" href="../index.shtml">All hardware</a>
+        </div>
+      </div>
 
-      <h1>Hardware Support: Digi XBee Network</h1>
-
-      <ul class="snav">
-        <!-- TOC -->
-
-        <li>
-          <a href="#hardware">Hardware</a>
-        </li>
-
-        <li>
-          <a href="#connecting">Connecting</a>
-        </li>
-
-        <li>
-          <a href="#tools">Tools</a>
-        </li>
-
-        <li>
-          <a href="#documentation">Documentation</a>
-        </li>
-      </ul>
-
-      <p>The <a href="https://www.digi.com/xbee">Digi International XBee Modules</a> are family of
-      wireless communication devices that have their own microcontroller and IO pins that make them
-      useful for many distributed control networks, including on model railroads.</p>
 
       <h2 id="hardware">Supported Hardware</h2>
 
-      <h3>Command Station</h3>
+      <h3 id="commandstation">Command Station</h3>
 
       <p>JMRI can communicate with XBee Series 1 and XBee Series 2 modules.</p>
 
-      <h3>Computer Interfaces</h3>
+      <h3 id="interfaces">Computer Interfaces</h3>
 
       <p>JMRI support for XBee devices includes serial interfaces to XBee Networks. The connection
       to the computer may be made by any USB or RS232 XBee adapter. Tested adapters include:</p>
 
-      <ul>
+      <ul class="prose">
         <li>The Sparkfun Electronics <a href="https://www.sparkfun.com/products/8687">XBee Explorer
-        USB</a>
-        </li>
+        USB</a></li>
 
         <li>The Sparkfun Electronics <a href="https://www.sparkfun.com/products/9111">XBee Explorer
-        Serial</a>
-        </li>
+        Serial</a></li>
       </ul>
 
       <h2 id="connecting">Connecting</h2>
 
-      <h3>Wiring</h3>
+      <h3 id="wiring">Wiring</h3>
 
       <p>JMRI can communicate with XBee Series 1 and XBee Series 2 modules.</p>
 
@@ -73,65 +317,59 @@
       <a href="https://github.com/andrewrapp/xbee-api">Andrew Rapp's xbee-api library for
       Java</a>.</p>
 
-      <p>Starting with JMRI version 4.5.5, the Underlying support for communication is provided by
+      <p>Starting with JMRI version 4.5.5, the underlying support for communication is provided by
       <a href="https://hub.digi.com/support/products">The Digi XBee Java
-      Library</a>, formerly at http://docs.digi.com/display/XBJLIB/XBee+Java+Library .</p>
+      Library</a>, formerly at <code>http://docs.digi.com/display/XBJLIB/XBee+Java+Library</code>.</p>
 
-      <p>Both library requires that the XBee module connected to the PC be configured for API mode
+      <p>Both libraries require that the XBee module connected to the PC be configured for API mode
       with escapes (mode 2).</p>
 
       <p>JMRI support for the Digi XBee Modules currently includes the ability to passively read
       digital sensor inputs, as JMRI Sensors, and triggering digital outputs, through the JMRI
       Lights and Turnouts.</p>
 
-      <h3>XBee Module Addressing</h3>
+      <h3 id="addressing">XBee Module Addressing</h3>
 
       <p>Each XBee module has 5 addresses we need to be aware of:</p>
 
-      <ul>
-        <li>a Channel Number</li>
+      <div class="modes">
+        <div class="mode">
+          <div class="mode-name">Channel Number</div>
+          <div class="mode-body"><p>The IEEE 802.15.4 Channel Number is set by configuring the XBee's CH parameter. The value of the CH parameter can be any (hex) value from 0x0B to 0x1A. This corresponds to decimal values 11 to 26. All XBee modules in the network must be set to the same channel number.</p></div>
+        </div>
+        <div class="mode">
+          <div class="mode-name">16 bit PAN address</div>
+          <div class="mode-body"><p>The 16 bit PAN (Personal Area Network) address is assigned by setting the XBee's ID parameter. All XBee modules in the network must be set to use the same PAN.</p></div>
+        </div>
+        <div class="mode">
+          <div class="mode-name">16 bit User address</div>
+          <div class="mode-body"><p>The 16 bit user address is defined by the XBee's MY parameter. Some XBee firmware will automatically set the value of MY to be a unique address on the network, but others do not. If the MY parameter is user configurable, it should be a unique address.</p></div>
+        </div>
+        <div class="mode">
+          <div class="mode-name">64 bit Globally Unique ID</div>
+          <div class="mode-body"><p>The 64 bit globally unique id (GUID) is defined by the factory. This value is the hex string printed on the underside of each XBee module. You can also read the value by reading the SH (Serial Number High) and SL (Serial Number Low) parameters of the XBee. The user cannot change the values of SH and SL.</p></div>
+        </div>
+        <div class="mode">
+          <div class="mode-name">Free-form Node Identifier string</div>
+          <div class="mode-body"><p>The free-form Node Identifier is a 20 character text value stored in the XBee's NI parameter. The Node Identifier should be unique, and may be human readable.</p></div>
+        </div>
+      </div>
 
-        <li>a 16 bit PAN address</li>
-
-        <li>a 16 bit User address</li>
-
-        <li>a 64 bit Globally Unique ID</li>
-
-        <li>a free-form Node Identifier string</li>
-      </ul>
-
-      <p>The IEEE 802.15.4 Channel Number is set by configuring the XBee's CH parameter. The value
-      of the CH parameter can be any (hex) value from 0x0B to 0x1A. This corresponds to decimal
-      values 11 to 26. All XBee modules in the network must be set to the same channel number.</p>
-
-      <p>The 16 bit PAN (Personal Area Network) address is assigned by setting the XBee's ID
-      parameter. All XBee modules in the network must be set to use the same PAN.</p>
-
-      <p>The 16 bit user address is defined by the XBee's MY parameter. Some XBee firmware will
-      automatically set the value of MY to be a unique address on the network, but others do not.
-      If the My parameter is user configurable, it should be a unique address.</p>
-
-      <p>The 64 bit globally unique id (GUID) is defined by the factory. This value is the hex
-      string printed on the underside of each XBee module. You can also read the value by reading
-      the SH (Serial Number High) and SL (Serial Number Low) parameters of the XBee. The user
-      cannot change the values of SH and SL.</p>
-
-      <p>The free-form Node Identifier is a 20 character text value stored in the XBee's NI
-      parameter. The Node Identifier should be unique, and may be human readable.</p>
-
-      <p>Note: You need to be aware of other devices using IEEE 802.15.4 radio networks that may be
+      <div class="note">
+        <i class="fa fa-wifi" aria-hidden="true"></i>
+        <p><strong>Note:</strong> You need to be aware of other devices using IEEE 802.15.4 radio networks that may be
       operating in the same area. Digitrax Duplex throttles and Roco MultiMaus Pro radio throttles
       both use IEEE 802.15.4 as the underlying network layer protocol. If these devices share a PAN
       and channel with your XBee modules, the devices are all a part of the same network, and the
       16 bit user address must be unique.</p>
+      </div>
 
-      <h3>Input/Output pin addressing</h3>
+      <h3 id="pins">Input/Output pin addressing</h3>
 
       <p>When creating inputs (Sensors) and outputs (either Lights or Turnouts) in JMRI, the XBee's
       IO pins can be individually addressed. To access a single bit, you can use the form:</p>
 
-      <p><code>ModuleAddress:Pin</code>
-      </p>
+      <pre class="code">ModuleAddress:Pin</pre>
 
       <p>Where ModuleAddress is one of the 16 bit node address, the 64 bit node address, or the
       Node Identifier string and Pin is an XBee IO pin number.</p>
@@ -139,32 +377,33 @@
       <p>Turnouts may be created using two bits. To specify a turnout created with two bits, you
       use the following format:</p>
 
-      <p><code>ModuleAddress:Pin1:Pin2</code>
-      </p>
+      <pre class="code">ModuleAddress:Pin1:Pin2</pre>
 
       <p>Where ModuleAddress is one of the 16 bit node address, the 64 bit node address, or the
       Node Identifier string and Pin1 and Pin2 are XBee IO pin numbers. The Pin numbers do not need
       to be consecutive.</p>
 
-      <h3>Automatic Creation of Sensors</h3>
+      <h3 id="autosensors">Automatic Creation of Sensors</h3>
 
-      <p>When an XBee input status message is received indicating one ( or more ) of the XBee IO
+      <p>When an XBee input status message is received indicating one (or more) of the XBee IO
       Pins is used as an input, JMRI will automatically create a sensor for each input pin if it
       does not already exist.</p>
 
       <p>When sensors are created automatically, the Node Identifier will be used for the
       ModuleAddress if it is not blank. If the Node Identifier is blank, the 16 bit MY address
       field will be used for the ModuleAddress unless the MY address field contains a broadcast
-      address. If neither the Node Identifier or the 16 bit MY Address are used for the
+      address. If neither the Node Identifier nor the 16 bit MY Address are used for the
       ModuleAddress, the 64 bit GUID will be used for the ModuleAddress.</p>
 
-      <h3>Adding an item to the table</h3>
+      <h3 id="adding">Adding an item to the table</h3>
 
       <p>When you add an item to one of the tables, many times you only have to fill in the numbers
-      to have JMRI construct the complete system name.<br>
-      Here's a summary, split up for outputs (eg. Turnouts) and inputs (eg. Sensors):</p>
+      to have JMRI construct the complete system name.</p>
 
-      <table>
+      <p>Here's a summary, split up for outputs (e.g. Turnouts) and inputs (e.g. Sensors):</p>
+
+      <div class="table-wrap">
+        <table class="col-table">
         <tbody>
           <tr>
             <th>In/Out</th>
@@ -183,8 +422,7 @@
             <td>ModuleAddress:Pin</td>
             <td>ZS4:3</td>
             <td>int : int</td>
-            <td>
-            </td>
+            <td></td>
             <td>pin: 0</td>
             <td>pin: 7</td>
           </tr>
@@ -195,8 +433,7 @@
             <td>ModuleAddress:Pin</td>
             <td>ZS4:3</td>
             <td>int : int</td>
-            <td>
-            </td>
+            <td></td>
             <td>pin: 0</td>
             <td>pin: 7</td>
           </tr>
@@ -207,20 +444,20 @@
             <td>ModuleAddress:Pin1:Pin2</td>
             <td>ZT4:3:4</td>
             <td>int : int : int</td>
-            <td>
-            </td>
+            <td></td>
             <td>pin: 0</td>
             <td>pin: 7</td>
           </tr>
         </tbody>
       </table>
-      <!-- this table is an exceprt from the table in the help/en/html/doc/Technical/Names.shtml
+      </div>
+      <!-- this table is an excerpt from the table in the help/en/html/doc/Technical/Names.shtml
       based on information from the Hardware help pages
       by Egbert Broerse @silverailscolo July 2017 -->
 
-      <h3>Software settings</h3>
+      <h3 id="settings">Software settings</h3>
 
-      <ol>
+      <ol class="steps">
         <li>Connect your XBee adapter using the appropriate cable.</li>
 
         <li>USB-connected XBee adapters may need to have a driver installed. See the documentation
@@ -228,15 +465,15 @@
 
         <li>Make sure you have the latest version of JMRI, then go to the preferences panel of a
         JMRI-based program. This opens automatically the first time a program is run, or you can
-        select it from the "Edit" menu</li>
+        select it from the "Edit" menu.</li>
 
         <li>Select "IEEE 802.15.4 Network" from the System Manufacturer selection box.</li>
 
         <li>Select "XBee Network" from the System Connection selection box.</li>
 
         <li>You can then select the proper serial port in the Serial port selection box under
-        Settings.<br>
-        Note that USB XBee adapters will appear as a serial port.</li>
+        Settings.
+          <p class="sub">Note that USB XBee adapters will appear as a serial port.</p></li>
 
         <li>The "Connection Prefix" is used to help JMRI communicate separately with multiple
         "connections" to layout hardware. Each "connection" must have a unique identifier, which is
@@ -252,19 +489,16 @@
         for any connection to suit their needs.</li>
 
         <li>The XBee adapter "Additional Connection Settings" provides access to:
-          <ul>
-            <li>The Baud rate for the connection.<br>
-            Make sure the selected Baud rate matches the port speed setting of your XBee.</li>
+          <ul class="prose">
+            <li><strong>Baud rate</strong>: the Baud rate for the connection. Make sure the selected Baud rate matches the port speed setting of your XBee.</li>
 
-            <li>Output Interval<br>
-            Default: 250 milliseconds, intended for debugging/advanced users</li>
+            <li><strong>Output Interval</strong>: default 250 milliseconds, intended for debugging/advanced users.</li>
           </ul>
         </li>
 
         <li>The "Configure XBee Nodes" button opens the <a href="XBeeNodeConfigurationTool.shtml">
           XBee Node Configuration tool</a>. If you save Preferences after Nodes are created, node
-          address information will be stored with the JMRI Preferences.
-        </li>
+        address information will be stored with the JMRI Preferences.</li>
 
         <li>Click "Save". You'll be asked if it's OK for the program to quit; click "Yes".</li>
 
@@ -273,11 +507,10 @@
 
       <h2 id="tools">JMRI XBee Tools</h2>
 
-      <h4><a href="XBeeNodeConfigurationTool.shtml">XBee Node Configuration</a>
-      </h4>
+      <h4 id="nodeconfig"><a href="XBeeNodeConfigurationTool.shtml">XBee Node Configuration</a></h4>
 
       <p>The XBee Node Configuration tool can be used to add XBee Nodes to a JMRI configuration.
-      You can access the tool from the <strong>Xbee</strong> menu when an <a href=
+      You can access the tool from the <strong>XBee</strong> menu when an <a href=
       "index.shtml">XBee connection</a> is active. The "Configure XBee Nodes" button at the bottom
       of the JMRI Preferences Connections tab also opens the <a href=
       "XBeeNodeConfigurationTool.shtml">XBee Node Configuration tool</a>. If you save Preferences
@@ -286,14 +519,17 @@
 
       <h2 id="documentation">Documentation</h2>
 
-      <h3>Third Party info</h3>
+      <h3 id="thirdparty">Third Party info</h3>
 
-      <p><a href="https://www.digi.com/xbee">Digi Intl. XBee</a> website</p>
+      <div class="ext-links">
+        <div class="ext-link"><i class="fa fa-external-link" aria-hidden="true"></i><p><a href="https://www.digi.com/xbee">Digi Intl. XBee</a> website</p></div>
+      </div>
+
+
       <!--#include virtual="/help/en/parts/Footer.shtml" -->
-    </div>
-    <!-- closes #mainContent-->
+    </main>
+    <!-- closes main -->
   </div>
-  <!-- closes #mBody-->
-  <script src="/js/help.js"></script>
+  <!-- closes layout -->
 </body>
 </html>
