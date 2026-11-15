@@ -1,11 +1,11 @@
-<!-- Local part for powerline/Sidebar.shtml -->
+<!-- SidebarHardwareLocalPart.shtml - part of Sidebar for powerline -->
 
-	<dt><a href="index.shtml">Powerline X10, Insteon, DMX</a></dt>
+		<dt><a href="index.shtml">Powerline X10, Insteon, DMX</a></dt>
 		<dd>
-		<ul>
-                    <li><a href="Names.shtml">Naming</a>
-                    <li><a href="Compatibility.shtml">Compatibility</a>
-                </ul>
+		  <ul>
+                    <li><a href="Names.shtml">Naming</a></li>
+                    <li><a href="Compatibility.shtml">Compatibility</a></li>
+		  </ul>
 		</dd>
 
 <!-- /SidebarHardwareLocalPart.shtml -->
