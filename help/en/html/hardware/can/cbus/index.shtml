@@ -1,658 +1,778 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta name="generator" content="HTML Tidy for HTML5 for Apple macOS version 5.8.0">
-  <meta name="keywords" content="CBUS supports JMRI help support">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>JMRI Hardware Support - CBUS Main Support</title>
+  <meta name="keywords" content="CBUS supports JMRI help support">
   <meta name="author" content=
-  "Andrew Crosland Oct 2020 CBUS has it's own trademark and should not be referred to as MERG CBUS">
-  <!--#include virtual="/help/en/parts/Style.shtml" -->
+  "Andrew Crosland Oct 2020 CBUS has its own trademark and should not be referred to as MERG CBUS">
+
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+  <link rel="icon" href="/images/jmri.ico" type="image/png">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="/js/help.js"></script>
+  <style>
+    /* Base */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; font-family: Verdana, sans-serif; font-size: 90%; color: #1e293b; }
+    a:link { color: #554FA0; }
+    a:visited { color: #090051; }
+    a:hover { color: #7b74c8; }
+    .skipLink { position: absolute; left: -999px; width: 990px; }
+
+    /* Fixed nav bar — styles Header.shtml's markup */
+    #mainNav {
+      background: #554FA0;
+      color: white;
+      width: 100%;
+      position: fixed;
+      top: 0;
+      height: 64px;
+      z-index: 50;
+      display: flex;
+      align-items: center;
+      padding: 0 8px;
+      overflow: visible;
+    }
+    .button {
+      color: white;
+      background: transparent;
+      border: none;
+      padding: 8px 14px;
+      cursor: pointer;
+      text-decoration: none;
+      white-space: nowrap;
+      font-family: inherit;
+      font-size: 0.85rem;
+      vertical-align: middle;
+    }
+    #mainNav a:link, #mainNav a:visited { color: white; text-decoration: none; }
+    .button:hover { background: rgba(255,255,255,0.12); border-radius: 6px; }
+    .inline { display: inline-flex; align-items: center; }
+    .xlarge { font-size: 1.3rem; }
+    #mainNav .floatRight { margin-left: auto; }
+    .dropdown { position: relative; }
+    .dropdown-content {
+      position: absolute;
+      top: 100%;
+      right: 0;
+      background: #3c3880;
+      min-width: 170px;
+      z-index: 100;
+      box-shadow: 0 4px 12px rgba(0,0,0,.3);
+      border-radius: 0 0 8px 8px;
+    }
+    .dropdown-menuitem {
+      display: block;
+      padding: 9px 16px;
+      color: white;
+      text-decoration: none;
+      white-space: nowrap;
+      font-size: 0.82rem;
+    }
+    .dropdown-menuitem:hover { background: rgba(255,255,255,0.12); }
+    @media (max-width: 1024px) { #hor-nav { display: none; } }
+    @media (min-width: 1025px) { #drop-nav, #show-side { display: none; } }
+
+    /* Sidebar — matches homepage and Acknowledgements page */
+    #side {
+      position: sticky;
+      top: 64px;
+      width: 220px;
+      flex-shrink: 0;
+      align-self: flex-start;
+      max-height: calc(100vh - 64px);
+      overflow-y: auto;
+      background: #fff;
+      border-right: 1px solid rgba(119,136,153,0.15);
+      box-shadow: 2px 0 12px rgba(0,0,0,0.04);
+      padding: 0 0 2rem 0;
+    }
+    #side > div[style*="text-align: center"],
+    #side > div#manual {
+      background: #554FA0;
+      color: white !important;
+      font-weight: 600;
+      font-size: 0.78rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 0.65rem 1rem;
+      margin: 0;
+    }
+    #side dl { padding: 0.25rem 0.75rem 0 0.75rem; margin: 0; }
+    #side dt {
+      font-size: 0.82rem;
+      font-weight: 700;
+      margin: 0.65rem 0 0.1rem 0;
+      padding: 0;
+      color: #554FA0;
+      border: none;
+    }
+    #side dt a, #side dt a:visited { color: #554FA0 !important; font-weight: 700; }
+    #side dd {
+      font-size: 0.72rem;
+      color: #555;
+      line-height: 1.45;
+      margin: 0 0 0.35rem 0;
+      padding: 0 0 0.45rem 0;
+      border-bottom: 1px solid rgba(119,136,153,0.1);
+    }
+    #side dd a, #side dd a:visited { color: #554FA0 !important; font-weight: normal; }
+    #side h3 {
+      font-size: 0.72rem !important;
+      font-weight: 700 !important;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: #778899 !important;
+      padding: 0.85rem 0.75rem 0.25rem 0.75rem !important;
+      margin: 0 !important;
+      border: none !important;
+      background: none;
+    }
+    #side h4 {
+      font-size: 0.72rem !important;
+      color: #778899 !important;
+      font-weight: 600 !important;
+      padding: 0.35rem 0 0.1rem 0.4rem !important;
+      margin: 0 !important;
+      border: none !important;
+    }
+    #side ul { padding: 0 0 0 0.4rem; margin: 0; }
+    #side li { font-size: 0.74rem; padding: 0.12rem 0 0.12rem 0.3rem; border: none; color: #444; list-style: none; }
+    #side li a, #side li a:visited { color: #554FA0 !important; font-weight: normal; }
+    #side p { font-size: 0.72rem; color: #555; margin: 0.1rem 0 0.25rem 0; line-height: 1.4; }
+
+    /* Facelift content styles */
+    html { scroll-behavior: smooth; }
+    main h2 {
+      font-size: 1.15rem; font-weight: 800; color: #3c3880;
+      margin: 36px 0 12px; padding-bottom: 8px; border-bottom: 2px solid #e2e8f0;
+      scroll-margin-top: 80px;
+    }
+    main h3 { font-size: 0.95rem; font-weight: 800; color: #554FA0; margin: 20px 0 8px; scroll-margin-top: 80px; }
+    main p, main li { font-size: 0.85rem; color: #374151; line-height: 1.7; }
+    main p { margin: 0 0 12px; }
+    main ul.prose, main ol.prose { margin: 0 0 12px; padding-left: 1.4rem; }
+    main ul.prose { list-style: disc; }
+    main ol.prose { list-style: decimal; }
+    main code { font-size: 0.8em; background: #f1f0fa; color: #3c3880; padding: 1px 5px; border-radius: 4px; }
+    .hero { background: linear-gradient(135deg, #554FA0 0%, #3c3880 100%); border-radius: 12px; padding: 32px 36px; margin-bottom: 28px; }
+    .hero h1 { color: white; font-size: 1.75rem; font-weight: 800; margin: 0 0 10px; line-height: 1.2; border: none; text-align: left; }
+    .hero h1 .fa { color: #9ACD32; margin-right: 10px; }
+    .hero p { color: rgba(255,255,255,0.88); font-size: 0.88rem; margin: 0 0 20px; line-height: 1.65; max-width: 560px; }
+    .hero p a { color: #9ACD32; }
+    .hero-pills { display: flex; gap: 8px; flex-wrap: wrap; }
+    .hero-pill {
+      border: 1.5px solid rgba(255,255,255,0.55); color: white !important; font-size: 0.78rem;
+      padding: 6px 14px; border-radius: 8px; text-decoration: none; font-weight: 500;
+      background: rgba(255,255,255,0.1);
+    }
+    .hero-pill:hover { background: rgba(255,255,255,0.22); }
+    .hero-pill.primary { background: #9ACD32; color: #3c3880 !important; font-weight: 700; border-color: #9ACD32; }
+    .callout {
+      display: flex; gap: 14px; align-items: flex-start; background: #f1f0fa;
+      border-left: 4px solid #554FA0; border-radius: 8px; padding: 16px 18px; margin-bottom: 14px;
+    }
+    .callout > .fa { color: #554FA0; font-size: 1.4rem; margin-top: 2px; }
+    .callout h2 { margin: 0 0 6px; padding: 0; border: none; font-size: 1rem; }
+    .callout p:last-child { margin-bottom: 0; }
+    .note {
+      display: flex; gap: 12px; align-items: flex-start; background: #fff8db;
+      border-left: 4px solid #e0b100; border-radius: 8px; padding: 12px 16px; font-size: 0.82rem !important;
+    }
+    .note > .fa { color: #b38b00; font-size: 1.1rem; margin-top: 3px; }
+    .card-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 12px; margin-bottom: 14px; }
+    .card {
+      border: 1px solid #e2e8f0; border-top: 4px solid #554FA0; border-radius: 10px;
+      background: #fff; padding: 14px 16px; scroll-margin-top: 80px;
+    }
+    .card h3 { margin: 0 0 8px; display: flex; align-items: center; gap: 8px; }
+    .card p, .card li { font-size: 0.8rem; }
+    .card > :last-child { margin-bottom: 0; }
+    .chip-row { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 14px; padding: 0; list-style: none; }
+    .chip-row li, a.chip {
+      display: inline-flex; align-items: center; gap: 7px; font-size: 0.78rem; color: #3c3880 !important;
+      padding: 5px 12px; border: 1px solid #e2e8f0; border-radius: 999px; background: #f8f7fd; text-decoration: none;
+    }
+    a.chip:hover { background: #f1f0fa; }
+    .chip-row .fa { color: #554FA0; }
+    .col-table { width: 100%; max-width: 680px; border-collapse: collapse; font-size: 0.8rem; margin: 4px 0 14px; }
+    .col-table th { background: #f1f0fa; color: #554FA0; font-weight: 700; padding: 7px 12px; text-align: left; border: 1px solid #e2e8f0; }
+    .col-table td { padding: 6px 12px; border: 1px solid #e2e8f0; color: #374151; vertical-align: top; }
+    .col-table td:first-child { font-weight: 700; color: #3c3880; white-space: nowrap; }
+    .col-table tr:nth-child(even) td { background: #fafafa; }
+    .steps-wrap { display: flex; gap: 24px; align-items: flex-start; flex-wrap: wrap; }
+    .steps { counter-reset: step; list-style: none; margin: 0 0 12px; padding: 0; flex: 1 1 380px; min-width: 0; }
+    .steps > li { counter-increment: step; position: relative; padding: 4px 0 14px 46px; }
+    .steps > li::before {
+      content: counter(step); position: absolute; left: 0; top: 0; width: 30px; height: 30px; border-radius: 50%;
+      background: #554FA0; color: white; font-weight: 800; font-size: 0.85rem;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .steps > li::after { content: ""; position: absolute; left: 14px; top: 34px; bottom: 4px; width: 2px; background: #e2e8f0; }
+    .steps > li:last-child::after { display: none; }
+    .shot { flex: 0 1 380px; margin: 0; }
+    .shot.sticky { position: sticky; top: 84px; }
+    .shot img { width: 100%; height: auto; border-radius: 8px; border: 1px solid #e2e8f0; box-shadow: 0 4px 18px rgba(0,0,0,0.08); display: block; }
+    .shot figcaption { font-size: 0.72rem; color: #778899; text-align: center; margin-top: 8px; }
+    @media (max-width: 900px) { .shot.sticky { position: static; } }
+    .split { display: flex; gap: 24px; align-items: flex-start; flex-wrap: wrap; }
+    .split > .split-main { flex: 1 1 380px; min-width: 0; }
+    .link-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 10px; margin-bottom: 14px; }
+    .link-card {
+      display: flex; align-items: center; gap: 10px; padding: 12px 14px; font-size: 0.82rem; font-weight: 700;
+      border: 1px solid #e2e8f0; border-left: 4px solid #554FA0; border-radius: 8px; background: #fff;
+      color: #554FA0 !important; text-decoration: none;
+    }
+    .link-card:hover { box-shadow: 0 2px 12px rgba(85,79,160,0.12); }
+    .link-card small { display: block; font-weight: 400; color: #4b5563; font-size: 0.74rem; margin-top: 2px; }
+    .topic-card {
+      display: flex; gap: 14px; align-items: flex-start; padding: 14px 16px;
+      border: 1px solid #e2e8f0; border-left: 4px solid #554FA0; border-radius: 10px;
+      background: #fff; text-decoration: none; color: inherit !important;
+    }
+    a.topic-card:hover { box-shadow: 0 2px 14px rgba(85,79,160,0.14); border-left-color: #3c3880; }
+    .topic-icon {
+      width: 40px; height: 40px; flex-shrink: 0; border-radius: 10px; display: flex; align-items: center; justify-content: center;
+      background: linear-gradient(135deg, #554FA0 0%, #3c3880 100%); color: white; font-size: 1.1rem;
+    }
+    .topic-name { font-weight: 800; color: #554FA0; font-size: 0.88rem; margin: 1px 0 4px; }
+    .topic-desc { font-size: 0.77rem !important; color: #4b5563 !important; line-height: 1.5 !important; margin: 0 !important; }
+    .diagram { background: #fff; border: 1px solid #e2e8f0; border-radius: 10px; padding: 14px 16px; margin: 0; }
+    .diagram svg { width: 100%; height: auto; display: block; }
+    .diagram figcaption { font-size: 0.72rem; color: #778899; text-align: center; margin-top: 6px; }
+    main ul.prose { margin: 4px 0 14px 20px; padding: 0 0 0 4px; }
+    main ul.prose > li { display: list-item; list-style: disc; padding: 2px 0; }
+    main ul.prose ul { margin: 4px 0 4px 18px; }
+    main ul.prose ul > li { display: list-item; list-style: circle; }
+    .ext-links { display: flex; flex-direction: column; gap: 8px; margin: 0 0 14px; }
+    .ext-link { display: flex; gap: 12px; align-items: center; padding: 10px 14px; border: 1px solid #e2e8f0; border-radius: 10px; background: #fff; font-size: 0.82rem; }
+    .ext-link > .fa { color: #554FA0; font-size: 1.05rem; width: 20px; text-align: center; flex: none; }
+    .ext-link p { margin: 0 !important; }
+    .empty { color: #94a3b8; font-style: italic; }
+    main h4 { font-size: 0.86rem; font-weight: 800; color: #3c3880; margin: 16px 0 8px; }
+    .chip-row { margin: 0 0 14px; }
+    a.chip.lead { background: #554FA0; color: #fff !important; border-color: #554FA0; }
+    .tools { display: flex; flex-direction: column; border: 1px solid #e2e8f0; border-radius: 10px; overflow: hidden; margin: 0 0 16px; background: #fff; }
+    .tool { display: grid; grid-template-columns: 220px 1fr; gap: 4px 16px; padding: 8px 14px; border-top: 1px solid #eef0f4; font-size: 0.8rem; }
+    .tool:first-child { border-top: 0; }
+    .tool-name a { font-weight: 700; }
+    .tool-desc { color: #475569; }
+    @media (max-width: 640px) { .tool { grid-template-columns: 1fr; } }
+    .shot { margin: 4px 0 16px; }
+    .shots { display: flex; flex-direction: column; gap: 12px; align-items: flex-start; margin: 4px 0 16px; }
+    .shots .shot { margin: 0; flex: 0 1 auto; }
+    .steps ul.prose { margin: 6px 0 0 18px; }
+    .steps pre.code, pre.code { font-size: 0.76rem; background: #f1f0fa; color: #3c3880; border-radius: 8px; padding: 8px 14px; margin: 8px 0 0; display: inline-block; }
+    .note { margin: 0 0 14px; }
+    .note p { margin: 0 !important; }
+    table.events { margin-bottom: 16px; }
+    table.events code { font-weight: 700; color: #3c3880; }
+    .tm { font-size: 0.72rem !important; color: #778899 !important; }
+  </style>
+  <!--#include virtual="/help/en/parts/FaceliftSidebar.shtml" -->
 </head>
 <body>
   <!--#include virtual="/help/en/parts/Header.shtml" -->
 
-  <div id="mBody">
+  <div style="display: flex; padding-top: 64px; min-height: calc(100vh - 64px);">
     <!--#include virtual="Sidebar.shtml" -->
 
-    <div id="mainContent">
-      <h1>JMRI Hardware Support: CBUS&reg; Main Support Page</h1>
-
-      <ul class="snav">
-        <li>
-          <a href="#introduction">Introduction</a>
-        </li>
-
-        <li>
-          <a href="#connecting">Connecting</a>
-        </li>
-
-        <li>
-          <a href="#tools">CBUS Tools</a>
-        </li>
-
-        <li>
-          <a href="#cbusevents">CBUS Events</a>
-        </li>
-
-        <li>
-          <a href="#dcc">DCC over CBUS</a>
-        </li>
-
-        <li>
-          <a href="#signalling">Signalling</a>
-        </li>
-
-        <li>
-          <a href="#thirdparty">Further Support</a>
-        </li>
-      </ul>
+    <main style="flex: 1; min-width: 0; padding: 32px 24px 48px;">
+      <div class="hero">
+        <h1 id="TopOfPage"><i class="fa fa-random" aria-hidden="true"></i>CBUS<sup style="font-size: 0.5em; line-height: 0; vertical-align: baseline; position: relative; top: -0.85em;"><sup style="font-size: 0.5em; line-height: 0; vertical-align: baseline; position: relative; top: -0.85em;">&reg;</sup></sup></h1>
+        <p>Originally named CBUS by co-founder Gil Fuchs, CBUS is an 'open' protocol for Model Railway use. The protocol and other useful information is hosted on the MERG public website (see further support links). CBUS is not owned or controlled by MERG but the co-founders Gil Fuchs and Mike Bolton are active members. MERG members are able to purchase a range of CBUS kits.</p>
+        <div class="hero-pills">
+          <a class="hero-pill primary" href="#introduction">Introduction &rarr;</a>
+          <a class="hero-pill" href="#connecting">Connecting</a>
+          <a class="hero-pill" href="#tools">CBUS Tools</a>
+          <a class="hero-pill" href="#cbusevents">CBUS Events</a>
+          <a class="hero-pill" href="#dcc">DCC over CBUS</a>
+          <a class="hero-pill" href="#signalling">Signalling</a>
+          <a class="hero-pill" href="#thirdparty">Further Support</a>
+          <a class="hero-pill" href="../index.shtml">All hardware</a>
+        </div>
+      </div>
 
       <h2 id="introduction">Introduction</h2>
 
-      <div>
-        <p>Originally named CBUS by co-founder Gil Fuchs, CBUS is an 'open' protocol for Model
-        Railway use. The protocol and other useful information is hosted on the MERG public website
-        (see further support links). CBUS is not owned or controlled by MERG but the co-founders
-        Gil Fuchs and Mike Bolton are active members. MERG members are able to purchase a range of
-        CBUS kits.</p>
+      <p>As support for CBUS continues to evolve, these help pages are not a definitive CBUS
+      network guide and contain considerable simplification of the CBUS scheme. They are aimed at
+      helping new users to JMRI or CBUS, not systems developers who should consult the full
+      protocol specification and Developer's Guide hosted by MERG.</p>
 
-        <p>As support for CBUS continues to evolve, these help pages are not a definitive CBUS
-        network guide and contain considerable simplification of the CBUS scheme. They are aimed at
-        helping new users to JMRI or CBUS, not systems developers who should consult the full
-        protocol specification and Developer's Guide hosted by MERG.</p>
+      <h3 id="otherpages">Other JMRI CBUS Help Pages</h3>
 
-        <h3>Other JMRI CBUS Help Pages</h3>
-
-        <ul>
-          <li>
-            <a href="CbusFastClock.shtml">CBUS Fast Clock</a>
-          </li>
-
-          <li>
-            <a href="../index.shtml">JMRI CAN Support</a>
-          </li>
-
-          <li>
-            <a href="../scripting.shtml">JMRI Scripting for CAN Frames Using Jython</a>
-          </li>
-        </ul>
+      <div class="chip-row">
+        <a class="chip" href="CbusFastClock.shtml">CBUS Fast Clock</a>
+        <a class="chip" href="../index.shtml">JMRI CAN Support</a>
+        <a class="chip" href="../scripting.shtml">JMRI Scripting for CAN Frames Using Jython</a>
       </div>
 
       <h2 id="connecting">Connecting</h2>
 
-      <div>
-        <p>For details of how to setup a connection to a CBUS network, you should refer to the JMRI
-        help pages, or other documentation, for your chosen manufacturer's hardware.</p>
+      <p>For details of how to setup a connection to a CBUS network, you should refer to the JMRI
+      help pages, or other documentation, for your chosen manufacturer's hardware.</p>
 
-        <h3>Known CBUS hardware solutions (November 2020)</h3>
+      <h3 id="known">Known CBUS hardware solutions (November 2020)</h3>
 
-        <ul>
-          <li>
-            <a href="../../merg/index.shtml">MERG</a>
-          </li>
+      <div class="chip-row">
+        <a class="chip" href="../../merg/index.shtml">MERG</a>
+        <a class="chip" href="../../sproggen5/index.shtml">SPROG DCC Generation 5</a>
+      </div>
 
-          <li>
-            <a href="../../sproggen5/index.shtml">SPROG DCC Generation 5</a>
-          </li>
-        </ul>
+      <h2 id="tools">CBUS Tools</h2>
 
-        <h2 id="tools">CBUS Tools</h2>
+      <p>CBUS tools are accessed from the menu for your chosen system connection. The example
+      shows a connection to MERG hardware. The available tools may vary with the system
+      connection.</p>
 
-        <p>CBUS tools are accessed from the menu for your chosen system connection.The example
-        shows a connection to MERG hardware. The available tools may vary with the system
-        connection</p>
-        <img src="images/swing/merg-cbus-menu-205x259.png" alt="MERG menu" class="floatRight" width=
-        "205" height="259">
-        <ul>
-          <li>
-            <a href=
-            "../../../../package/jmri/jmrix/can/cbus/swing/console/CbusConsoleFrame.shtml">Console</a>
-            - Tool for viewing and sending CAN frames / events.
-          </li>
-
-          <li>
-            <a href="../../../../package/jmri/jmrix/can/swing/send/CanSendFrame.shtml">Send
-            Frame</a> - Send CAN frames or CBUS events
-          </li>
-
-          <li>
-            <a href=
-            "../../../../package/jmri/jmrix/can/cbus/swing/configtool/ConfigToolFrame.shtml">Event
-            Capture Tool</a> - Capture CBUS events
-          </li>
-
-          <li>
-            <a href=
-            "../../../../package/jmri/jmrix/can/cbus/swing/eventtable/EventTablePane.shtml">Event
-            Table</a> - Monitors events and presents them in a table full of statistics.
-          </li>
-
-          <li>
-            <a href=
-            "../../../../package/jmri/jmrix/can/cbus/swing/nodeconfig/NodeConfigToolPane.shtml">Node
-            Manager</a> - Node Table and node configuration tools
-          </li>
-
-          <li>
-            <a href=
-            "../../../../package/jmri/jmrix/can/cbus/swing/cbusslotmonitor/CbusSlotMonitorPane.shtml">
-            Command Station Monitor</a> - Loco session monitoring and Command Station Tools.
-          </li>
-
-          
-
-          <li>
-            <a href=
-            "../../../../package/jmri/jmrix/can/cbus/swing/eventrequestmonitor/CbusEventRequestTablePane.shtml">
-            Event Request Monitor</a> - Request Event status monitoring tool
-          </li>
-
-          <li>
-            <a href=
-            "../../../../package/jmri/jmrix/can/cbus/swing/simulator/SimulatorPane.shtml">Network
-            Item simulation</a> - Simulates CBUS Command stations and responds to event requests
-          </li>
-
-          <li>
-            <a href=
-            "../../../../package/jmri/jmrix/can/cbus/swing/bootloader/CbusBootloaderPane.shtml">Firmware
-            update</a> - to update CBUS module firmware
-          </li>
-
-          <li>
-            <a href=
-            "../../../../package/jmri/jmrix/can/cbus/swing/hubpane/CbusHubPane.shtml">Hub Control</a>
-            - to share the CBUS connection locally and onto a LAN
-          </li>
-
-          <li>
-            <a href="CbusMeters.shtml">Voltage / Current meters</a> - Monitor track current/voltage
-          </li>
-        </ul>
+      <figure class="shot" style="max-width: 205px"><img src="images/swing/merg-cbus-menu-205x259.png" alt="MERG menu"></figure>
+      <div class="tools">
+        <div class="tool"><div class="tool-name"><a href="../../../../package/jmri/jmrix/can/cbus/swing/console/CbusConsoleFrame.shtml">Console</a></div><div class="tool-desc">Tool for viewing and sending CAN frames / events.</div></div>
+        <div class="tool"><div class="tool-name"><a href="../../../../package/jmri/jmrix/can/swing/send/CanSendFrame.shtml">Send Frame</a></div><div class="tool-desc">Send CAN frames or CBUS events.</div></div>
+        <div class="tool"><div class="tool-name"><a href="../../../../package/jmri/jmrix/can/cbus/swing/configtool/ConfigToolFrame.shtml">Event Capture Tool</a></div><div class="tool-desc">Capture CBUS events.</div></div>
+        <div class="tool"><div class="tool-name"><a href="../../../../package/jmri/jmrix/can/cbus/swing/eventtable/EventTablePane.shtml">Event Table</a></div><div class="tool-desc">Monitors events and presents them in a table full of statistics.</div></div>
+        <div class="tool"><div class="tool-name"><a href="../../../../package/jmri/jmrix/can/cbus/swing/nodeconfig/NodeConfigToolPane.shtml">Node Manager</a></div><div class="tool-desc">Node Table and node configuration tools.</div></div>
+        <div class="tool"><div class="tool-name"><a href="../../../../package/jmri/jmrix/can/cbus/swing/cbusslotmonitor/CbusSlotMonitorPane.shtml">Command Station Monitor</a></div><div class="tool-desc">Loco session monitoring and Command Station Tools.</div></div>
+        <div class="tool"><div class="tool-name"><a href="../../../../package/jmri/jmrix/can/cbus/swing/eventrequestmonitor/CbusEventRequestTablePane.shtml">Event Request Monitor</a></div><div class="tool-desc">Request Event status monitoring tool.</div></div>
+        <div class="tool"><div class="tool-name"><a href="../../../../package/jmri/jmrix/can/cbus/swing/simulator/SimulatorPane.shtml">Network Item simulation</a></div><div class="tool-desc">Simulates CBUS Command Stations and responds to event requests.</div></div>
+        <div class="tool"><div class="tool-name"><a href="../../../../package/jmri/jmrix/can/cbus/swing/bootloader/CbusBootloaderPane.shtml">Firmware update</a></div><div class="tool-desc">To update CBUS module firmware.</div></div>
+        <div class="tool"><div class="tool-name"><a href="../../../../package/jmri/jmrix/can/cbus/swing/hubpane/CbusHubPane.shtml">Hub Control</a></div><div class="tool-desc">To share the CBUS connection locally and onto a LAN.</div></div>
+        <div class="tool"><div class="tool-name"><a href="CbusMeters.shtml">Voltage / Current meters</a></div><div class="tool-desc">Monitor track current/voltage.</div></div>
       </div>
 
       <h2 id="cbusevents">CBUS Events</h2>
 
-      <div>
-        <a href="Names.shtml">CBUS Events in JMRI</a>
-        <ul>
-          <li>
-            <a href="Names.shtml#events">Event Name and Numbering</a>
-          </li>
-
-          <li>
-            <a href="Names.shtml#sysname">System Names</a>
-          </li>
-
-          <li>
-            <a href="Names.shtml#summary">Summary of CBUS Events</a>
-          </li>
-
-          <li>
-            <a href="Names.shtml#namingspec">Event Naming Specification</a>
-          </li>
-
-          <li>
-            <a href="Names.shtml#hex">Sending hex strings</a>
-          </li>
-
-          <li>
-            <a href="Names.shtml#opc">Opcodes in JMRI</a>
-          </li>
-        </ul>
-
-        <h3>CBUS Event Overview</h3>
-
-        <p>CBUS events are transmitted as a one-to-many network. Connected modules receive all
-        network messages and choose whether or not to act on them. This enables multiple modules to
-        act on a single event, eg:</p>
-
-        <ul>
-          <li>A physical turnout (UK - point) sensor is wired to a CBUS <strong>producer</strong>
-          module. The module has been taught to send a particular event when the switch is
-          closed.</li>
-
-          <li>This event is received by a relay driver (<strong>consumer</strong>), which changes
-          the frog polarity.</li>
-
-          <li>The event is also received by an LED module (<strong>consumer</strong>) which has not
-          been taught the event, so does nothing.</li>
-
-          <li>The event is also received by an LED module (<strong>consumer</strong>), lighting a
-          LED on a mimic panel.</li>
-
-          <li>The event is also received by JMRI (<strong>consumer</strong>)</li>
-
-          <li>A <a href="../../../tools/Sensors.shtml">JMRI sensor</a> has been created with the
-          event number, causing the sensor status to change
-            <ul>
-              <li>A <a href="../../../tools/Turnouts.shtml">JMRI turnout</a> (point) has its
-              <a href=
-              "../../../../package/jmri/jmrit/beantable/TurnoutTable.shtml#Turnout_Feedback">turnout
-              feedback</a> set by this sensor.
-              </li>
-
-              <li>
-                <a href="../../../apps/PanelPro/index.shtml">JMRI panel(s)</a> update to reflect
-                the new point position.
-              </li>
-            </ul>
-          </li>
-
-          <li>
-            <a href="../../../tools/signaling/SignalMastLogic.shtml">JMRI Signalling Logic</a>
-            recalculates, and on the JMRI panel, a signal protecting the point changes from Red to
-            Green.
-          </li>
-
-          <li>The <a href="../../../tools/signaling/SignalMasts.shtml">JMRI Signal Mast</a> mapping
-          is checked and the relevant CBUS event is sent to change that on the layout
-          (<strong>producer</strong>)
-          </li>
-
-          <li>This event is received by a module which changes a physical on-layout signal
-          (<strong>consumer</strong>)</li>
-
-          <li>This event is also received by a module which changes a signal on a mimic panel
-          (<strong>consumer</strong>)</li>
-
-          <li>A train, controlled by (<a href=
-          "../../../../package/jmri/jmrit/dispatcher/Dispatcher.shtml">JMRI DispatcherPro</a> for a
-          <a href="../../../../package/jmri/jmrit/display/LayoutEditor.shtml">JMRI Layout
-          Editor</a> Panel) or ( <a href="../../../../package/jmri/jmrit/logix/Warrant.shtml">JMRI
-          Warrants</a> for a <a href=
-          "../../../../package/jmri/jmrit/display/ControlPanelEditor.shtml">JMRI Control Panel
-          Editor</a> panel), sees that the signal ahead has cleared and can increase its speed.
-          </li>
-
-          <li>DCC commands are generated from JMRI and sent over CBUS using special events
-          (<strong>producer</strong>)</li>
-
-          <li>These CBUS events are received by a <strong>consumer</strong>, e.g. a DCC command
-          station, which then sends the actual DCC command.<br>
-          <br>
-          This train had requested the section ahead of it, JMRI Dispactcher/Warrants had allocated
-          it (after checking occupancy and other rules), then sent the turnout event
-          (<strong>producer</strong>) to change the points.<br>
-          The event was received by a Servo or solenoid module (<strong>consumer</strong>) which
-          had triggered correctly, changing the point sensor right at the top of this example.</li>
-
-          <li>You can start small and think big, adding more modules as your time and experience
-          allows.<br>
-          Many people use CBUS and JMRI purely for displaying turnout positions, adding things like
-          track occupancy, on-layout signals, mimic panels etc. at a later date.<br>
-          If you anticipate adding track occupancy, especially track circuit electrical block
-          (Train On Track Indicators), ideally plan the electrical scheme for this on your layout
-          at any early stage.</li>
-        </ul>
-
-        <p>CBUS events generally come in two types: "ON" and "OFF".</p>
-
-        <p>Events can be short (SLiM) events, eg <code>+11</code> for event 11 on.</p>
-
-        <p>Events can be long (FLiM) events, eg <code>-N2E7</code> for node 2 event 7 off.</p>
-
-        <p>JMRI, being both a <strong>consumer</strong> and <strong>producer</strong> of events,
-        can send and receive on any node number and any event.</p>
+      <div class="chip-row">
+        <a class="chip lead" href="Names.shtml">CBUS Events in JMRI &rarr;</a>
+        <a class="chip" href="Names.shtml#events">Event Name and Numbering</a>
+        <a class="chip" href="Names.shtml#sysname">System Names</a>
+        <a class="chip" href="Names.shtml#summary">Summary of CBUS Events</a>
+        <a class="chip" href="Names.shtml#namingspec">Event Naming Specification</a>
+        <a class="chip" href="Names.shtml#hex">Sending hex strings</a>
+        <a class="chip" href="Names.shtml#opc">Opcodes in JMRI</a>
       </div>
 
-      <h3>Adding events to JMRI</h3>
+      <h3>CBUS Event Overview</h3>
 
-      <div>
-        <img src="images/web/merg-cbus-add-light-short-400x292.png" class="floatRight" alt=
-        "cbus add light" width="400" height="292">
-        <p>CBUS events are stored as</p>
+      <p>CBUS events are transmitted as a one-to-many network. Connected modules receive all
+      network messages and choose whether or not to act on them. This enables multiple modules to
+      act on a single event, eg:</p>
 
-        <ul>
-          <li>
-            <a href="../../../tools/Sensors.shtml" title="JMRI Sensors">JMRI Sensors</a> (Inputs)
-          </li>
+      <ol class="steps chain">
+        <li>A physical turnout (UK - point) sensor is wired to a CBUS <strong>producer</strong>
+        module. The module has been taught to send a particular event when the switch is
+        closed.</li>
 
-          <li>
-            <a href="../../../tools/Turnouts.shtml" title="JMRI Turnouts">JMRI Turnouts</a>
-            (Outputs)
-          </li>
+        <li>This event is received by a relay driver (<strong>consumer</strong>), which changes
+        the frog polarity.</li>
 
-          <li>
-            <a href="../../../tools/Lights.shtml" title="JMRI Lights">JMRI Lights</a> (Outputs).
-          </li>
-        </ul>
+        <li>The event is also received by an LED module (<strong>consumer</strong>) which has not
+        been taught the event, so does nothing.</li>
 
-        <p>These are accessed via JMRI Tables, ie PanelPro &gt; Tools &gt; Tables &gt; ( <a href=
-        "../../../../package/jmri/jmrit/beantable/SensorTable.shtml" title=
-        "JMRI Sensor Table">Sensors</a>, <a href=
-        "../../../../package/jmri/jmrit/beantable/TurnoutTable.shtml" title=
-        "JMRI Turnout Table">Turnouts</a> or <a href=
-        "../../../../package/jmri/jmrit/beantable/LightTable.shtml" title=
-        "JMRI Light Table">Lights</a> ) .<br>
-        When the table loads, click on " Add... " button at bottom left to create an item.</p>
-        <img src="images/web/merg-cbus-add-sensor-short-781x187.png" alt="cbus add sensor" width=
-        "646" height="155">
-        <p>For most short events, you just need to enter the number. Here are a few examples :</p>
-        <img src="images/web/merg-cbus-turnout-long-400x118.png" alt="cbus add turnout" width="400"
-        height="118" class="floatRight">
-        <table border="1">
-          <tbody>
-            <tr>
-              <th>Hardware Address</th>
-              <th>Meaning</th>
-              <th>Event Consumed<br>
-              as Sensor</th>
-              <th>Event Produced<br>
-              as Turnout</th>
-              <th>Event Produced<br>
-              as Light turned</th>
-            </tr>
+        <li>The event is also received by an LED module (<strong>consumer</strong>), lighting a
+        LED on a mimic panel.</li>
 
-            <tr>
-              <td><code>+18</code>
-              </td>
-              <td>Event 18 On<br>
-              Event 18 Off</td>
-              <td>Sets sensor Active<br>
-              Sets sensor Inactive</td>
-              <td>Thrown<br>
-              Closed</td>
-              <td>On<br>
-              Off</td>
-            </tr>
+        <li>The event is also received by JMRI (<strong>consumer</strong>).</li>
 
-            <tr>
-              <td><code>+18;+21</code>
-              </td>
-              <td>Event 18 On<br>
-              Event 21 On</td>
-              <td>Sets sensor Active<br>
-              Sets sensor Inactive</td>
-              <td>Thrown<br>
-              Closed</td>
-              <td>On<br>
-              Off</td>
-            </tr>
+        <li>A <a href="../../../tools/Sensors.shtml">JMRI sensor</a> has been created with the
+        event number, causing the sensor status to change.
+          <ul class="prose">
+            <li>A <a href="../../../tools/Turnouts.shtml">JMRI turnout</a> (point) has its
+            <a href=
+            "../../../../package/jmri/jmrit/beantable/TurnoutTable.shtml#Turnout_Feedback">turnout
+            feedback</a> set by this sensor.
+            </li>
 
-            <tr>
-              <td><code>+18;-21</code>
-              </td>
-              <td>Event 18 On<br>
-              Event 21 Off</td>
-              <td>Sets sensor Active<br>
-              Sets sensor Inactive</td>
-              <td>Thrown<br>
-              Closed</td>
-              <td>On<br>
-              Off</td>
-            </tr>
+            <li>
+              <a href="../../../apps/PanelPro/index.shtml">JMRI panel(s)</a> update to reflect
+              the new point position.
+            </li>
+          </ul>
+        </li>
 
-            <tr>
-              <td><code>+N2E18</code>
-              </td>
-              <td>Node 2 Event 18 On<br>
-              Node 2 Event 18 Off</td>
-              <td>Sets sensor Active<br>
-              Sets sensor Inactive</td>
-              <td>Thrown<br>
-              Closed</td>
-              <td>On<br>
-              Off</td>
-            </tr>
-          </tbody>
-        </table>
-        <img src="images/web/merg-add-sensor-invalid-400x124.png" class="floatRight" alt=
-        "cbus add new invalid name" width="400" height="124">
-        <p>You will need to enter the Hardware Address in a JMRI recognised format to create the
-        event.<br>
-        If the create button is grayed out, check your hardware naming format.</p>
+        <li>
+          <a href="../../../tools/signaling/SignalMastLogic.shtml">JMRI Signalling Logic</a>
+          recalculates, and on the JMRI panel, a signal protecting the point changes from Red to
+          Green.
+        </li>
 
-        <p>Adding a User Name (using any characters) when creating a table item may make accessing
-        it easier in JMRI.</p>
+        <li>The <a href="../../../tools/signaling/SignalMasts.shtml">JMRI Signal Mast</a> mapping
+        is checked and the relevant CBUS event is sent to change that on the layout
+        (<strong>producer</strong>).
+        </li>
 
+        <li>This event is received by a module which changes a physical on-layout signal
+        (<strong>consumer</strong>).</li>
+
+        <li>This event is also received by a module which changes a signal on a mimic panel
+        (<strong>consumer</strong>).</li>
+
+        <li>A train, controlled by (<a href=
+        "../../../../package/jmri/jmrit/dispatcher/Dispatcher.shtml">JMRI DispatcherPro</a> for a
+        <a href="../../../../package/jmri/jmrit/display/LayoutEditor.shtml">JMRI Layout
+        Editor</a> Panel) or ( <a href="../../../../package/jmri/jmrit/logix/Warrant.shtml">JMRI
+        Warrants</a> for a <a href=
+        "../../../../package/jmri/jmrit/display/ControlPanelEditor.shtml">JMRI Control Panel
+        Editor</a> panel), sees that the signal ahead has cleared and can increase its speed.
+        </li>
+
+        <li>DCC commands are generated from JMRI and sent over CBUS using special events
+        (<strong>producer</strong>).</li>
+
+        <li>These CBUS events are received by a <strong>consumer</strong>, e.g. a DCC command
+        station, which then sends the actual DCC command.<br>
+        <br>
+        This train had requested the section ahead of it, JMRI Dispatcher/Warrants had allocated
+        it (after checking occupancy and other rules), then sent the turnout event
+        (<strong>producer</strong>) to change the points.<br>
+        The event was received by a Servo or solenoid module (<strong>consumer</strong>) which
+        had triggered correctly, changing the point sensor right at the top of this example.</li>
+
+      </ol>
+
+      <div class="note">
+        <i class="fa fa-lightbulb-o" aria-hidden="true"></i>
+        <p>You can start small and think big, adding more modules as your time and experience
+        allows.<br>
+        Many people use CBUS and JMRI purely for displaying turnout positions, adding things like
+        track occupancy, on-layout signals, mimic panels etc. at a later date.<br>
+        If you anticipate adding track occupancy, especially track circuit electrical block
+        (Train On Track Indicators), ideally plan the electrical scheme for this on your layout
+        at an early stage.</p>
+      </div>
+
+      <p>CBUS events generally come in two types: "ON" and "OFF".</p>
+
+      <p>Events can be short (SLiM) events, eg <code>+11</code> for event 11 on.</p>
+
+      <p>Events can be long (FLiM) events, eg <code>-N2E7</code> for node 2 event 7 off.</p>
+
+      <p>JMRI, being both a <strong>consumer</strong> and <strong>producer</strong> of events,
+      can send and receive on any node number and any event.</p>
+
+      <h3 id="addingevents">Adding events to JMRI</h3>
+
+      <p>CBUS events are stored as</p>
+
+      <ul class="prose">
+        <li>
+          <a href="../../../tools/Sensors.shtml" title="JMRI Sensors">JMRI Sensors</a> (Inputs)
+        </li>
+
+        <li>
+          <a href="../../../tools/Turnouts.shtml" title="JMRI Turnouts">JMRI Turnouts</a>
+          (Outputs)
+        </li>
+
+        <li>
+          <a href="../../../tools/Lights.shtml" title="JMRI Lights">JMRI Lights</a> (Outputs).
+        </li>
+      </ul>
+
+      <p>These are accessed via JMRI Tables, ie PanelPro &gt; Tools &gt; Tables &gt; (<a href=
+      "../../../../package/jmri/jmrit/beantable/SensorTable.shtml" title=
+      "JMRI Sensor Table">Sensors</a>, <a href=
+      "../../../../package/jmri/jmrit/beantable/TurnoutTable.shtml" title=
+      "JMRI Turnout Table">Turnouts</a> or <a href=
+      "../../../../package/jmri/jmrit/beantable/LightTable.shtml" title=
+      "JMRI Light Table">Lights</a>).<br>
+      When the table loads, click on the "Add..." button at bottom left to create an item.</p>
+
+      <div class="shots">
+        <figure class="shot" style="max-width: 646px"><img src="images/web/merg-cbus-add-sensor-short-781x187.png" alt="cbus add sensor"></figure>
+        <figure class="shot" style="max-width: 400px"><img src="images/web/merg-cbus-add-light-short-400x292.png" alt="cbus add light"></figure>
+      </div>
+      <p>For most short events, you just need to enter the number. Here are a few examples:</p>
+      <table class="col-table events">
+        <tbody>
+          <tr>
+            <th>Hardware Address</th>
+            <th>Meaning</th>
+            <th>Event Consumed<br>
+            as Sensor</th>
+            <th>Event Produced<br>
+            as Turnout</th>
+            <th>Event Produced<br>
+            as Light turned</th>
+          </tr>
+
+          <tr>
+            <td><code>+18</code>
+            </td>
+            <td>Event 18 On<br>
+            Event 18 Off</td>
+            <td>Sets sensor Active<br>
+            Sets sensor Inactive</td>
+            <td>Thrown<br>
+            Closed</td>
+            <td>On<br>
+            Off</td>
+          </tr>
+
+          <tr>
+            <td><code>+18;+21</code>
+            </td>
+            <td>Event 18 On<br>
+            Event 21 On</td>
+            <td>Sets sensor Active<br>
+            Sets sensor Inactive</td>
+            <td>Thrown<br>
+            Closed</td>
+            <td>On<br>
+            Off</td>
+          </tr>
+
+          <tr>
+            <td><code>+18;-21</code>
+            </td>
+            <td>Event 18 On<br>
+            Event 21 Off</td>
+            <td>Sets sensor Active<br>
+            Sets sensor Inactive</td>
+            <td>Thrown<br>
+            Closed</td>
+            <td>On<br>
+            Off</td>
+          </tr>
+
+          <tr>
+            <td><code>+N2E18</code>
+            </td>
+            <td>Node 2 Event 18 On<br>
+            Node 2 Event 18 Off</td>
+            <td>Sets sensor Active<br>
+            Sets sensor Inactive</td>
+            <td>Thrown<br>
+            Closed</td>
+            <td>On<br>
+            Off</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <figure class="shot" style="max-width: 400px"><img src="images/web/merg-cbus-turnout-long-400x118.png" alt="cbus add turnout"></figure>
+      <p>You will need to enter the Hardware Address in a JMRI recognised format to create the
+      event.<br>
+      If the create button is grayed out, check your hardware naming format.</p>
+
+      <figure class="shot" style="max-width: 400px"><img src="images/web/merg-add-sensor-invalid-400x124.png" alt="cbus add new invalid name"></figure>
+
+      <p>Adding a User Name (using any characters) when creating a table item may make accessing
+      it easier in JMRI.</p>
+
+      <div class="note">
+        <i class="fa fa-floppy-o" aria-hidden="true"></i>
         <p>Remember to save your tables!</p>
-
-        <p>For more on events, see <a href="Names.shtml">JMRI system naming with CBUS</a>.</p>
       </div>
+
+      <p>For more on events, see <a href="Names.shtml">JMRI system naming with CBUS</a>.</p>
 
       <h2 id="dcc">DCC over CBUS</h2>
 
-      <div>
-        <p>DCC is not a requirement for CBUS or JMRI. Many DC layouts use CBUS + JMRI for route
-        setting, signalling and track occupancy purposes.</p>
+      <p>DCC is not a requirement for CBUS or JMRI. Many DC layouts use CBUS + JMRI for route
+      setting, signalling and track occupancy purposes.</p>
 
-        <p>For full details of using CBUS in a DCC system you should refer to the JMRI help pages,
-        or other documentation, for your chosen manufacturer's hardware. Some brief details are
-        included below.</p>
+      <p>For full details of using CBUS in a DCC system you should refer to the JMRI help pages,
+      or other documentation, for your chosen manufacturer's hardware. Some brief details are
+      included below.</p>
 
-        <p>JMRI will send and receive CBUS encoded DCC packets over the CBUS network. These and can
-        be monitored with the CBUS console</p>
+      <p>JMRI will send and receive CBUS encoded DCC packets over the CBUS network. These can
+      be monitored with the CBUS console.</p>
 
-        <p>Loco sessions are best viewed with the <a href=
-        "../../../../package/jmri/jmrix/can/cbus/swing/cbusslotmonitor/CbusSlotMonitorPane.shtml">CBUS
-        Command Station Monitor</a>, which displays the sessions in a table format.</p>
+      <p>Loco sessions are best viewed with the <a href=
+      "../../../../package/jmri/jmrix/can/cbus/swing/cbusslotmonitor/CbusSlotMonitorPane.shtml">CBUS
+      Command Station Monitor</a>, which displays the sessions in a table format.</p>
 
-        <h3>Throttles</h3>
+      <h3 id="throttles">Throttles</h3>
 
-        <p>All of the programs within the JMRI suite (including the JMRI WiThrottle server)
-        internally share the same command station slot for a given loco address, so all of JMRI
-        appears to the command station as a single throttle for any single address.</p>
+      <p>All of the programs within the JMRI suite (including the JMRI WiThrottle server)
+      internally share the same command station slot for a given loco address, so all of JMRI
+      appears to the command station as a single throttle for any single address.</p>
 
-        <p>JMRI (via the CBUS Node Manager) can tell if a command station is available which
-        supports the CBUS steal or share features, when throttles are requested which are already
-        in use by something external to JMRI (i.e. a CBUS connected throttle).</p>
+      <p>JMRI (via the CBUS Node Manager) can tell if a command station is available which
+      supports the CBUS steal or share features, when throttles are requested which are already
+      in use by something external to JMRI (i.e. a CBUS connected throttle).</p>
 
-        <p>When a JMRI application requests a loco (which is already in a CBUS session), JMRI will
-        check the main <a href="../../../tools/throttle/ThrottlesPreferencesPane.shtml">Throttles
-        Preferences</a>.</p>
+      <p>When a JMRI application requests a loco (which is already in a CBUS session), JMRI will
+      check the main <a href="../../../tools/throttle/ThrottlesPreferencesPane.shtml">Throttles
+      Preferences</a>.</p>
 
-        <p>If Silent Steal or Silent Share has been selected, this will be the default action.</p>
+      <p>If Silent Steal or Silent Share has been selected, this will be the default action.</p>
 
-        <p>If neither have been checked and you are using the main JMRI Throttle, you will be asked
-        if you want to Steal, Share, or cancel.</p>
-        <img src="images/web/cbus-throttle-steal-share-dialogue-322x128.png" width="322" height=
-        "128" alt="JMRI CBUS Steal Share Dialogue">
-        <p>If you are using an automation script and neither option is checked, the system will
-        attempt to acquire a Share on the session.</p>
+      <p>If neither have been checked and you are using the main JMRI Throttle, you will be asked
+      if you want to Steal, Share, or cancel.</p>
+      <figure class="shot" style="max-width: 322px"><img src="images/web/cbus-throttle-steal-share-dialogue-322x128.png" alt="JMRI CBUS Steal Share Dialogue"></figure>
+      <p>If you are using an automation script and neither option is checked, the system will
+      attempt to acquire a Share on the session.</p>
 
-        <p>When WiThrottle encounters an existing non-JMRI Throttle session and is asked Share / Steal / Cancel?,
-            the main JMRI Throttle silent Steal / silent Share options are checked for preferred behaviour.</p>
+      <p>When WiThrottle encounters an existing non-JMRI Throttle session and is asked Share / Steal / Cancel?,
+          the main JMRI Throttle silent Steal / silent Share options are checked for preferred behavior.</p>
 
-        <p>If neither option is checked, the WiThrottle client may be asked if it wants to steal the session,
-        the sharing question is unsupported.</p>
+      <p>If neither option is checked, the WiThrottle client may be asked if it wants to steal the session,
+      the sharing question is unsupported.</p>
 
-        <p>The command station may disable or enable steal / share at any point, so even if you
-        have a preferred option, an automation script may attempt to use the non-preferred option
-        to obtain the session.</p>
+      <p>The command station may disable or enable steal / share at any point, so even if you
+      have a preferred option, an automation script may attempt to use the non-preferred option
+      to obtain the session.</p>
 
-        <h4>Throttles Stolen from JMRI</h4>
+      <h4>Throttles Stolen from JMRI</h4>
 
-        <p>When a Throttle session has been stolen / cancelled from outside of JMRI, any open JMRI
-        throttle window for that loco will cease to accept commands, ie throttle slider and
-        function keys greyed out.</p>
+      <p>When a Throttle session has been stolen / cancelled from outside of JMRI, any open JMRI
+      throttle window for that loco will cease to accept commands, ie throttle slider and
+      function keys grayed out.</p>
 
-        <p>If Silent Share is enabled in the Throttle Preferences, and share is available on the
-        Command Station, after a short delay JMRI will attempt to share the throttle.</p>
+      <p>If Silent Share is enabled in the Throttle Preferences, and share is available on the
+      Command Station, after a short delay JMRI will attempt to share the throttle.</p>
 
-        <p>For most users, silent sharing enables most layouts to operate with minimum of fuss.</p>
+      <p>For most users, silent sharing enables most layouts to operate with a minimum of fuss.</p>
 
-        <p>If Silent Steal is enabled in the Throttle Preferences, and steal is available on the
-        Command Station, after a short delay JMRI will attempt to steal the throttle back.</p>
+      <p>If Silent Steal is enabled in the Throttle Preferences, and steal is available on the
+      Command Station, after a short delay JMRI will attempt to steal the throttle back.</p>
 
+      <div class="note">
+        <i class="fa fa-exclamation-triangle" aria-hidden="true"></i>
         <p>Beware of creating Steal loops if more than 1 throttle is capable of auto-stealback! If
         you find this is happening, disable the Silent Stealing option to stop the loop.</p>
-
-        <p>If neither option is enabled, or the steal / share is not possible, a notification will
-        be displayed:</p>
-        <img src="images/web/cbus-throttle-stolen-dialogue-278x138.png" width="278" height="138"
-        alt="JMRI CBUS Stolen Throttle Dialogue">
-        <p>Ticking the checkbox before closing the popup will suppress loco steal notifications for
-        the rest of the JMRI session, for all loco sessions.</p>
-
-        <p>Relevant information can be viewed in the main JMRI Console log.</p>
-
-        <p>Note that not all JMRI applications currently have a method for dealing with a stolen
-        throttle.</p>
-
-        <h4>Dispatch / Release</h4>
-
-        <p>Dispatch is available according to Command Station features.</p>
-
-        <p>Note that as dispatch availability for a single loco address may change, this will be
-        reflected by button availability in the main JMRI Throttle.</p>
-
-        <h3>Consisting</h3>
-
-        <p>Support for consisting depends on features of the connected hardware.</p>
-
-        <p>Although the CBUS protocol supports Advanced Consisting, this has not been implemented
-        within JMRI at present.</p>
-
-        <p><a href="../../../../html/tools/consisttool/ConsistTool.shtml" title=
-        "JMRI Consisting">JMRI Consisting</a> : Advanced Decoder Consisting (Decoder Assisted
-        Consist) is currently unsupported, hence this is set to Internal in the CBUS
-        preferences.</p>
-
-        <p>Primary Address Consists are supported however.</p>
-
-        <h3>Programming CV's</h3>
-        <img src="images/web/merg-dcc-decoders-355x398.png" width="355" height="398" alt=
-        "JMRI MERG DCC Decoders" class="floatRight">
-        <p>Subject to support in the connected hardware, a CBUS connection fully supports
-        programming of decoders using DecoderPro and either or both service mode programming on a
-        programming track and operations mode programming on the layout.</p>
       </div>
+
+      <p>If neither option is enabled, or the steal / share is not possible, a notification will
+      be displayed:</p>
+      <figure class="shot" style="max-width: 278px"><img src="images/web/cbus-throttle-stolen-dialogue-278x138.png" alt="JMRI CBUS Stolen Throttle Dialogue"></figure>
+      <p>Ticking the checkbox before closing the popup will suppress loco steal notifications for
+      the rest of the JMRI session, for all loco sessions.</p>
+
+      <p>Relevant information can be viewed in the main JMRI Console log.</p>
+
+      <p>Note that not all JMRI applications currently have a method for dealing with a stolen
+      throttle.</p>
+
+      <h4>Dispatch / Release</h4>
+
+      <p>Dispatch is available according to Command Station features.</p>
+
+      <p>Note that as dispatch availability for a single loco address may change, this will be
+      reflected by button availability in the main JMRI Throttle.</p>
+
+      <h3 id="consisting">Consisting</h3>
+
+      <p>Support for consisting depends on features of the connected hardware.</p>
+
+      <p>Although the CBUS protocol supports Advanced Consisting, this has not been implemented
+      within JMRI at present.</p>
+
+      <p><a href="../../../../html/tools/consisttool/ConsistTool.shtml" title=
+      "JMRI Consisting">JMRI Consisting</a>: Advanced Decoder Consisting (Decoder Assisted
+      Consist) is currently unsupported, hence this is set to Internal in the CBUS
+      preferences.</p>
+
+      <p>Primary Address Consists are supported however.</p>
+
+      <h3 id="programming">Programming CVs</h3>
+
+      <p>Subject to support in the connected hardware, a CBUS connection fully supports
+      programming of decoders using DecoderPro and either or both service mode programming on a
+      programming track and operations mode programming on the layout.</p>
+
+      <figure class="shot" style="max-width: 355px"><img src="images/web/merg-dcc-decoders-355x398.png" alt="JMRI MERG DCC Decoders"></figure>
 
       <h2 id="signalling">Signalling</h2>
 
-      <div>
-        <p>There are multiple ways to interface <a href=
-        "../../../../html/tools/signaling/index.shtml">JMRI signalling</a> with CBUS modules.</p>
+      <p>There are multiple ways to interface <a href=
+      "../../../../html/tools/signaling/index.shtml">JMRI signalling</a> with CBUS modules.</p>
 
-        <p>You are strongly advised to let JMRI control your signal logic, however it's also
-        possible to link JMRI with 3rd party signalling over CBUS.</p>
+      <p>You are strongly advised to let JMRI control your signal logic, however it's also
+      possible to link JMRI with 3rd party signalling over CBUS.</p>
 
-        <p>JMRI includes various signalling definitions, a popular choice for UK based layouts
-        being <a href="../../../../../../xml/signals/BR-2003/index.shtml">BR2003</a>, however for
-        some layouts <a href="../../../../../../xml/signals/LMS-1932/index.shtml">LMS 1932</a> or
-        <a href="../../../../../../xml/signals/GWR-1931/index.shtml">GWR 1931</a> may be more
-        appropriate.</p>
+      <p>JMRI includes various signalling definitions, a popular choice for UK based layouts
+      being <a href="../../../../../../xml/signals/BR-2003/index.shtml">BR2003</a>, however for
+      some layouts <a href="../../../../../../xml/signals/LMS-1932/index.shtml">LMS 1932</a> or
+      <a href="../../../../../../xml/signals/GWR-1931/index.shtml">GWR 1931</a> may be more
+      appropriate.</p>
 
-        <h3>Sending JMRI Controlled Signal Logic to your layout</h3>
-        <img src="images/web/signal-mast-turnout-contolled-400x454.png" width="400" height="454"
-        alt="JMRI signal mast turnout controlled" class="floatRight">
-        <p>There are multiple ways of sending cbus events from JMRI out to LED or servo signal
-        control modules, this is just one approach.</p>
+      <h3 id="sendsignals">Sending JMRI Controlled Signal Logic to your layout</h3>
 
-        <ul>
-          <li>Add all aspects to the signal in question to the Turnout Table.<br>
-          eg. Signal 1 Red : <code>+N256E412</code> (only uses the ON event)<br>
-          eg. Signal 1 Flashing Precautionary : <code>+N256E416</code> (only uses the ON event)<br>
-          Signals which can only display 2 aspects (eg a Servo controlling a semaphore signal) can
-          be setup with 1 CBUS event, using the standard ON and OFF event status.</li>
+      <p>There are multiple ways of sending CBUS events from JMRI out to LED or servo signal
+      control modules, this is just one approach.</p>
 
-          <li>Add a Signal Mast via the <a href=
-          "../../../../package/jmri/jmrit/beantable/SignalMastTable.shtml" title=
-          "JMRI Signal Mast Table">Signal Mast Table</a>
-          </li>
+      <ol class="steps">
+        <li>Add all aspects to the signal in question to the Turnout Table.<br>
+        eg. Signal 1 Red: <code>+N256E412</code> (only uses the ON event)<br>
+        eg. Signal 1 Flashing Precautionary: <code>+N256E416</code> (only uses the ON event)<br>
+        Signals which can only display 2 aspects (eg a Servo controlling a semaphore signal) can
+        be setup with 1 CBUS event, using the standard ON and OFF event status.</li>
 
-          <li>Specify type : <a href=
-          "../../../../package/jmri/jmrit/beantable/SignalMastAddEdit.shtml#turnoutCtl" title=
-          "Turnout Controlled Signal Mast">Turnout Controlled</a>
-          </li>
+        <li>Add a Signal Mast via the <a href=
+        "../../../../package/jmri/jmrit/beantable/SignalMastTable.shtml" title=
+        "JMRI Signal Mast Table">Signal Mast Table</a>
+        </li>
 
-          <li>Specify which Turnout output you wish to show to show for each aspect, eg. Signal 1
-          Red Thrown.</li>
-        </ul>
+        <li>Specify type: <a href=
+        "../../../../package/jmri/jmrit/beantable/SignalMastAddEdit.shtml#turnoutCtl" title=
+        "Turnout Controlled Signal Mast">Turnout Controlled</a>
+        </li>
 
-        <p>This ensures that only 1 CBUS message is sent for flashing aspects, specify this
-        flashing in the module board, not JMRI! Some Signal Mast types send 1 CBUS message for each
-        flash.<br>
-        A layout with 20 quad aspect signals could send 40 odd cbus events every 0.5seconds, 4,800
-        events per minute. This could make network diagnosis awkward, although very unlikely to
-        swamp a CBUS network.</p>
+        <li>Specify which Turnout output you wish to show for each aspect, eg. Signal 1
+        Red Thrown.</li>
+      </ol>
 
-        <p>As stated previously, this is just one approach. There are other methods of interfacing
-        JMRI with CBUS signalling systems.</p>
+      <figure class="shot" style="max-width: 400px"><img src="images/web/signal-mast-turnout-contolled-400x454.png" alt="JMRI signal mast turnout controlled"></figure>
 
-        <p>There is initial support for the experimental CabData OPC available in <a href=
-        "../../../../package/jmri/jmrit/cabsignals/CabSignalPane.shtml">JMRI CabSignals</a></p>
+      <p>This ensures that only 1 CBUS message is sent for flashing aspects, specify this
+      flashing in the module board, not JMRI! Some Signal Mast types send 1 CBUS message for each
+      flash.<br>
+      A layout with 20 quad aspect signals could send 40 odd CBUS events every 0.5 seconds, 4,800
+      events per minute. This could make network diagnosis awkward, although very unlikely to
+      swamp a CBUS network.</p>
 
-        <h3>Receiving Module supplied or existing Signal Logic into JMRI</h3>
+      <p>As stated previously, this is just one approach. There are other methods of interfacing
+      JMRI with CBUS signalling systems.</p>
 
-        <p>This is normally done the other way round, however people may have existing systems in
-        place which they do not want to change.</p>
+      <p>There is initial support for the experimental CabData OPC available in <a href=
+      "../../../../package/jmri/jmrit/cabsignals/CabSignalPane.shtml">JMRI CabSignals</a>.</p>
 
-        <ul>
-          <li>Create a virtual Signal Mast, named something like SignalMast7</li>
+      <h3 id="receivesignals">Receiving Module supplied or existing Signal Logic into JMRI</h3>
 
-          <li>Create incoming CBUS event(s) as sensor(s), eg "SignalMast7Red".</li>
+      <p>This is normally done the other way round, however people may have existing systems in
+      place which they do not want to change.</p>
 
-          <li>For each signal state (eg. Stop or Proceed), create a new <a href=
-          "../../../tools/Logix.shtml">JMRI Logix</a> in the <a href=
-          "../../../../package/jmri/jmrit/beantable/LogixTable.shtml">JMRI Logix Table</a> to set
-          the signal head or mast as appropriate, similar to<br>
-            If SignalMast7Red is active, set SignalMast7 to Stop
-          </li>
+      <ol class="steps">
+        <li>Create a virtual Signal Mast, named something like SignalMast7.</li>
 
-          <li>Repeat for each signal state</li>
-        </ul>
-      </div>
+        <li>Create incoming CBUS event(s) as sensor(s), eg "SignalMast7Red".</li>
+
+        <li>For each signal state (eg. Stop or Proceed), create a new <a href=
+        "../../../tools/Logix.shtml">JMRI Logix</a> in the <a href=
+        "../../../../package/jmri/jmrit/beantable/LogixTable.shtml">JMRI Logix Table</a> to set
+        the signal head or mast as appropriate, similar to
+          <pre class="code">If SignalMast7Red is active, set SignalMast7 to Stop</pre>
+        </li>
+
+        <li>Repeat for each signal state.</li>
+      </ol>
 
       <h2 id="thirdparty">Further Support</h2>
 
-      <div>
-        <ul>
-          <li>
-            <a href="https://www.merg.org.uk/resources/cbus">MERG introduction to
-            CBUS</a>.
-          </li>
-
-          <li>
-            <a href="https://cbus-traincontrol.com/">CBUS Layout Control Bus protocol</a>
-          </li>
-
-          <li>
-            <a href=
-            "https://www.merg.org.uk/resources/dcc">https://www.merg.org.uk/resources/dcc</a>
-            Model Electronic Railway Group DCC Resources.
-          </li>
-
-          <li>
-            <a href="https://www.merg.org.uk/content/kits">MERG kits for CBUS</a>.
-          </li>
-
-          <li>
-            <a href="https://groups.io/g/jmriusers/">JMRI Users at Groups.io</a>
-          </li>
-
-          <li>To enable extra logging while debugging CBUS, see
-          <a href="../../../apps/Debug.shtml">JMRI Debugging</a> and add the Logger Category names
-          <br><code>jmri.jmrix.can.cbus</code> and <code>jmri.jmrix.can.adapters</code> .
-          </li>
-
-          <li>
-            <a href=
-            "https://github.com/amaurial/mergCanBus">https://github.com/amaurial/mergCanBus</a>
-            CBUS implementation for Arduino. (+ have a look at Amauria's other CBUS Github
-            projects)
-          </li>
-
-          <li>
-            <a href="http://www.oscale.net/?q=en/cbus">http://www.oscale.net/?q=en/cbus</a> CBUS on
-            an Arduino using CAN BUS shields - See download links at bottom (in English + German)
-          </li>
-
-          <li>
-            <a href=
-            "https://www.npmjs.com/search?q=keywords:MERG">https://www.npmjs.com/search?q=keywords:MERG</a>
-            node.js modules to create a CBUS module + Class to create a CBUS module conneted via
-            ethernet.
-          </li>
-        </ul>
+      <div class="ext-links">
+        <div class="ext-link"><i class="fa fa-external-link" aria-hidden="true"></i><p><a href="https://www.merg.org.uk/resources/cbus">MERG introduction to CBUS</a>.</p></div>
+        <div class="ext-link"><i class="fa fa-external-link" aria-hidden="true"></i><p><a href="https://cbus-traincontrol.com/">CBUS Layout Control Bus protocol</a></p></div>
+        <div class="ext-link"><i class="fa fa-external-link" aria-hidden="true"></i><p><a href="https://www.merg.org.uk/resources/dcc">https://www.merg.org.uk/resources/dcc</a> Model Electronic Railway Group DCC Resources.</p></div>
+        <div class="ext-link"><i class="fa fa-external-link" aria-hidden="true"></i><p><a href="https://www.merg.org.uk/content/kits">MERG kits for CBUS</a>.</p></div>
+        <div class="ext-link"><i class="fa fa-users" aria-hidden="true"></i><p><a href="https://groups.io/g/jmriusers/">JMRI Users at Groups.io</a></p></div>
+        <div class="ext-link"><i class="fa fa-bug" aria-hidden="true"></i><p>To enable extra logging while debugging CBUS, see <a href="../../../apps/Debug.shtml">JMRI Debugging</a> and add the Logger Category names <code>jmri.jmrix.can.cbus</code> and <code>jmri.jmrix.can.adapters</code>.</p></div>
+        <div class="ext-link"><i class="fa fa-external-link" aria-hidden="true"></i><p><a href="https://github.com/amaurial/mergCanBus">https://github.com/amaurial/mergCanBus</a> CBUS implementation for Arduino. (+ have a look at Amauria's other CBUS Github projects)</p></div>
+        <div class="ext-link"><i class="fa fa-external-link" aria-hidden="true"></i><p><a href="http://www.oscale.net/?q=en/cbus">http://www.oscale.net/?q=en/cbus</a> CBUS on an Arduino using CAN BUS shields - See download links at bottom (in English + German)</p></div>
+        <div class="ext-link"><i class="fa fa-external-link" aria-hidden="true"></i><p><a href="https://www.npmjs.com/search?q=keywords:MERG">https://www.npmjs.com/search?q=keywords:MERG</a> node.js modules to create a CBUS module + Class to create a CBUS module connected via Ethernet.</p></div>
       </div>
+      <p class="tm"><a href="https://cbus-traincontrol.com/">CBUS</a> is a registered trademark of Dr Michael Bolton.</p>
 
-      <p><a href="https://cbus-traincontrol.com/">CBUS</a> is a registered trade mark of Dr Michael Bolton</p>
+
       <!--#include virtual="/help/en/parts/Footer.shtml" -->
-    </div>
-    <!-- closes #mainContent-->
+    </main>
+    <!-- closes main -->
   </div>
-  <!-- closes #mBody-->
+  <!-- closes layout -->
 </body>
 </html>
