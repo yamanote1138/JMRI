@@ -1,143 +1,385 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta name="generator" content="HTML Tidy for HTML5 for Apple macOS version 5.8.0">
-  <title>JMRI Hardware Support - LocoNet&reg; Addressing</title>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>JMRI Hardware Support - Digitrax SE74</title>
   <meta name="author" content="Bob M.">
   <meta name="keywords" content="Digitrax SE74 with JMRI">
-  <!--#include virtual="/help/en/parts/Style.shtml" -->
+
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+  <link rel="icon" href="/images/jmri.ico" type="image/png">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="/js/help.js"></script>
   <style>
-    .ctr {
-        text-align: center;
-    }
+    /* Base */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; font-family: Verdana, sans-serif; font-size: 90%; color: #1e293b; }
+    a:link { color: #554FA0; }
+    a:visited { color: #090051; }
+    a:hover { color: #7b74c8; }
+    .skipLink { position: absolute; left: -999px; width: 990px; }
 
-    table {
-        border: 3px solid;
+    /* Fixed nav bar — styles Header.shtml's markup */
+    #mainNav {
+      background: #554FA0;
+      color: white;
+      width: 100%;
+      position: fixed;
+      top: 0;
+      height: 64px;
+      z-index: 50;
+      display: flex;
+      align-items: center;
+      padding: 0 8px;
+      overflow: visible;
     }
+    .button {
+      color: white;
+      background: transparent;
+      border: none;
+      padding: 8px 14px;
+      cursor: pointer;
+      text-decoration: none;
+      white-space: nowrap;
+      font-family: inherit;
+      font-size: 0.85rem;
+      vertical-align: middle;
+    }
+    #mainNav a:link, #mainNav a:visited { color: white; text-decoration: none; }
+    .button:hover { background: rgba(255,255,255,0.12); border-radius: 6px; }
+    .inline { display: inline-flex; align-items: center; }
+    .xlarge { font-size: 1.3rem; }
+    #mainNav .floatRight { margin-left: auto; }
+    .dropdown { position: relative; }
+    .dropdown-content {
+      position: absolute;
+      top: 100%;
+      right: 0;
+      background: #3c3880;
+      min-width: 170px;
+      z-index: 100;
+      box-shadow: 0 4px 12px rgba(0,0,0,.3);
+      border-radius: 0 0 8px 8px;
+    }
+    .dropdown-menuitem {
+      display: block;
+      padding: 9px 16px;
+      color: white;
+      text-decoration: none;
+      white-space: nowrap;
+      font-size: 0.82rem;
+    }
+    .dropdown-menuitem:hover { background: rgba(255,255,255,0.12); }
+    @media (max-width: 1024px) { #hor-nav { display: none; } }
+    @media (min-width: 1025px) { #drop-nav, #show-side { display: none; } }
 
-    th {
-        border: 1px solid;
+    /* Sidebar — matches homepage and Acknowledgements page */
+    #side {
+      position: sticky;
+      top: 64px;
+      width: 220px;
+      flex-shrink: 0;
+      align-self: flex-start;
+      max-height: calc(100vh - 64px);
+      overflow-y: auto;
+      background: #fff;
+      border-right: 1px solid rgba(119,136,153,0.15);
+      box-shadow: 2px 0 12px rgba(0,0,0,0.04);
+      padding: 0 0 2rem 0;
     }
+    #side > div[style*="text-align: center"],
+    #side > div#manual {
+      background: #554FA0;
+      color: white !important;
+      font-weight: 600;
+      font-size: 0.78rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 0.65rem 1rem;
+      margin: 0;
+    }
+    #side dl { padding: 0.25rem 0.75rem 0 0.75rem; margin: 0; }
+    #side dt {
+      font-size: 0.82rem;
+      font-weight: 700;
+      margin: 0.65rem 0 0.1rem 0;
+      padding: 0;
+      color: #554FA0;
+      border: none;
+    }
+    #side dt a, #side dt a:visited { color: #554FA0 !important; font-weight: 700; }
+    #side dd {
+      font-size: 0.72rem;
+      color: #555;
+      line-height: 1.45;
+      margin: 0 0 0.35rem 0;
+      padding: 0 0 0.45rem 0;
+      border-bottom: 1px solid rgba(119,136,153,0.1);
+    }
+    #side dd a, #side dd a:visited { color: #554FA0 !important; font-weight: normal; }
+    #side h3 {
+      font-size: 0.72rem !important;
+      font-weight: 700 !important;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: #778899 !important;
+      padding: 0.85rem 0.75rem 0.25rem 0.75rem !important;
+      margin: 0 !important;
+      border: none !important;
+      background: none;
+    }
+    #side h4 {
+      font-size: 0.72rem !important;
+      color: #778899 !important;
+      font-weight: 600 !important;
+      padding: 0.35rem 0 0.1rem 0.4rem !important;
+      margin: 0 !important;
+      border: none !important;
+    }
+    #side ul { padding: 0 0 0 0.4rem; margin: 0; }
+    #side li { font-size: 0.74rem; padding: 0.12rem 0 0.12rem 0.3rem; border: none; color: #444; list-style: none; }
+    #side li a, #side li a:visited { color: #554FA0 !important; font-weight: normal; }
+    #side p { font-size: 0.72rem; color: #555; margin: 0.1rem 0 0.25rem 0; line-height: 1.4; }
 
-    td {
-        border: 1px solid;
+    /* Facelift content styles */
+    html { scroll-behavior: smooth; }
+    main h2 {
+      font-size: 1.15rem; font-weight: 800; color: #3c3880;
+      margin: 36px 0 12px; padding-bottom: 8px; border-bottom: 2px solid #e2e8f0;
+      scroll-margin-top: 80px;
     }
+    main h3 { font-size: 0.95rem; font-weight: 800; color: #554FA0; margin: 20px 0 8px; scroll-margin-top: 80px; }
+    main p, main li { font-size: 0.85rem; color: #374151; line-height: 1.7; }
+    main p { margin: 0 0 12px; }
+    main ul.prose, main ol.prose { margin: 0 0 12px; padding-left: 1.4rem; }
+    main ul.prose { list-style: disc; }
+    main ol.prose { list-style: decimal; }
+    main code { font-size: 0.8em; background: #f1f0fa; color: #3c3880; padding: 1px 5px; border-radius: 4px; }
+    .hero { background: linear-gradient(135deg, #554FA0 0%, #3c3880 100%); border-radius: 12px; padding: 32px 36px; margin-bottom: 28px; }
+    .hero h1 { color: white; font-size: 1.75rem; font-weight: 800; margin: 0 0 10px; line-height: 1.2; border: none; text-align: left; }
+    .hero h1 .fa { color: #9ACD32; margin-right: 10px; }
+    .hero p { color: rgba(255,255,255,0.88); font-size: 0.88rem; margin: 0 0 20px; line-height: 1.65; max-width: 560px; }
+    .hero p a { color: #9ACD32; }
+    .hero-pills { display: flex; gap: 8px; flex-wrap: wrap; }
+    .hero-pill {
+      border: 1.5px solid rgba(255,255,255,0.55); color: white !important; font-size: 0.78rem;
+      padding: 6px 14px; border-radius: 8px; text-decoration: none; font-weight: 500;
+      background: rgba(255,255,255,0.1);
+    }
+    .hero-pill:hover { background: rgba(255,255,255,0.22); }
+    .hero-pill.primary { background: #9ACD32; color: #3c3880 !important; font-weight: 700; border-color: #9ACD32; }
+    .callout {
+      display: flex; gap: 14px; align-items: flex-start; background: #f1f0fa;
+      border-left: 4px solid #554FA0; border-radius: 8px; padding: 16px 18px; margin-bottom: 14px;
+    }
+    .callout > .fa { color: #554FA0; font-size: 1.4rem; margin-top: 2px; }
+    .callout h2 { margin: 0 0 6px; padding: 0; border: none; font-size: 1rem; }
+    .callout p:last-child { margin-bottom: 0; }
+    .note {
+      display: flex; gap: 12px; align-items: flex-start; background: #fff8db;
+      border-left: 4px solid #e0b100; border-radius: 8px; padding: 12px 16px; font-size: 0.82rem !important;
+    }
+    .note > .fa { color: #b38b00; font-size: 1.1rem; margin-top: 3px; }
+    .card-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 12px; margin-bottom: 14px; }
+    .card {
+      border: 1px solid #e2e8f0; border-top: 4px solid #554FA0; border-radius: 10px;
+      background: #fff; padding: 14px 16px; scroll-margin-top: 80px;
+    }
+    .card h3 { margin: 0 0 8px; display: flex; align-items: center; gap: 8px; }
+    .card p, .card li { font-size: 0.8rem; }
+    .card > :last-child { margin-bottom: 0; }
+    .chip-row { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 14px; padding: 0; list-style: none; }
+    .chip-row li, a.chip {
+      display: inline-flex; align-items: center; gap: 7px; font-size: 0.78rem; color: #3c3880 !important;
+      padding: 5px 12px; border: 1px solid #e2e8f0; border-radius: 999px; background: #f8f7fd; text-decoration: none;
+    }
+    a.chip:hover { background: #f1f0fa; }
+    .chip-row .fa { color: #554FA0; }
+    .col-table { width: 100%; max-width: 680px; border-collapse: collapse; font-size: 0.8rem; margin: 4px 0 14px; }
+    .col-table th { background: #f1f0fa; color: #554FA0; font-weight: 700; padding: 7px 12px; text-align: left; border: 1px solid #e2e8f0; }
+    .col-table td { padding: 6px 12px; border: 1px solid #e2e8f0; color: #374151; vertical-align: top; }
+    .col-table td:first-child { font-weight: 700; color: #3c3880; white-space: nowrap; }
+    .col-table tr:nth-child(even) td { background: #fafafa; }
+    .steps-wrap { display: flex; gap: 24px; align-items: flex-start; flex-wrap: wrap; }
+    .steps { counter-reset: step; list-style: none; margin: 0 0 12px; padding: 0; flex: 1 1 380px; min-width: 0; }
+    .steps > li { counter-increment: step; position: relative; padding: 4px 0 14px 46px; }
+    .steps > li::before {
+      content: counter(step); position: absolute; left: 0; top: 0; width: 30px; height: 30px; border-radius: 50%;
+      background: #554FA0; color: white; font-weight: 800; font-size: 0.85rem;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .steps > li::after { content: ""; position: absolute; left: 14px; top: 34px; bottom: 4px; width: 2px; background: #e2e8f0; }
+    .steps > li:last-child::after { display: none; }
+    .shot { flex: 0 1 380px; margin: 0; }
+    .shot.sticky { position: sticky; top: 84px; }
+    .shot img { width: 100%; height: auto; border-radius: 8px; border: 1px solid #e2e8f0; box-shadow: 0 4px 18px rgba(0,0,0,0.08); display: block; }
+    .shot figcaption { font-size: 0.72rem; color: #778899; text-align: center; margin-top: 8px; }
+    @media (max-width: 900px) { .shot.sticky { position: static; } }
+    .split { display: flex; gap: 24px; align-items: flex-start; flex-wrap: wrap; }
+    .split > .split-main { flex: 1 1 380px; min-width: 0; }
+    .link-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 10px; margin-bottom: 14px; }
+    .link-card {
+      display: flex; align-items: center; gap: 10px; padding: 12px 14px; font-size: 0.82rem; font-weight: 700;
+      border: 1px solid #e2e8f0; border-left: 4px solid #554FA0; border-radius: 8px; background: #fff;
+      color: #554FA0 !important; text-decoration: none;
+    }
+    .link-card:hover { box-shadow: 0 2px 12px rgba(85,79,160,0.12); }
+    .link-card small { display: block; font-weight: 400; color: #4b5563; font-size: 0.74rem; margin-top: 2px; }
+    .topic-card {
+      display: flex; gap: 14px; align-items: flex-start; padding: 14px 16px;
+      border: 1px solid #e2e8f0; border-left: 4px solid #554FA0; border-radius: 10px;
+      background: #fff; text-decoration: none; color: inherit !important;
+    }
+    a.topic-card:hover { box-shadow: 0 2px 14px rgba(85,79,160,0.14); border-left-color: #3c3880; }
+    .topic-icon {
+      width: 40px; height: 40px; flex-shrink: 0; border-radius: 10px; display: flex; align-items: center; justify-content: center;
+      background: linear-gradient(135deg, #554FA0 0%, #3c3880 100%); color: white; font-size: 1.1rem;
+    }
+    .topic-name { font-weight: 800; color: #554FA0; font-size: 0.88rem; margin: 1px 0 4px; }
+    .topic-desc { font-size: 0.77rem !important; color: #4b5563 !important; line-height: 1.5 !important; margin: 0 !important; }
+    .diagram { background: #fff; border: 1px solid #e2e8f0; border-radius: 10px; padding: 14px 16px; margin: 0; }
+    .diagram svg { width: 100%; height: auto; display: block; }
+    .diagram figcaption { font-size: 0.72rem; color: #778899; text-align: center; margin-top: 6px; }
+    main ul.prose { margin: 4px 0 14px 20px; padding: 0 0 0 4px; }
+    main ul.prose > li { display: list-item; list-style: disc; padding: 2px 0; }
+    main ul.prose ul { margin: 4px 0 4px 18px; }
+    main ul.prose ul > li { display: list-item; list-style: circle; }
+    .ext-links { display: flex; flex-direction: column; gap: 8px; margin: 0 0 14px; }
+    .ext-link { display: flex; gap: 12px; align-items: center; padding: 10px 14px; border: 1px solid #e2e8f0; border-radius: 10px; background: #fff; font-size: 0.82rem; }
+    .ext-link > .fa { color: #554FA0; font-size: 1.05rem; width: 20px; text-align: center; flex: none; }
+    .ext-link p { margin: 0 !important; }
+    .empty { color: #94a3b8; font-style: italic; }
+    main h4 { font-size: 0.86rem; font-weight: 800; color: #3c3880; margin: 16px 0 8px; }
+    .shot { margin: 4px 0 16px; }
+    .steps .shot { margin: 10px 0 8px; }
+    .shot figcaption { text-align: left; }
+    .note { margin: 0 0 14px; }
+    .note p { margin: 0 !important; }
+    .steps p.sub { margin: 6px 0 0 !important; }
+    .steps ul.prose { margin: 6px 0 4px 20px; }
+    .modes { display: flex; flex-direction: column; border: 1px solid #e2e8f0; border-radius: 10px; overflow: hidden; margin: 0 0 16px; background: #fff; }
+    .mode { display: grid; grid-template-columns: 200px 1fr; gap: 4px 16px; padding: 10px 14px; border-top: 1px solid #eef0f4; font-size: 0.8rem; }
+    .mode:first-child { border-top: 0; }
+    .mode-name { font-weight: 800; color: #3c3880; }
+    .mode-body p { margin: 0 0 6px !important; }
+    .mode-body > :last-child { margin-bottom: 0 !important; }
+    @media (max-width: 640px) { .mode { grid-template-columns: 1fr; } }
+    .table-wrap { overflow-x: auto; margin: 0 0 16px; }
+    .table-wrap .col-table { margin: 0; max-width: none; }
+    pre.code { font-size: 0.8rem; background: #f1f0fa; color: #3c3880; border-radius: 8px; padding: 8px 14px; margin: 0 0 12px; display: inline-block; font-weight: 700; }
+    p.tm { font-size: 0.72rem; color: #64748b; }
+    nav.toc { background: #f8f7fd; border: 1px solid #e2e8f0; border-radius: 12px; padding: 14px 18px; margin: 0 0 20px; font-size: 0.8rem; scroll-margin-top: 80px; }
+    nav.toc > ul { margin: 0; padding: 0; list-style: none; columns: 2 280px; column-gap: 28px; }
+    nav.toc > ul > li { break-inside: avoid; margin: 0 0 8px; }
+    nav.toc > ul > li > a { font-weight: 800; color: #3c3880; }
+    nav.toc ul ul { margin: 3px 0 0 12px; padding: 0; list-style: none; }
+    nav.toc ul ul li { padding: 1px 0; color: #64748b; }
+    pre.code { display: block; overflow-x: auto; font-weight: 400; margin: 6px 0; }
+    .shots { display: flex; flex-wrap: wrap; gap: 12px; margin: 8px 0; }
+    .shots .shot { margin: 0; flex: 0 1 241px; }
+    .col-table.examples td.ctype { font-weight: 800; color: #3c3880; white-space: normal; vertical-align: top; }
+    .col-table.examples td:not(.ctype) { font-weight: 400; color: inherit; }
+    .col-table.examples tr.grp td { border-top: 2px solid #c7c3e8; }
   </style>
+  <!--#include virtual="/help/en/parts/FaceliftSidebar.shtml" -->
 </head>
 <body>
   <!--#include virtual="/help/en/parts/Header.shtml" -->
 
-  <div id="mBody">
+  <div style="display: flex; padding-top: 64px; min-height: calc(100vh - 64px);">
     <!--#include virtual="Sidebar.shtml" -->
 
-    <div id="mainContent">
-      <h1>Hardware Support: Digitrax SE74</h1>
+    <main style="flex: 1; min-width: 0; padding: 32px 24px 48px;">
+      <div class="hero">
+        <h1 id="TopOfPage"><i class="fa fa-signal" aria-hidden="true"></i>Digitrax SE74</h1>
+        <p>The Digitrax SE74 provides a variety of features which may be used with JMRI. JMRI-supported features include signal control, switch control, and inputs.</p>
+        <div class="hero-pills">
+          <a class="hero-pill primary" href="#configuring">Configuring &rarr;</a>
+          <a class="hero-pill" href="#signaling">Signaling</a>
+          <a class="hero-pill" href="#turnouts">Turnouts</a>
+          <a class="hero-pill" href="#inputs">Inputs</a>
+          <a class="hero-pill" href="#routes">Routes</a>
+          <a class="hero-pill" href="Digitrax.shtml">Digitrax LocoNet</a>
+          <a class="hero-pill" href="../index.shtml">All hardware</a>
+        </div>
+      </div>
 
-      <table>
-                  <tr><td>
-      <ul class="snav">
-        <li>
-          <a href="#general">Using the SE74 with JMRI</a>
-          <ul>
-            <li>
-              <a href="#configuring">Configuring the SE74</a>
-            </li>
-            <li>
-              <a href="#signaling">SE74 and JMRI Signaling</a>
+      <nav class="toc" id="general" aria-label="Page contents">
+        <ul>
+          <li>
+            <a href="#configuring">Configuring the SE74</a>
+          </li>
+          <li>
+            <a href="#signaling">SE74 and JMRI Signaling</a>
             <ul>
-              <li>
-                <a href="#se8csig">Signaling when the SE74 is in "SE8C-compatible" mode</a>
-              </li>
-              <li>
-                <a href="#aspectsig">Signaling when the SE74 is in "aspect" mode</a>
-              </li>
-              <li>
-                <a href="#whichsigmode">Which SE74 signaling mode should I choose?</a>
-              </li>
-              <li>
-                <a href="#configAspectSignaljmri">Configuring SE74 "Aspect"-mode
-                    "Signal Head" objects in JMRI</a>
-
-              </li>
-              <li>
-                <a href="#configSe8cSignaljmri">Configuring SE74 "SE8C"-mode "Signal
-                    Head" objects in JMRI</a>
-              </li>
-              <li>
-                  <a href="#configSigMastjmri">Configuring SE74 Signal Heads on
-                      Signal Masts in JMRI</a>
-              </li>
+              <li><a href="#aspectsig">Signaling when the SE74 is in "aspect" mode</a></li>
+              <li><a href="#se8csig">Signaling when the SE74 is in "SE8C-compatible" mode</a></li>
+              <li><a href="#whichsigmode">Which SE74 signaling mode should I choose?</a></li>
+              <li><a href="#configAspectSignaljmri">Configuring SE74 "Aspect"-mode "Signal Head" objects in JMRI</a></li>
+              <li><a href="#configSe8cSignaljmri">Configuring SE74 "SE8C"-mode "Signal Head" objects in JMRI</a></li>
+              <li><a href="#configSigMastjmri">Configuring SE74 Signal Heads on Signal Masts in JMRI</a></li>
             </ul>
-            </li>
-            <li><a href="#turnouts">Controlling SE74 "turnout" outputs</a></li>
-            <li><a href="#inputs">Using SE74 Inputs</a></li>
-            <li><a href="#routes">Using SE74 Routes</a></li>
-          </ul>
-        </li>
+          </li>
+          <li><a href="#turnouts">Controlling SE74 "turnout" outputs</a></li>
+          <li><a href="#inputs">Using SE74 Inputs</a></li>
+          <li><a href="#routes">Using SE74 Routes</a></li>
+        </ul>
+      </nav>
 
-      <!-- h2 TOC -->
-      </ul>
-
-              </td><td>
-      <img src="images/Se74.png" alt="An image of the SE74 with one signal cable attached
-           and one signal connected to that signal cable" >
-
-              </td>    </table>
-
-
-      <h1 id="general">Using the SE74 with JMRI</h1>
-    <p>The Digitrax SE74 provides a variety of features which may be used with JMRI.
-      JMRI-supported features include signal control, switch control, and inputs.
+      <figure class="shot" style="max-width: 400px">
+        <img src="images/Se74.png" alt="An image of the SE74 with one signal cable attached and one signal connected to that signal cable">
+      </figure>
 
       <h2 id="configuring">Configuring the SE74 with JMRI</h2>
-      <span class="since">Since <a href="jmri5.3.4.shtml">JMRI 5.3.4</a></span>
+      <p><span class="since">Since <a href="https://www.jmri.org/releasenotes/jmri5.3.4.shtml">JMRI 5.3.4</a></span>
       DecoderPro can configure the Op Switches of the SE74 so long as it has
-      a LocoNet connection to the SE74.
+      a LocoNet connection to the SE74.</p>
       <p>To do this, you open DecoderPro (as an individual application or via
       selecting "Roster" in PanelPro) and create a new roster entry. Select the
       Digitrax SE74 decoder type for it and enter the SE74's address.
       You can then use the usual DecoderPro panes to read and write the configuration
-      variables (Op Switches) in the SE74.
-      <p>Configuring the SE74's routes be done using the methods described
-      in the Digitrax documentation for the SE74.
+      variables (Op Switches) in the SE74.</p>
+      <p>Configuring the SE74's routes can be done using the methods described
+      in the Digitrax documentation for the SE74.</p>
 
       <h2 id="signaling">Signaling using the SE74 with JMRI</h2>
 
       <p>The SE74 has two mutually-exclusive operating modes which determine how JMRI
       can control the signal heads.  As such, these instructions present two different
       ways of configuring JMRI to control the SE74 - one for each SE74 operating mode.
-      One method is "SE8C-compatible" mode.  The other is "Aspect" mode.
+      One method is "SE8C-compatible" mode.  The other is "Aspect" mode.</p>
 
       <p>The "Turnout" mode of controlling signals makes use of Turnout control
       messages to convey the "aspect" information to the hardware.  It operates in
       the same way as the SE8C device does, and JMRI support for this mode of operation
-      is the same as when using the SE8C device.
+      is the same as when using the SE8C device.</p>
 
       <p>Alternately, control of SE74 signal heads is via an "Aspect".  This mechanism
       uses different LocoNet messaging than SE8C mode, and requires different support
       in JMRI.  SE74 "aspect" mode signaling has a few benefits over SE8C mode.  SE74
-      users are encouraged to make use of this mode of SE74 operation.
+      users are encouraged to make use of this mode of SE74 operation.</p>
 
         <h3 id="aspectsig">Signaling when the SE74 is in "aspect" mode</h3>
         <p>The SE74 offers an alternate mode for controlling signal head appearance.
         In the SE74 documentation, Digitrax refers to this mode as "aspect" mode.
         Control of each individual signal head is via DCC "Extended Accessory Decoder"
         packets.  LocoNet-connected SE74 devices may get their control information
-        directly from the LocoNet messaging, rather than from the DCC track signal.
+        directly from the LocoNet messaging, rather than from the DCC track signal.</p>
 
         <p>The DCC "Extended Accessory Decoder" messaging uses an "address space"
         which is independent of the addressing used for turnout control messaging.
-        As such, a turnout with address 260 <em>does not</em> conflict with a
+        As such, a turnout with address 260 <em>does not</em> conflict with an
         SE74 signal head at "aspect"-mode signaling address 260!  This also makes it
         easier to configure SE74 addressing in a way that does not conflict with
-        other "turnout"-type objects associated with the layout.
+        other "turnout"-type objects associated with the layout.</p>
 
         <p>When an SE74 is operating in "Aspect" mode and it sees such a message
         which is addressed to one of its signal heads, it extracts the aspect
         number from the message and updates the addressed head to reflect the
-        aspect associated with the aspect number.
+        aspect associated with the aspect number.</p>
 
-        Note specifically that the "Aspect" mechanism Digitrax uses is controlled
+        <p>Note specifically that the "Aspect" mechanism Digitrax uses is controlled
         at the level of the "Signal Head".  This design choice provides compatibility
         with some 3rd-party LocoNet signaling hardware.  And it means that JMRI
         does not require SE74-specific support in its signaling implementation.  It
@@ -145,34 +387,34 @@
         can require more than one message to be issued when the aspect changes.
         (When a JMRI Signal Mast's aspect changes, the JMRI implementation will
         send a message to each Signal Head associated with the Signal Mast, regardless
-        of whether the head aspect has changed).
+        of whether the head aspect has changed).</p>
 
         <p>This SE74 behavior is notably different from the behavior seen in some
-        other signaling implementations.  Some devices use a single single DCC extended
-        accessory decoder control message to influence _all_ of the heads on the
+        other signaling implementations.  Some devices use a single DCC extended
+        accessory decoder control message to influence <em>all</em> of the heads on the
         mast.  That difference in hardware implementation and messaging usage
         means that configuring a JMRI Signal Mast using other hardware types will
         be different from configuring a JMRI Signal Mast for the SE74-controlled
-        signal heads when the SE74 is configured for "Aspect"-mode signaling.
+        signal heads when the SE74 is configured for "Aspect"-mode signaling.</p>
 
         <h3 id="se8csig">Signaling when the SE74 is in "SE8C-compatible" signaling mode</h3>
-        <p>One of the SE74 signal control modes relies upon DCC Accessory Decoder (in other words.
+        <p>One of the SE74 signal control modes relies upon DCC Accessory Decoder (in other words,
         "Turnout") control mechanisms.  The SE74 Instruction Sheet refers to this mode of
         operation in several different ways:  "4 Turnout" mode, "SE8C Compatible" mode
-        and "SW control" mode.  For the purposes of this documentation, the use
-        "SE8C" mode shall be used.
+        and "SW control" mode.  For the purposes of this documentation, the term
+        "SE8C" mode shall be used.</p>
 
         <p>As is implied by one of those names used in the Instruction Sheet, this
         SE74 mode uses the same LocoNet messaging and mechanisms to control the
-        signal head behavior.
+        signal head behavior.</p>
 
-        <p>When operating in "SE8C" signaling mode, the SE74 may be used JMRI when
-        using any DCC system which supports control of turnouts from JMRI.
-
+        <p>When operating in "SE8C" signaling mode, the SE74 may be used with JMRI when
+        using any DCC system which supports control of turnouts from JMRI.</p>
 
         <h3 id="whichsigmode">Which SE74 mode should I choose?</h3>
-        There are a few considerations when choosing an SE74 signal head control mode:
-        <ul>
+
+        <p>There are a few considerations when choosing an SE74 signal head control mode:</p>
+        <ul class="prose">
             <li>Does your DCC system support DCC Extended Accessory Decoder
                 control messages <em>or</em> LocoNet?
             <br>
@@ -195,7 +437,7 @@
                 aspect control message is directed to that head.  This can
                 significantly reduce the signaling-related message traffic and can
                 reduce or avoid the problematic issues which may be seen with
-                flashing aspects and "SE8C" mode signaling.
+                flashing aspects and "SE8C" mode signaling.</li>
             <li>If you want/need control over the AUX outputs on the S1 thru S4
                 cables, you (apparently) must use Aspect mode, as there appears
                 to be no way to control the AUX outputs in "SE8C Compatible" mode.
@@ -209,7 +451,7 @@
                 device on the layout.  SE74 "Aspect" mode signaling can only
                 conflict with those devices which use the "Extended Accessory
                 Decoder" messaging (or its LocoNet equivalent), thus making it <em>
-                    far</em> easier to void addressing conflicts.</li>
+                    far</em> easier to avoid addressing conflicts.</li>
             <li>Control of a "Lunar" aspect is not available when the SE74 operates
             in "SE8C" signaling mode.  When the SE74 operates in "Aspect" signaling
             mode, a "Lunar" aspect may be displayed.  Depending on the SE74 OpSw
@@ -218,7 +460,7 @@
             or instead of that other aspect.</li>
         </ul>
         <p>In the author's <em>opinion</em>, "Aspect" mode is preferred over "SE8C
-            Compatible mode" for any system which can support "Aspect" mode.
+            Compatible mode" for any system which can support "Aspect" mode.</p>
 
         <h3 id="configAspectSignaljmri">Configuring SE74 "Aspect"-mode "Signal Head" objects in JMRI</h3>
 
@@ -227,27 +469,29 @@
         configured to use "Aspect"-mode signaling.  This section does not apply
         when the SE74 is configured for "SE8C"-mode signaling; see <a href="#configSe8cSignaljmri">
         this section</a> for information on configuring JMRI Signal Head objects
-        when using the SE74 in "SE8C"-mode.
+        when using the SE74 in "SE8C"-mode.</p>
 
         <p>It is assumed that you have JMRI configured to communicate with your
         DCC system, and that you have configured the SE74 for "Aspect" mode signaling
         and that the SE74 has a base address which does not conflict with any other
         aspect-mode signaling hardware.  With those assumptions met, you may
-        start configuring the JMRI "Signal Head" objects.
+        start configuring the JMRI "Signal Head" objects.</p>
 
-        <p>Within the JMRI Panel Pro application, open the Signal Heads" table
+        <p>Within the JMRI Panel Pro application, open the "Signal Heads" table
             (i.e. <strong>Tools&nbsp;&rArr;&nbsp;Tables&nbsp;&rArr;&nbsp;Signal&nbsp;Heads</strong>
-            ).  This table shows all the Signal Heads which have been defined.
+            ).  This table shows all the Signal Heads which have been defined.</p>
 
         <p>To configure a new JMRI "Signal Head" object, it is necessary to "add"
         a signal head.  This is done by activating the "Add" button at the bottom
         of the Signal Heads table.  This will open an "Add Signal Head" window,
         where the specific information required to define a signal head may be
-        entered.  An example image is shown below.
-        <br>
-        <img src="images/Se74AspectModeSignalAHead.png" alt="Example of the add signal head window when adding a DCC controlled Signal Head">
+        entered.  An example image is shown below.</p>
 
-        <ul>
+        <figure class="shot" style="max-width: 348px">
+          <img src="images/Se74AspectModeSignalAHead.png" alt="Example of the add signal head window when adding a DCC controlled Signal Head">
+        </figure>
+
+        <ol class="steps">
             <li>For use with SE74-controlled signal heads when the SE74 is configured
         for "Aspect"-mode signaling, the "DCC Signal Decoder" control method
         is appropriate.  Select this control mode at the top of the window.
@@ -266,8 +510,7 @@
             "Aspect" signaling mode with a LocoNet-based command station, the hardware
             address can be related to the SE74 "base address" using the following
             equation:
-            <br>
-            <code>Aspect Mode Hardware Address = (SE74 base address) + ((SE74 head number) - 1)</code>
+            <pre class="code">Aspect Mode Hardware Address = (SE74 base address) + ((SE74 head number) - 1)</pre>
             </li>
             <li>The "Address offset" checkbox can be used to configure JMRI to adjust
             the hardware address value for use on DCC systems which use a different
@@ -282,12 +525,12 @@
             signal mast upon which the head will be used, as well as which head it
             represents on the mast.  It may also be useful to give specific information about
             how the Signal Head will be used on the layout.  Some User Name examples include:
-        <ul>
+        <ul class="prose">
             <li>"West Duluth Westward Main A Head", or, more compactly "W.D. WWD M A"</li>
             <li>"Rangeley River Jct. Main 2 Eastward B Head", or, more-compactly, "RRJct M2 EWD B"</li>
             <li>"Alleghany Eastward Siding Westward A Head", or, more-compactly, "Al. EWD Siding WWD A"</li>
             <li>"132A", for the "A" (top) head on mast 132</li>
-        </ul></li>
+        </ol></li>
         <li>The JMRI "default" values for the aspect numbers are consistent with SE74
         aspect numbering and should not be modified.</li>
         <li>Once you have updated all settings to reflect your needs for that head,
@@ -305,12 +548,12 @@
         user name, in the "comments", or may be left out of the JMRI information
         altogether at the user's choice.  If you are able to compute the connector
         number and Digitrax "head" letter from the "head" address and the SE74
-        base address, you may not need such hints.
+        base address, you may not need such hints.</p>
 
-        <p>Note also that the SE74's "aspect-mode" signaling provides a SE74 setting
-        where the "Lunar" aspect may be made "persistant".  JMRI is not able to
-        understand the concept of a "persistant" aspect capability, so that feature
-        needs to be disabled in the SE74's OpSw settings.
+        <p>Note also that the SE74's "aspect-mode" signaling provides an SE74 setting
+        where the "Lunar" aspect may be made "persistent".  JMRI is not able to
+        understand the concept of a "persistent" aspect capability, so that feature
+        needs to be disabled in the SE74's OpSw settings.</p>
 
         <h3 id="configSe8cSignaljmri">Configuring SE74 "SE8C"-mode "Signal Head" objects in JMRI</h3>
         <p>It is assumed that you have JMRI configured to communicate with your DCC
@@ -318,7 +561,7 @@
             and that the SE74 has a base address which does not conflict with any of
             your other hardware.  With those assumptions met, you may start
           configuring the JMRI "Signal Head"s.</p>
-        <p>Within the JMRI Panel Pro application, open the Signal Heads" table (i.e.
+        <p>Within the JMRI Panel Pro application, open the "Signal Heads" table (i.e.
             <strong>Tools&nbsp;&rArr;&nbsp;Tables&nbsp;&rArr;&nbsp;Signal&nbsp;Heads</strong>
             ).  This table shows all the "JMRI Signal Heads" which are defined within JMRI.
             A JMRI "Signal Head" provides a mechanism for JMRI to interact directly with a
@@ -328,23 +571,25 @@
             This will open an "Add Signal Head" window, where the specific
       information required to define a signal head may be entered.</p>
 
-        <img src="images/Se74CompatabilityModeSignalAHead.png" alt="Example of configuring a JMRI Signal Head for a SE74 configured for SE8C-compatible signaling mode">
+        <figure class="shot" style="max-width: 241px">
+          <img src="images/Se74CompatabilityModeSignalAHead.png" alt="Example of configuring a JMRI Signal Head for a SE74 configured for SE8C-compatible signaling mode">
+        </figure>
 
-        <ul>
+        <ol class="steps">
             <li>Select "SE8C 4 Aspect" at the top of the "Add New Signal Head" window.</li>
             <li>Enter a "User name" for the signal head.
             It is common to specify a user name which gives the "location" of the
             signal mast upon which the head will be used, as well as which head it
             represents on the mast.  It may also be useful to give specific information about
             how the Signal Head will be used on the layout.  Some User Name examples include:
-            <ul>
+            <ul class="prose">
                 <li>"West Duluth Westward Main A Head", or, more compactly "W.D. WWD M A"</li>
                 <li>"Rangeley River Jct. Main 2 Eastward B Head", or, more-compactly, "RRJct M2 EWD B"</li>
                 <li>"Alleghany Eastward Siding Westward A Head", or, more-compactly, "Al. EWD Siding WWD A"</li>
                 <li>"132A", for the "A" (top) head on mast 132</li>
             </ul></li>
             <li>For each of the two turnouts which control the signal head hardware:
-                <ul>
+                <ul class="prose">
                     <li>Specify the connection type which will convey the "Turnout" control
                 messages to the SE74.  For LocoNet-based systems, this will usually
                 be the "LocoNet" connection.</li>
@@ -356,10 +601,8 @@
                     <li>Specify the turnout address associated with the signal head.
                     The entries for "Turnout 1" and "Turnout 2" can be related to the SE74 "base
                     address" using the following equation:
-            <br>
-            <code>"Turnout 1" hardware address =  SE74 base address  + ( 2 * ( SE74 head number + 1 ))</code>
-            <br>
-            <code>"Turnout 2" hardware address =  SE74 base address  + ( 2 * ( SE74 head number + 1 )) + 1</code>
+                    <pre class="code">"Turnout 1" hardware address = SE74 base address + ( 2 * ( SE74 head number + 1 ))
+"Turnout 2" hardware address = SE74 base address + ( 2 * ( SE74 head number + 1 )) + 1</pre></li>
                 </ul></li>
 
             <li>Once you have updated all the settings to reflect your needs for that head,
@@ -371,35 +614,32 @@
             information.
             <p>Extending the example above, a three-head mast would require two
             additional head definitions.  If the additional heads are to be configured
-            to be the next two heads on a SE8C-mode SE74, they would be defined as
-            shown in the images below.
-            <br>
-        <img src="images/Se74CompatabilityModeSignalBHead.png" alt="Example of configuring
-             a JMRI Signal Head for a SE74 configured for SE8C-compatible signaling mode">
-
-        <img src="images/Se74CompatabilityModeSignalCHead.png" alt="Example of configuring
-             a JMRI Signal Head for a SE74 configured for SE8C-compatible signaling mode">
-
+            to be the next two heads on an SE8C-mode SE74, they would be defined as
+            shown in the images below.</p>
+            <div class="shots">
+              <figure class="shot"><img src="images/Se74CompatabilityModeSignalBHead.png" alt="Example of configuring a JMRI Signal Head for a SE74 configured for SE8C-compatible signaling mode"></figure>
+              <figure class="shot"><img src="images/Se74CompatabilityModeSignalCHead.png" alt="Example of configuring a JMRI Signal Head for a SE74 configured for SE8C-compatible signaling mode"></figure>
+            </div>
             </li>
-        </ul>
+        </ol>
 
         <p>Once you have defined your signal head(s), and you have your signaling hardware
         connected, you should verify that the JMRI Signal Heads actually control
         the signal hardware appropriately.  You may check this by verifying that the
         physical signal head is actually displaying the aspect which is shown for that
-        signal head in the Signal Heads table's "Appearance" column.
+        signal head in the Signal Heads table's "Appearance" column.</p>
 
         <p>Note that JMRI supports displaying "flashing" aspects on SE8C-mode signal
         heads, but it <em>does not</em> support the SE8C's "Flashing Aspect" feature, and
         therefore does not support the SE74's equivalent feature.  Be sure that the
-        SE74's "fourth aspect" setting specifies "Dark" as the fourth aspect.This
+        SE74's "fourth aspect" setting specifies "Dark" as the fourth aspect. This
         limitation was intentionally chosen by JMRI designers because the SE8C
         "flashing aspect" feature would only be able to support one flashing color.
         That limitation is inconsistent with many prototypical signaling systems.
         Instead, JMRI developers chose to make use of "dark" for the "fourth aspect"
         as the fourth aspect, as JMRI could then control the head's
         turnouts in appropriate patterns in order to achieve "flashing" aspects for
-        any of the head's colors.
+        any of the head's colors.</p>
 
         <h3 id="configSigMastjmri">Configuring SE74 Signal Heads on Signal Masts in JMRI</h3>
 
@@ -407,44 +647,45 @@
         then create one or more JMRI "Signal Mast"s which use those configured heads.
         Configuring JMRI Signal Mast objects is necessary for several forms of
         JMRI-controlled signaling, especially for JMRI "Signal Mast Logic"-based
-        signaling.
+        signaling.</p>
 
         <p>Creating a JMRI Signal Mast object using one or more JMRI Signal Head objects
         allows JMRI to hide any differences in Signal Head implementations at the Signal
         Head level.  That means that defining the Signal Mast is <em>independent</em>
         of the SE74's signaling mode setting - if you have configured the JMRI
         Signal Heads in a way which matches the SE74 signaling mode, then the JMRI
-        Signal Mast simply uses the Signal Heads, and "gets it right" automatically.
+        Signal Mast simply uses the Signal Heads, and "gets it right" automatically.</p>
 
         <p>The image below shows how to configure a JMRI Signal
-        Mast when the mast is controlled via JMRI "signal head" objects.
+        Mast when the mast is controlled via JMRI "signal head" objects.</p>
 
         <p>The mast being defined is a three-head Searchlight mast using the AAR-1946
         "signal system", and will be used at "East Edsel".  The specified "User
         Name" was chosen to describe the location of the mast, and is chosen to
-        included the word "Mast" to help differentiate the Signal Mast's User
+        include the word "Mast" to help differentiate the Signal Mast's User
         Name from the User Names used for the Signal Heads.  If there were any other
         masts at East Edsel which governed movement in the opposite direction, then
         it would be appropriate to include some sort of "direction" in the user name,
-        such as "E. Edsel WWD Mast", where "WWD" is an abbreviation for "WestWarD".
+        such as "E. Edsel WWD Mast", where "WWD" is an abbreviation for "WestWarD".</p>
 
         <p>The mast comprises the three signal heads - the three "SE8C-mode"
         SE74 signal heads defined above in the section on defining SE8C-mode SE74
         signal heads.  Note that if the mast were comprised instead of three "aspect-
         mode" SE74 signal heads, the mast definition would <em>not be any different</em>
-        - it would simply use the appropriate signal head "user name"s.
+        - it would simply use the appropriate signal head "user name"s.</p>
 
         <p>Also note that two "aspects" have been disabled - aspects associated with
         "Limited Speed" indications, because in this example, the trackwork at
         East Edsel does not have any route which supports the "Limited" speed, so
-        those aspects are not allowed to be displayed by this mast.
-        <br>
-        <img src="images/SignalMastExample.png" alt="A Signal Mast Example showing
-             a Signal Head Controlled Mast">
+        those aspects are not allowed to be displayed by this mast.</p>
 
-        <p>To create such a mast, the following steps are necessary:
+        <figure class="shot" style="max-width: 308px">
+          <img src="images/SignalMastExample.png" alt="A Signal Mast Example showing a Signal Head Controlled Mast">
+        </figure>
 
-        <ul>
+        <p>To create such a mast, the following steps are necessary:</p>
+
+        <ol class="steps">
             <li>Create the appropriate signal heads before creating the signal mast.</li>
             <li>Open the Signal Masts Table - via <strong>Tools&nbsp;&rArr;&nbsp;Tables&nbsp;
                 &rArr;&nbsp;Signal&nbsp;Masts</strong>.</li>
@@ -464,7 +705,7 @@
                 the 3-head signal mast is typically used as a "home" signal at an
                 "interlocking", and since most US-prototype railroads keep their
                 "home" signals lit constantly, the example leaves the checkbox
-                un-checked.
+                un-checked.</li>
             <li>Specify the applicable "Signal Heads".  Note that the top-most entry
                 corresponds to the head at the top of the mast.  The next-lower entry
                 corresponds to the next-lower head on the mast, etc., as appropriate
@@ -482,12 +723,12 @@
                 been "check-mark"ed.</li>
             <li>When satisfied with the signal mast configuration, activate the "Create"
                 button at the bottom of the "Add/Edit Signal Mast" window.</li>
-        </ul>
+        </ol>
         <p>In the example, the mast will always be "lit", because the "This mast
         may be Unlit" feature has not been enabled (has not been "check-marked").
-        This choice makes sense for the type of signaling which is being implementing
+        This choice makes sense for the type of signaling which is being implemented
         for this mast.  Other masts might make use of the
-        "Unlit" feature, perhaps for so-called "approach lighting".
+        "Unlit" feature, perhaps for so-called "approach lighting".</p>
 
         <p>Once the JMRI Signal Mast has been configured, any change to the signal
         mast's "Appearance" will cause the associated JMRI Signal Head object(s)
@@ -495,11 +736,11 @@
         for that aspect.  Any such Signal Head aspect change(s) will be propagated,
         under the JMRI "Signal Head" object's direction, to the appropriate signaling
         hardware (in this case, the SE74), so that the hardware may update
-        its outputs based on the control information which has been conveyed to it.
+        its outputs based on the control information which has been conveyed to it.</p>
         <p>This means that you can test the JMRI configuration of your SE74 hardware
             using the following techniques.  (They also apply to other signaling
-            configurations, too!)
-            <ul>
+            configurations, too!)</p>
+            <ul class="prose">
                 <li>You may test JMRI's ability to update the appropriate JMRI
                     Signal Head object(s) by changing the "Appearance" value for
                     the JMRI Signal Mast object in the JMRI Signal Masts table.
@@ -514,19 +755,19 @@
                     changes to the appropriate "aspect".</li>
             </ul>
 
-        An example of this is shown in the image below.  The "E. Edsel Mast" was
+        <p>An example of this is shown in the image below.  The "E. Edsel Mast" was
         placed on a Layout Editor panel and associated with the "Anchor Point"
         located where two different blocks met, and the icon placed "to the right
         side" of the track line, as viewed from the cab of an approaching train.
-        When the "Appearance" setting in the "Signal Masts" table for the "E. Edison
-        Mast" was changed to "Advance Approach Medium", this caused JMRI to:
+        When the "Appearance" setting in the "Signal Masts" table for the "E. Edsel
+        Mast" was changed to "Advance Approach Medium", this caused JMRI to:</p>
 
-        <ol>
+        <ol class="steps">
             <li>Update the icon on the panel to show the appropriate mast aspect:
                 Green over Yellow over Red.</li>
             <li>Propagate the appropriate "appearance" values to each of the Signal
                 Head objects associated with the mast:
-                <ul>
+                <ul class="prose">
                     <li>"E. Edsel A" head to "Green"</li>
                     <li>"E. Edsel B" head to "Yellow"</li>
                     <li>"E. Edsel C" head to "Red"</li>
@@ -535,83 +776,125 @@
                 hardware, using the mechanisms appropriate for each head and as
                 defined by the JMRI "Signal Head" definition.</li>
         </ol>
-        <img src="images/Se74MastOnPanel.png" alt="Image showing a JMRI Layout Editor panel
-             with some track, a level crossing, and a three-head signal mast
-             protecting leftward movement over the level crossing.">
-        <br>
+
+        <figure class="shot" style="max-width: 700px">
+          <img src="images/Se74MastOnPanel.png" alt="Image showing a JMRI Layout Editor panel with some track, a level crossing, and a three-head signal mast protecting leftward movement over the level crossing.">
+        </figure>
         <p>Note that any change to the "Appearance" value for an individual Signal
         Head object will propagate to the appropriate hardware, but a change of a
         JMRI Signal Head object's Appearance will not propagate to a JMRI "Signal
         Mast" object.  This is a characteristic of the implementation of the
-        "Signal Head Controlled Mast" type of JMRI Signal Mast.
+        "Signal Head Controlled Mast" type of JMRI Signal Mast.</p>
 
       <h2 id="turnouts">Controlling SE74 "turnout" outputs</h2>
       <p>JMRI may control the SE74's "turnout" outputs just like it controls any
       other Turnout - via a JMRI "Turnout" object.  In general, JMRI Turnout objects are defined
-      in the JMRI "Turnouts" table, and are discussed elsewhere.
+      in the JMRI "Turnouts" table, and are discussed elsewhere.</p>
 
       <p>JMRI's LocoNet mechanisms provide a mechanism where JMRI can "discover"
           LocoNet-connected turnouts.  That mechanism is able to discover
           SE74-related turnout objects, and will do so when the SE74 is powered and is
           connected to LocoNet when JMRI starts up with a live connection to that
-          LocoNet.
+          LocoNet.</p>
 
       <h2 id="inputs">SE74 inputs</h2>
-      <p>While the SE74's inputs may be used with JMRI, the behaviors of the SE74s
+      <p>While the SE74's inputs may be used with JMRI, the behaviors of the SE74's
           inputs, at least for SE74 firmware versions available to the date of
           this writing, are "odd".  In general, the SE74 input pin behaviors do not
           match the behaviors of any previous Digitrax product.  The SE74 "SWx" input pins
-          "sort-of" behave like the similarly-named DS64 input pins do when the DS64 is in
+          "sort-of" behave like the similarly-named DS64 input pins do when the DS64 is
           configured one way.  The "SENSx" pins "sort-of" behave like the "AUXx"
-          DS64 input pins do for other DS64 configurations.
+          DS64 input pins do for other DS64 configurations.</p>
       <p>With SE74 firmware implementations available in early 2023, the "default"
           values of SE74 OpSws 11 and 30 result in the SENSx input pins generating
           LocoNet messaging which is suitable for "general-purpose" sensor input.
           Those inputs will be reflected as four JMRI "Sensor" objects, with sensor
-          hardware addresses of:
-      <table >
-          <tr>
-              <th>&nbsp;&nbsp;Sensor&nbsp;&nbsp;</th>
-              <th>&nbsp;&nbsp;Hardware Address&nbsp;&nbsp;</th>
-          </tr>
-          <tr>
-              <td><strong>SENS1</strong></td>
-              <td><strong>hardware address = (2*(SE74 base address)) - 1</strong></td>
-          </tr>
-          <tr><td><strong>SENS2</strong></td>
-              <td><strong>hardware address = (2*(SE74 base address)) + 1</strong></td>
-          </tr>
-          <tr><td><strong>SENS3</strong></td>
-              <td><strong>hardware address = (2*(SE74 base address)) + 3</strong></td>
-          </tr>
-          <tr><td><strong>SENS4</strong></td>
-              <td><strong>hardware address = (2*(SE74 base address)) + 5</strong></td>
-          </tr>
+          hardware addresses of:</p>
+      <div class="table-wrap">
+      <table class="col-table">
+        <tr>
+          <th>Sensor</th>
+          <th>Hardware Address</th>
+        </tr>
+        <tr>
+          <td>SENS1</td>
+          <td><code>hardware address = (2*(SE74 base address)) - 1</code></td>
+        </tr>
+        <tr>
+          <td>SENS2</td>
+          <td><code>hardware address = (2*(SE74 base address)) + 1</code></td>
+        </tr>
+        <tr>
+          <td>SENS3</td>
+          <td><code>hardware address = (2*(SE74 base address)) + 3</code></td>
+        </tr>
+        <tr>
+          <td>SENS4</td>
+          <td><code>hardware address = (2*(SE74 base address)) + 5</code></td>
+        </tr>
       </table>
-        <br>
-        <p>Some examples include:
-        <table>
-          <tr>
-            <th>&nbsp;Base Address&nbsp;</th>
-            <th>&nbsp;Input&nbsp;</th>
-            <th>&nbsp;Hardware Address&nbsp;</th>
-          </tr>
-
-            <tr><td rowspan="4">253 (factory default)</td ><td>&nbsp;SENS1&nbsp;</td><td>505</td></tr>
-            <tr><td>SENS2&nbsp;</td><td>507</td></tr>
-            <tr><td>SENS3&nbsp;</td><td>509</td></tr>
-            <tr><td>SENS4&nbsp;</td><td>511</td></tr>
-
-            <tr><td rowspan="4">254</td ><td>&nbsp;SENS1&nbsp;</td><td>507</td></tr>
-            <tr><td>&nbsp;SENS2&nbsp;</td><td>508</td></tr>
-            <tr><td>&nbsp;SENS3&nbsp;</td><td>511</td></tr>
-            <tr><td>&nbsp;SENS4&nbsp;</td><td>513</td></tr>
-
-            <tr><td rowspan="4">255</td ><td>&nbsp;SENS1&nbsp;</td><td>509</td></tr>
-            <tr><td>&nbsp;SENS2&nbsp;</td><td>511</td></tr>
-            <tr><td>&nbsp;SENS3&nbsp;</td><td>513</td></tr>
-            <tr><td>&nbsp;SENS4&nbsp;</td><td>515</td></tr>
-        </table>
+      </div>
+        <p>Some examples include:</p>
+        <div class="table-wrap">
+      <table class="col-table examples">
+        <tr>
+          <th>Base Address</th>
+          <th>Input</th>
+          <th>Hardware Address</th>
+        </tr>
+        <tr class="grp">
+          <td class="ctype" rowspan="4">253 (factory default)</td>
+          <td>SENS1</td>
+          <td>505</td>
+        </tr>
+        <tr>
+          <td>SENS2</td>
+          <td>507</td>
+        </tr>
+        <tr>
+          <td>SENS3</td>
+          <td>509</td>
+        </tr>
+        <tr>
+          <td>SENS4</td>
+          <td>511</td>
+        </tr>
+        <tr class="grp">
+          <td class="ctype" rowspan="4">254</td>
+          <td>SENS1</td>
+          <td>507</td>
+        </tr>
+        <tr>
+          <td>SENS2</td>
+          <td>508</td>
+        </tr>
+        <tr>
+          <td>SENS3</td>
+          <td>511</td>
+        </tr>
+        <tr>
+          <td>SENS4</td>
+          <td>513</td>
+        </tr>
+        <tr class="grp">
+          <td class="ctype" rowspan="4">255</td>
+          <td>SENS1</td>
+          <td>509</td>
+        </tr>
+        <tr>
+          <td>SENS2</td>
+          <td>511</td>
+        </tr>
+        <tr>
+          <td>SENS3</td>
+          <td>513</td>
+        </tr>
+        <tr>
+          <td>SENS4</td>
+          <td>515</td>
+        </tr>
+      </table>
+      </div>
 
       <h2 id="routes">SE74 Routes</h2>
       <p>The SE74 provides "route" functionality, where each of 8 routes may be
@@ -619,17 +902,19 @@
           control messages to send when that trigger switch control is seen as a
           message on LocoNet.  JMRI does not have a tool for configuring the SE74's
           "routes" functionality at this time.  Instead, use the mechanisms described
-          in the SE74 manual.
+          in the SE74 manual.</p>
           <p>JMRI may <em>trigger</em> an SE74 route by sending a LocoNet switch
               control message which matches the "trigger" entry for any one of
-              the routes configured in the SE74.
+              the routes configured in the SE74.</p>
 
-      <p>LocoNet&reg; is a registered trademark of <a href="https://www.digitrax.com/">Digitrax,
+      <p class="tm">LocoNet&reg; is a registered trademark of <a href="https://www.digitrax.com/">Digitrax,
       Inc.</a></p>
+
+
       <!--#include virtual="/help/en/parts/Footer.shtml" -->
-    </div>
-    <!-- closes #mainContent-->
+    </main>
+    <!-- closes main -->
   </div>
-  <!-- closes #mBody-->
+  <!-- closes layout -->
 </body>
 </html>
