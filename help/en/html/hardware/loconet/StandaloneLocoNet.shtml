@@ -1,43 +1,318 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta name="generator" content="HTML Tidy for HTML5 for Apple macOS version 5.8.0">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>JMRI Hardware Support - Standalone LocoNet&reg;</title>
   <meta name="author" content="B. Milhaupt">
   <meta name="keywords" content=
   "Digitrax LocoNet BDL16 BDL162 BDL168 DS64 PR3 DCS100 DB150 JMRI LocoBuffer-USB LocoBuffer-II LocoBuffer FastClock">
-  <!--#include virtual="/help/en/parts/Style.shtml" -->
 
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+  <link rel="icon" href="/images/jmri.ico" type="image/png">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="/js/help.js"></script>
   <style>
-    .ctr {
-        text-align: center;
-    }
+    /* Base */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; font-family: Verdana, sans-serif; font-size: 90%; color: #1e293b; }
+    a:link { color: #554FA0; }
+    a:visited { color: #090051; }
+    a:hover { color: #7b74c8; }
+    .skipLink { position: absolute; left: -999px; width: 990px; }
 
-    table {
-        border: 3px solid;
+    /* Fixed nav bar — styles Header.shtml's markup */
+    #mainNav {
+      background: #554FA0;
+      color: white;
+      width: 100%;
+      position: fixed;
+      top: 0;
+      height: 64px;
+      z-index: 50;
+      display: flex;
+      align-items: center;
+      padding: 0 8px;
+      overflow: visible;
     }
+    .button {
+      color: white;
+      background: transparent;
+      border: none;
+      padding: 8px 14px;
+      cursor: pointer;
+      text-decoration: none;
+      white-space: nowrap;
+      font-family: inherit;
+      font-size: 0.85rem;
+      vertical-align: middle;
+    }
+    #mainNav a:link, #mainNav a:visited { color: white; text-decoration: none; }
+    .button:hover { background: rgba(255,255,255,0.12); border-radius: 6px; }
+    .inline { display: inline-flex; align-items: center; }
+    .xlarge { font-size: 1.3rem; }
+    #mainNav .floatRight { margin-left: auto; }
+    .dropdown { position: relative; }
+    .dropdown-content {
+      position: absolute;
+      top: 100%;
+      right: 0;
+      background: #3c3880;
+      min-width: 170px;
+      z-index: 100;
+      box-shadow: 0 4px 12px rgba(0,0,0,.3);
+      border-radius: 0 0 8px 8px;
+    }
+    .dropdown-menuitem {
+      display: block;
+      padding: 9px 16px;
+      color: white;
+      text-decoration: none;
+      white-space: nowrap;
+      font-size: 0.82rem;
+    }
+    .dropdown-menuitem:hover { background: rgba(255,255,255,0.12); }
+    @media (max-width: 1024px) { #hor-nav { display: none; } }
+    @media (min-width: 1025px) { #drop-nav, #show-side { display: none; } }
 
-    th {
-        border: 1px solid;
+    /* Sidebar — matches homepage and Acknowledgements page */
+    #side {
+      position: sticky;
+      top: 64px;
+      width: 220px;
+      flex-shrink: 0;
+      align-self: flex-start;
+      max-height: calc(100vh - 64px);
+      overflow-y: auto;
+      background: #fff;
+      border-right: 1px solid rgba(119,136,153,0.15);
+      box-shadow: 2px 0 12px rgba(0,0,0,0.04);
+      padding: 0 0 2rem 0;
     }
+    #side > div[style*="text-align: center"],
+    #side > div#manual {
+      background: #554FA0;
+      color: white !important;
+      font-weight: 600;
+      font-size: 0.78rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 0.65rem 1rem;
+      margin: 0;
+    }
+    #side dl { padding: 0.25rem 0.75rem 0 0.75rem; margin: 0; }
+    #side dt {
+      font-size: 0.82rem;
+      font-weight: 700;
+      margin: 0.65rem 0 0.1rem 0;
+      padding: 0;
+      color: #554FA0;
+      border: none;
+    }
+    #side dt a, #side dt a:visited { color: #554FA0 !important; font-weight: 700; }
+    #side dd {
+      font-size: 0.72rem;
+      color: #555;
+      line-height: 1.45;
+      margin: 0 0 0.35rem 0;
+      padding: 0 0 0.45rem 0;
+      border-bottom: 1px solid rgba(119,136,153,0.1);
+    }
+    #side dd a, #side dd a:visited { color: #554FA0 !important; font-weight: normal; }
+    #side h3 {
+      font-size: 0.72rem !important;
+      font-weight: 700 !important;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: #778899 !important;
+      padding: 0.85rem 0.75rem 0.25rem 0.75rem !important;
+      margin: 0 !important;
+      border: none !important;
+      background: none;
+    }
+    #side h4 {
+      font-size: 0.72rem !important;
+      color: #778899 !important;
+      font-weight: 600 !important;
+      padding: 0.35rem 0 0.1rem 0.4rem !important;
+      margin: 0 !important;
+      border: none !important;
+    }
+    #side ul { padding: 0 0 0 0.4rem; margin: 0; }
+    #side li { font-size: 0.74rem; padding: 0.12rem 0 0.12rem 0.3rem; border: none; color: #444; list-style: none; }
+    #side li a, #side li a:visited { color: #554FA0 !important; font-weight: normal; }
+    #side p { font-size: 0.72rem; color: #555; margin: 0.1rem 0 0.25rem 0; line-height: 1.4; }
 
-    td {
-        border: 1px solid;
+    /* Facelift content styles */
+    html { scroll-behavior: smooth; }
+    main h2 {
+      font-size: 1.15rem; font-weight: 800; color: #3c3880;
+      margin: 36px 0 12px; padding-bottom: 8px; border-bottom: 2px solid #e2e8f0;
+      scroll-margin-top: 80px;
     }
+    main h3 { font-size: 0.95rem; font-weight: 800; color: #554FA0; margin: 20px 0 8px; scroll-margin-top: 80px; }
+    main p, main li { font-size: 0.85rem; color: #374151; line-height: 1.7; }
+    main p { margin: 0 0 12px; }
+    main ul.prose, main ol.prose { margin: 0 0 12px; padding-left: 1.4rem; }
+    main ul.prose { list-style: disc; }
+    main ol.prose { list-style: decimal; }
+    main code { font-size: 0.8em; background: #f1f0fa; color: #3c3880; padding: 1px 5px; border-radius: 4px; }
+    .hero { background: linear-gradient(135deg, #554FA0 0%, #3c3880 100%); border-radius: 12px; padding: 32px 36px; margin-bottom: 28px; }
+    .hero h1 { color: white; font-size: 1.75rem; font-weight: 800; margin: 0 0 10px; line-height: 1.2; border: none; text-align: left; }
+    .hero h1 .fa { color: #9ACD32; margin-right: 10px; }
+    .hero p { color: rgba(255,255,255,0.88); font-size: 0.88rem; margin: 0 0 20px; line-height: 1.65; max-width: 560px; }
+    .hero p a { color: #9ACD32; }
+    .hero-pills { display: flex; gap: 8px; flex-wrap: wrap; }
+    .hero-pill {
+      border: 1.5px solid rgba(255,255,255,0.55); color: white !important; font-size: 0.78rem;
+      padding: 6px 14px; border-radius: 8px; text-decoration: none; font-weight: 500;
+      background: rgba(255,255,255,0.1);
+    }
+    .hero-pill:hover { background: rgba(255,255,255,0.22); }
+    .hero-pill.primary { background: #9ACD32; color: #3c3880 !important; font-weight: 700; border-color: #9ACD32; }
+    .callout {
+      display: flex; gap: 14px; align-items: flex-start; background: #f1f0fa;
+      border-left: 4px solid #554FA0; border-radius: 8px; padding: 16px 18px; margin-bottom: 14px;
+    }
+    .callout > .fa { color: #554FA0; font-size: 1.4rem; margin-top: 2px; }
+    .callout h2 { margin: 0 0 6px; padding: 0; border: none; font-size: 1rem; }
+    .callout p:last-child { margin-bottom: 0; }
+    .note {
+      display: flex; gap: 12px; align-items: flex-start; background: #fff8db;
+      border-left: 4px solid #e0b100; border-radius: 8px; padding: 12px 16px; font-size: 0.82rem !important;
+    }
+    .note > .fa { color: #b38b00; font-size: 1.1rem; margin-top: 3px; }
+    .card-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 12px; margin-bottom: 14px; }
+    .card {
+      border: 1px solid #e2e8f0; border-top: 4px solid #554FA0; border-radius: 10px;
+      background: #fff; padding: 14px 16px; scroll-margin-top: 80px;
+    }
+    .card h3 { margin: 0 0 8px; display: flex; align-items: center; gap: 8px; }
+    .card p, .card li { font-size: 0.8rem; }
+    .card > :last-child { margin-bottom: 0; }
+    .chip-row { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 14px; padding: 0; list-style: none; }
+    .chip-row li, a.chip {
+      display: inline-flex; align-items: center; gap: 7px; font-size: 0.78rem; color: #3c3880 !important;
+      padding: 5px 12px; border: 1px solid #e2e8f0; border-radius: 999px; background: #f8f7fd; text-decoration: none;
+    }
+    a.chip:hover { background: #f1f0fa; }
+    .chip-row .fa { color: #554FA0; }
+    .col-table { width: 100%; max-width: 680px; border-collapse: collapse; font-size: 0.8rem; margin: 4px 0 14px; }
+    .col-table th { background: #f1f0fa; color: #554FA0; font-weight: 700; padding: 7px 12px; text-align: left; border: 1px solid #e2e8f0; }
+    .col-table td { padding: 6px 12px; border: 1px solid #e2e8f0; color: #374151; vertical-align: top; }
+    .col-table td:first-child { font-weight: 700; color: #3c3880; white-space: nowrap; }
+    .col-table tr:nth-child(even) td { background: #fafafa; }
+    .steps-wrap { display: flex; gap: 24px; align-items: flex-start; flex-wrap: wrap; }
+    .steps { counter-reset: step; list-style: none; margin: 0 0 12px; padding: 0; flex: 1 1 380px; min-width: 0; }
+    .steps > li { counter-increment: step; position: relative; padding: 4px 0 14px 46px; }
+    .steps > li::before {
+      content: counter(step); position: absolute; left: 0; top: 0; width: 30px; height: 30px; border-radius: 50%;
+      background: #554FA0; color: white; font-weight: 800; font-size: 0.85rem;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .steps > li::after { content: ""; position: absolute; left: 14px; top: 34px; bottom: 4px; width: 2px; background: #e2e8f0; }
+    .steps > li:last-child::after { display: none; }
+    .shot { flex: 0 1 380px; margin: 0; }
+    .shot.sticky { position: sticky; top: 84px; }
+    .shot img { width: 100%; height: auto; border-radius: 8px; border: 1px solid #e2e8f0; box-shadow: 0 4px 18px rgba(0,0,0,0.08); display: block; }
+    .shot figcaption { font-size: 0.72rem; color: #778899; text-align: center; margin-top: 8px; }
+    @media (max-width: 900px) { .shot.sticky { position: static; } }
+    .split { display: flex; gap: 24px; align-items: flex-start; flex-wrap: wrap; }
+    .split > .split-main { flex: 1 1 380px; min-width: 0; }
+    .link-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 10px; margin-bottom: 14px; }
+    .link-card {
+      display: flex; align-items: center; gap: 10px; padding: 12px 14px; font-size: 0.82rem; font-weight: 700;
+      border: 1px solid #e2e8f0; border-left: 4px solid #554FA0; border-radius: 8px; background: #fff;
+      color: #554FA0 !important; text-decoration: none;
+    }
+    .link-card:hover { box-shadow: 0 2px 12px rgba(85,79,160,0.12); }
+    .link-card small { display: block; font-weight: 400; color: #4b5563; font-size: 0.74rem; margin-top: 2px; }
+    .topic-card {
+      display: flex; gap: 14px; align-items: flex-start; padding: 14px 16px;
+      border: 1px solid #e2e8f0; border-left: 4px solid #554FA0; border-radius: 10px;
+      background: #fff; text-decoration: none; color: inherit !important;
+    }
+    a.topic-card:hover { box-shadow: 0 2px 14px rgba(85,79,160,0.14); border-left-color: #3c3880; }
+    .topic-icon {
+      width: 40px; height: 40px; flex-shrink: 0; border-radius: 10px; display: flex; align-items: center; justify-content: center;
+      background: linear-gradient(135deg, #554FA0 0%, #3c3880 100%); color: white; font-size: 1.1rem;
+    }
+    .topic-name { font-weight: 800; color: #554FA0; font-size: 0.88rem; margin: 1px 0 4px; }
+    .topic-desc { font-size: 0.77rem !important; color: #4b5563 !important; line-height: 1.5 !important; margin: 0 !important; }
+    .diagram { background: #fff; border: 1px solid #e2e8f0; border-radius: 10px; padding: 14px 16px; margin: 0; }
+    .diagram svg { width: 100%; height: auto; display: block; }
+    .diagram figcaption { font-size: 0.72rem; color: #778899; text-align: center; margin-top: 6px; }
+    main ul.prose { margin: 4px 0 14px 20px; padding: 0 0 0 4px; }
+    main ul.prose > li { display: list-item; list-style: disc; padding: 2px 0; }
+    main ul.prose ul { margin: 4px 0 4px 18px; }
+    main ul.prose ul > li { display: list-item; list-style: circle; }
+    .ext-links { display: flex; flex-direction: column; gap: 8px; margin: 0 0 14px; }
+    .ext-link { display: flex; gap: 12px; align-items: center; padding: 10px 14px; border: 1px solid #e2e8f0; border-radius: 10px; background: #fff; font-size: 0.82rem; }
+    .ext-link > .fa { color: #554FA0; font-size: 1.05rem; width: 20px; text-align: center; flex: none; }
+    .ext-link p { margin: 0 !important; }
+    .empty { color: #94a3b8; font-style: italic; }
+    main h4 { font-size: 0.86rem; font-weight: 800; color: #3c3880; margin: 16px 0 8px; }
+    .shot { margin: 4px 0 16px; }
+    .steps .shot { margin: 10px 0 8px; }
+    .shot figcaption { text-align: left; }
+    .note { margin: 0 0 14px; }
+    .note p { margin: 0 !important; }
+    .steps p.sub { margin: 6px 0 0 !important; }
+    .steps ul.prose { margin: 6px 0 4px 20px; }
+    .modes { display: flex; flex-direction: column; border: 1px solid #e2e8f0; border-radius: 10px; overflow: hidden; margin: 0 0 16px; background: #fff; }
+    .mode { display: grid; grid-template-columns: 200px 1fr; gap: 4px 16px; padding: 10px 14px; border-top: 1px solid #eef0f4; font-size: 0.8rem; }
+    .mode:first-child { border-top: 0; }
+    .mode-name { font-weight: 800; color: #3c3880; }
+    .mode-body p { margin: 0 0 6px !important; }
+    .mode-body > :last-child { margin-bottom: 0 !important; }
+    @media (max-width: 640px) { .mode { grid-template-columns: 1fr; } }
+    .table-wrap { overflow-x: auto; margin: 0 0 16px; }
+    .table-wrap .col-table { margin: 0; max-width: none; }
+    pre.code { font-size: 0.8rem; background: #f1f0fa; color: #3c3880; border-radius: 8px; padding: 8px 14px; margin: 0 0 12px; display: inline-block; font-weight: 700; }
+    p.tm { font-size: 0.72rem; color: #64748b; }
+    nav.toc { background: #f8f7fd; border: 1px solid #e2e8f0; border-radius: 12px; padding: 14px 18px; margin: 0 0 20px; font-size: 0.8rem; }
+    nav.toc > ul { margin: 0; padding: 0; list-style: none; columns: 2 280px; column-gap: 28px; }
+    nav.toc > ul > li { break-inside: avoid; margin: 0 0 8px; }
+    nav.toc > ul > li > a { font-weight: 800; color: #3c3880; }
+    nav.toc ul ul { margin: 3px 0 0 12px; padding: 0; list-style: none; }
+    nav.toc ul ul li { padding: 1px 0; color: #64748b; }
+    main h5 { font-size: 0.8rem; font-weight: 800; color: #554FA0; margin: 14px 0 6px; }
+    .col-table.matrix { max-width: none; }
+    .col-table.matrix th { font-size: 0.72rem; }
+    .col-table.matrix td { font-weight: 400; color: #374151; white-space: normal; }
+    .col-table.matrix td:first-child { font-weight: 700; color: #3c3880; min-width: 180px; }
+    .col-table.matrix td:first-child ul.prose { margin: 4px 0 0 16px !important; font-weight: 400; }
+    .col-table.matrix tr.group th { background: #554FA0; color: #fff; font-size: 0.76rem; }
+    .col-table.matrix tr:nth-child(even) td { background: transparent; }
+    .modes.notes .mode { grid-template-columns: 60px 1fr; }
+    .modes.products .mode-body ul.prose { margin: 4px 0 8px 18px; }
+    .modes.products .mode-body ul.prose li { padding: 2px 0; }
   </style>
+  <!--#include virtual="/help/en/parts/FaceliftSidebar.shtml" -->
 </head>
 <body>
   <!--#include virtual="/help/en/parts/Header.shtml" -->
 
-  <div id="mBody">
+  <div style="display: flex; padding-top: 64px; min-height: calc(100vh - 64px);">
     <!--#include virtual="Sidebar.shtml" -->
 
-    <div id="mainContent">
-      <h1>Hardware Support: Standalone LocoNet&reg;</h1>
+    <main style="flex: 1; min-width: 0; padding: 32px 24px 48px;">
+      <div class="hero">
+        <h1 id="TopOfPage"><i class="fa fa-sitemap" aria-hidden="true"></i>Standalone LocoNet<sup style="font-size: 0.5em; line-height: 0; vertical-align: baseline; position: relative; top: -0.85em;">&reg;</sup></h1>
+        <p>Hardware Support</p>
+        <div class="hero-pills">
+          <a class="hero-pill primary" href="#generalideas">Introduction &rarr;</a>
+          <a class="hero-pill" href="#jmriconfig">JMRI configuration</a>
+          <a class="hero-pill" href="#hwconsider">Hardware</a>
+          <a class="hero-pill" href="#examples">Examples</a>
+          <a class="hero-pill" href="#references">Documentation</a>
+          <a class="hero-pill" href="Digitrax.shtml">Digitrax LocoNet</a>
+          <a class="hero-pill" href="../index.shtml">All hardware</a>
+        </div>
+      </div>
 
-      <h2>Contents</h2>
-
-      <ul>
+      <nav class="toc" aria-label="Page contents">
+        <ul>
         <li>
           <a href="#generalideas">Introduction</a>
         </li>
@@ -152,7 +427,8 @@
         <li>
           <a href="#references">Documentation</a>
         </li>
-      </ul>
+        </ul>
+      </nav>
 
       <h2 id="generalideas">Introduction</h2>
 
@@ -163,7 +439,7 @@
       <p>There are several situations where a standalone LocoNet bus is useful. Some of these
       situations are listed here:</p>
 
-      <ul>
+      <ul class="prose">
         <li>When using LocoNet peripherals with a non-LocoNet DCC command station.</li>
 
         <li>When using LocoNet peripherals with a non-DCC railroad.</li>
@@ -192,8 +468,7 @@
       <p>For JMRI to communicate with an independent LocoNet, the JMRI computer requires one
       LocoNet adapter device per independent LocoNet. Each adapter is configured on a separate JMRI
       "Connection" within the JMRI "Connections" tab settings under JMRI "Preferences". Each
-      connection should be configured following the general instructions found at the <a href=
-      "Digitrax.shtml">JMRI Hardware Guide: Digitrax DCC</a> page.</p>
+      connection should be configured following the general instructions found at the <a href="Digitrax.shtml">JMRI Hardware Guide: Digitrax DCC</a> page.</p>
 
       <p>Except as noted below for the <a href="#PR3config">PR3</a>, the JMRI connection for the
       standalone LocoNet should specify the "<code>Command Station type</code>" of
@@ -212,13 +487,14 @@
       Digitrax DB150. Some applications do not need all of the functionality provided by the
       Digitrax command station. This is where the standalone LocoNet bus is useful.</p>
 
-      <p>Different LocoNet devices require different features of LocoNet". Key LocoNet features
+      <p>Different LocoNet devices require different features of LocoNet. Key LocoNet features
       which are normally provided by a LocoNet-based command station include: "Slot management",
       "RailSync" signal, LocoNet Data signal termination, and fast clock master. The table below
       shows some LocoNet devices and their requirements.</p>
 
-      <table class="wide">
-        <tr>
+      <div class="table-wrap">
+      <table class="col-table matrix">
+        <tr class="group">
           <th colspan="5">Command Stations and Boosters</th>
         </tr>
 
@@ -230,10 +506,10 @@
           <th>Fast Clock Master</th>
         </tr>
 
-        <tr class="ctr">
+        <tr>
           <td>
             Digitrax command stations
-            <ul>
+            <ul class="prose">
               <li>DB150</li>
 
               <li>DCS100/DCS200</li>
@@ -251,15 +527,15 @@
           <td>Provides</td>
         </tr>
 
-        <tr class="ctr">
+        <tr>
           <td>
             Digitrax boosters
-            <ul>
+            <ul class="prose">
               <li>DB150</li>
 
               <li>DCS100/DCS200</li>
 
-              <li>DCS240/DSC240+</li>
+              <li>DCS240/DCS240+</li>
 
               <li>DCS210/DCS210+</li>
 
@@ -268,16 +544,13 @@
               <li>DB210/DB210Opto/DB220</li>
             </ul>
           </td>
-          <td>
-          </td>
+          <td></td>
           <td>Requires DCC signal</td>
-          <td>
-          </td>
-          <td>
-          </td>
+          <td></td>
+          <td></td>
         </tr>
 
-        <tr class="ctr">
+        <tr>
           <td>Uhlenbrock Intellibox</td>
           <td>Provides</td>
           <td>Can provide DCC signal ****</td>
@@ -285,24 +558,23 @@
           <td>?</td>
         </tr>
 
-        <tr class="ctr">
-          <td>Uhlenbrock Daisy System (Daisy<br>throttle plus Powerxx booster<br>or Daisy II Zentrale<br>)</td>
+        <tr>
+          <td>Uhlenbrock Daisy System (Daisy<br>throttle plus Powerxx booster<br>or Daisy II Zentrale)</td>
           <td>Provides</td>
           <td>Can provide a DCC signal *</td>
           <td>Provides</td>
           <td>?</td>
         </tr>
 
-        <tr class="ctr">
+        <tr>
           <td>Non-LocoNet command station</td>
-          <td>
-          </td>
+          <td></td>
           <td>Can provide DCC signal *</td>
           <td>Provides?</td>
           <td>Provides?</td>
         </tr>
 
-        <tr>
+        <tr class="group">
           <th colspan="5">Computer Interface Devices</th>
         </tr>
 
@@ -314,55 +586,48 @@
           <th>Fast Clock Master</th>
         </tr>
 
-        <tr class="ctr">
+        <tr>
           <td>Digitrax PR3 (in MS100 mode)</td>
           <td>Optional</td>
-          <td>
-          </td>
+          <td></td>
           <td>Required, can provide</td>
-          <td>
-          </td>
+          <td></td>
         </tr>
 
-        <tr class="ctr">
+        <tr>
           <td>Digitrax PR4 (in MS100 mode)</td>
           <td>Optional</td>
           <td><em>Requires DCC signal or simple power supply *****</em>
           </td>
           <td>Required, <em>cannot provide</em></td>
-          <td>
-          </td>
+          <td></td>
         </tr>
 
-        <tr class="ctr">
-          <td>RR-CirKits LocoBuffer-USB Rev N,<BR>LocoBuffer-USB Rev O, LocoBuffer-NG</td>
+        <tr>
+          <td>RR-CirKits LocoBuffer-USB Rev N,<br>LocoBuffer-USB Rev O, LocoBuffer-NG</td>
           <td>Optional</td>
           <td>Required for power **</td>
           <td>Required, <em>cannot provide</em></td>
-          <td>
-          </td>
+          <td></td>
         </tr>
 
-        <tr class="ctr">
+        <tr>
           <td>RR-CirKits LocoBuffer-II/LocoBuffer-USB</td>
           <td>Optional</td>
           <td>Required for power **</td>
           <td>Required, can provide</td>
-          <td>
-          </td>
-        </tr>
-
-        <tr class="ctr">
-          <td>LocoBuffer</td>
-          <td>Optional</td>
-          <td>
-          </td>
-          <td>Required, might provide ***</td>
-          <td>
-          </td>
+          <td></td>
         </tr>
 
         <tr>
+          <td>LocoBuffer</td>
+          <td>Optional</td>
+          <td></td>
+          <td>Required, might provide ***</td>
+          <td></td>
+        </tr>
+
+        <tr class="group">
           <th colspan="5">LocoNet Throttles</th>
         </tr>
 
@@ -374,7 +639,7 @@
           <th>Fast Clock Master</th>
         </tr>
 
-        <tr class="ctr">
+        <tr>
           <td>Digitrax DT100x/DT200x/DT300x/<br>DT400x/DT402x/DT500x/DT602x/UTx throttle</td>
           <td>Required</td>
           <td>Optional, for power</td>
@@ -382,7 +647,7 @@
           <td>Optional</td>
         </tr>
 
-        <tr>
+        <tr class="group">
           <th colspan="5">Some Other LocoNet Devices</th>
         </tr>
 
@@ -394,305 +659,240 @@
           <th>Fast Clock Master</th>
         </tr>
 
-        <tr class="ctr">
+        <tr>
           <td>Digitrax LNRP, LNRP3</td>
-          <td>
-          </td>
+          <td></td>
           <td>Requires DCC signal</td>
           <td>Required</td>
-          <td>
-          </td>
+          <td></td>
         </tr>
 
-        <tr class="ctr">
+        <tr>
           <td>Digitrax DS54/DS64/DS74/DS78V</td>
-          <td>
-          </td>
-          <td>
-          </td>
+          <td></td>
+          <td></td>
           <td>Required if connected to LocoNet</td>
-          <td>
-          </td>
+          <td></td>
         </tr>
 
-        <tr class="ctr">
+        <tr>
           <td>Digitrax BDL16/BDL162/BDL168</td>
-          <td>
-          </td>
+          <td></td>
           <td>Requires DCC signal</td>
           <td>Required, can provide</td>
-          <td>
-          </td>
+          <td></td>
         </tr>
 
-        <tr class="ctr">
+        <tr>
           <td>Digitrax BDL716</td>
-          <td>
-          </td>
+          <td></td>
           <td>Requires DCC signal</td>
           <td>Required</td>
-          <td>
-          </td>
+          <td></td>
         </tr>
 
-        <tr class="ctr">
+        <tr>
           <td>Digitrax PM4/PM42</td>
-          <td>
-          </td>
+          <td></td>
           <td>Requires DCC signal</td>
           <td>Required, can provide</td>
-          <td>
-          </td>
+          <td></td>
         </tr>
 
-        <tr class="ctr">
+        <tr>
           <td>Digitrax PM74</td>
-          <td>
-          </td>
+          <td></td>
           <td>Requires DCC signal</td>
           <td>Required</td>
-          <td>
-          </td>
+          <td></td>
         </tr>
 
-        <tr class="ctr">
+        <tr>
           <td>Digitrax SE74</td>
-          <td>
-          </td>
-          <td>
-          </td>
+          <td></td>
+          <td></td>
           <td>Required</td>
-          <td>
-          </td>
+          <td></td>
         </tr>
 
-        <tr class="ctr">
+        <tr>
           <td>Digitrax UR90/UR90X/UR91/UR92/UR92CE/UR93</td>
           <td>Required</td>
-          <td>
-          </td>
+          <td></td>
           <td>Required</td>
-          <td>
-          </td>
+          <td></td>
         </tr>
 
-        <tr class="ctr">
+        <tr>
           <td>Digitrax BXP88</td>
-          <td>
-          </td>
+          <td></td>
           <td>Requires DCC signal</td>
           <td>Required</td>
-          <td>
-          </td>
+          <td></td>
         </tr>
 
-        <tr class="ctr">
+        <tr>
           <td>Digitrax BXPA1</td>
-          <td>
-          </td>
+          <td></td>
           <td>Requires DCC signal</td>
           <td>Required</td>
-          <td>
-          </td>
+          <td></td>
         </tr>
 
-        <tr class="ctr">
+        <tr>
           <td>Digitrax LNWI</td>
           <td>Required</td>
-          <td>
-          </td>
+          <td></td>
           <td>Required</td>
-          <td>
-          </td>
+          <td></td>
         </tr>
 
-        <tr class="ctr">
+        <tr>
           <td>(DIY)LocoIO/LocoServo</td>
-          <td>
-          </td>
-          <td>
-          </td>
+          <td></td>
+          <td></td>
           <td>Required</td>
-          <td>
-          </td>
+          <td></td>
         </tr>
 
-        <tr class="ctr">
+        <tr>
           <td>Team Digital SIC24/SIC24AD/SRC8/SRC16/SC8/CSC/BLOCD8</td>
-          <td>
-          </td>
-          <td>
-          </td>
+          <td></td>
+          <td></td>
           <td>Required</td>
-          <td>
-          </td>
+          <td></td>
         </tr>
 
-        <tr class="ctr">
+        <tr>
           <td>RR-CirKits TC-64, TC-MkII</td>
-          <td>
-          </td>
+          <td></td>
           <td>Required for power **</td>
           <td>Required</td>
-          <td>
-          </td>
+          <td></td>
         </tr>
 
-        <tr class="ctr">
+        <tr>
           <td>RR-CirKits LNCP</td>
-          <td>
-          </td>
-          <td>
-          </td>
+          <td></td>
+          <td></td>
           <td>Required</td>
-          <td>
-          </td>
+          <td></td>
         </tr>
 
-        <tr class="ctr">
+        <tr>
           <td>RR-CirKits Motorman, MotorMan-II,<br>SignalMan, TowerMan, Watchman</td>
-          <td>
-          </td>
-          <td>
-          </td>
+          <td></td>
+          <td></td>
           <td>Required</td>
-          <td>
-          </td>
+          <td></td>
         </tr>
 
-        <tr class="ctr">
+        <tr>
           <td>RR-CirKits LocoNet-Terminator</td>
-          <td>
-          </td>
+          <td></td>
           <td>Can provide DC power</td>
           <td>Can provide Termination</td>
-          <td>
-          </td>
+          <td></td>
         </tr>
 
-        <tr class="ctr">
+        <tr>
           <td>RR-CirKits SSB-Gateway</td>
-          <td>
-          </td>
+          <td></td>
           <td>Can provide DC power</td>
           <td>Can provide Termination</td>
-          <td>
-          </td>
+          <td></td>
         </tr>
 
-        <tr class="ctr">
+        <tr>
           <td>CML Electronics DAC10, DAC20</td>
-          <td>
-          </td>
-          <td>
-          </td>
+          <td></td>
+          <td></td>
           <td>Required</td>
-          <td>
-          </td>
+          <td></td>
         </tr>
 
-        <tr class="ctr">
+        <tr>
           <td>CML Electronics SIGM10</td>
-          <td>
-          </td>
+          <td></td>
           <td>?</td>
           <td>Required</td>
-          <td>
-          </td>
+          <td></td>
         </tr>
 
-        <tr class="ctr">
+        <tr>
           <td>CML Electronics SIGM20, DTM30, TXC1</td>
-          <td>
-          </td>
+          <td></td>
           <td>Requires DCC Signal</td>
           <td>Required</td>
-          <td>
-          </td>
+          <td></td>
         </tr>
 
-        <tr class="ctr">
+        <tr>
           <td>CML Electronics LocoShuttle</td>
           <td>Provides Slot Management</td>
           <td>Generates RailSync</td>
           <td>Required</td>
-          <td>
-          </td>
+          <td></td>
         </tr>
 
-        <tr class="ctr">
+        <tr>
           <td>Logic Rail Technologies LocoNet Fast Clock</td>
-          <td>
-          </td>
-          <td>
-          </td>
+          <td></td>
+          <td></td>
           <td>Required</td>
           <td>Required, can provide</td>
         </tr>
 
-        <tr class="ctr">
+        <tr>
           <td>Tam Valley Depot Quad-LN, Quad-LN-S</td>
-          <td>
-          </td>
-          <td>
-          </td>
+          <td></td>
+          <td></td>
           <td>Required</td>
-          <td>
-          </td>
+          <td></td>
         </tr>
 
-        <tr class="ctr">
+        <tr>
           <td>M&ouml;llehem G&aring;rdsproduktion (MGP)<br>LocoNet Termination card</td>
-          <td>
-          </td>
+          <td></td>
           <td>Can provide DC power</td>
           <td>Can provide Termination</td>
-          <td>
-          </td>
+          <td></td>
         </tr>
 
-        <tr class="ctr">
+        <tr>
           <td>N3IX RailSync Power and Termination Board</td>
-          <td>
-          </td>
+          <td></td>
           <td>Can provide DC power</td>
           <td>Can provide Termination</td>
-          <td>
-          </td>
+          <td></td>
         </tr>
       </table>
+      </div>
 
-      <p>Notes:</p>
+      <h4 id="tablenotes">Table notes</h4>
 
-      <p>* Some circuitry may be required to generate the RailSync signals from a non-LocoNet
-      booster. See <a href="#rsfromnondtcs">RailSync from a non-Digitrax command station</a>,
-      below.</p>
-
-      <p>** LocoNet devices with an isolated LocoNet interfaces must take power from the
-      LocoNet RailSync wires to power the LocoNet side of their isolation hardware. These
-      devices may not require that the RailSync wires have a copy of the DCC track signal,
-      but they do require sufficient voltage and current. A DC power supply, as shown below
-      in <a href="#rspowersupply">RailSync power from a DC power supply</a>, is sufficient to
-      meet the power needs of the LocoBuffer-II, the LocoBuffer-USB, the LocoBuffer-USB
-      Rev-n, and the TC-64. If the RailSync wires do not provide sufficient voltage and
-      current, these devices will be unable to communicate reliably with LocoNet.</p>
-
-      <p>*** Some versions of the LocoBuffer design can provide LocoNet termination if
-      additional components are installed on the LocoBuffer board. Other versions of the
-      original LocoBuffer design do not have places for the additional components to be
-      installed. These comments do not apply to the LocoBuffer-II or LocoBuffer-USB
-      designs.</p>
-
-      <p>**** Intellibox documentation notes that only opto-isolated boosters may be
-      connected to its LocoNet connection. It is unclear whether any device using the signal
-      on the RailSync lines from the Intellibox must have opto-isolation circuitry.</p>
-
-      <p>***** PR4 devices require either a low-power copy of the DCC Track Signal or DC
-      power on the "RailSync" wires. The PR4 uses the signal on the RailSync wires to power
-      its LocoNet isolation and interface circuitry. Failure to provide sufficient power on
-      the RailSync wires will prevent the PR4 from communicating with LocoNet or result in
-      unreliable communication.  The PR4 <em>cannot</em> provide LocoNet Data Signal
-      "Termination".</p>
+      <div class="modes notes">
+        <div class="mode">
+          <div class="mode-name">*</div>
+          <div class="mode-body"><p>Some circuitry may be required to generate the RailSync signals from a non-LocoNet booster. See <a href="#rsfromnondtcs">RailSync from a non-Digitrax command station</a>, below.</p></div>
+        </div>
+        <div class="mode">
+          <div class="mode-name">**</div>
+          <div class="mode-body"><p>LocoNet devices with isolated LocoNet interfaces must take power from the LocoNet RailSync wires to power the LocoNet side of their isolation hardware. These devices may not require that the RailSync wires have a copy of the DCC track signal, but they do require sufficient voltage and current. A DC power supply, as shown below in <a href="#rspowersupply">RailSync power from a DC power supply</a>, is sufficient to meet the power needs of the LocoBuffer-II, the LocoBuffer-USB, the LocoBuffer-USB Rev-n, and the TC-64. If the RailSync wires do not provide sufficient voltage and current, these devices will be unable to communicate reliably with LocoNet.</p></div>
+        </div>
+        <div class="mode">
+          <div class="mode-name">***</div>
+          <div class="mode-body"><p>Some versions of the LocoBuffer design can provide LocoNet termination if additional components are installed on the LocoBuffer board. Other versions of the original LocoBuffer design do not have places for the additional components to be installed. These comments do not apply to the LocoBuffer-II or LocoBuffer-USB designs.</p></div>
+        </div>
+        <div class="mode">
+          <div class="mode-name">****</div>
+          <div class="mode-body"><p>Intellibox documentation notes that only opto-isolated boosters may be connected to its LocoNet connection. It is unclear whether any device using the signal on the RailSync lines from the Intellibox must have opto-isolation circuitry.</p></div>
+        </div>
+        <div class="mode">
+          <div class="mode-name">*****</div>
+          <div class="mode-body"><p>PR4 devices require either a low-power copy of the DCC Track Signal or DC power on the "RailSync" wires. The PR4 uses the signal on the RailSync wires to power its LocoNet isolation and interface circuitry. Failure to provide sufficient power on the RailSync wires will prevent the PR4 from communicating with LocoNet or result in unreliable communication. The PR4 <em>cannot</em> provide LocoNet Data Signal "Termination".</p></div>
+        </div>
+      </div>
 
       <h3 id="dataterm">LocoNet Data Signal "Termination"</h3>
 
@@ -712,140 +912,146 @@
       <h4 id="hwdataterm">Some commercial hardware which can provide LocoNet Data signal
       termination</h4>
 
-      <ul>
-        <li>
-          <strong>BDL16, BDL162, BDL168</strong>
-          <p>The instructions in the BDL16x manual includes a section on how to use the BDL168x
-          with a non-Digitrax layout. This section mentions setting one of the BDL16x boards to act
-          as a LocoNet master by properly configuring a BDL16x OpSw. Doing this can set the BDL16x
-          board to provide LocoNet Data signal termination, and to act as a LocoNet Master.</p>
+      <div class="modes products">
+        <div class="mode">
+          <div class="mode-name">BDL16, BDL162, BDL168</div>
+          <div class="mode-body">
+          <p>The instructions in the BDL16x manual include a section on how to use the BDL168x
+      with a non-Digitrax layout. This section mentions setting one of the BDL16x boards to act
+      as a LocoNet master by properly configuring a BDL16x OpSw. Doing this can set the BDL16x
+      board to provide LocoNet Data signal termination, and to act as a LocoNet Master.</p>
 
-          <p>The BDL16x board provides two ways to configure a BDL16x board to provide LocoNet Data
-          Signal Termination. One mechanism is only usable when the BDL16x is connected to a
-          LocoNet which has LocoNet Data Signal Termination from some other source, and requires
-          use of some other device to send LocoNet switch commands to the BDL16x. The other
-          mechanism does not require a functioning LocoNet.</p>
+      <p>The BDL16x board provides two ways to configure a BDL16x board to provide LocoNet Data
+      Signal Termination. One mechanism is only usable when the BDL16x is connected to a
+      LocoNet which has LocoNet Data Signal Termination from some other source, and requires
+      use of some other device to send LocoNet switch commands to the BDL16x. The other
+      mechanism does not require a functioning LocoNet.</p>
 
-          <ul>
-            <li>When using a functioning LocoNet to configure a BDL16x to provide LocoNet Data
-            Signal Termination, it is necessary to provide power to the BDL168 through its edge
-            connector, and to connect it to a functioning LocoNet. Then place the BDL16x into its
-            OpSw mode (see BDL16x documentation), and use a throttle or computer or other device to
-            send a switch command to "Close" OpSw 12. Then return the BDL16x to normal operating
-            mode (as described in the BDL16x documentation). If you will have multiple BDL16x
-            boards connected to your standalone LocoNet, or to avoid sensor address conflicts with
-            other devices which implement sensor messages, it is a good time to change the BDL16x
-            board's BDL168's Board Address (also called Board ID). Follow the instructions in the
-            BDL16x documentation for this.</li>
+      <ul class="prose">
+        <li>When using a functioning LocoNet to configure a BDL16x to provide LocoNet Data
+        Signal Termination, it is necessary to provide power to the BDL168 through its edge
+        connector, and to connect it to a functioning LocoNet. Then place the BDL16x into its
+        OpSw mode (see BDL16x documentation), and use a throttle or computer or other device to
+        send a switch command to "Close" OpSw 12. Then return the BDL16x to normal operating
+        mode (as described in the BDL16x documentation). If you will have multiple BDL16x
+        boards connected to your standalone LocoNet, or to avoid sensor address conflicts with
+        other devices which implement sensor messages, it is a good time to change the BDL16x board's Board Address (also called Board ID). Follow the instructions in the
+        BDL16x documentation for this.</li>
 
-            <li>If a functioning LocoNet is not available, use the "pushbutton" mechanism to
-            configure the BDL16x board for either "direct home" layout wiring or "common rail"
-            layout wiring, as described in BDL16x documentation. When this is done, the following
-            BDL16x OpSw values are forced:
-              <ul>
-                <li>BDL16x OpSw11 is forced to "c", which forces the BDL16x to act as a LocoNet
-                "master".</li>
+        <li>If a functioning LocoNet is not available, use the "pushbutton" mechanism to
+        configure the BDL16x board for either "direct home" layout wiring or "common rail"
+        layout wiring, as described in BDL16x documentation. When this is done, the following
+        BDL16x OpSw values are forced:
+          <ul class="prose">
+            <li>BDL16x OpSw11 is forced to "c", which forces the BDL16x to act as a LocoNet
+            "master".</li>
 
-                <li>BDL16x OpSw12 is forced to "c", which forces the BDL16x to provide LocoNet Data
-                Signal Termination.</li>
+            <li>BDL16x OpSw12 is forced to "c", which forces the BDL16x to provide LocoNet Data
+            Signal Termination.</li>
 
-                <li>Depending on which button is used with this mechanism, BDL16x OpSw1 is forced
-                either to "t" for "direct home" layout wiring or to "c" for "common rail" layout
-                wiring.</li>
-              </ul>
-            </li>
-          </ul>
-
-          <p>Once you have established a functioning standalone LocoNet, additional BDL16x boards
-          can be added. Each should have its own Board ID (Board Address) number so that BDL16x
-          sensor numbers do not overlap sensor numbers for other boards or sensor numbers used by
-          other devices on the standalone LocoNet.</p>
-        </li>
-
-        <li>
-          <p id="PR3config">The PR3 provides two different operating modes which may be useful when
-          the PR3 is used to interface to a standalone LocoNet. One useful mode provides <a href=
-          "#dataterm">LocoNet Data Signal "Termination"</a> in its MS100 mode, while the other
-          mode does not provide LocoNet Data Signal termination.</p>
-
-          <ul>
-            <li>
-              <p>For the case where the PR3 must provide <a href="#dataterm">LocoNet Data Signal
-              "Termination"</a>, and where the PR3 is connected to a suitable live power source via
-              its "Power" jack, JMRI should be configured in a way which will automatically set the
-              PR3 to its "MS100 mode with termination" mode at JMRI program start-up time. This can
-              be accomplished by configuring the JMRI connection settings for the PR3 so that the
-              "<code>Command Station type:</code>" is set to
-              <span class="wide">
-              "<code>Stand-alone LocoNet; interface device 'terminates' the LocoNet Data signal</code>"
-              </span>
-              (currently the Terminate option is not available)
-              </p>
-
-              <p>Note that this PR3 operating mode is not recommended when there is some other
-              source of "LocoNet Data Signal Termination" connected to LocoNet, and it is not
-              suitable when the PR3 is not provided suitable power via its "Power" barrel jack.</p>
-            </li>
-
-            <li>
-              <p>If, instead, the PR3 will be connected to a LocoNet where some other device
-              provides <a href="#dataterm">LocoNet Data Signal "Termination"</a>, then it is more
-              appropriate to use the PR3 in its MS100 mode <em>without</em> enabling the PR3's Data
-              signal termination feature. In this case, it is appropriate to configure the PR3
-              connection for a "<code>Command Station type:</code>" of
-                <span class="wide">
-              "<code>Stand-alone LocoNet; interface device does not 'terminate' the LocoNet
-              Data signal</code>"
-              </span>
-              (currently the Terminate option is not available)
-              </p>
-            </li>
+            <li>Depending on which button is used with this mechanism, BDL16x OpSw1 is forced
+            either to "t" for "direct home" layout wiring or to "c" for "common rail" layout
+            wiring.</li>
           </ul>
         </li>
-
-        <li>
-          <strong>LocoBuffer-II, LocoBuffer-USB (revisions before Rev N)</strong>
-          <p>See the instructions for the appropriate hardware for the required switch and/or
-          jumper settings. These devices power their LocoNet data signal termination using power
-          provided by the LocoNet RailSync wires.</p>
-        </li>
-
-        <li>
-          <strong>LocoBuffer</strong>
-          <p>Some versions of the original LocoBuffer design allow the builder to add components to
-          provide LocoNet Data signal termination. Consult your LocoBuffer documentation to
-          determine whether your hardware can provide LocoNet Data signal termination.</p>
-        </li>
-
-        <li>
-          <strong>RR-CirKits LocoNet-Terminator</strong>
-          <p>This device may be configured to provide LocoNet Data Signal termination. It may also
-          be configured to provide DC power on the RailSync wires.</p>
-        </li>
-
-        <li>
-          <strong>RR-CirKits SSB-Gateway</strong>
-          <p>This device may be configured to provide LocoNet Data Signal termination. It may also
-          be configured to provide DC power on the RailSync wires.</p>
-        </li>
-
-        <li>
-          <strong>M&ouml;llehem G&aring;rdsproduktion LocoNet Termination card</strong>
-          <p>This device may be configured to provide LocoNet Data Signal termination. It may also
-          be configured to provide DC power on the RailSync wires.</p>
-        </li>
-
-        <li>
-          <strong>N3IX RailSync Power and Termination Board</strong>
-          <p>This device may be configured to provide LocoNet Data Signal termination. It may also
-          be configured to provide external DC power on the RailSync wires for both of its LocoNet
-          connectors.  Alternatively, it may be configured to provide external DC power only to
-          one of the two LocoNet ports, allowing the device to provide an external power source in
-          cases where there is too much RailSync loading on a portion of the LocoNet and where
-          portion does not need an active RailSync signal.</p>
-        </li>
-
       </ul>
+
+      <p>Once you have established a functioning standalone LocoNet, additional BDL16x boards
+      can be added. Each should have its own Board ID (Board Address) number so that BDL16x
+      sensor numbers do not overlap sensor numbers for other boards or sensor numbers used by
+      other devices on the standalone LocoNet.</p>
+          </div>
+        </div>
+        <div class="mode">
+          <div class="mode-name">Digitrax PR3</div>
+          <div class="mode-body">
+          <p id="PR3config">The PR3 provides two different operating modes which may be useful when
+      the PR3 is used to interface to a standalone LocoNet. One useful mode provides <a href="#dataterm">LocoNet Data Signal "Termination"</a> in its MS100 mode, while the other
+      mode does not provide LocoNet Data Signal termination.</p>
+
+      <ul class="prose">
+        <li>
+          <p>For the case where the PR3 must provide <a href="#dataterm">LocoNet Data Signal
+          "Termination"</a>, and where the PR3 is connected to a suitable live power source via
+          its "Power" jack, JMRI should be configured in a way which will automatically set the
+          PR3 to its "MS100 mode with termination" mode at JMRI program start-up time. This can
+          be accomplished by configuring the JMRI connection settings for the PR3 so that the
+          "<code>Command Station type:</code>" is set to
+          <span class="wide">
+          "<code>Stand-alone LocoNet; interface device 'terminates' the LocoNet Data signal</code>"
+          </span>
+          (currently the Terminate option is not available)
+          </p>
+
+          <p>Note that this PR3 operating mode is not recommended when there is some other
+          source of "LocoNet Data Signal Termination" connected to LocoNet, and it is not
+          suitable when the PR3 is not provided suitable power via its "Power" barrel jack.</p>
+        </li>
+
+        <li>
+          <p>If, instead, the PR3 will be connected to a LocoNet where some other device
+          provides <a href="#dataterm">LocoNet Data Signal "Termination"</a>, then it is more
+          appropriate to use the PR3 in its MS100 mode <em>without</em> enabling the PR3's Data
+          signal termination feature. In this case, it is appropriate to configure the PR3
+          connection for a "<code>Command Station type:</code>" of
+            <span class="wide">
+          "<code>Stand-alone LocoNet; interface device does not 'terminate' the LocoNet
+          Data signal</code>"
+          </span>
+          (currently the Terminate option is not available)
+          </p>
+        </li>
+      </ul>
+          </div>
+        </div>
+        <div class="mode">
+          <div class="mode-name">LocoBuffer-II, LocoBuffer-USB (revisions before Rev N)</div>
+          <div class="mode-body">
+          <p>See the instructions for the appropriate hardware for the required switch and/or
+      jumper settings. These devices power their LocoNet data signal termination using power
+      provided by the LocoNet RailSync wires.</p>
+          </div>
+        </div>
+        <div class="mode">
+          <div class="mode-name">LocoBuffer</div>
+          <div class="mode-body">
+          <p>Some versions of the original LocoBuffer design allow the builder to add components to
+      provide LocoNet Data signal termination. Consult your LocoBuffer documentation to
+      determine whether your hardware can provide LocoNet Data signal termination.</p>
+          </div>
+        </div>
+        <div class="mode">
+          <div class="mode-name">RR-CirKits LocoNet-Terminator</div>
+          <div class="mode-body">
+          <p>This device may be configured to provide LocoNet Data Signal termination. It may also
+      be configured to provide DC power on the RailSync wires.</p>
+          </div>
+        </div>
+        <div class="mode">
+          <div class="mode-name">RR-CirKits SSB-Gateway</div>
+          <div class="mode-body">
+          <p>This device may be configured to provide LocoNet Data Signal termination. It may also
+      be configured to provide DC power on the RailSync wires.</p>
+          </div>
+        </div>
+        <div class="mode">
+          <div class="mode-name">M&ouml;llehem G&aring;rdsproduktion LocoNet Termination card</div>
+          <div class="mode-body">
+          <p>This device may be configured to provide LocoNet Data Signal termination. It may also
+      be configured to provide DC power on the RailSync wires.</p>
+          </div>
+        </div>
+        <div class="mode">
+          <div class="mode-name">N3IX RailSync Power and Termination Board</div>
+          <div class="mode-body">
+          <p>This device may be configured to provide LocoNet Data Signal termination. It may also
+      be configured to provide external DC power on the RailSync wires for both of its LocoNet
+      connectors.  Alternatively, it may be configured to provide external DC power only to
+      one of the two LocoNet ports, allowing the device to provide an external power source in
+      cases where there is too much RailSync loading on a portion of the LocoNet and where that portion does not need an active RailSync signal.</p>
+          </div>
+        </div>
+      </div>
 
       <h4 id="diyhwdataterm">Do-it-yourself LocoNet Data Signal Termination</h4>
 
@@ -854,16 +1060,13 @@
       provide LocoNet Data Signal termination, you must provide some other device which can provide
       that termination. Several common LocoNet devices are able to provide this function, as shown
       in the table at the beginning of this page. If you are not using any LocoNet device which can
-      provide that termination, you will need to provide it as a do-it- yourself project. Such a
+      provide that termination, you will need to provide it as a do-it-yourself project. Such a
       do-it-yourself LocoNet Data Signal Termination will typically be implemented in a way that is
       similar to the diagram here:</p>
-      <img src="images/LocoNetDataSignalTermination.png" alt=
-      "Image showing general LocoNet Data Signal Termination Diagram">
+      <figure class="shot" style="max-width: 538px"><img src="images/LocoNetDataSignalTermination.png" alt="Image showing general LocoNet Data Signal Termination Diagram"></figure>
       <p>The 15 mA current source block in the diagram above may be implemented in a wide variety
       of ways. As an example, Dick Bronson shows a circuit for a 15 mA current source that can be
-      used to provide LocoNet Data Signal termination at his <a href=
-      "https://www.rr-cirkits.com">RR-CirKits website</a> on the <a href=
-      "https://www.rr-cirkits.com/Notebook/Standalone-LocoNet.html">Notebook page for Standalone
+      used to provide LocoNet Data Signal termination at his <a href="https://www.rr-cirkits.com">RR-CirKits website</a> on the <a href="https://www.rr-cirkits.com/Notebook/Standalone-LocoNet.html">Notebook page for Standalone
       LocoNet</a>. Look for the section titled "Pull Up" which shows a circuit using two 2N2222 NPN
       transistors and two resistors. The circuit node shown as <strong>LN</strong> should be
       connected to the LocoNet "Data" pins - pins 3 and 4 (typically the red and green wires), as
@@ -887,7 +1090,7 @@
       for the "wired-or" signaling used on the LocoNet "data" wires.</p>
 
       <p>Some Digitrax documentation describes devices which can act as the LocoNet "master", and
-      other Digitrax documentation describe the "LocoNet Master" as (in part) the LocoNet device
+      other Digitrax documentation describes the "LocoNet Master" as (in part) the LocoNet device
       which provides the current source for the LocoNet data lines. So, the term "LocoNet Master"
       may sometimes imply a device which can provide the LocoNet Data signal termination.</p>
 
@@ -907,31 +1110,36 @@
       <h4 id="hwdctorailsync">Some commercial hardware which can provide DC power to the LocoNet
       RailSync wires</h4>
 
-      <ul>
-        <li>
-          <strong>RR-CirKits LocoNet-Terminator</strong>
+      <div class="modes products">
+        <div class="mode">
+          <div class="mode-name">RR-CirKits LocoNet-Terminator</div>
+          <div class="mode-body">
           <p>This device may be configured to provide DC power on the RailSync wires. It may also
-          be configured to provide LocoNet Data Signal termination.</p>
-        </li>
-
-        <li>
-          <strong>RR-CirKits SSB-Gateway</strong>
+      be configured to provide LocoNet Data Signal termination.</p>
+          </div>
+        </div>
+        <div class="mode">
+          <div class="mode-name">RR-CirKits SSB-Gateway</div>
+          <div class="mode-body">
           <p>This device may be configured to provide DC power on the RailSync wires. It may also
-          be configured to provide LocoNet Data Signal termination.</p>
-        </li>
-
-        <li>
-          <strong>M&ouml;llehem G&aring;rdsproduktion LocoNet Termination card</strong>
+      be configured to provide LocoNet Data Signal termination.</p>
+          </div>
+        </div>
+        <div class="mode">
+          <div class="mode-name">M&ouml;llehem G&aring;rdsproduktion LocoNet Termination card</div>
+          <div class="mode-body">
           <p>This device may be configured to provide DC power on the RailSync wires. It may also
-          be configured to provide LocoNet Data Signal termination.</p>
-        </li>
-
-        <li>
-          <strong>N3IX RailSync Power and Termination Board</strong>
+      be configured to provide LocoNet Data Signal termination.</p>
+          </div>
+        </div>
+        <div class="mode">
+          <div class="mode-name">N3IX RailSync Power and Termination Board</div>
+          <div class="mode-body">
           <p>Among other options, this device may be configured to provide DC power on the
-          RailSync wires. It may also be configured to provide LocoNet Data Signal termination.</p>
-
-      </ul>
+      RailSync wires. It may also be configured to provide LocoNet Data Signal termination.</p>
+          </div>
+        </div>
+      </div>
 
       <h4 id="rspowersupply">RailSync power from a DC power supply</h4>
 
@@ -939,11 +1147,10 @@
       but does <strong>not</strong> need to provide a low-power version of the DCC track signal, a
       simple power supply connected to the LocoNet RailSync and "Ground" wires is sufficient. The
       diagram below shows such a circuit.</p>
-      <img src="images/SimpleRailSyncPowerSupply.png" alt=
-      "Image showing a circuit for simple power supply for RailSync+/-">
+      <figure class="shot" style="max-width: 450px"><img src="images/SimpleRailSyncPowerSupply.png" alt="Image showing a circuit for simple power supply for RailSync+/-"></figure>
       <p>Notes:</p>
 
-      <ul>
+      <ul class="prose">
         <li>The power supply shown above must not be used to provide power to any other devices
         except via the standalone LocoNet RailSync wires. This restriction prevents the possibility
         of unintended current paths which could cause damage to the power supply, LocoNet wiring,
@@ -963,8 +1170,7 @@
       <p>Do <strong>not</strong> make any connections between the standalone LocoNet's red or green
       wires and <strong>any</strong> wire on the command station's LocoNet. Doing so would make the
       standalone LocoNet just another part of the primary LocoNet.</p>
-      <img src="images/RailSyncFromPrimaryLocoNet.jpg" alt=
-      "Image showing creation of Standalone LocoNet RailSync from primary LocoNet">
+      <figure class="shot" style="max-width: 409px"><img src="images/RailSyncFromPrimaryLocoNet.jpg" alt="Image showing creation of Standalone LocoNet RailSync from primary LocoNet"></figure>
       <p>Note that this circuit must not be used in conjunction with any other device or circuit
       which actively puts a signal on the standalone LocoNet RailSync wires.</p>
 
@@ -986,7 +1192,7 @@
       properly.</p>
 
       <p>Additionally, it may be advisable to provide some current limiting device, such as a
-      series resistor, between the booster Rail A connection the RailSync+ wire on the standalone
+      series resistor, between the booster Rail A connection and the RailSync+ wire on the standalone
       LocoNet.</p>
 
       <p>While this may be suitable for BDL168 operation, other LocoNet devices may require both a
@@ -1008,11 +1214,10 @@
       <p>NCE has recommended at least two different ways to use NCE Control Bus signals to create
       RailSync+ and RailSync- for use by Digitrax Boosters. The diagram below, based on one shown
       in an NCE document, shows what is believed to be a good way to do this.</p>
-      <img src="images/RailSyncFromNCEControlBus.png" alt=
-      "Image showing circuit to create Standalone LocoNet RailSync from NCE Control Bus Control+/-">
+      <figure class="shot" style="max-width: 450px"><img src="images/RailSyncFromNCEControlBus.png" alt="Image showing circuit to create Standalone LocoNet RailSync from NCE Control Bus Control+/-"></figure>
       <p>Notes:</p>
 
-      <ul>
+      <ul class="prose">
         <li>These types of circuits must not be used in conjunction with any other device or
         circuit which actively puts a signal on the standalone LocoNet RailSync wires.</li>
 
@@ -1032,8 +1237,7 @@
       detection with the Hornby Elite DCC system, which does not have a "ground" connection. This
       circuit creates a "pseudo-ground" from the DCC track signal which can be used as the "Ground"
       for the connection to the BDL16x.</p>
-      <img src="images/PseudoGroundForBdl16x.jpg" alt=
-      "Image showing circuit to generate a pseudo-ground from a command station without a 'ground' connection">
+      <figure class="shot" style="max-width: 428px"><img src="images/PseudoGroundForBdl16x.jpg" alt="Image showing circuit to generate a pseudo-ground from a command station without a 'ground' connection"></figure>
       <p>Note that this "pseudo-ground" should only be connected to BDL16x devices.</p>
 
       <h3 id="multipleconnections">Multiple active LocoNet connections</h3>
@@ -1085,7 +1289,7 @@
       <h4 id="routedefault">Routing LocoNet messages to a LocoNet connection based on "Default"
       settings</h4>
 
-      <p>JMRI allows the user to to configure how some of the JMRI tools route their messages to
+      <p>JMRI allows the user to configure how some of the JMRI tools route their messages to
       the various connections by default. This configuration is done via the profile's
       "Preferences", in the "Defaults" configuration tab. These settings force the JMRI tools to
       <strong>assume</strong> that certain operations will be directed to certain hardware
@@ -1166,17 +1370,14 @@
 
       <h2 id="examples">Standalone LocoNet&reg; Examples</h2>
 
-      <h3 id="isolthrdetsig">Isolating the LocoNet throttle bus from LocoNet Turnouts, Detection &
-      Signaling</h3>
+      <h3 id="isolthrdetsig">Isolating the LocoNet throttle bus from LocoNet Turnouts, Detection &amp; Signaling</h3>
 
       <p>The diagram below shows an example with a LocoNet-based command station and throttles on a
       "primary" LocoNet, and a standalone LocoNet which provides block detection, signal control,
       and control of switches. In this example, devices on the "primary" LocoNet, including
       throttles, cannot directly control switches or signals on the standalone LocoNet.</p>
 
-      <p><img src="images/ThrottleLocoNetIsolatedFromStandaloneLocoNet.jpg" alt=
-      "Image showing example of throttle LocoNet isolated from Standalone LocoNet">
-      </p>
+      <figure class="shot" style="max-width: 909px"><img src="images/ThrottleLocoNetIsolatedFromStandaloneLocoNet.jpg" alt="Image showing example of throttle LocoNet isolated from Standalone LocoNet"></figure>
 
       <p>JMRI signal control logic can interpret the LocoNet block occupancy report messages
       generated by the BDL168s, and can control signal aspects by generating appropriate LocoNet
@@ -1216,15 +1417,13 @@
       SE8C boards for driving signals, and Digitrax DS64s for controlling switches. For this
       example, one of the BDL168 boards should be configured to provide LocoNet data signal
       termination.</p>
-      <img src="images/SwitchesAndDetectionAndSignallingExample.jpg" alt=
-      "Image showing Standalone LocoNet for DS64, SE8C, BDL168 when using a non-Digitrax Command Station">
+      <figure class="shot" style="max-width: 810px"><img src="images/SwitchesAndDetectionAndSignallingExample.jpg" alt="Image showing Standalone LocoNet for DS64, SE8C, BDL168 when using a non-Digitrax Command Station"></figure>
       <p>JMRI signal control logic can interpret the LocoNet block occupancy report messages
       generated by the BDL168s, and can control signal aspects by generating appropriate LocoNet
       messages to the SE8Cs. JMRI can also control switches connected to the DS64. This type of
       connectivity may be useful when JMRI is used to implement a CTC panel.</p>
 
-      <p>The RailSync Generator block should be implemented as described in <a href=
-      "#rsfromnondtcs">RailSync from a non-Digitrax command station</a>.</p>
+      <p>The RailSync Generator block should be implemented as described in <a href="#rsfromnondtcs">RailSync from a non-Digitrax command station</a>.</p>
 
       <p>For the connectivity shown in this diagram, the DS64 should be configured to take its
       switch control messages from LocoNet instead of from its DCC track inputs. This should avoid
@@ -1247,12 +1446,10 @@
       LocoBuffer-USB requires RailSync power when it is in its LocoNet termination mode, so a
       RailSync power supply is shown.</p>
 
-      <p>The RailSync power could be supplied by a do-it-yourself supply as described in <a href=
-      "#rspowersupply">RailSync power from a DC power supply</a> above, or via a commercial device
+      <p>The RailSync power could be supplied by a do-it-yourself supply as described in <a href="#rspowersupply">RailSync power from a DC power supply</a> above, or via a commercial device
       which can supply DC power to the standalone LocoNet RailSync wires, such as the RR-CirKits
       LocoNet-Terminator or SSB-Gateway products.</p>
-      <img src="images/StandaloneLocoNetSignallingNet.jpg" alt=
-      "Image showing a Standalone LocoNet for SE8C signalling only">
+      <figure class="shot" style="max-width: 678px"><img src="images/StandaloneLocoNetSignallingNet.jpg" alt="Image showing a Standalone LocoNet for SE8C signalling only"></figure>
       <h2 id="acknowledgments">Acknowledgments</h2>
 
       <p>Among others, Elmer McKay and Dick Bronson have provided significant input to the content
@@ -1262,16 +1459,14 @@
 
       <h3>Third Party info</h3>
 
-      <p>Information and support for Digitrax products may be found at <a href=
-      "https://www.digitrax.com">the Digitrax website</a>.</p>
+      <p>Information and support for Digitrax products may be found at <a href="https://www.digitrax.com">the Digitrax website</a>.</p>
 
       <p>Information and support for the LocoBuffer-II, the LocoBuffer-USB, the LocoBuffer-USB
       Rev-N and Rev-O, the LocoBuffer-NG, the LocoNet-Terminator, the SSB-Gateway, and other
       products by RR-CirKits may be found at <a href="https://www.rr-cirkits.com/">the RR-CirKits
       website</a>.</p>
 
-      <p>Information and support for products from Team Digital may be found at <a href=
-      "http://www.teamdigital1.com/">the Team Digital website</a>.</p>
+      <p>Information and support for products from Team Digital may be found at <a href="http://www.teamdigital1.com/">the Team Digital website</a>.</p>
 
       <p>Information and support for the Logic Rail Technologies LocoNet Fast Clock may be found at
       <a href="http://www.logicrailtech.com">the Logic Rail Technologies website</a>.</p>
@@ -1279,22 +1474,22 @@
       <p>Information and support for products by CML Electronics is now provided by Sig-naTrak&reg; by
       GFB Designs at <a href="https://www.signatrak.co.uk/">the Sig-naTrak&reg; website</a>.</p>
 
-      <p>Information and support for products by Tam Valley Depot may be found at <a href=
-      "http://www.tamvalleydepot.com/">the TAM Valley Depot website</a>.</p>
+      <p>Information and support for products by Tam Valley Depot may be found at <a href="http://www.tamvalleydepot.com/">the TAM Valley Depot website</a>.</p>
 
-      <p>Information and support for products by M&ouml;llehem G&aring;rdsproduktion MGP) may be found at
+      <p>Information and support for products by M&ouml;llehem G&aring;rdsproduktion (MGP) may be found at
       <a href="http://www.mollehem.se/index.php/en/">The M&ouml;llehem G&aring;rdsproduktion website</a>.</p>
 
-      <p>Information and support for products by N3IX) may be found at
+      <p>Information and support for products by N3IX may be found at
       <a href="https://quadln.n3ix.com/">The N3IX Engineering website</a>.</p>
 
-      <p>LocoNet&reg; is a registered trademark of <a href="https://www.digitrax.com">Digitrax,
+      <p class="tm">LocoNet&reg; is a registered trademark of <a href="https://www.digitrax.com">Digitrax,
       Inc.</a></p>
+
+
       <!--#include virtual="/help/en/parts/Footer.shtml" -->
-    </div>
-    <!-- closes #mainContent-->
+    </main>
+    <!-- closes main -->
   </div>
-  <!-- closes #mBody-->
-  <script src="/js/help.js"></script>
+  <!-- closes layout -->
 </body>
 </html>
