@@ -1,45 +1,302 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta name="generator" content="HTML Tidy for HTML5 for Apple macOS version 5.8.0">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>JMRI Hardware Support - DCC-EX</title>
   <meta name="author" content="Mark Underwood,  Peter Akers">
   <meta name="keywords" content="DCC-EX EX-CommandStation java model railroad JMRI install">
-  <!--#include virtual="/help/en/parts/Style.shtml" -->
+
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+  <link rel="icon" href="/images/jmri.ico" type="image/png">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="/js/help.js"></script>
+  <style>
+    /* Base */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; font-family: Verdana, sans-serif; font-size: 90%; color: #1e293b; }
+    a:link { color: #554FA0; }
+    a:visited { color: #090051; }
+    a:hover { color: #7b74c8; }
+    .skipLink { position: absolute; left: -999px; width: 990px; }
+
+    /* Fixed nav bar — styles Header.shtml's markup */
+    #mainNav {
+      background: #554FA0;
+      color: white;
+      width: 100%;
+      position: fixed;
+      top: 0;
+      height: 64px;
+      z-index: 50;
+      display: flex;
+      align-items: center;
+      padding: 0 8px;
+      overflow: visible;
+    }
+    .button {
+      color: white;
+      background: transparent;
+      border: none;
+      padding: 8px 14px;
+      cursor: pointer;
+      text-decoration: none;
+      white-space: nowrap;
+      font-family: inherit;
+      font-size: 0.85rem;
+      vertical-align: middle;
+    }
+    #mainNav a:link, #mainNav a:visited { color: white; text-decoration: none; }
+    .button:hover { background: rgba(255,255,255,0.12); border-radius: 6px; }
+    .inline { display: inline-flex; align-items: center; }
+    .xlarge { font-size: 1.3rem; }
+    #mainNav .floatRight { margin-left: auto; }
+    .dropdown { position: relative; }
+    .dropdown-content {
+      position: absolute;
+      top: 100%;
+      right: 0;
+      background: #3c3880;
+      min-width: 170px;
+      z-index: 100;
+      box-shadow: 0 4px 12px rgba(0,0,0,.3);
+      border-radius: 0 0 8px 8px;
+    }
+    .dropdown-menuitem {
+      display: block;
+      padding: 9px 16px;
+      color: white;
+      text-decoration: none;
+      white-space: nowrap;
+      font-size: 0.82rem;
+    }
+    .dropdown-menuitem:hover { background: rgba(255,255,255,0.12); }
+    @media (max-width: 1024px) { #hor-nav { display: none; } }
+    @media (min-width: 1025px) { #drop-nav, #show-side { display: none; } }
+
+    /* Sidebar — matches homepage and Acknowledgements page */
+    #side {
+      position: sticky;
+      top: 64px;
+      width: 220px;
+      flex-shrink: 0;
+      align-self: flex-start;
+      max-height: calc(100vh - 64px);
+      overflow-y: auto;
+      background: #fff;
+      border-right: 1px solid rgba(119,136,153,0.15);
+      box-shadow: 2px 0 12px rgba(0,0,0,0.04);
+      padding: 0 0 2rem 0;
+    }
+    #side > div[style*="text-align: center"],
+    #side > div#manual {
+      background: #554FA0;
+      color: white !important;
+      font-weight: 600;
+      font-size: 0.78rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 0.65rem 1rem;
+      margin: 0;
+    }
+    #side dl { padding: 0.25rem 0.75rem 0 0.75rem; margin: 0; }
+    #side dt {
+      font-size: 0.82rem;
+      font-weight: 700;
+      margin: 0.65rem 0 0.1rem 0;
+      padding: 0;
+      color: #554FA0;
+      border: none;
+    }
+    #side dt a, #side dt a:visited { color: #554FA0 !important; font-weight: 700; }
+    #side dd {
+      font-size: 0.72rem;
+      color: #555;
+      line-height: 1.45;
+      margin: 0 0 0.35rem 0;
+      padding: 0 0 0.45rem 0;
+      border-bottom: 1px solid rgba(119,136,153,0.1);
+    }
+    #side dd a, #side dd a:visited { color: #554FA0 !important; font-weight: normal; }
+    #side h3 {
+      font-size: 0.72rem !important;
+      font-weight: 700 !important;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: #778899 !important;
+      padding: 0.85rem 0.75rem 0.25rem 0.75rem !important;
+      margin: 0 !important;
+      border: none !important;
+      background: none;
+    }
+    #side h4 {
+      font-size: 0.72rem !important;
+      color: #778899 !important;
+      font-weight: 600 !important;
+      padding: 0.35rem 0 0.1rem 0.4rem !important;
+      margin: 0 !important;
+      border: none !important;
+    }
+    #side ul { padding: 0 0 0 0.4rem; margin: 0; }
+    #side li { font-size: 0.74rem; padding: 0.12rem 0 0.12rem 0.3rem; border: none; color: #444; list-style: none; }
+    #side li a, #side li a:visited { color: #554FA0 !important; font-weight: normal; }
+    #side p { font-size: 0.72rem; color: #555; margin: 0.1rem 0 0.25rem 0; line-height: 1.4; }
+
+    /* Facelift content styles */
+    html { scroll-behavior: smooth; }
+    main h2 {
+      font-size: 1.15rem; font-weight: 800; color: #3c3880;
+      margin: 36px 0 12px; padding-bottom: 8px; border-bottom: 2px solid #e2e8f0;
+      scroll-margin-top: 80px;
+    }
+    main h3 { font-size: 0.95rem; font-weight: 800; color: #554FA0; margin: 20px 0 8px; scroll-margin-top: 80px; }
+    main p, main li { font-size: 0.85rem; color: #374151; line-height: 1.7; }
+    main p { margin: 0 0 12px; }
+    main ul.prose, main ol.prose { margin: 0 0 12px; padding-left: 1.4rem; }
+    main ul.prose { list-style: disc; }
+    main ol.prose { list-style: decimal; }
+    main code { font-size: 0.8em; background: #f1f0fa; color: #3c3880; padding: 1px 5px; border-radius: 4px; }
+    .hero { background: linear-gradient(135deg, #554FA0 0%, #3c3880 100%); border-radius: 12px; padding: 32px 36px; margin-bottom: 28px; }
+    .hero h1 { color: white; font-size: 1.75rem; font-weight: 800; margin: 0 0 10px; line-height: 1.2; border: none; text-align: left; }
+    .hero h1 .fa { color: #9ACD32; margin-right: 10px; }
+    .hero p { color: rgba(255,255,255,0.88); font-size: 0.88rem; margin: 0 0 20px; line-height: 1.65; max-width: 560px; }
+    .hero p a { color: #9ACD32; }
+    .hero-pills { display: flex; gap: 8px; flex-wrap: wrap; }
+    .hero-pill {
+      border: 1.5px solid rgba(255,255,255,0.55); color: white !important; font-size: 0.78rem;
+      padding: 6px 14px; border-radius: 8px; text-decoration: none; font-weight: 500;
+      background: rgba(255,255,255,0.1);
+    }
+    .hero-pill:hover { background: rgba(255,255,255,0.22); }
+    .hero-pill.primary { background: #9ACD32; color: #3c3880 !important; font-weight: 700; border-color: #9ACD32; }
+    .callout {
+      display: flex; gap: 14px; align-items: flex-start; background: #f1f0fa;
+      border-left: 4px solid #554FA0; border-radius: 8px; padding: 16px 18px; margin-bottom: 14px;
+    }
+    .callout > .fa { color: #554FA0; font-size: 1.4rem; margin-top: 2px; }
+    .callout h2 { margin: 0 0 6px; padding: 0; border: none; font-size: 1rem; }
+    .callout p:last-child { margin-bottom: 0; }
+    .note {
+      display: flex; gap: 12px; align-items: flex-start; background: #fff8db;
+      border-left: 4px solid #e0b100; border-radius: 8px; padding: 12px 16px; font-size: 0.82rem !important;
+    }
+    .note > .fa { color: #b38b00; font-size: 1.1rem; margin-top: 3px; }
+    .card-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 12px; margin-bottom: 14px; }
+    .card {
+      border: 1px solid #e2e8f0; border-top: 4px solid #554FA0; border-radius: 10px;
+      background: #fff; padding: 14px 16px; scroll-margin-top: 80px;
+    }
+    .card h3 { margin: 0 0 8px; display: flex; align-items: center; gap: 8px; }
+    .card p, .card li { font-size: 0.8rem; }
+    .card > :last-child { margin-bottom: 0; }
+    .chip-row { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 14px; padding: 0; list-style: none; }
+    .chip-row li, a.chip {
+      display: inline-flex; align-items: center; gap: 7px; font-size: 0.78rem; color: #3c3880 !important;
+      padding: 5px 12px; border: 1px solid #e2e8f0; border-radius: 999px; background: #f8f7fd; text-decoration: none;
+    }
+    a.chip:hover { background: #f1f0fa; }
+    .chip-row .fa { color: #554FA0; }
+    .col-table { width: 100%; max-width: 680px; border-collapse: collapse; font-size: 0.8rem; margin: 4px 0 14px; }
+    .col-table th { background: #f1f0fa; color: #554FA0; font-weight: 700; padding: 7px 12px; text-align: left; border: 1px solid #e2e8f0; }
+    .col-table td { padding: 6px 12px; border: 1px solid #e2e8f0; color: #374151; vertical-align: top; }
+    .col-table td:first-child { font-weight: 700; color: #3c3880; white-space: nowrap; }
+    .col-table tr:nth-child(even) td { background: #fafafa; }
+    .steps-wrap { display: flex; gap: 24px; align-items: flex-start; flex-wrap: wrap; }
+    .steps { counter-reset: step; list-style: none; margin: 0 0 12px; padding: 0; flex: 1 1 380px; min-width: 0; }
+    .steps > li { counter-increment: step; position: relative; padding: 4px 0 14px 46px; }
+    .steps > li::before {
+      content: counter(step); position: absolute; left: 0; top: 0; width: 30px; height: 30px; border-radius: 50%;
+      background: #554FA0; color: white; font-weight: 800; font-size: 0.85rem;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .steps > li::after { content: ""; position: absolute; left: 14px; top: 34px; bottom: 4px; width: 2px; background: #e2e8f0; }
+    .steps > li:last-child::after { display: none; }
+    .shot { flex: 0 1 380px; margin: 0; }
+    .shot.sticky { position: sticky; top: 84px; }
+    .shot img { width: 100%; height: auto; border-radius: 8px; border: 1px solid #e2e8f0; box-shadow: 0 4px 18px rgba(0,0,0,0.08); display: block; }
+    .shot figcaption { font-size: 0.72rem; color: #778899; text-align: center; margin-top: 8px; }
+    @media (max-width: 900px) { .shot.sticky { position: static; } }
+    .split { display: flex; gap: 24px; align-items: flex-start; flex-wrap: wrap; }
+    .split > .split-main { flex: 1 1 380px; min-width: 0; }
+    .link-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 10px; margin-bottom: 14px; }
+    .link-card {
+      display: flex; align-items: center; gap: 10px; padding: 12px 14px; font-size: 0.82rem; font-weight: 700;
+      border: 1px solid #e2e8f0; border-left: 4px solid #554FA0; border-radius: 8px; background: #fff;
+      color: #554FA0 !important; text-decoration: none;
+    }
+    .link-card:hover { box-shadow: 0 2px 12px rgba(85,79,160,0.12); }
+    .link-card small { display: block; font-weight: 400; color: #4b5563; font-size: 0.74rem; margin-top: 2px; }
+    .topic-card {
+      display: flex; gap: 14px; align-items: flex-start; padding: 14px 16px;
+      border: 1px solid #e2e8f0; border-left: 4px solid #554FA0; border-radius: 10px;
+      background: #fff; text-decoration: none; color: inherit !important;
+    }
+    a.topic-card:hover { box-shadow: 0 2px 14px rgba(85,79,160,0.14); border-left-color: #3c3880; }
+    .topic-icon {
+      width: 40px; height: 40px; flex-shrink: 0; border-radius: 10px; display: flex; align-items: center; justify-content: center;
+      background: linear-gradient(135deg, #554FA0 0%, #3c3880 100%); color: white; font-size: 1.1rem;
+    }
+    .topic-name { font-weight: 800; color: #554FA0; font-size: 0.88rem; margin: 1px 0 4px; }
+    .topic-desc { font-size: 0.77rem !important; color: #4b5563 !important; line-height: 1.5 !important; margin: 0 !important; }
+    .diagram { background: #fff; border: 1px solid #e2e8f0; border-radius: 10px; padding: 14px 16px; margin: 0; }
+    .diagram svg { width: 100%; height: auto; display: block; }
+    .diagram figcaption { font-size: 0.72rem; color: #778899; text-align: center; margin-top: 6px; }
+    main ul.prose { margin: 4px 0 14px 20px; padding: 0 0 0 4px; }
+    main ul.prose > li { display: list-item; list-style: disc; padding: 2px 0; }
+    main ul.prose ul { margin: 4px 0 4px 18px; }
+    main ul.prose ul > li { display: list-item; list-style: circle; }
+    .ext-links { display: flex; flex-direction: column; gap: 8px; margin: 0 0 14px; }
+    .ext-link { display: flex; gap: 12px; align-items: center; padding: 10px 14px; border: 1px solid #e2e8f0; border-radius: 10px; background: #fff; font-size: 0.82rem; }
+    .ext-link > .fa { color: #554FA0; font-size: 1.05rem; width: 20px; text-align: center; flex: none; }
+    .ext-link p { margin: 0 !important; }
+    .empty { color: #94a3b8; font-style: italic; }
+    main h4 { font-size: 0.86rem; font-weight: 800; color: #3c3880; margin: 16px 0 8px; }
+    .hero { position: relative; }
+    .hero-logo { position: absolute; top: 24px; right: 28px; width: 120px; height: auto; background: #fff; border-radius: 10px; padding: 8px; box-shadow: 0 4px 14px rgba(0,0,0,0.18); }
+    .hero:has(.hero-logo) p { max-width: min(560px, calc(100% - 150px)); }
+    @media (max-width: 760px) { .hero-logo { position: static; display: block; width: 96px; margin: 0 0 14px; } .hero:has(.hero-logo) p { max-width: none; } }
+    ul.features { columns: 2 300px; column-gap: 28px; list-style: none; margin: 4px 0 18px; padding: 14px 18px; background: #fff; border: 1px solid #e2e8f0; border-radius: 12px; }
+    ul.features > li { break-inside: avoid; position: relative; padding: 5px 0 5px 26px; font-size: 0.8rem; line-height: 1.5; }
+    ul.features > li::before { content: "\f00c"; font-family: FontAwesome; position: absolute; left: 0; top: 6px; width: 17px; height: 17px; border-radius: 50%; background: rgba(154,205,50,0.2); color: #5e8a12; font-size: 9px; line-height: 17px; text-align: center; }
+    ul.features strong { color: #3c3880; }
+    ul.subfeat { display: flex; flex-wrap: wrap; gap: 5px; list-style: none; margin: 5px 0 2px; padding: 0; }
+    ul.subfeat > li { font-size: 0.7rem; background: #f1f0fa; color: #3c3880; border-radius: 999px; padding: 2px 10px; }
+    .shot { margin: 4px 0 16px; }
+    .steps .shot { margin: 10px 0 2px; }
+    .note { margin: 0 0 14px; }
+    .note p { margin: 0 !important; }
+    .steps .note { margin: 10px 0; }
+    .steps p.sub { margin: 6px 0 0 !important; }
+    .steps ul.prose { margin: 6px 0 6px 20px; }
+    .modes { display: flex; flex-direction: column; border: 1px solid #e2e8f0; border-radius: 10px; overflow: hidden; margin: 0 0 16px; background: #fff; }
+    .mode { display: grid; grid-template-columns: 170px 1fr; gap: 4px 16px; padding: 10px 14px; border-top: 1px solid #eef0f4; font-size: 0.8rem; }
+    .mode:first-child { border-top: 0; }
+    .mode-name { font-weight: 800; color: #3c3880; }
+    .mode-body p { margin: 0 !important; }
+    @media (max-width: 640px) { .mode { grid-template-columns: 1fr; } }
+  </style>
+  <!--#include virtual="/help/en/parts/FaceliftSidebar.shtml" -->
 </head>
 <body>
   <!--#include virtual="/help/en/parts/Header.shtml" -->
 
-  <div id="mBody">
+  <div style="display: flex; padding-top: 64px; min-height: calc(100vh - 64px);">
     <!--#include virtual="Sidebar.shtml" -->
 
-    <div id="mainContent">
-      <img src="images/DCC-EX-logo.png" width="132" height="95" class="floatRight" alt="DCC-EX logo">
-      <h1>Hardware Support: EX-CommandStation (by DCC-EX)</h1>
-
-      <ul class="snav">
-        <!-- TOC -->
-
-        <li>
-          <a href="#hardware">Hardware</a>
-        </li>
-
-        <li>
-          <a href="#Limitations">Limitations</a>
-        </li>
-
-        <li>
-          <a href="#connecting">Connecting</a>
-        </li>
-
-        <li>
-          <a href="#tools">JMRI Tools</a>
-        </li>
-
-        <li>
-          <a href="#documentation">Documentation</a>
-        </li>
-      </ul>
+    <main style="flex: 1; min-width: 0; padding: 32px 24px 48px;">
+      <div class="hero">
+        <img class="hero-logo" src="images/DCC-EX-logo.png" alt="DCC-EX logo">
+        <h1 id="TopOfPage"><i class="fa fa-microchip" aria-hidden="true"></i>EX-CommandStation (by DCC-EX)</h1>
+        <p>Hardware Support</p>
+        <div class="hero-pills">
+          <a class="hero-pill primary" href="#hardware">Hardware &rarr;</a>
+          <a class="hero-pill" href="#Limitations">Limitations</a>
+          <a class="hero-pill" href="#connecting">Connecting</a>
+          <a class="hero-pill" href="#tools">JMRI Tools</a>
+          <a class="hero-pill" href="#documentation">Documentation</a>
+          <a class="hero-pill" href="../index.shtml">All hardware</a>
+        </div>
+      </div>
 
       <h2 id="overview">Overview</h2>
 
@@ -51,157 +308,135 @@
       <a href="../dccpp/index.shtml">DCC++ (deprecated)</a> for historical information about
       the original project.</p>
 
-      <p>Note: DCC-EX is a separate project from JMRI. If you have questions about building an EX-CommandStation system, operating it, etc, you should get help via their <a href="https://dcc-ex.com/">DCC-EX website</a> or their <a href=
+      <div class="note">
+        <i class="fa fa-info-circle" aria-hidden="true"></i>
+        <p><strong>Note:</strong> DCC-EX is a separate project from JMRI. If you have questions about building an EX-CommandStation system, operating it, etc., you should get help via their <a href="https://dcc-ex.com/">DCC-EX website</a> or their <a href=
         "https://discord.com/invite/y2sB4Fp">DCC-EX Discord server</a>. There's also information on the <a href="https://github.com/DCC-EX">DCC-EX GitHub repository</a> and <a href=
       "https://dcc-ex.com/">associated documentation</a>. The JMRI discussion groups can only provide limited support for EX-CommandStation itself.</p>
+      </div>
 
       <p>Features of DCC-EX CommandStation include:</p>
 
-      <ul>
+      <ul class="features">
         <li>Fully compliant with NMRA DCC standards</li>
-
         <li>2-byte and 4-byte locomotive addressing</li>
-
         <li>Simultaneous control of multiple locomotives</li>
-
         <li>128-step speed control</li>
-
         <li>Control all cab functions F0-F28</li>
-
         <li>Activate/de-activate all accessory function addresses 0-2048</li>
-
-        <li>Programming on the Programming Track</li>
-
-        <li style="list-style: none">
-          <ul>
+        <li>Programming on the Programming Track
+          <ul class="subfeat">
             <li>Write configuration variable bytes</li>
-
             <li>Set/clear specific configuration variable bits</li>
-
             <li>Read configuration variable bytes</li>
           </ul>
         </li>
-
-        <li>Programming on the Main Operations Track</li>
-
-        <li style="list-style: none">
-          <ul>
+        <li>Programming on the Main Operations Track
+          <ul class="subfeat">
             <li>Write configuration variable bytes</li>
-
             <li>Set/clear specific configuration variable bits</li>
           </ul>
         </li>
-
         <li>Control DCC turnouts and sensors</li>
-
         <li>Directly access and control Arduino IO pins for accessory functions and sensors</li>
-
         <li>Use the service track as an extension of the MAIN track when not programming to not waste track</li>
-
-        <li>DriveAway: Place a locomotive on the service track, program it, then drive it off onto the main track</li>
-
+        <li><strong>DriveAway:</strong> Place a locomotive on the service track, program it, then drive it off onto the main track</li>
         <li>Support for direct connection to the EX-CommandStation over WiFi, Serial or Bluetooth using the WiThrottle or Native DCC-EX protocols</li>
-
         <li>Support for automation using the EXRAIL feature</li>
-
       </ul>
 
       <h2 id="hardware">Supported Hardware</h2>
 
-      <h3>Command Stations</h3>
+      <h3 id="commandstations">Command Stations</h3>
 
-      <p>Currently EX-CommandStation can be built on either the Arduino Uno or Arduino Mega (recommended) platforms, with additional microprocessors being investigated. 
-      JMRI supports connection to the EX-CommandStation using either via USB or WiFi connection.</p>
+      <p>Currently EX-CommandStation can be built on either the Arduino Uno or Arduino Mega (recommended) platforms, with additional microprocessors being investigated.
+      JMRI supports connection to the EX-CommandStation using either a USB or WiFi connection.</p>
 
-      <h3>Computer Interfaces</h3>
-      Currently, four interfaces are supported:
-      <ul>
-        <li>Serial/USB: Direct connection to Arduino via a USB cable</li>
+      <h3 id="interfaces">Computer Interfaces</h3>
 
-        <li>Simulator: Simulated EX-CommandStation for off-line operation and testing.</li>
+      <p>Currently, four interfaces are supported:</p>
 
-        <li>Network: TCP/IP connection from JMRI to an EX-CommandStation with an Ethernet or WiFi Shield.</li>
-
-        <li>DCC-EX Over TCP: Remote network or client connection to a local JMRI instance connected to an EX-CommandStation</li>
-      </ul>
+      <div class="modes">
+        <div class="mode">
+          <div class="mode-name">Serial/USB</div>
+          <div class="mode-body"><p>Direct connection to Arduino via a USB cable.</p></div>
+        </div>
+        <div class="mode">
+          <div class="mode-name">Simulator</div>
+          <div class="mode-body"><p>Simulated EX-CommandStation for off-line operation and testing.</p></div>
+        </div>
+        <div class="mode">
+          <div class="mode-name">Network</div>
+          <div class="mode-body"><p>TCP/IP connection from JMRI to an EX-CommandStation with an Ethernet or WiFi Shield.</p></div>
+        </div>
+        <div class="mode">
+          <div class="mode-name">DCC-EX Over TCP</div>
+          <div class="mode-body"><p>Remote network or client connection to a local JMRI instance connected to an EX-CommandStation.</p></div>
+        </div>
+      </div>
 
       <h4>Simulator</h4>
 
-      <p>To use the Simulator, simply choose that option in the JMRI Preferences. Note that some features do not work in the Simulator. 
+      <p>To use the Simulator, simply choose that option in the JMRI Preferences. Note that some features do not work in the Simulator.
       For example, the Simulator does not (yet) support assigning, storing, and remembering Sensor and Turnout assignments. The Simulator interface
       is functional enough to keep JMRI "happy" while working on offline projects such as Operations or Panel and Logix design, but is not intended to be a full-fledged EX-CommandStation Emulator.</p>
 
       <h4>DCC-EX Over TCP</h4>
 
-      <p>For the DCC-EX Over TCP connection, a host computer must be connected to the EX-CommandStation over a Serial or Network connection (or a simulator). This host computer then runs the DCC-EX Over TCP Server. 
-      A remote computer (or several remote computers) can then use the DCC-EX Over TCP (Server) interface to remotely access and control the EX-CommandStation.<br />
-      Also, clients capable of using the DCC-EX protocol (such as EngineDriver) can connect to this server and thence to the DCC-EX command station. The DCC-EX protocol supports additional client features not supported 
+      <p>For the DCC-EX Over TCP connection, a host computer must be connected to the EX-CommandStation over a Serial or Network connection (or a simulator). This host computer then runs the DCC-EX Over TCP Server.
+      A remote computer (or several remote computers) can then use the DCC-EX Over TCP (Server) interface to remotely access and control the EX-CommandStation.</p>
+
+      <p>Also, clients capable of using the DCC-EX protocol (such as EngineDriver) can connect to this server and thence to the DCC-EX command station. The DCC-EX protocol supports additional client features not supported
       by WiThrottle Server.</p>
 
       <h2 id="Limitations">Limitations</h2>
 
-      <div class="list">
-        <dl>
-          <dt class="left">JMRI</dt>
-
-          <dd class="first">
-            <p>EX-CommandStation is under constant development, so it is recommended that you use the current Production version of EX-CommandStation for best results with JMRI. The newest features may require using the Devel version of EX-CommandStation..</p>
-          </dd>
-        </dl>
+      <div class="note">
+        <i class="fa fa-exclamation-triangle" aria-hidden="true"></i>
+        <p><strong>JMRI:</strong> EX-CommandStation is under constant development, so it is recommended that you use the current Production version of EX-CommandStation for best results with JMRI. The newest features may require using the Devel version of EX-CommandStation.</p>
       </div>
 
       <h2 id="connecting">Connecting</h2>
 
-      <h3>Configuring an Arduino for use as an EX-CommandStation</h3>
+      <h3 id="configuring">Configuring an Arduino for use as an EX-CommandStation</h3>
 
       <p>In order to use an Arduino as an EX-CommandStation, you must first assemble the device and download the EX-CommandStation firmware to it. Please follow the <a href=
       "#documentation">instructions linked below under Other Info</a>.</p>
 
-      <h3>Connecting to an EX-CommandStation via USB</h3>
+      <h3 id="usb">Connecting to an EX-CommandStation via USB</h3>
 
-      <ol>
-        <li>To connect your computer to an EX-CommandStation, first install the appropriate drivers.</li>
-
-        <li style="list-style: none">
-          <ul>
-            <li>For the EX-CommandStation with JMRI, you may need to install a device driver on your computer. Please refer to the <a href="https://www.arduino.cc/en/Guide/HomePage"> Arduino Getting Started pages</a> for instructions.
-              <ul>
-                <li>
-                  <a href="https://www.arduino.cc/en/Guide/Windows">Windows</a> (See <strong>Step
-                  4</strong>)
-                </li>
-
-                <li>Mac: No drivers should be required</li>
-
-                <li>
-                  <a href="https://playground.arduino.cc/Learning/Linux/">Linux</a>
-                </li>
-              </ul>
-            </li>
+      <ol class="steps">
+        <li>To connect your computer to an EX-CommandStation, first install the appropriate drivers.
+          <p class="sub">For the EX-CommandStation with JMRI, you may need to install a device driver on your computer. Please refer to the <a href="https://www.arduino.cc/en/Guide/HomePage"> Arduino Getting Started pages</a> for instructions.</p>
+          <ul class="prose">
+            <li><a href="https://www.arduino.cc/en/Guide/Windows">Windows</a> (See <strong>Step 4</strong>)</li>
+            <li>Mac: No drivers should be required</li>
+            <li><a href="https://playground.arduino.cc/Learning/Linux/">Linux</a></li>
           </ul>
-
-          <p><strong>Note:</strong> If you have already installed the Arduino IDE software, the device drivers should already be installed.</p>
-
-          <p>When the device drivers are installed, connect the Arduino with EX-CommandStation to your computer using a standard USB cable.</p>
+          <div class="note">
+            <i class="fa fa-lightbulb-o" aria-hidden="true"></i>
+            <p><strong>Note:</strong> If you have already installed the Arduino IDE software, the device drivers should already be installed.</p>
+          </div>
+          <p class="sub">When the device drivers are installed, connect the Arduino with EX-CommandStation to your computer using a standard USB cable.</p>
         </li>
 
-        <li>Once the drivers are installed, you are ready to configure JMRI. Start one of the JMRI-based programs, Then go to the preferences panel. This opens automatically the first time a program is run, or you can select it from the "Edit" menu.</li>
+        <li>Once the drivers are installed, you are ready to configure JMRI. Start one of the JMRI-based programs, then go to the preferences panel. This opens automatically the first time a program is run, or you can select it from the "Edit" menu.</li>
 
         <li>Select "DCC-EX" from the top selection box ("System Manufacturer").</li>
 
-        <li>Select "DCC-EX Serial Port" from the second selection box ("System Connection")</li>
+        <li>Select "DCC-EX Serial Port" from the second selection box ("System Connection").</li>
 
-        <li>Select the appropriate USB/Serial port from the third selection box ("Serial Port")</li>
+        <li>Select the appropriate USB/Serial port from the third selection box ("Serial Port").</li>
 
         <li>Click "Save". You'll be asked if it's OK for the program to quit, click "Yes".</li>
 
         <li>Restart the program. You should be up and running.</li>
       </ol>
 
-      <h3>Connecting to an EX-CommandStation using Network</h3>
+      <h3 id="network">Connecting to an EX-CommandStation using Network</h3>
 
-      <ol>
-        <li>First, connect the EX-CommandStation to wired or WiFi network and record the IP Address and Port number. You may need to connect the Arduino to a host computer temporarily and use the Arduino Serial Monitor to get this information.</li>
+      <ol class="steps">
+        <li>First, connect the EX-CommandStation to a wired or WiFi network and record the IP Address and Port number. You may need to connect the Arduino to a host computer temporarily and use the Arduino Serial Monitor to get this information.</li>
 
         <li>Now you are ready to configure JMRI. Start one of the JMRI-based programs, then go to the Preferences panel. This opens automatically the first time a JMRI program is run, or you can select it from the "Edit" menu (from the Application menu on OS X).</li>
 
@@ -210,23 +445,22 @@
         <li>Select "DCC-EX Ethernet" from the second selection box ("System Connection").</li>
 
         <li>Input the IP Address or Host Name of the EX-CommandStation.</li>
-        
-        <li>Check the "Additional Connection Settings" and verify that the Port is set to "2560" (DCC-EX default)</li>
+
+        <li>Check the "Additional Connection Settings" and verify that the Port is set to "2560" (DCC-EX default).</li>
 
         <li>Click "Save". You'll be prompted to Restart, click "Restart".</li>
-
       </ol>
 
-      <h3>Connecting a 2nd JMRI instance to an EX-CommandStation using DCC-EX Over TCP</h3>
+      <h3 id="overtcp-jmri">Connecting a 2nd JMRI instance to an EX-CommandStation using DCC-EX Over TCP</h3>
 
-      <ol>
+      <ol class="steps">
         <li>First, connect the EX-CommandStation to the host computer via the Serial or Network interface as described above.</li>
 
         <li>On the host computer select "Load DCC-EX Over TCP Server" from the DCC-EX Menu. Check the settings, then press the "Start Server" button. If you want the server to automatically start when JMRI is launched, click the checkbox provided.</li>
 
         <li>The Host computer must be running with the EX-CommandStation active before launching the Client computer.</li>
 
-        <li>On the client computer, launch JMRI on the Client computer.</li>
+        <li>On the client computer, launch JMRI.</li>
 
         <li>In the Connection Preferences, select DCC-EX as the System Manufacturer.</li>
 
@@ -239,29 +473,28 @@
 
       <p>Once both the Host and Client instances of JMRI are configured, you can use the Client JMRI just the same as if it were directly connected to the EX-CommandStation. The client JMRI instance can be on the same computer, in the same house, or across the country from the host.</p>
 
-      <h3>Connecting a client device to an EX-CommandStation using DCC-EX Over TCP</h3>
+      <h3 id="overtcp-client">Connecting a client device to an EX-CommandStation using DCC-EX Over TCP</h3>
 
-      <ol>
+      <ol class="steps">
         <li>First, connect the EX-CommandStation to the host computer via the Serial or Network interface as described above.</li>
 
         <li>On the host computer select "Load DCC-EX Over TCP Server" from the DCC-EX Menu. Check the settings, then press the "Start Server" button. If you want the server to automatically start when JMRI is launched, click the checkbox provided.</li>
 
         <li>The Host computer must be running with the EX-CommandStation active before launching the Client computer.</li>
 
-        <li>On the client device, launch an app such as EngineDriver or EX-Toolbox which support the DCC-EX protocol.</li>
+        <li>On the client device, launch an app such as EngineDriver or EX-Toolbox which supports the DCC-EX protocol.</li>
 
-        <li>For EngineDriver, enable the "Use native DCC-EX commands".</li>
+        <li>For EngineDriver, enable the "Use native DCC-EX commands" option.</li>
 
         <li>Connect the app to the server using the server IP and the port shown in the DCCppOverTCP server window.</li>
-
       </ol>
 
       <p>Once both the Host and Client instances of JMRI are configured, you can use the Client JMRI just the same as if it were directly connected to the EX-CommandStation. The client JMRI instance can be on the same computer, in the same house, or across the country from the host.</p>
 
-      <h3>Connecting to the DCC-EX Simulator</h3>
+      <h3 id="simulator">Connecting to the DCC-EX Simulator</h3>
 
-      <ol>
-        <li>Start one of the JMRI-based programs, Then go to the preferences panel. This opens automatically the first time a program is run, or you can select it from the "Edit" menu.</li>
+      <ol class="steps">
+        <li>Start one of the JMRI-based programs, then go to the preferences panel. This opens automatically the first time a program is run, or you can select it from the "Edit" menu.</li>
 
         <li>Select "DCC-EX Simulator" from the top selection box. There are no additional configuration steps required to use the DCC-EX Simulator.</li>
 
@@ -271,103 +504,96 @@
       </ol>
 
       <h2 id="tools">JMRI DCC-EX Tools</h2>
-      <img src="images/dcc-ex_Menu.png" width="270" height="211" class="floatRight" alt="DCC-EX menu">
+
       <p>The DCC-EX menu contains 8 tools:</p>
 
-      <ul>
+      <ul class="chip-row">
         <li><a href="#monitor">DCC-EX Traffic Monitor</a></li>
-
         <li><a href="#send">Send DCC-EX Command</a></li>
-
         <li><a href="#config">Configure Base Station</a></li>
-
         <li><a href="#lcd">Open DCC-EX Virtual LCD</a></li>
-
         <li><a href="#exrail">EXRAIL Automations</a></li>
-
         <li><a href="#meter">Voltage / Current Meter</a></li>
-
         <li><a href="#roster">Roster Export to DCC-EX</a></li>
-
         <li><a href="#tcp">Load DCC-EX over TCP Server</a></li>
       </ul>
+
+      <figure class="shot" style="max-width: 270px"><img src="images/dcc-ex_Menu.png" alt="DCC-EX menu"></figure>
 
       <h3 id="monitor">DCC-EX Traffic Monitor</h3>
       <p>Shows all commands and replies passing between JMRI and the EX-CommandStation in
       real time. Useful for troubleshooting.</p>
-      <img src="images/dcc-ex_TrafficMonitor.png" width="843" height="414" alt="DCC-EX Traffic Monitor">
+
+      <figure class="shot" style="max-width: 843px"><img src="images/dcc-ex_TrafficMonitor.png" alt="DCC-EX Traffic Monitor"></figure>
 
       <h3 id="send">Send DCC-EX Command</h3>
       <p>Lets you type and send a raw DCC-EX command directly to the CommandStation.
       Enter the command without the surrounding &lt;&hellip;&gt; brackets.</p>
-      <img src="images/dcc-ex_SendCommand.png" width="459" height="216" alt="Send DCC-EX Command">
+
+      <figure class="shot" style="max-width: 459px"><img src="images/dcc-ex_SendCommand.png" alt="Send DCC-EX Command"></figure>
 
       <h3 id="config">Configure Base Station</h3>
       <p>Shows the CommandStation's defined sensors, turnouts, and outputs in tabbed tables.
       Displays the firmware version at the top of the window.</p>
-      <img src="images/dcc-ex_ConfigureBaseStation.png" width="629" height="351" alt="Configure Base Station">
+
+      <figure class="shot" style="max-width: 629px"><img src="images/dcc-ex_ConfigureBaseStation.png" alt="Configure Base Station"></figure>
 
       <h3 id="lcd">Open DCC-EX Virtual LCD</h3>
       <p>Mirrors the OLED display(s) on the EX-CommandStation in a JMRI window,
       showing the same status text the physical display shows.</p>
-      <img src="images/dcc-ex_VirtualLCD.png" width="370" height="270" alt="DCC-EX Virtual LCD">
+
+      <figure class="shot" style="max-width: 370px"><img src="images/dcc-ex_VirtualLCD.png" alt="DCC-EX Virtual LCD"></figure>
 
       <h3 id="exrail">EXRAIL Automations</h3>
       <p>Lists the Routes and Automations defined on your EX-CommandStation and lets you
       trigger them from JMRI. Each entry has a trigger button; active entries show it
       pressed, disabled entries gray it out.</p>
-      <img src="images/dcc-ex_ExrailAutomations.png" width="625" height="471" alt="DCC-EX EXRAIL Automations window">
+
+      <figure class="shot" style="max-width: 625px"><img src="images/dcc-ex_ExrailAutomations.png" alt="DCC-EX EXRAIL Automations window"></figure>
 
       <h3 id="meter">Voltage / Current Meter</h3>
       <p>Displays live track voltage and current readings reported by the CommandStation.</p>
-      <img src="images/dcc-ex_VoltageCurrentMeter.png" width="505" height="282" alt="Voltage/Current Meter">
+
+      <figure class="shot" style="max-width: 505px"><img src="images/dcc-ex_VoltageCurrentMeter.png" alt="Voltage/Current Meter"></figure>
 
       <h3 id="roster">Roster Export to DCC-EX</h3>
       <p>Generates <code>ROSTER()</code> macro lines for all JMRI roster entries, ready to
       paste into your EX-CommandStation's <code>myAutomation.h</code>.</p>
-      <img src="images/dcc-ex_RosterExport.png" width="683" height="269" alt="Roster Export to DCC-EX">
+
+      <figure class="shot" style="max-width: 683px"><img src="images/dcc-ex_RosterExport.png" alt="Roster Export to DCC-EX"></figure>
 
       <h3 id="tcp">Load DCC-EX over TCP Server</h3>
       <p>Starts a TCP server that lets other DCC-EX clients connect to the CommandStation
       through JMRI over the network.</p>
-      <img src="images/dcc-ex_OverTcpServer.png" width="547" height="215" alt="DCC-EX over TCP Server">
+
+      <figure class="shot" style="max-width: 547px"><img src="images/dcc-ex_OverTcpServer.png" alt="DCC-EX over TCP Server"></figure>
+
       <h2 id="documentation">Documentation</h2>
 
       <h3>JMRI Help</h3>
 
       <p>Additional documentation will be provided on other pages linked here:</p>
 
-      <ul>
-        <li>
-          <a href="Sensors.shtml">Configuring Sensors</a>
-        </li>
+      <div class="ext-links">
+        <div class="ext-link"><i class="fa fa-book" aria-hidden="true"></i><p><a href="Sensors.shtml">Configuring Sensors</a></p></div>
+        <div class="ext-link"><i class="fa fa-book" aria-hidden="true"></i><p><a href="Turnouts.shtml">Configuring Turnouts and Outputs</a></p></div>
+      </div>
 
-        <li>
-          <a href="Turnouts.shtml">Configuring Turnouts and Outputs</a>
-        </li>
-      </ul>
+      <h3 id="thirdparty">Third Party info</h3>
 
-      <h3>Third Party info</h3>
-      For more information on how to construct and program a DCC-EX EX-CommandStation, refer to the following:
-      <ul>
+      <p>For more information on how to construct and program a DCC-EX EX-CommandStation, refer to the following:</p>
 
-        <li>
-          <a href="https://dcc-ex.com/begin/what-to-know.html">EX-CommandStation - Getting Started</a>
-        </li>
+      <div class="ext-links">
+        <div class="ext-link"><i class="fa fa-external-link" aria-hidden="true"></i><p><a href="https://dcc-ex.com/begin/what-to-know.html">EX-CommandStation - Getting Started</a></p></div>
+        <div class="ext-link"><i class="fa fa-external-link" aria-hidden="true"></i><p><a href="https://www.arduino.cc/">Arduino Project Site</a></p></div>
+        <div class="ext-link"><i class="fa fa-external-link" aria-hidden="true"></i><p><a href="https://www.sparkfun.com/">Sparkfun</a> - one of many places to acquire hardware</p></div>
+      </div>
 
-        <li>
-          <a href="https://www.arduino.cc/">Arduino Project Site</a>
-        </li>
 
-        <li>
-          <a href="https://www.sparkfun.com/">Sparkfun</a> - one of many places to acquire hardware
-        </li>
-      </ul>
       <!--#include virtual="/help/en/parts/Footer.shtml" -->
-    </div>
-    <!-- closes #mainContent-->
+    </main>
+    <!-- closes main -->
   </div>
-  <!-- closes #mBody-->
-  <script src="/js/help.js"></script>
+  <!-- closes layout -->
 </body>
 </html>
