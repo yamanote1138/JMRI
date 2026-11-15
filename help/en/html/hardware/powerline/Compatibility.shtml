@@ -1,234 +1,428 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta name="generator" content="HTML Tidy for HTML5 for Apple macOS version 5.8.0">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>JMRI Hardware Support - Powerline - Adapter Compatibility</title>
-  <!--#include virtual="/help/en/parts/Style.shtml" -->
+
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+  <link rel="icon" href="/images/jmri.ico" type="image/png">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="/js/help.js"></script>
+  <style>
+    /* Base */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; font-family: Verdana, sans-serif; font-size: 90%; color: #1e293b; }
+    a:link { color: #554FA0; }
+    a:visited { color: #090051; }
+    a:hover { color: #7b74c8; }
+    .skipLink { position: absolute; left: -999px; width: 990px; }
+
+    /* Fixed nav bar — styles Header.shtml's markup */
+    #mainNav {
+      background: #554FA0;
+      color: white;
+      width: 100%;
+      position: fixed;
+      top: 0;
+      height: 64px;
+      z-index: 50;
+      display: flex;
+      align-items: center;
+      padding: 0 8px;
+      overflow: visible;
+    }
+    .button {
+      color: white;
+      background: transparent;
+      border: none;
+      padding: 8px 14px;
+      cursor: pointer;
+      text-decoration: none;
+      white-space: nowrap;
+      font-family: inherit;
+      font-size: 0.85rem;
+      vertical-align: middle;
+    }
+    #mainNav a:link, #mainNav a:visited { color: white; text-decoration: none; }
+    .button:hover { background: rgba(255,255,255,0.12); border-radius: 6px; }
+    .inline { display: inline-flex; align-items: center; }
+    .xlarge { font-size: 1.3rem; }
+    #mainNav .floatRight { margin-left: auto; }
+    .dropdown { position: relative; }
+    .dropdown-content {
+      position: absolute;
+      top: 100%;
+      right: 0;
+      background: #3c3880;
+      min-width: 170px;
+      z-index: 100;
+      box-shadow: 0 4px 12px rgba(0,0,0,.3);
+      border-radius: 0 0 8px 8px;
+    }
+    .dropdown-menuitem {
+      display: block;
+      padding: 9px 16px;
+      color: white;
+      text-decoration: none;
+      white-space: nowrap;
+      font-size: 0.82rem;
+    }
+    .dropdown-menuitem:hover { background: rgba(255,255,255,0.12); }
+    @media (max-width: 1024px) { #hor-nav { display: none; } }
+    @media (min-width: 1025px) { #drop-nav, #show-side { display: none; } }
+
+    /* Sidebar — matches homepage and Acknowledgements page */
+    #side {
+      position: sticky;
+      top: 64px;
+      width: 220px;
+      flex-shrink: 0;
+      align-self: flex-start;
+      max-height: calc(100vh - 64px);
+      overflow-y: auto;
+      background: #fff;
+      border-right: 1px solid rgba(119,136,153,0.15);
+      box-shadow: 2px 0 12px rgba(0,0,0,0.04);
+      padding: 0 0 2rem 0;
+    }
+    #side > div[style*="text-align: center"],
+    #side > div#manual {
+      background: #554FA0;
+      color: white !important;
+      font-weight: 600;
+      font-size: 0.78rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 0.65rem 1rem;
+      margin: 0;
+    }
+    #side dl { padding: 0.25rem 0.75rem 0 0.75rem; margin: 0; }
+    #side dt {
+      font-size: 0.82rem;
+      font-weight: 700;
+      margin: 0.65rem 0 0.1rem 0;
+      padding: 0;
+      color: #554FA0;
+      border: none;
+    }
+    #side dt a, #side dt a:visited { color: #554FA0 !important; font-weight: 700; }
+    #side dd {
+      font-size: 0.72rem;
+      color: #555;
+      line-height: 1.45;
+      margin: 0 0 0.35rem 0;
+      padding: 0 0 0.45rem 0;
+      border-bottom: 1px solid rgba(119,136,153,0.1);
+    }
+    #side dd a, #side dd a:visited { color: #554FA0 !important; font-weight: normal; }
+    #side h3 {
+      font-size: 0.72rem !important;
+      font-weight: 700 !important;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: #778899 !important;
+      padding: 0.85rem 0.75rem 0.25rem 0.75rem !important;
+      margin: 0 !important;
+      border: none !important;
+      background: none;
+    }
+    #side h4 {
+      font-size: 0.72rem !important;
+      color: #778899 !important;
+      font-weight: 600 !important;
+      padding: 0.35rem 0 0.1rem 0.4rem !important;
+      margin: 0 !important;
+      border: none !important;
+    }
+    #side ul { padding: 0 0 0 0.4rem; margin: 0; }
+    #side li { font-size: 0.74rem; padding: 0.12rem 0 0.12rem 0.3rem; border: none; color: #444; list-style: none; }
+    #side li a, #side li a:visited { color: #554FA0 !important; font-weight: normal; }
+    #side p { font-size: 0.72rem; color: #555; margin: 0.1rem 0 0.25rem 0; line-height: 1.4; }
+
+    /* Facelift content styles */
+    html { scroll-behavior: smooth; }
+    main h2 {
+      font-size: 1.15rem; font-weight: 800; color: #3c3880;
+      margin: 36px 0 12px; padding-bottom: 8px; border-bottom: 2px solid #e2e8f0;
+      scroll-margin-top: 80px;
+    }
+    main h3 { font-size: 0.95rem; font-weight: 800; color: #554FA0; margin: 20px 0 8px; scroll-margin-top: 80px; }
+    main p, main li { font-size: 0.85rem; color: #374151; line-height: 1.7; }
+    main p { margin: 0 0 12px; }
+    main ul.prose, main ol.prose { margin: 0 0 12px; padding-left: 1.4rem; }
+    main ul.prose { list-style: disc; }
+    main ol.prose { list-style: decimal; }
+    main code { font-size: 0.8em; background: #f1f0fa; color: #3c3880; padding: 1px 5px; border-radius: 4px; }
+    .hero { background: linear-gradient(135deg, #554FA0 0%, #3c3880 100%); border-radius: 12px; padding: 32px 36px; margin-bottom: 28px; }
+    .hero h1 { color: white; font-size: 1.75rem; font-weight: 800; margin: 0 0 10px; line-height: 1.2; border: none; text-align: left; }
+    .hero h1 .fa { color: #9ACD32; margin-right: 10px; }
+    .hero p { color: rgba(255,255,255,0.88); font-size: 0.88rem; margin: 0 0 20px; line-height: 1.65; max-width: 560px; }
+    .hero p a { color: #9ACD32; }
+    .hero-pills { display: flex; gap: 8px; flex-wrap: wrap; }
+    .hero-pill {
+      border: 1.5px solid rgba(255,255,255,0.55); color: white !important; font-size: 0.78rem;
+      padding: 6px 14px; border-radius: 8px; text-decoration: none; font-weight: 500;
+      background: rgba(255,255,255,0.1);
+    }
+    .hero-pill:hover { background: rgba(255,255,255,0.22); }
+    .hero-pill.primary { background: #9ACD32; color: #3c3880 !important; font-weight: 700; border-color: #9ACD32; }
+    .callout {
+      display: flex; gap: 14px; align-items: flex-start; background: #f1f0fa;
+      border-left: 4px solid #554FA0; border-radius: 8px; padding: 16px 18px; margin-bottom: 14px;
+    }
+    .callout > .fa { color: #554FA0; font-size: 1.4rem; margin-top: 2px; }
+    .callout h2 { margin: 0 0 6px; padding: 0; border: none; font-size: 1rem; }
+    .callout p:last-child { margin-bottom: 0; }
+    .note {
+      display: flex; gap: 12px; align-items: flex-start; background: #fff8db;
+      border-left: 4px solid #e0b100; border-radius: 8px; padding: 12px 16px; font-size: 0.82rem !important;
+    }
+    .note > .fa { color: #b38b00; font-size: 1.1rem; margin-top: 3px; }
+    .card-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 12px; margin-bottom: 14px; }
+    .card {
+      border: 1px solid #e2e8f0; border-top: 4px solid #554FA0; border-radius: 10px;
+      background: #fff; padding: 14px 16px; scroll-margin-top: 80px;
+    }
+    .card h3 { margin: 0 0 8px; display: flex; align-items: center; gap: 8px; }
+    .card p, .card li { font-size: 0.8rem; }
+    .card > :last-child { margin-bottom: 0; }
+    .chip-row { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 14px; padding: 0; list-style: none; }
+    .chip-row li, a.chip {
+      display: inline-flex; align-items: center; gap: 7px; font-size: 0.78rem; color: #3c3880 !important;
+      padding: 5px 12px; border: 1px solid #e2e8f0; border-radius: 999px; background: #f8f7fd; text-decoration: none;
+    }
+    a.chip:hover { background: #f1f0fa; }
+    .chip-row .fa { color: #554FA0; }
+    .col-table { width: 100%; max-width: 680px; border-collapse: collapse; font-size: 0.8rem; margin: 4px 0 14px; }
+    .col-table th { background: #f1f0fa; color: #554FA0; font-weight: 700; padding: 7px 12px; text-align: left; border: 1px solid #e2e8f0; }
+    .col-table td { padding: 6px 12px; border: 1px solid #e2e8f0; color: #374151; vertical-align: top; }
+    .col-table td:first-child { font-weight: 700; color: #3c3880; white-space: nowrap; }
+    .col-table tr:nth-child(even) td { background: #fafafa; }
+    .steps-wrap { display: flex; gap: 24px; align-items: flex-start; flex-wrap: wrap; }
+    .steps { counter-reset: step; list-style: none; margin: 0 0 12px; padding: 0; flex: 1 1 380px; min-width: 0; }
+    .steps > li { counter-increment: step; position: relative; padding: 4px 0 14px 46px; }
+    .steps > li::before {
+      content: counter(step); position: absolute; left: 0; top: 0; width: 30px; height: 30px; border-radius: 50%;
+      background: #554FA0; color: white; font-weight: 800; font-size: 0.85rem;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .steps > li::after { content: ""; position: absolute; left: 14px; top: 34px; bottom: 4px; width: 2px; background: #e2e8f0; }
+    .steps > li:last-child::after { display: none; }
+    .shot { flex: 0 1 380px; margin: 0; }
+    .shot.sticky { position: sticky; top: 84px; }
+    .shot img { width: 100%; height: auto; border-radius: 8px; border: 1px solid #e2e8f0; box-shadow: 0 4px 18px rgba(0,0,0,0.08); display: block; }
+    .shot figcaption { font-size: 0.72rem; color: #778899; text-align: center; margin-top: 8px; }
+    @media (max-width: 900px) { .shot.sticky { position: static; } }
+    .split { display: flex; gap: 24px; align-items: flex-start; flex-wrap: wrap; }
+    .split > .split-main { flex: 1 1 380px; min-width: 0; }
+    .link-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 10px; margin-bottom: 14px; }
+    .link-card {
+      display: flex; align-items: center; gap: 10px; padding: 12px 14px; font-size: 0.82rem; font-weight: 700;
+      border: 1px solid #e2e8f0; border-left: 4px solid #554FA0; border-radius: 8px; background: #fff;
+      color: #554FA0 !important; text-decoration: none;
+    }
+    .link-card:hover { box-shadow: 0 2px 12px rgba(85,79,160,0.12); }
+    .link-card small { display: block; font-weight: 400; color: #4b5563; font-size: 0.74rem; margin-top: 2px; }
+    .topic-card {
+      display: flex; gap: 14px; align-items: flex-start; padding: 14px 16px;
+      border: 1px solid #e2e8f0; border-left: 4px solid #554FA0; border-radius: 10px;
+      background: #fff; text-decoration: none; color: inherit !important;
+    }
+    a.topic-card:hover { box-shadow: 0 2px 14px rgba(85,79,160,0.14); border-left-color: #3c3880; }
+    .topic-icon {
+      width: 40px; height: 40px; flex-shrink: 0; border-radius: 10px; display: flex; align-items: center; justify-content: center;
+      background: linear-gradient(135deg, #554FA0 0%, #3c3880 100%); color: white; font-size: 1.1rem;
+    }
+    .topic-name { font-weight: 800; color: #554FA0; font-size: 0.88rem; margin: 1px 0 4px; }
+    .topic-desc { font-size: 0.77rem !important; color: #4b5563 !important; line-height: 1.5 !important; margin: 0 !important; }
+    .diagram { background: #fff; border: 1px solid #e2e8f0; border-radius: 10px; padding: 14px 16px; margin: 0; }
+    .diagram svg { width: 100%; height: auto; display: block; }
+    .diagram figcaption { font-size: 0.72rem; color: #778899; text-align: center; margin-top: 6px; }
+    main ul.prose { margin: 4px 0 14px 20px; padding: 0 0 0 4px; }
+    main ul.prose > li { display: list-item; list-style: disc; padding: 2px 0; }
+    main ul.prose ul { margin: 4px 0 4px 18px; }
+    main ul.prose ul > li { display: list-item; list-style: circle; }
+    .ext-links { display: flex; flex-direction: column; gap: 8px; margin: 0 0 14px; }
+    .ext-link { display: flex; gap: 12px; align-items: center; padding: 10px 14px; border: 1px solid #e2e8f0; border-radius: 10px; background: #fff; font-size: 0.82rem; }
+    .ext-link > .fa { color: #554FA0; font-size: 1.05rem; width: 20px; text-align: center; flex: none; }
+    .ext-link p { margin: 0 !important; }
+    .empty { color: #94a3b8; font-style: italic; }
+    .adapters { display: flex; flex-direction: column; gap: 12px; margin: 0 0 20px; }
+    .adapter { display: grid; grid-template-columns: 130px 1fr; gap: 16px; padding: 14px 16px; background: #fff; border: 1px solid #e2e8f0; border-radius: 12px; }
+    .adapter .pics { display: flex; flex-direction: column; gap: 8px; align-items: center; }
+    .adapter .pics img { max-width: 120px; max-height: 140px; width: auto; height: auto; border-radius: 6px; }
+    .adapter .noimg { width: 120px; height: 90px; display: flex; align-items: center; justify-content: center; background: #f8f7fd; border-radius: 6px; color: #c7c3e8; font-size: 1.6rem; }
+    .adapter .info p { margin: 0 0 6px !important; font-size: 0.8rem; }
+    .adapter p.model { font-weight: 800; color: #3c3880; font-size: 0.9rem; }
+    .adapter p.maker { font-size: 0.74rem; color: #64748b; }
+    .adapter p.status { margin-top: 10px !important; }
+    .adapter p.edited { font-size: 0.7rem; color: #94a3b8; }
+    .verdict { display: inline-flex; align-items: center; gap: 6px; font-weight: 700; font-size: 0.74rem; border-radius: 999px; padding: 2px 10px; }
+    .verdict.ok { background: #ecf7d9; color: #4d7a0e; }
+    .verdict.bad { background: #fde8e8; color: #9b1c1c; }
+    @media (max-width: 560px) { .adapter { grid-template-columns: 1fr; } .adapter .pics { align-items: flex-start; } }
+  </style>
+  <!--#include virtual="/help/en/parts/FaceliftSidebar.shtml" -->
 </head>
 <body>
   <!--#include virtual="/help/en/parts/Header.shtml" -->
 
-  <div id="mBody">
+  <div style="display: flex; padding-top: 64px; min-height: calc(100vh - 64px);">
     <!--#include virtual="Sidebar.shtml" -->
 
-    <div id="mainContent">
-      <h1>Hardware Support: Powerline - Compatible Adapters</h1>
-
-      <p>This page helps you identify the type of Adapter you have, and - if it is supported -
-      gives you information how to configure JMRI to connect it.</p>
+    <main style="flex: 1; min-width: 0; padding: 32px 24px 48px;">
+      <div class="hero">
+        <h1 id="TopOfPage"><i class="fa fa-check-square-o" aria-hidden="true"></i>Powerline Compatible Adapters</h1>
+        <p>This page helps you identify the type of Adapter you have, and - if it is supported -
+      gives you information on how to configure JMRI to connect it.</p>
+        <div class="hero-pills">
+          <a class="hero-pill primary" href="#x10">X10 &rarr;</a>
+          <a class="hero-pill" href="#insteon">Insteon</a>
+          <a class="hero-pill" href="#dmx">DMX</a>
+          <a class="hero-pill" href="index.shtml">Powerline</a>
+          <a class="hero-pill" href="../index.shtml">All hardware</a>
+        </div>
+      </div>
 
       <p>See also the main page on <a href="index.shtml">configuring JMRI for Powerline
       controllers</a>.</p>
 
-      <h3>X10 Adapters</h3>
-      <!-- start table of types -->
+      <h2 id="x10">X10 Adapters</h2>
 
-      <table border="1">
-        <!-- header row -->
+      <div class="adapters">
+        <div class="adapter">
+          <div class="pics">
+            <img src="images/hc60crx.jpg" alt="hc60crx">
+          </div>
+          <div class="info">
+            <p class="model">CM11A<br>RCA HC60CRX</p>
+            <p class="maker"><a href="https://www.x10.com/">X10.com</a></p>
+            <p>This adapter can be identified by the 4 pin RJ-11 connection on the bottom.</p>
+            <p>To use this with JMRI, select "Powerline Controller" in the JMRI preferences, the proper
+            serial port, and "CM11" for the adapter.</p>
+            <p>This adapter is no longer in production. Only the Insteon 2412S is currently being
+            produced.</p>
+            <p class="status"><span class="verdict ok"><i class="fa fa-check" aria-hidden="true"></i> Support is available starting in JMRI 2.1.3</span></p>
+          </div>
+        </div>
+        <div class="adapter">
+          <div class="pics">
+            <img src="https://www.eng.auburn.edu/~doug/cp290.gif" alt="cp290">
+          </div>
+          <div class="info">
+            <p class="model">CP290</p>
+            <p class="maker"><a href="https://www.x10.com/">X10.com</a></p>
+            <p>This is a console-like adapter. It can also provide buttons for operating X10
+            devices.</p>
+            <p>To use this with JMRI, select "Powerline Controller" in the JMRI preferences, the proper
+            serial port, and "CP290" for the adapter.</p>
+            <p>This adapter is no longer in production. Consider the Insteon 2412S as an
+            alternative.</p>
+            <p class="status"><span class="verdict ok"><i class="fa fa-check" aria-hidden="true"></i> Support is available starting in JMRI 2.1.5</span></p>
+          </div>
+        </div>
+        <div class="adapter">
+          <div class="pics">
+            <img src="images/cm15a.jpg" alt="cm15a">
+          </div>
+          <div class="info">
+            <p class="model">CM15A</p>
+            <p class="maker"><a href="https://www.x10.com">X10.com</a></p>
+            <p>This is the adapter that comes with the ActiveHome Professional. Best identified by
+            the USB connection on the bottom and an antenna on the side.</p>
+            <p class="status"><span class="verdict bad"><i class="fa fa-times" aria-hidden="true"></i> Not Supported (<em>yet</em>).</span> We hope to support it, pending USB support updates and
+            somebody willing to test.</p>
+            <p class="edited">Last Edited: 17 Jan 2008</p>
+          </div>
+        </div>
+        <div class="adapter">
+          <div class="pics">
+            <img src="images/cm17a.jpg" alt="cm17a">
+            <img src="images/tm751.jpg" alt="tm751">
+          </div>
+          <div class="info">
+            <p class="model">CM17A</p>
+            <p class="maker"><a href="https://www.x10.com">X10.com</a></p>
+            <p>This device (top) depends on another X10 device that is the true controller,
+            typically the TM751 device (bottom). While it is a serial device, it uses the RTS/DTR
+            lines instead of the data lines. That lets the device work while having most other serial
+            devices work through it.</p>
+            <p class="status"><span class="verdict bad"><i class="fa fa-times" aria-hidden="true"></i> Not Supported.</span> Because of the tight timing and detailed hardware access these units require, it's
+            unlikely we're going to support this device.</p>
+            <p class="edited">Last Edited: 17 Jan 2008</p>
+          </div>
+        </div>
+      </div>
 
-        <tr>
-          <th>Manufacturer</th>
-          <th>Model</th>
-          <th>Image</th>
-          <th>Identification Help</th><!-- Comment -->
+      <h2 id="insteon">Insteon Adapters</h2>
 
-          <th>JMRI Status</th>
-        </tr>
+      <div class="adapters">
+        <div class="adapter">
+          <div class="pics">
+            <div class="noimg"><i class="fa fa-picture-o" aria-hidden="true"></i></div>
+            <!-- <img src="http://cache1.smarthome.com/images/2414s.jpg" width="138" height="138" alt="2414s"> -->
+          </div>
+          <div class="info">
+            <p class="model">PowerLinc Modem 2412S</p>
+            <p class="maker"><a href="http://cache.insteon.com/documentation/2413Sqs-en.pdf">Smart Home</a></p>
+            <p>This is the serial (not USB) Insteon adapter. It can control both Insteon and X10
+            devices.</p>
+            <p class="status"><span class="verdict ok"><i class="fa fa-check" aria-hidden="true"></i> Support is available starting in JMRI 2.9.1</span></p>
+            <p class="edited">Last Edited: 3 Jan 2010</p>
+          </div>
+        </div>
+        <div class="adapter">
+          <div class="pics">
+            <div class="noimg"><i class="fa fa-picture-o" aria-hidden="true"></i></div>
+          </div>
+          <div class="info">
+            <p class="model">Power Linc 2414U<br>Obsolete ??? 8/2021</p>
+            <p class="maker"><a href="https://www.smarthome.com/">Smart Home</a></p>
+            <p>This version can be identified by the USB connection on the bottom.</p>
+            <p class="status"><span class="verdict bad"><i class="fa fa-times" aria-hidden="true"></i> Not Supported (<em>yet</em>).</span> We hope to support it, pending USB support and somebody
+            willing to test.</p>
+            <p class="edited">Last Edited: 4 Feb 2008</p>
+          </div>
+        </div>
+        <div class="adapter">
+          <div class="pics">
+            <img src="https://images.squarespace-cdn.com/content/53fce470e4b0374adfdd30bc/1418329588203-YN5UQQ43EWMWH4YZINBF/tech-specs-front-and-back.png?format=500w&amp;content-type=image%2Fpng" alt="500w">
+          </div>
+          <div class="info">
+            <p class="model">Insteon Hub, Hub Pro</p>
+            <p class="maker"><a href="https://www.insteon.com/">Insteon.com</a></p>
+            <p>These connect via an Ethernet port</p>
+            <p class="status"><span class="verdict bad"><i class="fa fa-times" aria-hidden="true"></i> Not Supported (<em>yet</em>).</span> We hope to support it next, pending USB support and
+            somebody willing to test.</p>
+            <p class="edited">Last Edited: 11 Nov 2015</p>
+          </div>
+        </div>
+      </div>
 
-        <tr>
-          <td>
-            <a href="https://www.x10.com/">X10.com</a>
-          </td><!-- Manufacturer -->
+      <h2 id="dmx">DMX Adapters</h2>
 
-          <td style="white-space: nowrap">CM11A<br>
-          RCA HC60CRX</td><!-- Model -->
+      <div class="adapters">
+        <div class="adapter">
+          <div class="pics">
+            <img src="images/DMX512-usb.jpg" alt="DMX512 usb interface">
+          </div>
+          <div class="info">
+            <p class="model">Mini USB to DMX512 - uDmx</p>
+            <p class="maker">Hard to tell. Amazon gives very few details.</p>
+            <p>The biggest issue is finding the right one. It must be an
+            FTDI based USB that includes the serial
+            port support in the drivers. Many do, but some do not.</p>
+            <p class="status"><span class="verdict ok"><i class="fa fa-check" aria-hidden="true"></i> Support is available starting in JMRI 5.3.3</span></p>
+            <p class="edited">Last Edited: 1 Feb 2023</p>
+          </div>
+        </div>
+      </div>
 
-          <td><img src="images/hc60crx.jpg" width="88" height="118" alt="hc60crx">
-          </td><!-- Image -->
-
-          <td>This adapter can be identified by the 4 pin RJ-11 connection on the bottom.<br>
-          To use this with JMRI, select "Powerline Controller" in the JMRI preferences, the proper
-          serial port, and "CM11" for the adapter.<br>
-          This adapter is no longer in production. Only the Insteon 2412S is currently being
-          produced.</td><!-- Comment -->
-
-          <td>Support is available starting in JMRI 2.1.3</td><!-- Type -->
-        </tr>
-
-        <tr>
-          <td>
-            <a href="https://www.x10.com/">X10.com</a>
-          </td><!-- Manufacturer -->
-
-          <td style="white-space: nowrap">CP290</td><!-- Model -->
-
-          <td><img src="https://www.eng.auburn.edu/~doug/cp290.gif" width="114" height="71" alt=
-          "cp290">
-          </td><!-- Image -->
-
-          <td>This is a console-like adapter. It can also provides buttons for operating X10
-          devices.<br>
-          To use this with JMRI, select "Powerline Controller" in the JMRI preferences, the proper
-          serial port, and "CP290" for the adapter.<br>
-          This adapter is no longer in production. Consider the Insteon 2412S as an
-          alternative.</td><!-- Comment -->
-
-          <td>Support is available starting in JMRI 2.1.5</td><!-- Type -->
-        </tr>
-
-        <tr>
-          <td>
-            <a href="https://www.x10.com">X10.com</a>
-          </td><!-- Manufacturer -->
-
-          <td>CM15A</td><!-- Model -->
-
-          <td><img src="images/cm15a.jpg" width="108" height="149" alt="cm15a">
-          </td><!-- Image -->
-
-          <td>This is the adapter that comes with the ActiveHome Professional. Best identified by
-          the USB connection on the bottom and an antenna on the side.</td><!-- Comment -->
-
-          <td>Not Supported (<em>yet</em>). We hope to support it, pending USB support updates and
-          somebody willing to test.<br>
-          Last Edited: 17 Jan 2008</td><!-- Type -->
-        </tr>
-
-        <tr>
-          <td>
-            <a href="https://www.x10.com">X10.com</a>
-          </td><!-- Manufacturer -->
-
-          <td>CM17A</td><!-- Model -->
-
-          <td><img src="images/cm17a.jpg" width="128" height="99" alt="cm17a"> <img src=
-          "images/tm751.jpg" width="112" height="145" alt="tm751"></td><!-- Image -->
-
-          <td>This device (top) depends on another X10 device that is the true controller,
-          typically the TM751 device (bottom). While it is a serial device, it uses the RTS/DTS
-          lines instead of the data lines. That lets the device work while having most other serial
-          devices work through it.</td><!-- Comment -->
-
-          <td>Not Supported.<br>
-          Because of the tight timing and detailed hardware access these units require, it's
-          unlikely we're going to support this device.<br>
-          Last Edited: 17 Jan 2008</td><!-- Type -->
-        </tr>
-      </table>
-      <!-- end of table of types -->
-
-      <h3>Insteon Adapters</h3>
-      <!-- start table of types -->
-
-      <table border="1">
-        <!-- header row -->
-
-        <tr>
-          <th>Manufacturer</th>
-          <th>Model</th>
-          <th>Image</th>
-          <th>Identification Help</th><!-- Comment -->
-
-          <th>JMRI Status</th>
-        </tr>
-
-        <tr>
-          <td>
-            <a href="http://cache.insteon.com/documentation/2413Sqs-en.pdf">Smart
-            Home</a>
-          </td><!-- Manufacturer -->
-
-          <td>PowerLinc Modem 2412S</td><!-- Model -->
-
-          <td>
-          <!-- <img src="http://cache1.smarthome.com/images/2414s.jpg" width="138" height="138" alt=
-          "2414s"> -->
-          </td><!-- Image -->
-
-          <td>This is the serial (not USB) Insteon adapter. It can control both Insteon and X10
-          devices.</td>
-          <td>Support is available starting in JMRI 2.9.1<br>
-          Last Edited: 3 Jan 2010</td><!-- Type -->
-        </tr>
-
-        <tr>
-          <td>
-           <a href="https://www.smarthome.com/">Smart Home</a> 
-          </td><!-- Manufacturer -->
-
-          <td style="white-space: nowrap">Power Linc 2414U<br>
-          Obsolete ??? 8/2021</td><!-- Model -->
-
-          <td>
-          </td><!-- Image -->
-
-          <td>This version can be identified by the USB connection on the bottom.<br></td>
-          <!-- Comment -->
-
-          <td>Not Supported (<em>yet</em>) We hope to support it, pending USB support and somebody
-          willing to test.<br>
-          Last Edited: 4 Feb 2008</td><!-- Type -->
-        </tr>
-
-        <tr>
-          <td>
-            <a href="https://www.insteon.com/">Insteon.com</a>
-          </td><!-- Manufacturer -->
-
-          <td style="white-space: nowrap">Insteon Hub, Hub Pro</td><!-- Model -->
-
-          <td><img src=
-          "https://images.squarespace-cdn.com/content/53fce470e4b0374adfdd30bc/1418329588203-YN5UQQ43EWMWH4YZINBF/tech-specs-front-and-back.png?format=500w&content-type=image%2Fpng"
-          width="115" height="115" alt="500w">
-          </td><!-- Image -->
-
-          <td>These connect via an Ethernet port<br></td><!-- Comment -->
-
-          <td>Not Supported (<em>yet</em>) We hope to support it next, pending USB support and
-          somebody willing to test.<br>
-          Last Edited: 11 Nov 2015</td><!-- Type -->
-        </tr>
-      </table>
-      
-      <h3>DMX Adapters</h3>
-      <!-- start table of types -->
-
-      <table border="1">
-        <!-- header row -->
-
-        <tr>
-          <th>Manufacturer</th>
-          <th>Model</th>
-          <th>Image</th>
-          <th>Identification Help</th><!-- Comment -->
-
-          <th>JMRI Status</th>
-        </tr>
-
-        <tr>
-          <td>
-            Hard to tell. Amazon give very few details.
-          </td><!-- Manufacturer -->
-
-          <td>Mini USB to DMX512 - uDmx</td><!-- Model -->
-
-          <td>
-          <img src="images/DMX512-usb.jpg" alt="DMX512 usb interface">
-          </td><!-- Image -->
-
-          <td>The biggest issue is finding the right one. It must be a
-          FTDI based USB that includes the serial
-          port support in the drivers. Many do, but some do not.</td>
-          <td>Support is available starting in JMRI 5.3.3<br>
-          Last Edited: 1 Feb 2023</td><!-- Type -->
-        </tr>
-      </table>
-      
       <!--#include virtual="/help/en/parts/Footer.shtml" -->
-    </div>
-    <!-- closes #mainContent-->
+    </main>
+    <!-- closes main -->
   </div>
-  <!-- closes #mBody-->
-  <script src="/js/help.js"></script>
+  <!-- closes layout -->
 </body>
 </html>
