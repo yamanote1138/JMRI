@@ -76,8 +76,8 @@
       <h3 id="LocoBuffer">LocoNet via LocoBuffer, LocoBuffer-II</h3>
 
       <p>If you haven't yet purchased a LocoBuffer, you're best bet is ordering a <a href=
-      "http://www.rr-cirkits.com">LocoBuffer-USB</a> from <a href=
-      "http://www.rr-cirkits.com">RR-Cirkits</a> This has a native USB connection to your computer,
+      "https://www.rr-cirkits.com">LocoBuffer-USB</a> from <a href=
+      "https://www.rr-cirkits.com">RR-Cirkits</a> This has a native USB connection to your computer,
       so no USB-to-Serial adapter is needed.</p>
 
       <p>For reliable operation, the serial LocoBuffer interfaces require that the RS232 control
@@ -92,7 +92,7 @@
       Windows ME and Windows XP.</p>
 
       <p>All adapters based on the "FTDI FT232BM chip" should work fine. This includes the UN8E
-      adapter provided by <a href="http://www.rr-cirkits.com">RR-Cirkits</a>, and many
+      adapter provided by <a href="https://www.rr-cirkits.com">RR-Cirkits</a>, and many
       do-it-yourself adapters. If you're using this adapter with a Macintosh or Linux computer, be
       sure to download the most recent drivers from the <a href=
       "https://ftdichip.com/drivers/">FTDI</a> website, as early versions had bugs.</p>

@@ -78,8 +78,8 @@ MS100 parce qu'il ne pouvait pas fournir la vitesse sp&#233;ciale de transmissio
 <h2>LocoNet via LocoBuffer, LocoBuffer-II</h2>
 
 <p> Si vous n'avez pas encore achet&#233; un LocoBuffer, la meilleure chose est de commander un
-<a href="http://www.rr-cirkits.com"> LocoBuffer-USB</a>
-de <a href="http://www.rr-cirkits.com"> RR-Cirkits</a>
+<a href="https://www.rr-cirkits.com"> LocoBuffer-USB</a>
+de <a href="https://www.rr-cirkits.com"> RR-Cirkits</a>
 Celui-ci a une connexion native USB &#224; votre ordinateur, donc un
 Adaptateur USB vers connecteur s&#233;rie n'est pas n&#233;cessaire.</p>
 
@@ -96,7 +96,7 @@ le LocoBuffer original; les mod&#232;les plus r&#233;cents ont un connecteur s&#
 &#224; CompUSA, et qui fonctionne avec Windows ME et Windows XP.</p>
 <p> Tous les adaptateurs bas&#233;s sur la "puce FTDI FT232BM" devrait fonctionner correctement.
 Cela inclut l'adaptateur UN8E RR-C fourni par
-<a href="http://www.rr-cirkits.com">RR-Cirkits</a> et de nombreux
+<a href="https://www.rr-cirkits.com">RR-Cirkits</a> et de nombreux
 adaptateurs do-it-yourself. Si vous utilisez cet adaptateur avec un Macintosh
 ou un ordinateur Linux, assurez-vous de t&#233;l&#233;charger les pilotes les plus r&#233;cents du site Web
 <a href="http://www.ftdichip.com/FTDrivers.htm"> FTDI</a> ,

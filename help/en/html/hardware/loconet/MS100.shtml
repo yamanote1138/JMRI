@@ -41,7 +41,7 @@
       <p>The <a href="LocoBufferUSB.shtml">LocoBuffer USB</a> and the <a href="PR3.shtml">Digitrax
       PR3</a> are currently the most reliable ways to connect a computer to a LocoNet. The
       LocoBuffer-USB is produced by Dick Bronson's <a href=
-      "http://www.rr-cirkits.com">RR-CirKits</a> company, based in part on the original LocoBuffer
+      "https://www.rr-cirkits.com">RR-CirKits</a> company, based in part on the original LocoBuffer
       design.</p>
 
       <p>In MS100 mode, the program attempts to open the port at 16600 baud, the LocoNet rate. If

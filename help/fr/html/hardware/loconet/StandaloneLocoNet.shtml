@@ -678,7 +678,7 @@
 
       <p>Dick Bronson montre un circuit d'une source de courant 15 mA qui peut être utilisé pour
       fournir l'Interruption de données LocoNet sur le site <a href="http://www.rr-cirkits">RR-
-      CirKits</a> sur la <a href="http://www.rr-cirkits.com/Notebook/Standalone-LocoNet.html">Page
+      CirKits</a> sur la <a href="https://www.rr-cirkits.com/Notebook/Standalone-LocoNet.html">Page
       Notebook pour LocoNet autonome</a>. Recherchez la section intitulée " Pull Up " qui montre un
       circuit avec deux transistors NPN 2N2222 et deux résistances. Le nœud du circuit montre que
       <strong>LN</strong> devrait être connecté aux broches LocoNet "Données" - les broches 3 et 4,
@@ -1107,7 +1107,7 @@
       "http://www.digitrax.com/">le site Digitrax</a>.</p>
 
       <p>information et aide pour la LocoBuffer-II, le LocoBuffer-USB, et autres produits
-      RR-CirKits peuvent être trouvés sur <a href="http://www.rr-cirkits.com/">le site
+      RR-CirKits peuvent être trouvés sur <a href="https://www.rr-cirkits.com/">le site
       RR-Cirkits</a>.</p>
 
       <p>information et aide pour les produits de Team Digital peuvent être trouvés sur <a href=
