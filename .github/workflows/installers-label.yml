@@ -24,7 +24,7 @@ jobs:
       SHA: ${{ github.event.pull_request.head.sha }}
       LABELER: ${{ github.event.sender.login }}
       AUTHOR: ${{ github.event.pull_request.user.login }}
-      DISPATCH_REF: ${{ github.event.repository.default_branch }}
+      DISPATCH_REF: ${{ github.event.pull_request.base.ref }}
     steps:
     - name: Check permission and start build
       run: |
