@@ -1,0 +1,35 @@
+name: Label probe
+on: push
+jobs:
+  read-only:
+    runs-on: ubuntu-latest
+    permissions:
+      actions: write
+      pull-requests: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+    - run: gh api "repos/${{ github.repository }}/collaborators/${{ github.actor }}/permission" --jq .permission
+  with-contents-write:
+    runs-on: ubuntu-latest
+    permissions:
+      actions: write
+      contents: write
+      pull-requests: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      REPO: ${{ github.repository }}
+      PR: '1'
+      SHA: ${{ github.sha }}
+      LABELER: ${{ github.actor }}
+      DISPATCH_REF: installer-label-releases
+    steps:
+    - run: |
+        gh --version | head -1
+        gh pr edit "$PR" -R "$REPO" --remove-label "build installers"
+        permission=$(gh api "repos/$REPO/collaborators/$LABELER/permission" --jq .permission)
+        echo "permission=$permission"
+        output=$(gh workflow run installers.yml -R "$REPO" --ref "$DISPATCH_REF" -f ref="release-probe" 2>&1)
+        echo "$output"
+        url=$(grep -o 'https://[^ ]*/actions/runs/[0-9]*' <<< "$output" || echo "FALLBACK")
+        gh pr comment "$PR" -R "$REPO" --body "Probe: permission=$permission, run link: $url"
