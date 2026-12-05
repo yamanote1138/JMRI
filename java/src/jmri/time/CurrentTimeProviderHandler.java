@@ -15,6 +15,11 @@ import jmri.InvokeOnGuiThread;
  * between different time providers, for example a fast time provider and the
  * computer time provider. Any time provider that
  * {@link TimeProvider#canBeCurrent() can be current} may be selected.
+ * <p>
+ * If the current time provider can no longer be current, the handler logs it
+ * and makes the internal time provider the current time provider. It does not
+ * copy the time or the rate, and it does not change back when the first time
+ * provider can be current again.
  *
  * @author Daniel Bergqvist (C) 2025
  */
@@ -22,6 +27,18 @@ public interface CurrentTimeProviderHandler {
 
     /** The property name of the event fired when the current time provider changes. */
     String PROPERTY_CHANGE_CURRENT_TIME_PROVIDER = "currentTimeProvider";
+
+    /**
+     * The property name of the event fired when the current time provider was
+     * replaced because it can no longer be the current time provider, see
+     * {@link TimeProvider#PROPERTY_CHANGE_CAN_BE_CURRENT}.
+     * The old value is the time provider that can no longer be current. The new
+     * value is the internal time provider, which is now the current time
+     * provider. The event is fired after
+     * {@link #PROPERTY_CHANGE_CURRENT_TIME_PROVIDER}. A user interface listens
+     * for it to tell the user, since this package has no Swing code.
+     */
+    String PROPERTY_CHANGE_CURRENT_TIME_PROVIDER_REPLACED = "currentTimeProviderReplaced";
 
     /**
      * Get the current time provider.

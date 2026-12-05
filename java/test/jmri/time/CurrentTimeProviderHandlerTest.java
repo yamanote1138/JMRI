@@ -6,6 +6,7 @@ import java.util.List;
 
 import jmri.InstanceManager;
 import jmri.time.implementation.InternalTimeProvider;
+import jmri.util.JUnitAppender;
 import jmri.util.JUnitUtil;
 
 import org.junit.jupiter.api.*;
@@ -90,6 +91,72 @@ public class CurrentTimeProviderHandlerTest {
             assertSame(before, handler.getCurrentTimeProvider(), "unchanged when refused");
         } finally {
             follower.dispose();
+        }
+    }
+
+    /** A time provider whose canBeCurrent can be changed, firing the event. */
+    private static class ToggleTimeProvider extends InternalTimeProvider {
+        private boolean _can = true;
+
+        ToggleTimeProvider(String systemName) {
+            super(systemName);
+        }
+
+        void setCan(boolean can) {
+            boolean old = _can;
+            _can = can;
+            firePropertyChange(TimeProvider.PROPERTY_CHANGE_CAN_BE_CURRENT, old, can);
+        }
+
+        @Override
+        public boolean canBeCurrent() {
+            return _can;
+        }
+    }
+
+    @Test
+    public void testLosingCanBeCurrentSwitchesToInternal() {
+        TimeProvider internal = handler.getCurrentTimeProvider();
+        ToggleTimeProvider toggle = new ToggleTimeProvider("IZTESTTOGGLE");
+        toggle.init();
+        List<PropertyChangeEvent> switched = new ArrayList<>();
+        List<PropertyChangeEvent> replaced = new ArrayList<>();
+        try {
+            handler.setCurrentTimeProvider(toggle);
+            handler.addPropertyChangeListener(
+                    CurrentTimeProviderHandler.PROPERTY_CHANGE_CURRENT_TIME_PROVIDER, switched::add);
+            handler.addPropertyChangeListener(
+                    CurrentTimeProviderHandler.PROPERTY_CHANGE_CURRENT_TIME_PROVIDER_REPLACED, replaced::add);
+
+            toggle.setCan(false);
+
+            assertSame(internal, handler.getCurrentTimeProvider());
+            assertEquals(1, switched.size());
+            assertSame(toggle, switched.get(0).getOldValue());
+            assertSame(internal, switched.get(0).getNewValue());
+            assertEquals(1, replaced.size());
+            assertSame(toggle, replaced.get(0).getOldValue());
+            assertSame(internal, replaced.get(0).getNewValue());
+            JUnitAppender.assertWarnMessageStartingWith(toggle.getDisplayName());
+
+            toggle.setCan(true);
+            assertSame(internal, handler.getCurrentTimeProvider(), "does not change back");
+            assertEquals(1, replaced.size());
+        } finally {
+            toggle.dispose();
+        }
+    }
+
+    @Test
+    public void testLosingCanBeCurrentWhenNotCurrentDoesNothing() {
+        TimeProvider internal = handler.getCurrentTimeProvider();
+        ToggleTimeProvider toggle = new ToggleTimeProvider("IZTESTTOGGLE2");
+        toggle.init();
+        try {
+            toggle.setCan(false);
+            assertSame(internal, handler.getCurrentTimeProvider());
+        } finally {
+            toggle.dispose();
         }
     }
 

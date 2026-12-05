@@ -46,6 +46,12 @@ public interface TimeProvider extends NamedBean {
     String PROPERTY_CHANGE_DATETIME = "datetime";
 
     /**
+     * Property Change sent when the value of {@link #canBeCurrent()} changes.
+     * The values are {@link Boolean}.
+     */
+    String PROPERTY_CHANGE_CAN_BE_CURRENT = "canBeCurrent";
+
+    /**
      * Get the time object of this time provider. If the time provider implements the
      * {@code DateSupport} interface, this method will also return some kind
      * of date.
@@ -108,6 +114,12 @@ public interface TimeProvider extends NamedBean {
      * A time provider that can't, for example one that only follows another
      * time provider or one that hasn't received a valid time yet, is refused
      * by {@link CurrentTimeProviderHandler#setCurrentTimeProvider(TimeProvider)}.
+     * <p>
+     * This is a bound property. A time provider whose answer can change must
+     * send {@link #PROPERTY_CHANGE_CAN_BE_CURRENT} when it does. If the
+     * current time provider can no longer be current, the
+     * {@link CurrentTimeProviderHandler} makes the internal time provider the
+     * current time provider.
      * @return true if it can be the current time provider, false otherwise
      */
     @InvokeOnGuiThread

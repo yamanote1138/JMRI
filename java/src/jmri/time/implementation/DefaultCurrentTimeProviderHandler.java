@@ -8,7 +8,9 @@ import javax.annotation.Nonnull;
 
 import javax.swing.event.SwingPropertyChangeSupport;
 
+import jmri.InstanceManager;
 import jmri.time.TimeProvider;
+import jmri.time.TimeProviderManager;
 import jmri.time.CurrentTimeProviderHandler;
 
 /**
@@ -100,10 +102,40 @@ public class DefaultCurrentTimeProviderHandler
 
     @Override
     public void propertyChange(PropertyChangeEvent evt) {
-        // Only fire events from the current time provider
-        if (evt.getSource() == this.getCurrentTimeProvider()) {
-            propertyChangeSupport.firePropertyChange(evt);
+        // Only handle events from the current time provider
+        if (evt.getSource() != this.getCurrentTimeProvider()) {
+            return;
         }
+        if (TimeProvider.PROPERTY_CHANGE_CAN_BE_CURRENT.equals(evt.getPropertyName())
+                && !_currentTimeProvider.canBeCurrent()) {
+            replaceCurrentTimeProvider();
+        }
+        propertyChangeSupport.firePropertyChange(evt);
     }
+
+    /**
+     * The current time provider can no longer be current. Use the internal
+     * time provider, which can always be current. The time and the rate are
+     * not copied.
+     */
+    private void replaceCurrentTimeProvider() {
+        TimeProvider lost = _currentTimeProvider;
+        TimeProviderManager manager = InstanceManager.getDefault(TimeProviderManager.class);
+        TimeProvider internal =
+                manager.getBySystemName(manager.makeSystemName("InternalTimeProvider"));
+        if (internal == null || internal == lost) {
+            log.error("{} can no longer be the current time provider, and there is no internal time provider to use",
+                    lost.getDisplayName());
+            return;
+        }
+        log.warn("{} can no longer be the current time provider, using {}",
+                lost.getDisplayName(), internal.getDisplayName());
+        setCurrentTimeProvider(internal);
+        propertyChangeSupport.firePropertyChange(
+                PROPERTY_CHANGE_CURRENT_TIME_PROVIDER_REPLACED, lost, internal);
+    }
+
+    private static final org.slf4j.Logger log =
+            org.slf4j.LoggerFactory.getLogger(DefaultCurrentTimeProviderHandler.class);
 
 }
