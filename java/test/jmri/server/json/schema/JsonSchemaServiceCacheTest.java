@@ -15,6 +15,7 @@ import jmri.server.json.JsonRequest;
 import jmri.server.json.idtag.JsonIdTag;
 import jmri.server.json.memory.JsonMemory;
 import jmri.server.json.operations.JsonOperations;
+import jmri.server.json.roster.JsonRoster;
 import jmri.server.json.sensor.JsonSensor;
 import jmri.util.JUnitAppender;
 import jmri.util.JUnitUtil;
@@ -81,6 +82,25 @@ public class JsonSchemaServiceCacheTest {
         JUnitAppender.assertWarnMessageStartsWith("Errors validating");
         JUnitAppender.assertWarnMessageStartsWith("JSON Validation Error");
         JUnitAppender.assertWarnMessageStartsWith("JSON Validation Error");
+    }
+
+    /**
+     * Entities that are embedded in another message are checked against their
+     * own schemas.
+     */
+    @Test
+    public void testEmbeddedEntitiesAreValidated() {
+        JsonSchemaServiceCache instance = new JsonSchemaServiceCache();
+        ObjectMapper mapper = new ObjectMapper();
+        JsonRequest request = new JsonRequest(locale, JSON.V5, JSON.GET, 0);
+
+        // a roster entry that was added to the roster
+        ObjectNode roster = mapper.createObjectNode().put(JSON.TYPE, JsonRoster.ROSTER);
+        roster.putObject(JSON.DATA).putObject(JSON.ADD).put(JSON.TYPE, "rosterEntry")
+                .putObject(JSON.DATA).put("notARosterEntryProperty", true);
+        assertThrows(JsonException.class, () -> instance.validateMessage(roster, true, request));
+        // a warning for the message, and one for each error in it
+        assertTrue(JUnitAppender.clearBacklog() > 1);
     }
 
     /**
