@@ -12,6 +12,7 @@ import jmri.server.json.JSON;
 import jmri.server.json.JsonException;
 import jmri.server.json.JsonHttpService;
 import jmri.server.json.JsonRequest;
+import jmri.server.json.consist.JsonConsist;
 import jmri.server.json.idtag.JsonIdTag;
 import jmri.server.json.memory.JsonMemory;
 import jmri.server.json.operations.JsonOperations;
@@ -101,6 +102,31 @@ public class JsonSchemaServiceCacheTest {
         assertThrows(JsonException.class, () -> instance.validateMessage(roster, true, request));
         // a warning for the message, and one for each error in it
         assertTrue(JUnitAppender.clearBacklog() > 1);
+    }
+
+    /**
+     * Entities that are defined once for the server and the client, and for
+     * more than one type, are applied wherever they are used.
+     */
+    @Test
+    public void testSharedEntitiesAreEnforcedInEveryType() throws JsonException {
+        JsonSchemaServiceCache instance = new JsonSchemaServiceCache();
+        ObjectMapper mapper = new ObjectMapper();
+        JsonRequest request = new JsonRequest(locale, JSON.V5, JSON.GET, 0);
+
+        // a locomotive in a consist is the same for a server and a client
+        ObjectNode consist = mapper.createObjectNode();
+        consist.putArray(JSON.ENGINES).addObject().put(JSON.ADDRESS, "not an address");
+        assertTrue(hasErrorAt(instance.getServerSchema(JsonConsist.CONSIST, request), consist, "$.engines"),
+                "server consist with a bad locomotive");
+        assertTrue(hasErrorAt(instance.getClientSchema(JsonConsist.CONSIST, request), consist, "$.engines"),
+                "client consist with a bad locomotive");
+
+        // a connection parameter is the same for both types that have them
+        ObjectNode parameters = mapper.createObjectNode();
+        parameters.putArray("parameters").addObject().put("notAParameterProperty", true);
+        assertTrue(hasErrorAt(instance.getServerSchema(JSON.CONNECTION_TYPE, request), parameters, "$.parameters"),
+                "connectionType with a bad parameter");
     }
 
     /**
