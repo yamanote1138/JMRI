@@ -82,6 +82,23 @@ public class JsonSchemaServiceCacheTest {
     }
 
     /**
+     * A definition that is shared by many schemas is applied in each of them.
+     */
+    @Test
+    public void testSharedDefinitionsAreEnforced() throws JsonException {
+        JsonSchemaServiceCache instance = new JsonSchemaServiceCache();
+        ObjectMapper mapper = new ObjectMapper();
+        JsonRequest request = new JsonRequest(locale, JSON.V5, JSON.GET, 0);
+
+        // NamedBean properties, which are one key each
+        ObjectNode sensor = mapper.createObjectNode();
+        sensor.putArray(JSON.PROPERTIES).addObject().put("one", "1").put("two", "2");
+        assertTrue(instance.getServerSchema(JsonSensor.SENSOR, request).validate(sensor).stream()
+                .anyMatch(error -> error.getMessage().contains("$.properties")),
+                "sensor property with two keys is rejected");
+    }
+
+    /**
      * A client names a location by its Operations ids; the short form of a
      * location that the server sends is accepted as it is.
      */
