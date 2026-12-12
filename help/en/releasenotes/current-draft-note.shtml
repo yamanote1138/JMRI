@@ -638,7 +638,14 @@
    <h3>Web Server</h3>
         <a id="server" name="server"></a>
         <ul>
-            <li></li>
+            <li>JSON server: in the JSON schemas for sensors, turnouts,
+                memories, blocks and the other named items, messages from a
+                client can now include the properties that only the server
+                sets. The server ignores them, and the schemas mark them as
+                read only. The user name can now be null, which has no effect.
+                The schemas for messages from the server now say what a memory
+                or block value contains when it is an ID tag, reporter or
+                roster entry.</li>
         </ul>
 
     <h3>Where Used</h3>

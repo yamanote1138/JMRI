@@ -22,7 +22,6 @@ import jmri.server.json.JSON;
 import jmri.server.json.JsonException;
 import jmri.server.json.JsonNamedBeanHttpServiceTestBase;
 import jmri.server.json.JsonRequest;
-import jmri.server.json.schema.JsonSchemaServiceCache;
 import jmri.util.JUnitAppender;
 import jmri.util.JUnitUtil;
 
@@ -171,16 +170,12 @@ public class JsonReporterHttpServiceTest extends JsonNamedBeanHttpServiceTestBas
         service.doPost(REPORTER, "IR1", data, new JsonRequest(locale, JSON.V5, JSON.POST, 42));
         assertNull(reporter1.getCurrentReport());
         assertNull(reporter1.getComment());
-        // state can't be set
-        JsonRequest request = new JsonRequest(locale, JSON.V5, JSON.GET, 42);
-        JsonSchemaServiceCache schemas = InstanceManager.getDefault(JsonSchemaServiceCache.class);
-        JsonNode withState = mapper.createObjectNode().put(JSON.NAME, "IR1").put(JSON.STATE, 2);
-        assertThrows(JsonException.class, () -> schemas.validateData(REPORTER, withState, false, request));
-        // consume the warnings logged for the rejected message
-        assertNotNull(JUnitAppender.checkForMessageStartingWith("Errors validating"));
-        while (JUnitAppender.checkForMessageStartingWith("JSON Validation Error") != null) {
-            // drain
-        }
+        // state is read only: it can be sent but is ignored
+        int state = reporter1.getState();
+        JsonNode withState = mapper.createObjectNode().put(JSON.NAME, "IR1").put(JSON.STATE, state + 1);
+        validateData(REPORTER, withState, false);
+        service.doPost(REPORTER, "IR1", withState, new JsonRequest(locale, JSON.V5, JSON.POST, 42));
+        assertEquals(state, reporter1.getState());
     }
 
     @Test
