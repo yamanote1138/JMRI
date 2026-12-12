@@ -69,11 +69,7 @@ public class JsonMemoryHttpService extends JsonNamedBeanHttpService<Memory> {
     public ObjectNode doPost(Memory memory, String name, String type, JsonNode data, JsonRequest request)
             throws JsonException {
         if (!data.path(VALUE).isMissingNode()) {
-            if (data.path(VALUE).isNull()) {
-                memory.setValue(null);
-            } else {
-                memory.setValue(data.path(VALUE).asText());
-            }
+            memory.setValue(decodeValue(data.path(VALUE), memory.getValue(), type, request));
         }
         return this.doGet(memory, name, type, request);
     }

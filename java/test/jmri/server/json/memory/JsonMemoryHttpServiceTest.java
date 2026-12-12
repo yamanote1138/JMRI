@@ -2,17 +2,25 @@ package jmri.server.json.memory;
 
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.node.NullNode;
+import com.fasterxml.jackson.databind.node.ObjectNode;
 
+import jmri.IdTag;
 import jmri.IdTagManager;
 import jmri.InstanceManager;
 import jmri.JmriException;
 import jmri.Memory;
 import jmri.MemoryManager;
+import jmri.Reporter;
 import jmri.ReporterManager;
+import jmri.jmrit.roster.Roster;
+import jmri.jmrit.roster.RosterConfigManager;
+import jmri.jmrit.roster.RosterEntry;
+import jmri.profile.ProfileManager;
 import jmri.server.json.JSON;
 import jmri.server.json.JsonException;
 import jmri.server.json.JsonNamedBeanHttpServiceTestBase;
 import jmri.server.json.JsonRequest;
+import jmri.server.json.roster.JsonRoster;
 import jmri.util.JUnitUtil;
 
 import org.junit.jupiter.api.*;
@@ -20,6 +28,8 @@ import org.junit.jupiter.api.*;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertNull;
+import static org.junit.jupiter.api.Assertions.assertSame;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 
 /**
  *
@@ -146,4 +156,43 @@ public class JsonMemoryHttpServiceTest extends JsonNamedBeanHttpServiceTestBase<
         super.tearDown();
     }
 
+    /**
+     * A value that is an idTag, reporter or roster entry is kept when the
+     * client sends back what the server sent, and a client can set one.
+     */
+    @Test
+    public void testDoPostObjectValue() throws JsonException {
+        JUnitUtil.initConfigureManager();
+        JUnitUtil.initRosterConfigManager();
+        InstanceManager.getDefault(RosterConfigManager.class).setRoster(ProfileManager.getDefault().getActiveProfile(),
+                new Roster("java/test/jmri/server/json/roster/data/roster.xml"));
+        RosterEntry entry = Roster.getDefault().getEntryForId("testEntry1");
+        assertNotNull(entry);
+        IdTag idTag = InstanceManager.getDefault(IdTagManager.class).provideIdTag("ID1");
+        Reporter reporter = InstanceManager.getDefault(ReporterManager.class).provideReporter("IR1");
+        Memory memory = InstanceManager.getDefault(MemoryManager.class).provideMemory("IM1");
+        JsonRequest request = new JsonRequest(locale, JSON.V5, JSON.POST, 42);
+        for (Object value : new Object[]{entry, idTag, reporter, Integer.valueOf(3), "text"}) {
+            memory.setValue(value);
+            JsonNode data = service.doGet(JsonMemory.MEMORY, "IM1", NullNode.getInstance(), request).path(JSON.DATA);
+            validateData(JsonMemory.MEMORY, data, false);
+            service.doPost(JsonMemory.MEMORY, "IM1", data, request);
+            assertSame(value, memory.getValue(), "sent back unchanged");
+            if (data.path(JSON.VALUE).isObject()) {
+                memory.setValue("other");
+                service.doPost(JsonMemory.MEMORY, "IM1", data, request);
+                assertSame(value, memory.getValue(), "set by the client");
+            }
+        }
+        // an item that does not exist, and an object that is not a message for one of these types
+        ObjectNode missing = mapper.createObjectNode().put(JSON.NAME, "IM1");
+        missing.putObject(JSON.VALUE).put(JSON.TYPE, JsonRoster.ROSTER_ENTRY).putObject(JSON.DATA).put(JSON.NAME, "none");
+        JsonException ex = assertThrows(JsonException.class, () -> service.doPost(JsonMemory.MEMORY, "IM1", missing, request));
+        assertEquals(404, ex.getCode());
+        ObjectNode invalid = mapper.createObjectNode().put(JSON.NAME, "IM1");
+        invalid.putObject(JSON.VALUE).put("notAMessage", true);
+        ex = assertThrows(JsonException.class, () -> service.doPost(JsonMemory.MEMORY, "IM1", invalid, request));
+        assertEquals(400, ex.getCode());
+        assertEquals("text", memory.getValue(), "value is not changed by an invalid message");
+    }
 }

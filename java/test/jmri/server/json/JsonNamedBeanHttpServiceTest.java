@@ -263,13 +263,10 @@ public class JsonNamedBeanHttpServiceTest extends JsonNamedBeanHttpServiceTestBa
         ObjectNode before = beanService.doGet(type, name, NullNode.getInstance(), request).path(JSON.DATA).deepCopy();
 
         validateData(type, before, false);
-        // the service rejects a train for an OBlock that has no warrant
-        ObjectNode echo = before.deepCopy();
-        echo.remove(JsonOblock.TRAIN);
-        beanService.doPost(type, name, echo, request);
+        beanService.doPost(type, name, before, request);
         assertEquals(before, beanService.doGet(type, name, NullNode.getInstance(), request).path(JSON.DATA), type);
 
-        ObjectNode noUserName = echo.deepCopy().putNull(JSON.USERNAME);
+        ObjectNode noUserName = before.deepCopy().putNull(JSON.USERNAME);
         validateData(type, noUserName, false);
         beanService.doPost(type, name, noUserName, request);
         assertEquals(before, beanService.doGet(type, name, NullNode.getInstance(), request).path(JSON.DATA),
@@ -281,7 +278,7 @@ public class JsonNamedBeanHttpServiceTest extends JsonNamedBeanHttpServiceTestBa
         Iterable<String> names = properties::fieldNames;
         for (String property : names) {
             if (properties.path(property).path("readOnly").asBoolean()) {
-                ObjectNode data = echo.deepCopy().put(property, "ignored by the service");
+                ObjectNode data = before.deepCopy().put(property, "ignored by the service");
                 beanService.doPost(type, name, data, request);
                 assertEquals(before, beanService.doGet(type, name, NullNode.getInstance(), request).path(JSON.DATA),
                         type + " " + property + " is read only");

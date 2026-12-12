@@ -105,11 +105,7 @@ public class JsonBlockHttpService extends JsonNamedBeanHttpService<Block> {
     public ObjectNode doPost(Block block, String name, String type, JsonNode data, JsonRequest request)
             throws JsonException {
         if (!data.path(JSON.VALUE).isMissingNode()) {
-            if (data.path(JSON.VALUE).isNull()) {
-                block.setValue(null);
-            } else {
-                block.setValue(data.path(JSON.VALUE).asText());
-            }
+            block.setValue(decodeValue(data.path(JSON.VALUE), block.getValue(), type, request));
         }
         int state = data.path(JSON.STATE).asInt(JSON.UNKNOWN);
         switch (state) {

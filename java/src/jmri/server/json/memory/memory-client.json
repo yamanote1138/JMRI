@@ -29,11 +29,8 @@
             "readOnly": true
         },
         "value": {
-            "type": [
-                "string",
-                "null"
-            ],
-            "description": "If present, sets the value of the memory; null clears it"
+            "description": "If present, sets the value of the memory: text, or an object to set an idTag, reporter or roster entry; null clears it",
+            "$ref": "../schema/namedBean-common.json#/$defs/namedBeanValue"
         }
     },
     "additionalProperties": false,

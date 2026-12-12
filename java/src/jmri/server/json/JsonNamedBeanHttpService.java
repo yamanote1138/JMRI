@@ -9,9 +9,19 @@ import java.util.List;
 import javax.annotation.Nonnull;
 import javax.annotation.CheckForNull;
 import javax.servlet.http.HttpServletResponse;
+import jmri.BasicRosterEntry;
+import jmri.IdTag;
+import jmri.IdTagManager;
+import jmri.InstanceManager;
 import jmri.Manager;
 import jmri.NamedBean;
 import jmri.ProvidingManager;
+import jmri.Reporter;
+import jmri.ReporterManager;
+import jmri.jmrit.roster.Roster;
+import jmri.server.json.idtag.JsonIdTag;
+import jmri.server.json.reporter.JsonReporter;
+import jmri.server.json.roster.JsonRoster;
 
 /**
  * Abstract implementation of JsonHttpService with specific support for
@@ -241,4 +251,53 @@ public abstract class JsonNamedBeanHttpService<T extends NamedBean> extends Json
     protected abstract ProvidingManager<T> getProvidingManager()
             throws UnsupportedOperationException;
 
+    /**
+     * Decode a value sent by a client for a bean that holds a value, such as a
+     * memory or a block. An idTag, reporter or roster entry is sent as its
+     * JSON object, anything else as its string form.
+     *
+     * @param value   the value sent by the client
+     * @param current the value the bean holds now, or null
+     * @param type    the JSON type of the bean
+     * @param request the JSON request
+     * @return the value to set, which is current if the client sent back what
+     *         the server sends for it
+     * @throws JsonException if value is an object for an item that does not
+     *                       exist, or is not an idTag, reporter or roster entry
+     */
+    @CheckForNull
+    protected final Object decodeValue(@Nonnull JsonNode value, @CheckForNull Object current, @Nonnull String type,
+            @Nonnull JsonRequest request) throws JsonException {
+        if (value.isNull()) {
+            return null;
+        }
+        if (!value.isContainerNode()) {
+            String text = value.asText();
+            boolean sentAsObject = current instanceof IdTag || current instanceof Reporter ||
+                    current instanceof BasicRosterEntry;
+            return current != null && !sentAsObject && text.equals(current.toString()) ? current : text;
+        }
+        String valueType = value.path(JSON.TYPE).asText();
+        String valueName = value.path(JSON.DATA).path(JSON.NAME).asText();
+        Object item;
+        switch (valueType) {
+            case JsonIdTag.IDTAG:
+                item = InstanceManager.getDefault(IdTagManager.class).getBySystemName(valueName);
+                break;
+            case JsonReporter.REPORTER:
+                item = InstanceManager.getDefault(ReporterManager.class).getBySystemName(valueName);
+                break;
+            case JsonRoster.ROSTER_ENTRY:
+                item = Roster.getDefault().getEntryForId(valueName);
+                break;
+            default:
+                throw new JsonException(HttpServletResponse.SC_BAD_REQUEST, Bundle.getMessage(request.locale,
+                        JsonException.ERROR_BAD_PROPERTY_VALUE, value, JSON.VALUE, type), request.id);
+        }
+        if (item == null) {
+            throw new JsonException(HttpServletResponse.SC_NOT_FOUND,
+                    Bundle.getMessage(request.locale, JsonException.ERROR_NOT_FOUND, valueType, valueName), request.id);
+        }
+        return item;
+    }
 }

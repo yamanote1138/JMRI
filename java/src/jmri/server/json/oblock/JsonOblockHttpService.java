@@ -78,9 +78,19 @@ public class JsonOblockHttpService extends JsonNamedBeanHttpService<OBlock> {
         return super.postNamedBean(bean, data, name, type, request);
     }
 
+    // a client can send back the train name it got from the server; an empty name is the same as null
+    private boolean changesTrain(Warrant warrant, JsonNode data) {
+        JsonNode train = data.path(JsonOblock.TRAIN);
+        if (train.isMissingNode()) {
+            return false;
+        }
+        String current = warrant != null ? warrant.getTrainName() : null;
+        return !(train.isNull() ? "" : train.asText()).equals(current != null ? current : "");
+    }
+
     private void checkTrain(Warrant warrant, JsonNode data, String type, String name, JsonRequest request) throws JsonException {
         // the train name belongs to the warrant and can't change while it runs
-        if (!data.path(JsonOblock.TRAIN).isMissingNode() && (warrant == null || warrant.getRunMode() != Warrant.MODE_NONE)) {
+        if (changesTrain(warrant, data) && (warrant == null || warrant.getRunMode() != Warrant.MODE_NONE)) {
             throw new JsonException(400, Bundle.getMessage(request.locale, "ErrorInvalidProperty", JsonOblock.TRAIN, type, name), request.id);
         }
     }
@@ -139,7 +149,7 @@ public class JsonOblockHttpService extends JsonNamedBeanHttpService<OBlock> {
                 }
             }
         }
-        if (warrant != null && !data.path(JsonOblock.TRAIN).isMissingNode()) {
+        if (warrant != null && changesTrain(warrant, data)) {
             warrant.setTrainName(data.path(JsonOblock.TRAIN).isNull() ? "" : data.path(JsonOblock.TRAIN).asText());
         }
         // TODO add Train, Warrant
