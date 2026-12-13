@@ -393,7 +393,7 @@ jobs:
         $p = Start-Process (Get-Item release\*.exe).FullName -ArgumentList '/S' -PassThru
         if (-not $p.WaitForExit(300000)) { echo "::error::install did not end"; exit 1 }
         "exit code $($p.ExitCode)"
-        $d = Get-ChildItem 'C:\Program Files*\JMRI' -ErrorAction SilentlyContinue
+        $d = Get-ChildItem 'C:\Program Files*\JMRI\*' -ErrorAction SilentlyContinue
         $d | Format-Table Name, Length
         if ($p.ExitCode -ne 0 -or -not ($d.Name -contains 'jmri.jar')) { exit 1 }
     - uses: actions/upload-artifact@v7
