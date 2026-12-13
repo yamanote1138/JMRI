@@ -137,10 +137,8 @@ jobs:
         if-no-files-found: error
     - uses: actions/upload-artifact@v7
       with:
-        name: installers-linux-windows
-        path: |
-          dist/release/*.tgz
-          dist/release/*.exe
+        name: installer-linux
+        path: dist/release/*.tgz
         compression-level: 0
         retention-days: ${{ steps.target.outputs.pr && 30 || '' }}
         if-no-files-found: error
@@ -162,6 +160,14 @@ jobs:
       with:
         name: macos-unsigned
         path: dist/release/*+macos.tar
+        retention-days: 1
+        if-no-files-found: error
+    # not named installer*, so the jmri.org upload only sees the .exe from windows-sign
+    - uses: actions/upload-artifact@v7
+      with:
+        name: windows-unsigned
+        path: dist/release/*.exe
+        compression-level: 0
         retention-days: 1
         if-no-files-found: error
 
@@ -286,17 +292,127 @@ jobs:
         fi
         rm -f "$RUNNER_TEMP/notary.p8" "$RUNNER_TEMP/cert.p12"
 
+  # this job never runs code from the branch being built, since it can sign as JMRI
+  windows-sign:
+    name: Windows installer
+    needs: linux-windows
+    # the signing action only runs on Windows
+    runs-on: windows-latest
+    timeout-minutes: 30
+    # the Azure login trusts this environment; restrict it to protected branches
+    environment: installer-signing
+    permissions:
+      # lets the job log in to Azure with a short-lived GitHub token, so there is no password to store
+      id-token: write
+    env:
+      HAS_AZURE_LOGIN: ${{ secrets.AZURE_CLIENT_ID != '' && secrets.AZURE_TENANT_ID != '' && secrets.AZURE_SUBSCRIPTION_ID != '' }}
+      HAS_AZURE_SIGNING: ${{ vars.AZURE_SIGNING_ENDPOINT != '' && vars.AZURE_SIGNING_ACCOUNT != '' && vars.AZURE_CERTIFICATE_PROFILE != '' }}
+    steps:
+    - uses: actions/download-artifact@v8
+      with:
+        name: windows-unsigned
+        path: release
+    - name: Check signing setup
+      id: setup
+      shell: bash
+      run: |
+        if [ "$HAS_AZURE_LOGIN" = true ] && [ "$HAS_AZURE_SIGNING" = true ]; then
+          echo "sign=true" >> "$GITHUB_OUTPUT"
+        else
+          echo "::warning::Azure secrets or variables are missing from the installer-signing environment, so the Windows installer isn't signed"
+        fi
+    - name: Log in to Azure
+      if: steps.setup.outputs.sign == 'true'
+      uses: azure/login@v3
+      with:
+        client-id: ${{ secrets.AZURE_CLIENT_ID }}
+        tenant-id: ${{ secrets.AZURE_TENANT_ID }}
+        subscription-id: ${{ secrets.AZURE_SUBSCRIPTION_ID }}
+    - name: Sign installer
+      if: steps.setup.outputs.sign == 'true'
+      uses: azure/artifact-signing-action@v2
+      with:
+        endpoint: ${{ vars.AZURE_SIGNING_ENDPOINT }}
+        signing-account-name: ${{ vars.AZURE_SIGNING_ACCOUNT }}
+        certificate-profile-name: ${{ vars.AZURE_CERTIFICATE_PROFILE }}
+        files-folder: ${{ github.workspace }}\release
+        files-folder-filter: exe
+        file-digest: SHA256
+        timestamp-rfc3161: http://timestamp.acs.microsoft.com
+        timestamp-digest: SHA256
+    - name: TEST sign with a temporary certificate
+      shell: pwsh
+      run: |
+        $cert = New-SelfSignedCertificate -Type CodeSigningCert -Subject 'CN=JMRI signing test' -CertStoreLocation Cert:\CurrentUser\My
+        $exe = (Get-Item release\*.exe).FullName
+        Set-AuthenticodeSignature -FilePath $exe -Certificate $cert -HashAlgorithm SHA256 -TimestampServer http://timestamp.acs.microsoft.com | Format-List
+        Export-Certificate -Cert $cert -FilePath test.cer
+    # a Private Trust certificate fails here, because Windows doesn't trust it
+    - name: TEST untrusted certificate must be rejected
+      id: neg
+      continue-on-error: true
+      shell: pwsh
+      run: |
+        $signature = Get-AuthenticodeSignature (Get-Item release\*.exe).FullName
+        $signature | Format-List Status, StatusMessage, SignerCertificate, TimeStamperCertificate
+        if ($signature.Status -ne 'Valid') {
+          echo "::error::Windows doesn't trust the signature: $($signature.Status)"
+          exit 1
+        }
+        # the certificates only last a few days, and the timestamp keeps the signature valid after that
+        if (-not $signature.TimeStamperCertificate) {
+          echo "::error::The signature has no timestamp"
+          exit 1
+        }
+    - name: TEST the check above failed, then trust the certificate
+      shell: pwsh
+      run: |
+        if ('${{ steps.neg.outcome }}' -ne 'failure') { echo "::error::untrusted certificate was accepted"; exit 1 }
+        Import-Certificate -FilePath test.cer -CertStoreLocation Cert:\LocalMachine\Root
+    # a Private Trust certificate fails here, because Windows doesn't trust it
+    - name: Verify signature
+      shell: pwsh
+      run: |
+        $signature = Get-AuthenticodeSignature (Get-Item release\*.exe).FullName
+        $signature | Format-List Status, StatusMessage, SignerCertificate, TimeStamperCertificate
+        if ($signature.Status -ne 'Valid') {
+          echo "::error::Windows doesn't trust the signature: $($signature.Status)"
+          exit 1
+        }
+        # the certificates only last a few days, and the timestamp keeps the signature valid after that
+        if (-not $signature.TimeStamperCertificate) {
+          echo "::error::The signature has no timestamp"
+          exit 1
+        }
+    - name: TEST silent install of the signed installer
+      shell: pwsh
+      timeout-minutes: 10
+      run: |
+        $p = Start-Process (Get-Item release\*.exe).FullName -ArgumentList '/S' -PassThru
+        if (-not $p.WaitForExit(300000)) { echo "::error::install did not end"; exit 1 }
+        "exit code $($p.ExitCode)"
+        $d = Get-ChildItem 'C:\Program Files*\JMRI' -ErrorAction SilentlyContinue
+        $d | Format-Table Name, Length
+        if ($p.ExitCode -ne 0 -or -not ($d.Name -contains 'jmri.jar')) { exit 1 }
+    - uses: actions/upload-artifact@v7
+      with:
+        name: installer-windows
+        path: release/*.exe
+        compression-level: 0
+        retention-days: ${{ needs.linux-windows.outputs.pr && 30 || '' }}
+        if-no-files-found: error
+
   # branch builds only: starts Upload Installers for this run. A dispatch is needed because a run
   # that GITHUB_TOKEN started (Master Installers, Nightly Installers) starts no workflow_run.
   upload:
     name: Start jmri.org upload
     # waits for draft-release (official builds only) so the upload doesn't wait out the draft release; it is
-    # skipped on other builds, which then start the upload as soon as macos-sign ends
-    needs: [linux-windows, macos-sign, draft-release]
+    # skipped on other builds, which then start the upload as soon as the signing jobs end
+    needs: [linux-windows, macos-sign, windows-sign, draft-release]
     if: >-
       !cancelled() && github.repository == 'JMRI/JMRI' && needs.linux-windows.outputs.pr == ''
       && needs.linux-windows.result == 'success' && needs.macos-sign.result == 'success'
-      && needs.draft-release.result != 'failure'
+      && needs.windows-sign.result == 'success' && needs.draft-release.result != 'failure'
     runs-on: ubuntu-latest
     timeout-minutes: 10
     permissions:
@@ -316,7 +432,7 @@ jobs:
   # release branches only: leaves a draft release for a maintainer to check and publish
   draft-release:
     name: Draft GitHub release
-    needs: [linux-windows, macos-sign]
+    needs: [linux-windows, macos-sign, windows-sign]
     if: needs.linux-windows.outputs.official == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 30
@@ -334,7 +450,7 @@ jobs:
       run: |
         cd "$RUNNER_TEMP/build"
         commit=$(jq -r .commit build-info/build-info.json)
-        files=$(find installers-linux-windows installer-macos -type f \( -name '*.dmg' -o -name '*.exe' -o -name '*.tgz' \) | sort)
+        files=$(find installer-linux installer-macos installer-windows -type f \( -name '*.dmg' -o -name '*.exe' -o -name '*.tgz' \) | sort)
         tgz=$(basename "$(grep '\.tgz$' <<< "$files")")
         version=${tgz#JMRI.}
         version=${version%%+*}
@@ -366,7 +482,7 @@ jobs:
   # PR builds only: tells the PR how the build went, with download links
   pr-comment:
     name: Comment on PR
-    needs: [linux-windows, macos-sign]
+    needs: [linux-windows, macos-sign, windows-sign]
     if: always() && needs.linux-windows.outputs.pr != ''
     runs-on: ubuntu-latest
     timeout-minutes: 10
@@ -379,18 +495,19 @@ jobs:
       PR: ${{ needs.linux-windows.outputs.pr }}
       COMMIT: ${{ inputs.commit }}
       BUILD_RESULT: ${{ needs.linux-windows.result }}
-      SIGN_RESULT: ${{ needs.macos-sign.result }}
+      MACOS_RESULT: ${{ needs.macos-sign.result }}
+      WINDOWS_RESULT: ${{ needs.windows-sign.result }}
       RUN_ID: ${{ github.run_id }}
       RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
     steps:
     - name: Comment on PR
       run: |
         at=${COMMIT:+ (${COMMIT:0:9})}
-        if [ "$BUILD_RESULT" = cancelled ] || [ "$SIGN_RESULT" = cancelled ]; then
+        if [ "$BUILD_RESULT" = cancelled ] || [ "$MACOS_RESULT" = cancelled ] || [ "$WINDOWS_RESULT" = cancelled ]; then
           echo "Cancelled, most likely by a newer build of this PR, so no comment"
           exit 0
         fi
-        if [ "$BUILD_RESULT" != success ] || [ "$SIGN_RESULT" != success ]; then
+        if [ "$BUILD_RESULT" != success ] || [ "$MACOS_RESULT" != success ] || [ "$WINDOWS_RESULT" != success ]; then
           gh pr comment "$PR" -R "$REPO" --body "Installer build for PR #$PR$at failed: $RUN_URL"
           exit 0
         fi
@@ -399,6 +516,7 @@ jobs:
         expires=$(jq -r '.artifacts[] | select(.name == "installer-macos") | .expires_at' <<< "$artifacts")
         gh pr comment "$PR" -R "$REPO" --body "Installer build for PR #$PR$at finished:
         - macOS: $(link installer-macos)
-        - Windows and Linux: $(link installers-linux-windows)
+        - Windows: $(link installer-windows)
+        - Linux: $(link installer-linux)
 
         Available until $(date -u -d "$expires" '+%b %-d, %Y'). You need to be signed in to GitHub to download. For testing only, not published to jmri.org."
