@@ -345,7 +345,9 @@ jobs:
       run: |
         $cert = New-SelfSignedCertificate -Type CodeSigningCert -Subject 'CN=JMRI signing test' -CertStoreLocation Cert:\CurrentUser\My
         $exe = (Get-Item release\*.exe).FullName
-        Set-AuthenticodeSignature -FilePath $exe -Certificate $cert -HashAlgorithm SHA256 -TimestampServer http://timestamp.acs.microsoft.com | Format-List
+        $signtool = (Get-ChildItem 'C:\Program Files (x86)\Windows Kits\10\bin\*\x64\signtool.exe' | Sort-Object FullName | Select-Object -Last 1).FullName
+        & $signtool sign /v /sha1 $cert.Thumbprint /fd SHA256 /tr http://timestamp.acs.microsoft.com /td SHA256 $exe
+        if ($LASTEXITCODE -ne 0) { exit 1 }
         Export-Certificate -Cert $cert -FilePath test.cer
     # a Private Trust certificate fails here, because Windows doesn't trust it
     - name: TEST untrusted certificate must be rejected
@@ -356,7 +358,7 @@ jobs:
         $signature = Get-AuthenticodeSignature (Get-Item release\*.exe).FullName
         $signature | Format-List Status, StatusMessage, SignerCertificate, TimeStamperCertificate
         if ($signature.Status -ne 'Valid') {
-          echo "::error::Windows doesn't trust the signature: $($signature.Status)"
+          echo "::error::Windows doesn't trust the signature: $($signature.StatusMessage)"
           exit 1
         }
         # the certificates only last a few days, and the timestamp keeps the signature valid after that
@@ -376,7 +378,7 @@ jobs:
         $signature = Get-AuthenticodeSignature (Get-Item release\*.exe).FullName
         $signature | Format-List Status, StatusMessage, SignerCertificate, TimeStamperCertificate
         if ($signature.Status -ne 'Valid') {
-          echo "::error::Windows doesn't trust the signature: $($signature.Status)"
+          echo "::error::Windows doesn't trust the signature: $($signature.StatusMessage)"
           exit 1
         }
         # the certificates only last a few days, and the timestamp keeps the signature valid after that
