@@ -99,12 +99,13 @@ jobs:
     - name: Build Linux and Windows installers and macOS folder
       env:
         OFFICIAL: ${{ steps.target.outputs.official }}
+        BRANCH: ${{ steps.target.outputs.branch }}
         NSIS_ARGS: -DSAVE_UNINSTALLER=${{ runner.temp }}/Uninstall.exe
       run: |
         if [ "$OFFICIAL" = true ]; then
-          ant -Drelease.official=true "-Dwindows.nsis.args=$NSIS_ARGS" packages-ci
+          ant -Drelease.official=true "-Dinstaller.branch=$BRANCH" "-Dwindows.nsis.args=$NSIS_ARGS" packages-ci
         else
-          ant "-Dwindows.nsis.args=$NSIS_ARGS" packages-ci
+          ant "-Dinstaller.branch=$BRANCH" "-Dwindows.nsis.args=$NSIS_ARGS" packages-ci
         fi
     # a tar keeps the Mac launchers executable
     - name: Pack macOS folder

@@ -2773,12 +2773,40 @@
             <arg line="-V2 LaunchJMRI.nsi"/>
         </exec>
         -->
+        <!-- details for the installer's welcome page; the GitHub build sets installer.branch -->
+        <exec executable="git" outputproperty="installer.branch" failifexecutionfails="false" errorproperty="">
+            <arg value="rev-parse"/>
+            <arg value="--abbrev-ref"/>
+            <arg value="HEAD"/>
+        </exec>
+        <loadresource property="installer.built">
+            <propertyresource name="release.build_date"/>
+            <filterchain>
+                <tokenfilter>
+                    <replaceregex pattern="^(\d{4})(\d\d)(\d\d)T(\d\d)(\d\d)Z$" replace="\1-\2-\3 \4:\5 UTC"/>
+                </tokenfilter>
+            </filterchain>
+        </loadresource>
+        <!-- production releases have an even minor number -->
+        <condition property="installer.kind" value="!define JMRI_PRODUCTION">
+            <and>
+                <istrue value="${release.official}"/>
+                <matches string="${release.minor}" pattern="[02468]$"/>
+            </and>
+        </condition>
+        <condition property="installer.kind" value="!define JMRI_OFFICIAL" else="">
+            <istrue value="${release.official}"/>
+        </condition>
         <!-- in a file so that the GitHub build can run makensis again with the signed uninstaller -->
         <!-- RELEASEDIR below is relative because it's interpreted from the location of 'dir' in the exec -->
         <echo file="${dist.windows}/JMRI/InstallDefines.nsh">!define JMRI_VER "${release.version-string}"
 !define JMRI_COPY "${jmri.copyright.year}"
 !define JRE_VER "${jre_version}"
 !define RELEASEDIR "../../release"
+!define JMRI_BRANCH "${installer.branch}"
+!define JMRI_COMMIT "${release.revision_id}"
+!define JMRI_BUILT "${installer.built}"
+${installer.kind}
 </echo>
         <!-- set windows.nsis.args to pass more arguments to makensis -->
         <property name="windows.nsis.args" value=""/>

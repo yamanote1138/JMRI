@@ -441,8 +441,55 @@ RequestExecutionLevel admin ; Request administrator level access
 ; -------------------------------------------------------------------------
 ; - Set basic information
 ; -------------------------------------------------------------------------
-Name "${APP} ${JMRI_VER}"
-Caption "${APP} ${JMRI_VER} Setup"
+; -- the version number alone; the welcome page shows the build details
+!searchparse /noerrors "${JMRI_VER}" "" SHORT_VER "+"
+!ifndef SHORT_VER
+  !define SHORT_VER "${JMRI_VER}"
+!endif
+!searchreplace SHORT_VER "${SHORT_VER}" "plus" ""
+
+; -------------------------------------------------------------------------
+; - Kind of build, shown on the welcome page
+; -------------------------------------------------------------------------
+!ifndef JMRI_BRANCH
+  !define JMRI_BRANCH "unknown"
+!endif
+!ifndef JMRI_COMMIT
+  !define JMRI_COMMIT "unknown"
+!endif
+!ifndef JMRI_BUILT
+  !define JMRI_BUILT "unknown"
+!endif
+; -- Git gives HEAD when no branch is checked out
+!if "${JMRI_BRANCH}" == "HEAD"
+  !define /redef JMRI_BRANCH "unknown"
+!endif
+!define BUILD_SOURCE_LABEL "Branch"
+!define BUILD_SOURCE "${JMRI_BRANCH}"
+!searchparse /noerrors "|${JMRI_BRANCH}" "|pr-" BUILD_PR
+!searchparse /noerrors "|${JMRI_BRANCH}" "|pre-release-" BUILD_PRE_RELEASE
+!ifdef JMRI_PRODUCTION
+  !define BUILD_KIND "Production release"
+  !define BUILD_COLOR 1E7B3A
+!else ifdef JMRI_OFFICIAL
+  !define BUILD_KIND "Test release"
+  !define BUILD_COLOR 1F5F9E
+!else ifdef BUILD_PRE_RELEASE
+  !define BUILD_KIND "Pre-release build"
+  !define BUILD_COLOR 7A4FA3
+!else ifdef BUILD_PR
+  !define BUILD_KIND "Pull request build"
+  !define BUILD_COLOR B3470F
+  !define /redef BUILD_SOURCE_LABEL "Pull request"
+  !define /redef BUILD_SOURCE "#${BUILD_PR}"
+!else
+  !define BUILD_KIND "Development build"
+  !define BUILD_COLOR B3470F
+!endif
+
+SetFont "Segoe UI" 9
+Name "${APP} ${SHORT_VER}"
+Caption "${APP} ${SHORT_VER} Setup"
 BrandingText "${APP} - ${COPYRIGHT}"
 OutFile "${RELEASEDIR}/${PNAME}.exe"
 
@@ -464,16 +511,16 @@ OutFile "${RELEASEDIR}/${PNAME}.exe"
 !ifdef ICON
   !define MUI_ICON "${ICON}"
 !else
-  !define MUI_ICON "${NSISDIR}\Contrib\Graphics\Icons\orange-install.ico"
+  !define MUI_ICON "jmri80x80.ico"
 !endif
 !define MUI_UNICON "${NSISDIR}\Contrib\Graphics\Icons\orange-uninstall.ico"
 !define MUI_ABORTWARNING
 !define MUI_UNABORTWARNING
-!define MUI_WELCOMEFINISHPAGE_BITMAP "${NSISDIR}\Contrib\Graphics\Wizard\orange.bmp"
-!define MUI_UNWELCOMEFINISHPAGE_BITMAP "${NSISDIR}\Contrib\Graphics\Wizard\orange-uninstall.bmp"
+!define MUI_WELCOMEFINISHPAGE_BITMAP "install-panel.bmp"
+!define MUI_UNWELCOMEFINISHPAGE_BITMAP "install-panel.bmp"
 !define MUI_HEADERIMAGE
-!define MUI_HEADERIMAGE_BITMAP "${NSISDIR}\Contrib\Graphics\Header\orange.bmp"
-!define MUI_HEADERIMAGE_UNBITMAP "${NSISDIR}\Contrib\Graphics\Header\orange-uninstall.bmp"
+!define MUI_HEADERIMAGE_BITMAP "install-header.bmp"
+!define MUI_HEADERIMAGE_UNBITMAP "install-header.bmp"
 !define MUI_COMPONENTSPAGE_SMALLDESC
 !define MUI_STARTMENUPAGE_DEFAULTFOLDER "JMRI"
 !define MUI_STARTMENUPAGE_NODISABLE
@@ -489,7 +536,8 @@ OutFile "${RELEASEDIR}/${PNAME}.exe"
 ; -------------------------------------------------------------------------
 ; - Define pages
 ; -------------------------------------------------------------------------
-!define MUI_TEXT_WELCOME_INFO_TEXT "This wizard will guide you through the installation of $(^NameDA).$\r$\n$\r$\nIt is recommended that you close all other applications before starting Setup. This will make it possible to update relevant system files without having to reboot your computer.$\r$\n$\r$\n$(^NameDA) requires Java Runtime Environment ${JRE_VER} or later installed on your computer. During installation, this wizard will check for Java.$\r$\n$\r$\n$_CLICK"
+!define MUI_WELCOMEPAGE_TITLE "${APP}"
+!define MUI_PAGE_CUSTOMFUNCTION_SHOW WelcomeShow
 !insertmacro MUI_PAGE_WELCOME
 Page custom nsDialogRemoveOldJMRI RemoveOldJMRI
 !insertmacro MULTIUSER_PAGE_INSTALLMODE
@@ -500,6 +548,8 @@ Page custom nsDialogRemoveOldJMRI RemoveOldJMRI
 !insertmacro MUI_PAGE_INSTFILES
 !insertmacro MUI_PAGE_FINISH
 
+!define MUI_WELCOMEPAGE_TITLE "Uninstall ${APP} ${SHORT_VER}"
+!define MUI_PAGE_CUSTOMFUNCTION_SHOW un.WelcomeShow
 !insertmacro MUI_UNPAGE_WELCOME
 !insertmacro MUI_UNPAGE_CONFIRM
 !insertmacro MUI_UNPAGE_INSTFILES
@@ -1113,6 +1163,129 @@ Function un.onInit
   StrCmp $0 "/$MultiUser.InstallMode" +2
     Abort
 
+FunctionEnd
+
+; -- Add a line of text to the welcome page
+!macro WelcomeLabel TOP SIZE WEIGHT COLOR TEXT
+  ${NSD_CreateLabel} 120u ${TOP}u 187u 13u "${TEXT}"
+  Pop $0
+  SetCtlColors $0 "${COLOR}" "${MUI_BGCOLOR}"
+  CreateFont $1 "$(^Font)" "${SIZE}" "${WEIGHT}"
+  SendMessage $0 ${WM_SETFONT} $1 0
+!macroend
+
+; -- Add a detail of the build to the welcome page
+!macro WelcomeDetail TOP LABEL TEXT
+  ${NSD_CreateLabel} 120u ${TOP}u 46u 10u "${LABEL}"
+  Pop $0
+  SetCtlColors $0 "6B6B6B" "${MUI_BGCOLOR}"
+  ${NSD_CreateLabel} 168u ${TOP}u 139u 10u "${TEXT}"
+  Pop $0
+  SetCtlColors $0 "333333" "${MUI_BGCOLOR}"
+!macroend
+
+; -- Show what JMRI is at the top of the welcome page
+!macro WelcomeTitle
+  ; -- The standard text is replaced by the lines below
+  ShowWindow $mui.WelcomePage.Text ${SW_HIDE}
+  CreateFont $1 "$(^Font)" "20" "700"
+  SendMessage $mui.WelcomePage.Title ${WM_SETFONT} $1 0
+  !insertmacro WelcomeLabel 32 10 400 "333333" "Java Model Railroad Interface"
+!macroend
+
+; -- Show the kind of build, and its details if it is not a production release
+!macro WelcomeBuild TOP
+  ${NSD_CreateLabel} 120u ${TOP}u 84u 12u "${BUILD_KIND}"
+  Pop $0
+  ${NSD_AddStyle} $0 ${SS_CENTER}|${SS_CENTERIMAGE}
+  SetCtlColors $0 "FFFFFF" "${BUILD_COLOR}"
+  !ifndef JMRI_PRODUCTION
+    !define /math TEXT_TOP ${TOP} + 17
+    !define /math SOURCE_TOP ${TOP} + 35
+    !define /math COMMIT_TOP ${TOP} + 45
+    !define /math BUILT_TOP ${TOP} + 55
+    !insertmacro WelcomeLabel ${TEXT_TOP} 9 400 "333333" "For testing and validating new features and functionality."
+    !insertmacro WelcomeDetail ${SOURCE_TOP} "${BUILD_SOURCE_LABEL}" "${BUILD_SOURCE}"
+    !insertmacro WelcomeDetail ${COMMIT_TOP} "Commit" "${JMRI_COMMIT}"
+    !insertmacro WelcomeDetail ${BUILT_TOP} "Built" "${JMRI_BUILT}"
+    !undef TEXT_TOP
+    !undef SOURCE_TOP
+    !undef COMMIT_TOP
+    !undef BUILT_TOP
+  !endif
+!macroend
+
+; -- Add the Java line to the welcome page, with a link in the text
+!macro WelcomeJava TOP
+  ; -- Windows needs ICC_LINK_CLASS (0x8000) before it can show a SysLink
+  System::Call 'comctl32::InitCommonControlsEx(*l 0x0000800000000008)'
+  nsDialogs::CreateControl "SysLink" ${WS_CHILD}|${WS_VISIBLE}|${WS_TABSTOP} 0 120u ${TOP}u 187u 11u \
+    '${U+2022}  Install Java ${JRE_VER} or later (see <a>jmri.org</a> for help)'
+  Pop $0
+  SetCtlColors $0 "000000" "${MUI_BGCOLOR}"
+  CreateFont $1 "$(^Font)" "9" "400"
+  SendMessage $0 ${WM_SETFONT} $1 0
+  ${NSD_OnNotify} $0 WelcomeJavaNotify
+!macroend
+
+Function WelcomeJavaNotify
+; -------------------------------------------------------------------------
+; - Open the Java help page when the user selects the link
+; -------------------------------------------------------------------------
+  Pop $0 ; control
+  Pop $1 ; notification code
+  Pop $2 ; notification data, not used
+  ; -- NM_CLICK is -2 and NM_RETURN is -4
+  StrCmp $1 -2 +2
+  StrCmp $1 -4 0 +2
+    ExecShell "open" "${JRE_URL}"
+FunctionEnd
+
+Function WelcomeShow
+; -------------------------------------------------------------------------
+; - Show what JMRI is, which build this is, and what to do first
+; -------------------------------------------------------------------------
+  ; -- Save variables to the stack
+  Push $0
+  Push $1
+
+  !insertmacro WelcomeTitle
+  !insertmacro WelcomeLabel 53 12 600 "000000" "Version ${SHORT_VER}"
+  !insertmacro WelcomeBuild 69
+  !ifdef JMRI_PRODUCTION
+    !insertmacro WelcomeLabel 95 9 600 "000000" "Before you continue:"
+    !insertmacro WelcomeJava 107
+    !insertmacro WelcomeLabel 118 9 400 "000000" "${U+2022}  Close all ${APP} apps"
+  !else
+    !insertmacro WelcomeLabel 146 9 600 "000000" "Before you continue:"
+    !insertmacro WelcomeJava 158
+    !insertmacro WelcomeLabel 169 9 400 "000000" "${U+2022}  Close all ${APP} apps"
+  !endif
+
+  ; -- Restore variables from the stack
+  Pop $1
+  Pop $0
+FunctionEnd
+
+Function un.WelcomeShow
+; -------------------------------------------------------------------------
+; - Show which build will be removed
+; -------------------------------------------------------------------------
+  ; -- Save variables to the stack
+  Push $0
+  Push $1
+
+  !insertmacro WelcomeTitle
+  !insertmacro WelcomeBuild 53
+  !ifdef JMRI_PRODUCTION
+    !insertmacro WelcomeLabel 79 9 400 "000000" "Close all ${APP} apps before you continue."
+  !else
+    !insertmacro WelcomeLabel 130 9 400 "000000" "Close all ${APP} apps before you continue."
+  !endif
+
+  ; -- Restore variables from the stack
+  Pop $1
+  Pop $0
 FunctionEnd
 
 Function DirectoryLeave
