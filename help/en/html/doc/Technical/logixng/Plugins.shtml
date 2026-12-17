@@ -5,11 +5,11 @@
   <title>JMRI: LogixNG Documentation</title>
   <meta name="author" content="Daniel Bergqvist">
   <meta name="keywords" content="logixng model railroad JMRI LogixNG PanelPro">
-  <!--#include virtual="/help/en/parts/Style.shtml" -->
+  <!--#include virtual="../../../../parts/Style.shtml" -->
 </head>
 <body>
   <div id="container">
-    <!--#include virtual="/help/en/parts/Header.shtml" -->
+    <!--#include virtual="../../../../parts/Header.shtml" -->
 
     <div id="mBody">
       <!--#include virtual="Sidebar.shtml" -->
@@ -98,13 +98,13 @@
         and then mark it with the <a href="../plugins.shtml">@ServiceProvider</a> annotation. A
         single factory can register many classes. The <a href=
         "https://github.com/danielb987/JMRI_LogixNG_Plugins">JMRI_LogixNG_Plugins</a> has an
-        example. <!--#include virtual="/Footer" --></p>
+        example. <!--#include virtual="../../../../parts/Footer.shtml" --></p>
       </div>
       <!-- closes #mainContent-->
     </div>
     <!-- closes #mBody-->
   </div>
   <!-- closes #container -->
-  <script src="/js/help.js"></script>
+  <script src="../../../../../../js/help.js"></script>
 </body>
 </html>

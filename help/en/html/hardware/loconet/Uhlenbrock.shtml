@@ -9,9 +9,9 @@
   <meta name="keywords" content="Uhlenbrock Intellibox java model railroad JMRI install">
 
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
-  <link rel="icon" href="/images/jmri.ico" type="image/png">
+  <link rel="icon" href="../../../../../images/jmri.ico" type="image/png">
   <script src="https://cdn.tailwindcss.com"></script>
-  <script src="/js/help.js"></script>
+  <script src="../../../../../js/help.js"></script>
   <style>
     /* Base */
     *, *::before, *::after { box-sizing: border-box; }
@@ -272,10 +272,10 @@
     p.tm { font-size: 0.72rem; color: #64748b; }
     .mode-body ul.prose { margin: 0 0 0 18px; }
   </style>
-  <!--#include virtual="/help/en/parts/FaceliftSidebar.shtml" -->
+  <!--#include virtual="../../../parts/FaceliftSidebar.shtml" -->
 </head>
 <body>
-  <!--#include virtual="/help/en/parts/Header.shtml" -->
+  <!--#include virtual="../../../parts/Header.shtml" -->
 
   <div style="display: flex; padding-top: 64px; min-height: calc(100vh - 64px);">
     <!--#include virtual="Sidebar.shtml" -->
@@ -320,7 +320,7 @@
 
       <h2 id="limitations">Limitations</h2>
 
-      <p><span class="since">Since <a href="https://www.jmri.org/releasenotes/jmri3.11.1.shtml" target="_blank">JMRI 3.11.1</a></span> Full support of Intellibox-II has been added to JMRI
+      <p><span class="since">Since <a href="../../../../../releasenotes/jmri3.11.1.shtml" target="_blank">JMRI 3.11.1</a></span> Full support of Intellibox-II has been added to JMRI
       in version 3.11.1 and up. It is not available in previous versions 3.10 and below.</p>
 
       <h2 id="connecting">Connecting</h2>
@@ -432,7 +432,7 @@
 
         <li>Select the appropriate System Connection for your hardware, either Intellibox-I or -II
         or the 63120Adapter.
-          <p class="sub"><span class="since">Since <a href="https://www.jmri.org/releasenotes/jmri4.21.4.shtml" target="_blank">JMRI 4.21.4</a></span> The Uhlenbrock USB Adapter part #63120 will only
+          <p class="sub"><span class="since">Since <a href="../../../../../releasenotes/jmri4.21.4.shtml" target="_blank">JMRI 4.21.4</a></span> The Uhlenbrock USB Adapter part #63120 will only
           work with a Windows OS, as it requires special Uhlenbrock supplied drivers to be installed.
           Follow the manufacturer's instructions for that install. Basic connectivity was tested over
           LocoNet to a Digitrax Zephyr. The Slot Monitor and Power Control are working correctly and
@@ -460,7 +460,7 @@
 
       <h3>Manage LNCV Modules</h3>
 
-      <p><span class="since">Since <a href="https://www.jmri.org/releasenotes/jmri4.21.4.shtml" target="_blank">JMRI 4.21.4</a></span> The <a href="../../../package/jmri/jmrix/loconet/swing/lncvprog/LncvProgPane.shtml">Manage
+      <p><span class="since">Since <a href="../../../../../releasenotes/jmri4.21.4.shtml" target="_blank">JMRI 4.21.4</a></span> The <a href="../../../package/jmri/jmrix/loconet/swing/lncvprog/LncvProgPane.shtml">Manage
       LNCV Modules tool</a> is located in the LocoNet menu. It lets you discover stationary LNCV
       devices and read and write individual LNCVs.</p>
 
@@ -481,7 +481,7 @@
         Please use the keyboard and consult the Uhlenbrock Intellibox manual.</p>
       </div>
 
-      <!--#include virtual="/help/en/parts/Footer.shtml" -->
+      <!--#include virtual="../../../parts/Footer.shtml" -->
     </main>
     <!-- closes main -->
   </div>

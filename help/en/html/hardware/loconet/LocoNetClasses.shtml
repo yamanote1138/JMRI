@@ -8,9 +8,9 @@
   <meta name="keywords" content="JMRI LocoNet technical implementation">
 
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
-  <link rel="icon" href="/images/jmri.ico" type="image/png">
+  <link rel="icon" href="../../../../../images/jmri.ico" type="image/png">
   <script src="https://cdn.tailwindcss.com"></script>
-  <script src="/js/help.js"></script>
+  <script src="../../../../../js/help.js"></script>
   <style>
     /* Base */
     *, *::before, *::after { box-sizing: border-box; }
@@ -271,10 +271,10 @@
     p.tm { font-size: 0.72rem; color: #64748b; }
     .steps pre.code { display: block; overflow-x: auto; margin: 6px 0; font-weight: 400; }
   </style>
-  <!--#include virtual="/help/en/parts/FaceliftSidebar.shtml" -->
+  <!--#include virtual="../../../parts/FaceliftSidebar.shtml" -->
 </head>
 <body>
-  <!--#include virtual="/help/en/parts/Header.shtml" -->
+  <!--#include virtual="../../../parts/Header.shtml" -->
 
   <div style="display: flex; padding-top: 64px; min-height: calc(100vh - 64px);">
     <!--#include virtual="Sidebar.shtml" -->
@@ -283,7 +283,7 @@
       <div class="hero">
         <h1 id="TopOfPage"><i class="fa fa-code" aria-hidden="true"></i>LocoNet<sup style="font-size: 0.5em; line-height: 0; vertical-align: baseline; position: relative; top: -0.85em;">&reg;</sup> Implementation</h1>
         <p>This page describes various high-level structures of the JMRI LocoNet&reg; implementation.
-      Please also read the <a href="https://www.jmri.org/JavaDoc/doc/jmri/jmrix/loconet/package-summary.html">Javadocs for the
+      Please also read the <a href="../../../../../JavaDoc/doc/jmri/jmrix/loconet/package-summary.html">Javadocs for the
       jmrix.loconet package</a>.</p>
         <div class="hero-pills">
           <a class="hero-pill primary" href="#values">Values &rarr;</a>
@@ -299,7 +299,7 @@
 
       <h2 id="values">LocoNet-specific values</h2>
 
-      <p>The <a href="https://www.jmri.org/JavaDoc/doc/jmri/jmrix/loconet/LnConstants.html">LnConstants
+      <p>The <a href="../../../../../JavaDoc/doc/jmri/jmrix/loconet/LnConstants.html">LnConstants
       class</a> provides static, final constants to represent various fields and values in LocoNet
       messages. At some point, some of this should be built into the specific classes (i.e.
       LocoNetMessage) so the coding and decoding algorithms don't have to appear in so many
@@ -307,7 +307,7 @@
 
       <h2 id="messages">Sending and receiving LocoNet messages</h2>
 
-      <p>The <a href="https://www.jmri.org/JavaDoc/doc/jmri/jmrix/loconet/LocoNetInterface.html">LocoNetInterface</a>
+      <p>The <a href="../../../../../JavaDoc/doc/jmri/jmrix/loconet/LocoNetInterface.html">LocoNetInterface</a>
       class provides the basic connection to a LocoNet for user classes. Messages are sent by
       passing them to a LocoNetInterface implementation, and you can register with a
       LocoNetInterface to be notified of all LocoNet traffic.</p>
@@ -316,7 +316,7 @@
         <img src="images/LocoNetInterfaceUML.png" alt="UML of JMRI's LocoNet Interface">
       </figure>
 
-      <p>The <a href="https://www.jmri.org/JavaDoc/doc/jmri/jmrix/loconet/LocoNetMessage.html">LocoNetMessage</a>
+      <p>The <a href="../../../../../JavaDoc/doc/jmri/jmrix/loconet/LocoNetMessage.html">LocoNetMessage</a>
       class represents the basic message. Currently (since July 2001), this class doesn't really
       help other code construct and decode LocoNet packets, but rather just contains them. This
       should be improved.</p>
@@ -324,15 +324,15 @@
       <p>The steps to send a message to the LocoNet are:</p>
 
       <ol class="steps">
-        <li>Create a <a href="https://www.jmri.org/JavaDoc/doc/jmri/jmrix/loconet/LocoNetMessage.html">LocoNetMessage</a> object, and fill it with the message you want to send. It's not
+        <li>Create a <a href="../../../../../JavaDoc/doc/jmri/jmrix/loconet/LocoNetMessage.html">LocoNetMessage</a> object, and fill it with the message you want to send. It's not
         necessary to fill in the error-check byte; that will be done as part of sending.</li>
 
-        <li>Locate an object providing a <a href="https://www.jmri.org/JavaDoc/doc/jmri/jmrix/loconet/LocoNetInterface.html">LocoNetInterface</a>
-        interface. In many cases, the <a href="https://www.jmri.org/JavaDoc/doc/jmri/jmrix/loconet/LnTrafficController.html">LnTrafficController</a>
+        <li>Locate an object providing a <a href="../../../../../JavaDoc/doc/jmri/jmrix/loconet/LocoNetInterface.html">LocoNetInterface</a>
+        interface. In many cases, the <a href="../../../../../JavaDoc/doc/jmri/jmrix/loconet/LnTrafficController.html">LnTrafficController</a>
         is providing this, and the object can be located with
           <pre class="code">LocoNetInterface l = LnTrafficController.instance();</pre>
-          <p class="sub"><span class="since">Since <a href="https://www.jmri.org/releasenotes/jmri4.11.6.shtml" target="_blank">JMRI 4.11.6</a></span> The <a href="https://www.jmri.org/JavaDoc/doc/jmri/jmrix/loconet/LnTrafficController.html">LnTrafficController</a>
-          is connected to a given <a href="https://www.jmri.org/JavaDoc/doc/jmri/jmrix/loconet/LocoNetSystemConnectionMemo.html">LocoNetSystemConnectionMemo</a>,
+          <p class="sub"><span class="since">Since <a href="../../../../../releasenotes/jmri4.11.6.shtml" target="_blank">JMRI 4.11.6</a></span> The <a href="../../../../../JavaDoc/doc/jmri/jmrix/loconet/LnTrafficController.html">LnTrafficController</a>
+          is connected to a given <a href="../../../../../JavaDoc/doc/jmri/jmrix/loconet/LocoNetSystemConnectionMemo.html">LocoNetSystemConnectionMemo</a>,
           and the object can be located with</p>
           <pre class="code">LocoNetInterface l = memo.getLnTrafficController();</pre>
         </li>
@@ -342,8 +342,8 @@
         </li>
       </ol>
 
-      <p>Classes that want to receive inbound LocoNet packets should implement the <a href="https://www.jmri.org/JavaDoc/doc/jmri/jmrix/loconet/LocoNetListener.html">LocoNetListener</a>
-      interface, and register their desire to listen via an object with a <a href="https://www.jmri.org/JavaDoc/doc/jmri/jmrix/loconet/LocoNetInterface.html">LocoNetInterface</a>
+      <p>Classes that want to receive inbound LocoNet packets should implement the <a href="../../../../../JavaDoc/doc/jmri/jmrix/loconet/LocoNetListener.html">LocoNetListener</a>
+      interface, and register their desire to listen via an object with a <a href="../../../../../JavaDoc/doc/jmri/jmrix/loconet/LocoNetInterface.html">LocoNetInterface</a>
       interface. It's important to note that listener objects can't assume that they receive
       incoming LocoNet messages in any specific thread. In particular, they should not assume that
       they receive these messages in a GUI thread, so they'll have to forward any changes to the
@@ -352,13 +352,13 @@
       <h2 id="connection">Implementing the LocoNet connection</h2>
 
       <p>Implementing communication with a real LocoNet is handled by classes that implement the
-      LocoNetListener interface. There are currently three (see below): <a href="https://www.jmri.org/JavaDoc/doc/jmri/jmrix/loconet/LnTrafficController.html">LnTrafficController</a>
-      and its subclasses <a href="https://www.jmri.org/JavaDoc/doc/jmri/jmrix/loconet/LnPacketizer.html">LnPacketizer</a> and
-      <a href="https://www.jmri.org/JavaDoc/doc/jmri/jmrix/loconet/LnTrafficRouter.html">LnTrafficRouter</a>.</p>
+      LocoNetListener interface. There are currently three (see below): <a href="../../../../../JavaDoc/doc/jmri/jmrix/loconet/LnTrafficController.html">LnTrafficController</a>
+      and its subclasses <a href="../../../../../JavaDoc/doc/jmri/jmrix/loconet/LnPacketizer.html">LnPacketizer</a> and
+      <a href="../../../../../JavaDoc/doc/jmri/jmrix/loconet/LnTrafficRouter.html">LnTrafficRouter</a>.</p>
 
       <h3>LnTrafficController</h3>
 
-      <p>The <a href="https://www.jmri.org/JavaDoc/doc/jmri/jmrix/loconet/LnTrafficController.html">LnTrafficController</a>
+      <p>The <a href="../../../../../JavaDoc/doc/jmri/jmrix/loconet/LnTrafficController.html">LnTrafficController</a>
       abstract class provides some common implementation for its subclasses, and adds a mechanism
       to find a usable LocoNetInterface implementation.</p>
 
@@ -380,9 +380,9 @@
 
       <h3>LnPacketizer</h3>
 
-      <p>The <a href="https://www.jmri.org/JavaDoc/doc/jmri/jmrix/loconet/LnPacketizer.html">LnPacketizer</a> class
+      <p>The <a href="../../../../../JavaDoc/doc/jmri/jmrix/loconet/LnPacketizer.html">LnPacketizer</a> class
       extends the LnTrafficController implementation to send and receive packets over a LocoBuffer
-      serial link to a LocoNet. It works with an implementation of the <a href="https://www.jmri.org/JavaDoc/doc/jmri/jmrix/loconet/LnPortController.html">LnPortController</a>
+      serial link to a LocoNet. It works with an implementation of the <a href="../../../../../JavaDoc/doc/jmri/jmrix/loconet/LnPortController.html">LnPortController</a>
       abstract class, which works at the level of character streams. These communicate through
       Java streams which carry the LocoNet messages as character sequences. LnPortController
       implementations are available for the LocoBuffer, MS100 and for reading from a hex log
@@ -397,7 +397,7 @@
 
       <h3>LnTrafficRouter</h3>
 
-      <p>The <a href="https://www.jmri.org/JavaDoc/doc/jmri/jmrix/loconet/LnTrafficRouter.html">LnTrafficRouter</a>
+      <p>The <a href="../../../../../JavaDoc/doc/jmri/jmrix/loconet/LnTrafficRouter.html">LnTrafficRouter</a>
       class provides a scatter-gather operation for the LocoNetListener interface. Note that this
       implementation doesn't transform the LocoNetMessages into serial traffic.</p>
 
@@ -415,7 +415,7 @@
       <h2 id="startup">Startup</h2>
 
       <p>Until JMRI 4.11.5 "action" classes connected to an input source. In the current code
-      <span class="since">Since <a href="https://www.jmri.org/releasenotes/jmri4.11.6.shtml" target="_blank">JMRI 4.11.6</a></span> "ConnectionConfig" classes connect an adapter to an input source. The main
+      <span class="since">Since <a href="../../../../../releasenotes/jmri4.11.6.shtml" target="_blank">JMRI 4.11.6</a></span> "ConnectionConfig" classes connect an adapter to an input source. The main
       program reads them from the LnConnectionTypeList to create a combo box in the Connection
       Config pane, so that the user can select the connection desired.</p>
 
@@ -442,7 +442,7 @@
 
       <h2 id="adapters">Port adapters</h2>
 
-      <p><a href="https://www.jmri.org/JavaDoc/doc/jmri/jmrix/loconet/LnPortController.html">LnPortController</a>
+      <p><a href="../../../../../JavaDoc/doc/jmri/jmrix/loconet/LnPortController.html">LnPortController</a>
       is an abstract base class to carry common implementations for the Adapter classes that
       connect to serial ports with specific protocols.</p>
 
@@ -473,7 +473,7 @@
         creates a new <code>LocoNetSystemConnectionMemo()</code> object, connects to that port and creates input
         and output streams</li>
 
-        <li><span class="since">Since <a href="https://www.jmri.org/releasenotes/jmri4.11.6.shtml" target="_blank">JMRI 4.11.6</a></span> then makes sure that a LnTrafficController object exists by calling the
+        <li><span class="since">Since <a href="../../../../../releasenotes/jmri4.11.6.shtml" target="_blank">JMRI 4.11.6</a></span> then makes sure that a LnTrafficController object exists by calling the
         <code>memo.getLnTrafficController()</code> method
           <p class="sub">(providing multi-connection support and replacing the use of
           <code>LnTrafficController.instance()</code> used before)</p>
@@ -508,7 +508,7 @@
         <li>creates a HexFileAdapter object connected to that file. The HexFileAdapter adapter then creates a new
         <code>LocoNetSystemConnectionMemo()</code> object, connects to that port and creates input and output streams</li>
 
-        <li><span class="since">Since <a href="https://www.jmri.org/releasenotes/jmri4.11.6.shtml" target="_blank">JMRI 4.11.6</a></span> then makes sure that a LnTrafficController object exists by calling the
+        <li><span class="since">Since <a href="../../../../../releasenotes/jmri4.11.6.shtml" target="_blank">JMRI 4.11.6</a></span> then makes sure that a LnTrafficController object exists by calling the
         <code>memo.getLnTrafficController()</code> method
           <p class="sub">(providing multi-connection support and replacing the use of
           <code>LnTrafficController.instance()</code> used before)</p>
@@ -559,7 +559,7 @@
       <p class="tm">LocoNet&reg; is a registered trademark of <a href="https://www.digitrax.com">Digitrax,
       Inc.</a></p>
 
-      <!--#include virtual="/help/en/parts/Footer.shtml" -->
+      <!--#include virtual="../../../parts/Footer.shtml" -->
     </main>
     <!-- closes main -->
   </div>

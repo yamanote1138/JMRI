@@ -3,12 +3,12 @@
 <header id="jh" class="jh">
   <button id="show-side" class="jh-icon" onclick="side_open()" title="Afficher le menu lat&eacute;ral"><i class="fa fa-bars"></i></button>
 
-  <a class="jh-logo" href="https://jmri.org/index_fr.shtml" title="Revenir &agrave; la page initiale JMRI.org" accesskey="1">
+  <a class="jh-logo" href="/index_fr.shtml" title="Revenir &agrave; la page initiale JMRI.org" accesskey="1">
     <img src="/images/jmri-small.svg" alt="Logo JMRI">
   </a>
 
   <nav class="jh-nav" aria-label="Principal">
-    <a data-sec="/download/" href="https://jmri.org/download/index.shtml" title="Le logiciel JMRI &agrave; t&eacute;l&eacute;charger">T&eacute;l&eacute;chargements</a>
+    <a data-sec="/download/" href="/download/index.shtml" title="Le logiciel JMRI &agrave; t&eacute;l&eacute;charger">T&eacute;l&eacute;chargements</a>
     <a data-sec="/html/apps/" href="/help/fr/html/apps/index.shtml" title="Les applications JMRI">Applications</a>
     <a data-sec="/html/hardware/" href="/help/fr/html/hardware/index.shtml" title="Quel mat&eacute;riel JMRI prend-il en charge">Mat&eacute;riel</a>
     <a data-sec="/webtoc" href="/help/fr/webtoc.shtml" title="Les pages d'aide JMRI">Pages d'Aide</a>
@@ -31,7 +31,7 @@
   <div id="jh-results" class="jh-panel jh-results" role="listbox" hidden></div>
 
   <nav id="jh-menu" class="jh-panel jh-menu" aria-label="Principal" hidden>
-    <a data-sec="/download/" href="https://jmri.org/download/index.shtml">T&eacute;l&eacute;chargements</a>
+    <a data-sec="/download/" href="/download/index.shtml">T&eacute;l&eacute;chargements</a>
     <a data-sec="/html/apps/" href="/help/fr/html/apps/index.shtml">Applications</a>
     <a data-sec="/html/hardware/" href="/help/fr/html/hardware/index.shtml">Mat&eacute;riel</a>
     <a data-sec="/webtoc" href="/help/fr/webtoc.shtml">Pages d'Aide</a>

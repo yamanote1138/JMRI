@@ -7,9 +7,9 @@
   <meta name="Author" content="Bob Jacobsen, Jerry Grochow">
   <meta name="keywords" content="sensor model railroad JMRI decoderpro panelpro">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
-  <link rel="icon" href="/images/jmri.ico" type="image/png">
+  <link rel="icon" href="../../../../images/jmri.ico" type="image/png">
   <script src="https://cdn.tailwindcss.com"></script>
-  <script src="/js/help.js"></script>
+  <script src="../../../../js/help.js"></script>
   <style>
     /* Base */
     *, *::before, *::after { box-sizing: border-box; }
@@ -265,10 +265,10 @@
     .unk { display: inline-block; color: #94a3b8; background: #f1f5f9; border-radius: 4px; padding: 0 6px; font-weight: 700; }
     .legend { font-size: 0.76rem !important; color: #64748b !important; }
   </style>
-  <!--#include virtual="/help/en/parts/FaceliftSidebar.shtml" -->
+  <!--#include virtual="../../parts/FaceliftSidebar.shtml" -->
 </head>
 <body>
-  <!--#include virtual="/help/en/parts/Header.shtml" -->
+  <!--#include virtual="../../parts/Header.shtml" -->
 
   <div style="display: flex; padding-top: 64px; min-height: calc(100vh - 64px);">
     <!--#include virtual="Sidebar.shtml" -->
@@ -458,7 +458,7 @@
         stored. See <a href="../apps/LoadStoreWork.shtml">Loading and Storing Your Work</a>.</p>
       </div>
 
-      <!--#include virtual="/help/en/parts/Footer.shtml" -->
+      <!--#include virtual="../../parts/Footer.shtml" -->
     </main>
     <!-- closes main -->
   </div>

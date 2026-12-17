@@ -5,11 +5,11 @@
   <title>JMRI: LogixNG Documentation</title>
   <meta name="author" content="Daniel Bergqvist">
   <meta name="keywords" content="logixng model railroad JMRI LogixNG PanelPro">
-  <!--#include virtual="/help/en/parts/Style.shtml" -->
+  <!--#include virtual="../../../../parts/Style.shtml" -->
 </head>
 <body>
   <div id="container">
-    <!--#include virtual="/help/en/parts/Header.shtml" -->
+    <!--#include virtual="../../../../parts/Header.shtml" -->
 
     <div id="mBody">
       <!--#include virtual="Sidebar.shtml" -->
@@ -32,13 +32,13 @@
           <li>The tests must be as close as possible to "real world" testing. The testing
           infrastructure must test the code as realistically as possible.</li>
         </ul>
-        <!--#include virtual="/Footer" -->
+        <!--#include virtual="../../../../parts/Footer.shtml" -->
       </div>
       <!-- closes #mainContent-->
     </div>
     <!-- closes #mBody-->
   </div>
   <!-- closes #container -->
-  <script src="/js/help.js"></script>
+  <script src="../../../../../../js/help.js"></script>
 </body>
 </html>

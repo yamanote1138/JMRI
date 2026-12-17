@@ -7,9 +7,9 @@
   <!-- Copyright Bob Jacobsen, John Plocher 2008 -->
 
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
-  <link rel="icon" href="/images/jmri.ico" type="image/png">
+  <link rel="icon" href="../../../../../images/jmri.ico" type="image/png">
   <script src="https://cdn.tailwindcss.com"></script>
-  <script src="/js/help.js"></script>
+  <script src="../../../../../js/help.js"></script>
   <style>
     /* Base */
     *, *::before, *::after { box-sizing: border-box; }
@@ -243,10 +243,10 @@
     .topic-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 12px; margin-bottom: 8px; }
     .topic-name a { text-decoration: none; }
   </style>
-  <!--#include virtual="/help/en/parts/FaceliftSidebar.shtml" -->
+  <!--#include virtual="../../../parts/FaceliftSidebar.shtml" -->
 </head>
 <body>
-  <!--#include virtual="/help/en/parts/Header.shtml" -->
+  <!--#include virtual="../../../parts/Header.shtml" -->
 
   <div style="display: flex; padding-top: 64px; min-height: calc(100vh - 64px);">
     <!--#include virtual="Sidebar.shtml" -->
@@ -258,7 +258,7 @@
       simple fill-in forms to full-fledged scripting and programming capabilities.</p>
         <div class="hero-pills">
           <a class="hero-pill primary" href="#automation">Browse the options &rarr;</a>
-          <a class="hero-pill" href="/help/en/html/tools/index.shtml">All tools</a>
+          <a class="hero-pill" href="../index.shtml">All tools</a>
         </div>
       </div>
 
@@ -365,7 +365,7 @@
         </a>
       </div>
 
-      <!--#include virtual="/help/en/parts/Footer.shtml" -->
+      <!--#include virtual="../../../parts/Footer.shtml" -->
     </main>
     <!-- closes main -->
   </div>

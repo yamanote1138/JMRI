@@ -6,9 +6,9 @@
   <title>Hardware Support: LocoIO</title>
 
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
-  <link rel="icon" href="/images/jmri.ico" type="image/png">
+  <link rel="icon" href="../../../../../images/jmri.ico" type="image/png">
   <script src="https://cdn.tailwindcss.com"></script>
-  <script src="/js/help.js"></script>
+  <script src="../../../../../js/help.js"></script>
   <style>
     /* Base */
     *, *::before, *::after { box-sizing: border-box; }
@@ -274,10 +274,10 @@
     .steps .note { margin: 0; }
     .mode-name dfn { font-style: normal; }
   </style>
-  <!--#include virtual="/help/en/parts/FaceliftSidebar.shtml" -->
+  <!--#include virtual="../../../parts/FaceliftSidebar.shtml" -->
 </head>
 <body>
-  <!--#include virtual="/help/en/parts/Header.shtml" -->
+  <!--#include virtual="../../../parts/Header.shtml" -->
 
   <div style="display: flex; padding-top: 64px; min-height: calc(100vh - 64px);">
     <!--#include virtual="Sidebar.shtml" -->
@@ -308,7 +308,7 @@
 
       <h2 id="programming">Programming a LocoIO family board</h2>
 
-      <p><span class="since">Since <a href="https://www.jmri.org/releasenotes/jmri4.21.2.shtml" target="_blank">JMRI 4.21.2</a></span> The <a href="../../../../../xml/decoders/Public_Domain_HDL_LocoIO.xml">Public_Domain_HDL_LocoIO</a>
+      <p><span class="since">Since <a href="../../../../../releasenotes/jmri4.21.2.shtml" target="_blank">JMRI 4.21.2</a></span> The <a href="../../../../../xml/decoders/Public_Domain_HDL_LocoIO.xml">Public_Domain_HDL_LocoIO</a>
       Decoder Definition in the "Public Domain and DIY" category supports set-up of a wide range of
       LocoIO devices up to LocoIO/LocoBooster/LocoRCD/LocoServo rev 1.54 hardware since 2020.</p>
 
@@ -528,7 +528,7 @@
       <h2 id="thirdParty">Third Party info</h2>
 
       <ul class="prose">
-        <li><span class="since">Since <a href="https://www.jmri.org/releasenotes/jmri5.11.3.shtml" target="_blank">JMRI 5.11.3</a></span> There is an Arduino Nano based DIY LocoIO, see <a href=
+        <li><span class="since">Since <a href="../../../../../releasenotes/jmri5.11.3.shtml" target="_blank">JMRI 5.11.3</a></span> There is an Arduino Nano based DIY LocoIO, see <a href=
         "https://github.com/ClubNCaldes/SVLocoIO/blob/master/SVLocoIO/SVLocoIO.ino">GCA50a</a>. Based on this design, a
         dual RFID reader <a href="https://github.com/silverailscolo/Arduino-GCA51">GCA51</a> is also supported in JMRI.</li>
 
@@ -586,7 +586,7 @@
         </div>
       </div>
 
-      <!--#include virtual="/help/en/parts/Footer.shtml" -->
+      <!--#include virtual="../../../parts/Footer.shtml" -->
     </main>
     <!-- closes main -->
   </div>

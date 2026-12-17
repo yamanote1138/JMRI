@@ -6,9 +6,9 @@
   <title>JMRI: Hardware Support</title>
   <meta name="Author" content="Bob Jacobsen, Egbert Broerse, Jerry Grochow">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
-  <link rel="icon" href="/images/jmri.ico" type="image/png">
+  <link rel="icon" href="../../../../images/jmri.ico" type="image/png">
   <script src="https://cdn.tailwindcss.com"></script>
-  <script src="/js/help.js"></script>
+  <script src="../../../../js/help.js"></script>
   <style>
     /* Base */
     *, *::before, *::after { box-sizing: border-box; }
@@ -187,11 +187,11 @@
     .top-link { display: inline-block; font-size: 0.72rem; color: #778899 !important; text-decoration: none; margin: 4px 0 8px; }
     .top-link:hover { color: #554FA0 !important; }
   </style>
-  <!--#include virtual="/help/en/parts/FaceliftSidebar.shtml" -->
+  <!--#include virtual="../../parts/FaceliftSidebar.shtml" -->
 </head><!-- Reorg and additions by @jerryg2003 2020-04-25 -->
 
 <body>
-  <!--#include virtual="/help/en/parts/Header.shtml" -->
+  <!--#include virtual="../../parts/Header.shtml" -->
 
   <div style="display: flex; padding-top: 64px; min-height: calc(100vh - 64px);">
     <!--#include virtual="Sidebar.shtml" -->
@@ -1247,7 +1247,7 @@
 
       <p>CBUS&reg; is a registered trade mark of Dr Michael Bolton</p>
       <!-- = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = -->
-      <!--#include virtual="/help/en/parts/Footer.shtml" -->
+      <!--#include virtual="../../parts/Footer.shtml" -->
     </main>
     <!-- closes main -->
   </div>

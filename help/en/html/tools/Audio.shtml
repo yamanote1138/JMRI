@@ -6,9 +6,9 @@
   <title>JMRI: Audio</title>
 
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
-  <link rel="icon" href="/images/jmri.ico" type="image/png">
+  <link rel="icon" href="../../../../images/jmri.ico" type="image/png">
   <script src="https://cdn.tailwindcss.com"></script>
-  <script src="/js/help.js"></script>
+  <script src="../../../../js/help.js"></script>
   <style>
     /* Base */
     *, *::before, *::after { box-sizing: border-box; }
@@ -241,10 +241,10 @@
     .diagram figcaption { font-size: 0.72rem; color: #778899; text-align: center; margin-top: 6px; }
     main .card pre { font-size: 0.75rem; background: #f1f0fa; border-radius: 6px; padding: 8px 10px; overflow-x: auto; }
   </style>
-  <!--#include virtual="/help/en/parts/FaceliftSidebar.shtml" -->
+  <!--#include virtual="../../parts/FaceliftSidebar.shtml" -->
 </head>
 <body>
-  <!--#include virtual="/help/en/parts/Header.shtml" -->
+  <!--#include virtual="../../parts/Header.shtml" -->
 
   <div style="display: flex; padding-top: 64px; min-height: calc(100vh - 64px);">
     <!--#include virtual="Sidebar.shtml" -->
@@ -428,17 +428,17 @@
 
       <p>You can also directly manipulate Audio Objects with scripts. There's an <a href=
       "https://jmri.org/jython/AudioExample.py">example script</a> in the distribution, along with
-      documentation for the <a href="https://jmri.org/JavaDoc/doc/jmri/jmrit/audio/AudioBuffer.html">AudioBuffer</a>, <a href="https://jmri.org/JavaDoc/doc/jmri/jmrit/audio/AudioSource.html">AudioSource</a> and <a href="https://jmri.org/JavaDoc/doc/jmri/jmrit/audio/AudioListener.html">AudioListener</a> classes
+      documentation for the <a href="../../../../JavaDoc/doc/jmri/jmrit/audio/AudioBuffer.html">AudioBuffer</a>, <a href="../../../../JavaDoc/doc/jmri/jmrit/audio/AudioSource.html">AudioSource</a> and <a href="../../../../JavaDoc/doc/jmri/jmrit/audio/AudioListener.html">AudioListener</a> classes
       that control the audio processing.</p>
 
       <div class="link-grid">
-        <a class="link-card" href="https://jmri.org/jython/AudioExample.py"><i class="fa fa-file-code-o" aria-hidden="true"></i>
+        <a class="link-card" href="../../../../jython/AudioExample.py"><i class="fa fa-file-code-o" aria-hidden="true"></i>
           <span>AudioExample.py<small>Example script</small></span></a>
-        <a class="link-card" href="https://jmri.org/JavaDoc/doc/jmri/jmrit/audio/AudioBuffer.html"><i class="fa fa-book" aria-hidden="true"></i>
+        <a class="link-card" href="../../../../JavaDoc/doc/jmri/jmrit/audio/AudioBuffer.html"><i class="fa fa-book" aria-hidden="true"></i>
           <span>AudioBuffer<small>JavaDoc</small></span></a>
-        <a class="link-card" href="https://jmri.org/JavaDoc/doc/jmri/jmrit/audio/AudioSource.html"><i class="fa fa-book" aria-hidden="true"></i>
+        <a class="link-card" href="../../../../JavaDoc/doc/jmri/jmrit/audio/AudioSource.html"><i class="fa fa-book" aria-hidden="true"></i>
           <span>AudioSource<small>JavaDoc</small></span></a>
-        <a class="link-card" href="https://jmri.org/JavaDoc/doc/jmri/jmrit/audio/AudioListener.html"><i class="fa fa-book" aria-hidden="true"></i>
+        <a class="link-card" href="../../../../JavaDoc/doc/jmri/jmrit/audio/AudioListener.html"><i class="fa fa-book" aria-hidden="true"></i>
           <span>AudioListener<small>JavaDoc</small></span></a>
       </div>
 
@@ -484,7 +484,7 @@
         </div>
       </div>
 
-      <!--#include virtual="/help/en/parts/Footer.shtml" -->
+      <!--#include virtual="../../parts/Footer.shtml" -->
     </main>
     <!-- closes main -->
   </div>

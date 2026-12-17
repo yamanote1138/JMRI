@@ -5,11 +5,11 @@
   <title>JMRI: LogixNG Documentation</title>
   <meta name="author" content="Daniel Bergqvist">
   <meta name="keywords" content="logixng model railroad JMRI LogixNG PanelPro">
-  <!--#include virtual="/help/en/parts/Style.shtml" -->
+  <!--#include virtual="../../../../parts/Style.shtml" -->
 </head>
 <body>
   <div id="container">
-    <!--#include virtual="/help/en/parts/Header.shtml" -->
+    <!--#include virtual="../../../../parts/Header.shtml" -->
 
     <div id="mBody">
       <!--#include virtual="Sidebar.shtml" -->
@@ -221,13 +221,13 @@
 
         <p>For actions, neither of <strong>setState()</strong> or <strong>getState()</strong> will
         ever be called since <strong>InternalAction</strong> will prevent that.</p>
-        <!--#include virtual="/Footer" -->
+        <!--#include virtual="../../../../parts/Footer.shtml" -->
       </div>
       <!-- closes #mainContent-->
     </div>
     <!-- closes #mBody-->
   </div>
   <!-- closes #container -->
-  <script src="/js/help.js"></script>
+  <script src="../../../../../../js/help.js"></script>
 </body>
 </html>

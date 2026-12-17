@@ -8,9 +8,9 @@
   <meta name="keywords" content="JMRI LocoNet Address Addressing Sensors Turnout">
 
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
-  <link rel="icon" href="/images/jmri.ico" type="image/png">
+  <link rel="icon" href="../../../../../images/jmri.ico" type="image/png">
   <script src="https://cdn.tailwindcss.com"></script>
-  <script src="/js/help.js"></script>
+  <script src="../../../../../js/help.js"></script>
   <style>
     /* Base */
     *, *::before, *::after { box-sizing: border-box; }
@@ -281,10 +281,10 @@
     .col-table.nums tr:nth-child(even) td { background: transparent; }
     pre.code { font-weight: 400; }
   </style>
-  <!--#include virtual="/help/en/parts/FaceliftSidebar.shtml" -->
+  <!--#include virtual="../../../parts/FaceliftSidebar.shtml" -->
 </head>
 <body>
-  <!--#include virtual="/help/en/parts/Header.shtml" -->
+  <!--#include virtual="../../../parts/Header.shtml" -->
 
   <div style="display: flex; padding-top: 64px; min-height: calc(100vh - 64px);">
     <!--#include virtual="Sidebar.shtml" -->
@@ -987,7 +987,7 @@
 
       <h3 id="SVs">Addressing LocoNet Device "System Variables" (SVs)</h3>
 
-      <p>(The following was first fully available in <a href="https://www.jmri.org/releasenotes/jmri4.1.2.shtml">JMRI 4.1.2</a>. Versions before that may not
+      <p>(The following was first fully available in <a href="../../../../../releasenotes/jmri4.1.2.shtml">JMRI 4.1.2</a>. Versions before that may not
       be complete).</p>
 
       <p>Like decoders store Configuration Variables (CVs) to hold their settings, some
@@ -1127,7 +1127,7 @@
 
       <h3 id="boards">Addressing "Op Switches" in Digitrax boards</h3>
 
-      <p>(The following was first fully available in <a href="https://www.jmri.org/releasenotes/jmri4.9.7.shtml">JMRI 4.9.7</a>. Versions before that may not
+      <p>(The following was first fully available in <a href="../../../../../releasenotes/jmri4.9.7.shtml">JMRI 4.9.7</a>. Versions before that may not
       be complete).</p>
 
       <p>Digitrax PM4, BDL168, SE8c and DS64 boards use a special messaging protocol to program
@@ -1145,7 +1145,7 @@
 
       <h3 id="CommandStationOpSw">Addressing "Op Switches" in Digitrax command stations</h3>
 
-      <p>(The following was first fully available in <a href="https://www.jmri.org/releasenotes/jmri4.9.7.shtml">JMRI 4.9.7</a>. Versions before that may not
+      <p>(The following was first fully available in <a href="../../../../../releasenotes/jmri4.9.7.shtml">JMRI 4.9.7</a>. Versions before that may not
       be complete).</p>
 
       <p>Digitrax command stations use a special messaging protocol to program their Op Switches.
@@ -1163,7 +1163,7 @@
       Inc.</a></p>
 
 
-      <!--#include virtual="/help/en/parts/Footer.shtml" -->
+      <!--#include virtual="../../../parts/Footer.shtml" -->
     </main>
     <!-- closes main -->
   </div>

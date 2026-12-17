@@ -6,12 +6,12 @@
 	<title>JMRI: Remerciements</title>
 	<meta name="author" content="Bob Jacobsen">
 	<meta name="keywords" content="java model railroad JMRI CMRI decoderpro panelpro loconet lenz nce easydcc dcc nmra">
-  <!--#include virtual="/help/fr/parts/Style.shtml" -->
+  <!--#include virtual="parts/Style.shtml" -->
 	<meta http-equiv="content-type" content="text/html; charset=utf-8">
 </head>
 
 <body>
-  <!--#include virtual="/help/fr/parts/Header_fr.shtml" -->
+  <!--#include virtual="parts/Header_fr.shtml" -->
   <div id="mBody">
     <!--#include virtual="AcknowledgementsSidebar.shtml" -->
     <div id="mainContent">
@@ -22,7 +22,7 @@
 		<p>
 			En complément un nombre important de personnes ont financé le projet. 
 			Pour plus d'information, ou pour donner, SVP voir
-			<a href="https://jmri.org/donations.shtml">notre page de dons</a>.
+			<a href="../../donations.shtml">notre page de dons</a>.
 
 		<p>
     <p><a href="#A">A</a>|<a href="#B">B</a>|<a href="#C">C</a>|<a href="#D">D</a>|<a href=
@@ -165,7 +165,7 @@
       <li>Rodolphe Braud, who updated the French translation</li>
 
       <li>Jerry Britton, who acquired and maintained the domain registration for decoderpro.com,
-        despite Matt Katzer's <a href="https://jmri.org/k/UDRP/index.shtml">despicable
+        despite Matt Katzer's <a href="../../k/UDRP/index.shtml">despicable
           behavior</a>, and wrote a scripting example page
       </li>
 
@@ -352,7 +352,7 @@
       <li>Wayne Eric, who provided the MRC AD370 decoder definition</li>
 
       <li>Max Ettinger, who made JMRI work with the QSI Quantum Programmer on Windows and wrote
-        <a href="https://jmri.org/install/qsidriver/">great instructions</a>. <a id="F"></a>
+        <a href="../../install/qsidriver/">great instructions</a>. <a id="F"></a>
       </li>
 
       <li>Jim Exler, <!-- jimexler -->
@@ -632,7 +632,7 @@
       <li>Konrad Malkowski, <!-- DrCodeWizzard -->
         who created and contributed the <a href=
                                                    "https://jmri.org/resources/icons/functionicons">function label icon sets</a> and
-        <a href="https://jmri.org/resources/icons/panels/DominoPanel">domino control panel icon
+        <a href="../../resources/icons/panels/DominoPanel">domino control panel icon
           sets</a>.
       </li>
 
@@ -653,10 +653,10 @@
         and TCS decoder definitions.
 
       <li>Greg McCartney, <!-- gpmccartney -->
-        who provided a <a href="https://jmri.org/xml/signals/NW-1981/index.shtml">Norfolk and
+        who provided a <a href="../../xml/signals/NW-1981/index.shtml">Norfolk and
           Western signal definition</a>, the <a href=
                                                         "https://jmri.org/xml/signals/B&amp;O-1980/index.shtml">B&amp;O 1980 signal
-          definition</a>, the <a href="https://jmri.org/xml/signals/SOU-1981/index.shtml">Southern
+          definition</a>, the <a href="../../xml/signals/SOU-1981/index.shtml">Southern
           1981 system</a>, and the <a href=
                                               "https://jmri.org/xml/signals/C&amp;O-1980/index.shtml">C&amp;O 1980 system</a>.
       </li>
@@ -696,7 +696,7 @@
         who fixed a problem with transponding messages in the LocoNet monitor,
         provided a lot of usability improvements in the LocoNet monitor, updated several
         LocoNet-related help pages, and provided significant help with the
-        <a href="http://jmri.org/help/en/html/tools/uss/index.shtml">USSCTC tools</a>.</li>
+        <a href="../en/html/tools/uss/index.shtml">USSCTC tools</a>.</li>
 
       <li>Dennis Miller, who greatly improved the CV printing, added the run-time help system and
         repackaged the window icons</li>
@@ -726,7 +726,7 @@
         throttle when running Linux, added improved alignment options to the PanelEditor, improved
         adding text labels and worked on the MQTT coding.</li>
 
-      <li>Robert Myers provided <a href="https://jmri.org/install/OLPC_XO.shtml">instructions for
+      <li>Robert Myers provided <a href="../../install/OLPC_XO.shtml">instructions for
         installing JMRI on an OLPC XO laptop</a> <a id="N"></a>
       </li>
 
@@ -1083,7 +1083,7 @@
 
     <h2>Visualisations d'activités Code JMRI</h2>
 
-    <p>The <a href="/community/visuals/codeflower.shtml">JMRI CodeFlower</a> provides a dynamic
+    <p>The <a href="../../community/visuals/codeflower.shtml">JMRI CodeFlower</a> provides a dynamic
       view of the structure of whole GitHub source code repository. It shows the relative size of
       the code in each file and the structure in which the files are stored.</p>
 
@@ -1096,13 +1096,13 @@
       "https://www.openhub.net/p/jmri/contributors/summary">contributors</a> and <a href=
       "https://www.openhub.net/p/jmri/commits/summary">commits</a>.</p>
 
-		<p>Nous avons créé un <a href="https://jmri.org/community/visuals/codeswarm.shtml">Code Swarm du développement de JMRI
+		<p>Nous avons créé un <a href="../../community/visuals/codeswarm.shtml">Code Swarm du développement de JMRI
 		</a>depuis sa création à Janvier 2009.  Un Code Swarm est une représentation visuelle dynamique et passionnante 
 		des modifications que les développeurs apportent aux fichiers qui composent un projet.. Plus d'informations sont disponibles sur
-		la page <a href="https://jmri.org/community/visuals/codeswarm.shtml">Code Swarm</a> .</p>
-		<!--#include virtual="/help/fr/parts/Footer_fr.shtml" -->
+		la page <a href="../../community/visuals/codeswarm.shtml">Code Swarm</a> .</p>
+		<!--#include virtual="parts/Footer_fr.shtml" -->
   </div>
   </div>
-  <script src="/js/help.js"></script>
+  <script src="../../js/help.js"></script>
   </body>
 </html>

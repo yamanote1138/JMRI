@@ -9,9 +9,9 @@
   "Andrew Crosland Oct 2020 CBUS has its own trademark and should not be referred to as MERG CBUS">
 
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
-  <link rel="icon" href="/images/jmri.ico" type="image/png">
+  <link rel="icon" href="../../../../../../images/jmri.ico" type="image/png">
   <script src="https://cdn.tailwindcss.com"></script>
-  <script src="/js/help.js"></script>
+  <script src="../../../../../../js/help.js"></script>
   <style>
     /* Base */
     *, *::before, *::after { box-sizing: border-box; }
@@ -271,10 +271,10 @@
     table.events code { font-weight: 700; color: #3c3880; }
     .tm { font-size: 0.72rem !important; color: #778899 !important; }
   </style>
-  <!--#include virtual="/help/en/parts/FaceliftSidebar.shtml" -->
+  <!--#include virtual="../../../../parts/FaceliftSidebar.shtml" -->
 </head>
 <body>
-  <!--#include virtual="/help/en/parts/Header.shtml" -->
+  <!--#include virtual="../../../../parts/Header.shtml" -->
 
   <div style="display: flex; padding-top: 64px; min-height: calc(100vh - 64px);">
     <!--#include virtual="Sidebar.shtml" -->
@@ -769,7 +769,7 @@
       <p class="tm"><a href="https://cbus-traincontrol.com/">CBUS</a> is a registered trademark of Dr Michael Bolton.</p>
 
 
-      <!--#include virtual="/help/en/parts/Footer.shtml" -->
+      <!--#include virtual="../../../../parts/Footer.shtml" -->
     </main>
     <!-- closes main -->
   </div>

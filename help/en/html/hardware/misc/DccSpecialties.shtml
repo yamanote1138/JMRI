@@ -6,9 +6,9 @@
   <title>JMRI Hardware Support - DCC Specialties Products</title>
 
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
-  <link rel="icon" href="/images/jmri.ico" type="image/png">
+  <link rel="icon" href="../../../../../images/jmri.ico" type="image/png">
   <script src="https://cdn.tailwindcss.com"></script>
-  <script src="/js/help.js"></script>
+  <script src="../../../../../js/help.js"></script>
   <style>
     /* Base */
     *, *::before, *::after { box-sizing: border-box; }
@@ -258,10 +258,10 @@
     .mode-body p.dead { margin-top: 3px !important; font-size: 0.72rem; color: #94a3b8; word-break: break-all; }
     @media (max-width: 640px) { .mode { grid-template-columns: 1fr; } }
   </style>
-  <!--#include virtual="/help/en/parts/FaceliftSidebar.shtml" -->
+  <!--#include virtual="../../../parts/FaceliftSidebar.shtml" -->
 </head>
 <body>
-  <!--#include virtual="/help/en/parts/Header.shtml" -->
+  <!--#include virtual="../../../parts/Header.shtml" -->
 
   <div style="display: flex; padding-top: 64px; min-height: calc(100vh - 64px);">
     <!--#include virtual="../SidebarUp.shtml" -->
@@ -329,13 +329,13 @@
       and provided a nice <a href="https://mgbrr.org/Tips">writeup</a> of how to use them. The
       writeup also covers how they document their layout, and discusses the pros and cons of
       several ways of connecting the Hare and Wabbit.</p></div>
-        <div class="ext-link"><i class="fa fa-download" aria-hidden="true"></i><p>You can download <a href="https://www.jmri.org/jython/dccspecialties/">their scripts</a> from
-      the JMRI website, and they are also available in the <a href="https://www.jmri.org/jython/">sample
-      scripts directory</a> in the <a href="https://www.jmri.org/download/">JMRI downloads</a>.</p></div>
+        <div class="ext-link"><i class="fa fa-download" aria-hidden="true"></i><p>You can download <a href="../../../../../jython/dccspecialties/">their scripts</a> from
+      the JMRI website, and they are also available in the <a href="../../../../../jython/">sample
+      scripts directory</a> in the <a href="../../../../../download/">JMRI downloads</a>.</p></div>
       </div>
 
 
-      <!--#include virtual="/help/en/parts/Footer.shtml" -->
+      <!--#include virtual="../../../parts/Footer.shtml" -->
     </main>
     <!-- closes main -->
   </div>

@@ -5,9 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>JMRI: Applications</title>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
-  <link rel="icon" href="/images/jmri.ico" type="image/png">
+  <link rel="icon" href="../../../../images/jmri.ico" type="image/png">
   <script src="https://cdn.tailwindcss.com"></script>
-  <script src="/js/help.js"></script>
+  <script src="../../../../js/help.js"></script>
   <style>
     /* Base */
     *, *::before, *::after { box-sizing: border-box; }
@@ -188,10 +188,10 @@
     }
     .feature-link:hover { background: #f1f0fa; }
   </style>
-  <!--#include virtual="/help/en/parts/FaceliftSidebar.shtml" -->
+  <!--#include virtual="../../parts/FaceliftSidebar.shtml" -->
 </head>
 <body>
-  <!--#include virtual="/help/en/parts/Header.shtml" -->
+  <!--#include virtual="../../parts/Header.shtml" -->
 
   <div style="display: flex; padding-top: 64px; min-height: calc(100vh - 64px);">
     <!--#include virtual="Sidebar.shtml" -->
@@ -211,7 +211,7 @@
 
       <div class="app-grid">
         <a class="app-card" href="./DecoderPro/index.shtml">
-          <div class="app-icon"><img src="/resources/decoderpro.png" alt=""></div>
+          <div class="app-icon"><img src="../../../../resources/decoderpro.png" alt=""></div>
           <div>
             <div class="app-name">DecoderPro&reg;</div>
             <p class="app-desc">A better tool for programming decoders. DecoderPro simplifies the job of configuring complicated DCC decoders by providing screens on which you can select the various options and values you want.</p>
@@ -219,7 +219,7 @@
           </div>
         </a>
         <a class="app-card" href="./PanelPro/index.shtml">
-          <div class="app-icon"><img src="/resources/PanelPro.png" alt=""></div>
+          <div class="app-icon"><img src="../../../../resources/PanelPro.png" alt=""></div>
           <div>
             <div class="app-name">PanelPro&trade;</div>
             <p class="app-desc">Operating CRT based CTC control panels that reflect the real-time state of your railroad <em>and</em> let you control it - almost like a Prototype dispatcher!</p>
@@ -227,14 +227,14 @@
           </div>
         </a>
         <a class="app-card" href="./SoundPro/SoundPro.shtml">
-          <div class="app-icon"><img src="/resources/SoundPro.gif" alt=""></div>
+          <div class="app-icon"><img src="../../../../resources/SoundPro.gif" alt=""></div>
           <div>
             <div class="app-name">SoundPro&trade;</div>
             <p class="app-desc">A set of tools for using Audio with JMRI.</p>
           </div>
         </a>
         <a class="app-card" href="../../package/apps/gui3/lccpro/LccPro.shtml">
-          <div class="app-icon"><img src="/resources/LccPro-128x128.png" alt=""></div>
+          <div class="app-icon"><img src="../../../../resources/LccPro-128x128.png" alt=""></div>
           <div>
             <div class="app-name">LccPro&trade;</div>
             <p class="app-desc">A set of tools for configuring LCC nodes with JMRI.</p>
@@ -270,7 +270,7 @@
         </div>
 
         <div class="feature-card" id="jythonapp">
-          <div class="app-icon"><img src="/jython/Jynstruments/Test.jyn/jython.png" alt="Jython"></div>
+          <div class="app-icon"><img src="../../../../jython/Jynstruments/Test.jyn/jython.png" alt="Jython"></div>
           <div>
             <h2>Jython Applications for JMRI</h2>
             <p>Some JMRI users have implemented sophisticated capabilities using the <a href=
@@ -313,7 +313,7 @@
         have JMRI configured for each specific System Connection.
         </li>
       </ul>
-      <!--#include virtual="/help/en/parts/Footer.shtml" -->
+      <!--#include virtual="../../parts/Footer.shtml" -->
     </main>
     <!-- closes main -->
   </div>

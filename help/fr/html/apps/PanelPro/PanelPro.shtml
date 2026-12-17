@@ -5,12 +5,12 @@
 <head>
   <meta name="generator" content="HTML Tidy for HTML5 for Apple macOS version 5.8.0">
   <title>JMRI: PanelPro, Fabriquer de Panneaux de Commande</title>
-  <!--#include virtual="/help/fr/parts/Style.shtml" -->
+  <!--#include virtual="../../../parts/Style.shtml" -->
   <meta http-equiv="content-type" content="text/html; charset=utf-8">
 </head>
 
 <body>
-  <!--#include virtual="/help/fr/parts/Header_fr.shtml" -->
+  <!--#include virtual="../../../parts/Header_fr.shtml" -->
 
   <div id="mBody">
     <!--#include virtual="Sidebar.shtml" -->
@@ -81,7 +81,7 @@
       "http://www.quaker-valley.com/CTC/JMRI_Panel_Tutorial.html"></a> qui décrit comment Panel Pro
       et l'Éditeur de Réseau peuvent être utilisés ensembles.</p>
 
-      <p>SVP voir notre <a href="https://jmri.org/community/examples/Gallery.shtml">page
+      <p>SVP voir notre <a href="../../../../../community/examples/Gallery.shtml">page
       gallery</a> pour des exemples pour voir comment des modélistes ont utilisé ceci sur leur
       propre réseau. Voir aussi un exemple d'utilisation de PanelPro pour <a href=
       "https://jmri.org/community/examples/Modules.shtml">des réseaux modulaires</a>. L'application
@@ -103,7 +103,7 @@
       <p>Vous pouvez utiliser ces outils pour configurer des panneaux assez compliqué pour les
       grands réseaux. L'exemple ci-dessus est à partir du <a href=
       "http://kc.pennsyrr.com/layouts/kulp/index.html">Chemin de Fer de Cornwall de Nick Kulp</a> .
-      Il y a une <a href="https://jmri.org/community/examples/Panels-Cornwall/Cornwall.html">page
+      Il y a une <a href="../../../../../community/examples/Panels-Cornwall/Cornwall.html">page
       sur le site Web principal</a> qui le décrit en détail. Pour un autre exemple, voir la page
       <a href="http://jbritton.pennsyrr.com/control_panels.ws4d">Jerry Britton</a> décrivant
       comment il contrôle son réseau. Il y a aussi une <a href=
@@ -295,11 +295,11 @@
       est sur un système LocoNet, vous vous référez à un aiguillage LocoNet tel que LT13, un
       capteur LocoNet tel que LS21, etc. Voir la page sur les <a href=
       "../../doc/Technical/Names.shtml">Noms</a> pour plus d'informations. 
-      <!--#include virtual="/help/fr/parts/Footer_fr.shtml" --></p>
+      <!--#include virtual="../../../parts/Footer_fr.shtml" --></p>
     </div>
     <!-- closes #mainContent-->
   </div>
   <!-- closes #mBody-->
-  <script src="/js/help.js"></script>
+  <script src="../../../../../js/help.js"></script>
 </body>
 </html>

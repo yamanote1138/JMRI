@@ -8,9 +8,9 @@
   <meta name="description" content="Throttle documentation for JMRI project">
   <meta name="author" content="Paul Fraker (paul@frakers.com)">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
-  <link rel="icon" href="/images/jmri.ico" type="image/png">
+  <link rel="icon" href="../../../../../images/jmri.ico" type="image/png">
   <script src="https://cdn.tailwindcss.com"></script>
-  <script src="/js/help.js"></script>
+  <script src="../../../../../js/help.js"></script>
   <style>
     /* Base */
     *, *::before, *::after { box-sizing: border-box; }
@@ -188,10 +188,10 @@
     }
     .legacy-link:hover { background: #f1f0fa; }
   </style>
-  <!--#include virtual="/help/en/parts/FaceliftSidebar.shtml" -->
+  <!--#include virtual="../../../parts/FaceliftSidebar.shtml" -->
 </head>
 <body>
-  <!--#include virtual="/help/en/parts/Header.shtml" -->
+  <!--#include virtual="../../../parts/Header.shtml" -->
 
   <div style="display: flex; padding-top: 64px; min-height: calc(100vh - 64px);">
     <!--#include virtual="Sidebar.shtml" -->
@@ -201,7 +201,7 @@
       <div class="hero">
         <div class="hero-text">
           <div class="hero-title">
-            <img src="/resources/Throttles.gif" alt="">
+            <img src="../../../../../resources/Throttles.gif" alt="">
             <h1>Throttles</h1>
           </div>
           <p>The <strong>JMRI Throttle Tool</strong> is just one of the many digital railroading tools
@@ -284,7 +284,7 @@
           </div>
         </a>
         <a class="topic-card" href="../scripting/Jynstruments.shtml">
-          <div class="topic-icon img"><img src="/jython/Jynstruments/Test.jyn/jython.png" alt=""></div>
+          <div class="topic-icon img"><img src="../../../../../jython/Jynstruments/Test.jyn/jython.png" alt=""></div>
           <div>
             <div class="topic-name">Jynstruments</div>
             <p class="topic-desc">Extend and customize the throttle with Jython-powered add-ons.</p>
@@ -309,7 +309,7 @@
       <p style="margin-top: 28px;">
         <a class="legacy-link" href="ThrottleChapter1.shtml">Throttles Help for JMRI v 1.x/2.x &rarr;</a>
       </p>
-      <!--#include virtual="/help/en/parts/Footer.shtml" -->
+      <!--#include virtual="../../../parts/Footer.shtml" -->
     </main>
     <!-- closes main -->
   </div>

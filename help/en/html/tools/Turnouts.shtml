@@ -7,9 +7,9 @@
   <meta name="author" content="Bob Jacobsen">
   <meta name="keywords" content="turnout model railroad JMRI Turnouts PanelPro">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
-  <link rel="icon" href="/images/jmri.ico" type="image/png">
+  <link rel="icon" href="../../../../images/jmri.ico" type="image/png">
   <script src="https://cdn.tailwindcss.com"></script>
-  <script src="/js/help.js"></script>
+  <script src="../../../../js/help.js"></script>
   <style>
     /* Base */
     *, *::before, *::after { box-sizing: border-box; }
@@ -197,10 +197,10 @@
     .shot figcaption { font-size: 0.72rem; color: #778899; text-align: center; margin-top: 8px; }
     @media (max-width: 900px) { .shot { position: static; } }
   </style>
-  <!--#include virtual="/help/en/parts/FaceliftSidebar.shtml" -->
+  <!--#include virtual="../../parts/FaceliftSidebar.shtml" -->
 </head>
 <body>
-  <!--#include virtual="/help/en/parts/Header.shtml" -->
+  <!--#include virtual="../../parts/Header.shtml" -->
 
   <div style="display: flex; padding-top: 64px; min-height: calc(100vh - 64px);">
     <!--#include virtual="Sidebar.shtml" -->
@@ -338,7 +338,7 @@
           <figcaption>The Add New Turnout pane</figcaption>
         </figure>
       </div>
-      <!--#include virtual="/help/en/parts/Footer.shtml" -->
+      <!--#include virtual="../../parts/Footer.shtml" -->
     </main>
     <!-- closes main -->
   </div>

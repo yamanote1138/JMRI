@@ -8,9 +8,9 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
-  <link rel="icon" href="/images/jmri.ico" type="image/png">
+  <link rel="icon" href="../../images/jmri.ico" type="image/png">
   <script src="https://cdn.tailwindcss.com"></script>
-  <script src="/js/help.js"></script>
+  <script src="../../js/help.js"></script>
   <style>
     /* Base */
     *, *::before, *::after { box-sizing: border-box; }
@@ -205,7 +205,7 @@
     #side li a, #side li a:visited { color: #554FA0 !important; font-weight: normal; }
     #side p { font-size: 0.72rem; color: #555; margin: 0.1rem 0 0.25rem 0; line-height: 1.4; }
   </style>
-  <!--#include virtual="/help/en/parts/FaceliftSidebar.shtml" -->
+  <!--#include virtual="parts/FaceliftSidebar.shtml" -->
   <style>
     #side.fs dd > a { display: inline-block; width: 22px; line-height: 22px; margin: 2px 1px; text-align: center; border-radius: 6px; font-size: 0.72rem; font-weight: 600; text-decoration: none; }
     #side.fs dd > a:hover { background: #f1f0fa; }
@@ -214,7 +214,7 @@
   </style>
 </head>
 <body>
-  <!--#include virtual="/help/en/parts/Header.shtml" -->
+  <!--#include virtual="parts/Header.shtml" -->
   <div style="display: flex; padding-top: 64px; min-height: calc(100vh - 64px);">
     <!--#include virtual="AcknowledgementsSidebar.shtml" -->
     <main style="flex: 1; min-width: 0; padding: 32px 24px 48px;">
@@ -226,9 +226,9 @@
           translations, and more. Every name here deserves our thanks.
         </p>
         <div style="display: flex; gap: 10px; flex-wrap: wrap;">
-          <a href="https://www.jmri.org/Copyright.html"
+          <a href="../../Copyright.html"
              style="border: 1.5px solid rgba(255,255,255,0.55); color: white; font-size: 0.78rem; padding: 6px 16px; border-radius: 8px; text-decoration: none; font-weight: 500; background: rgba(255,255,255,0.1);">Copyright &amp; licensing &rarr;</a>
-          <a href="https://www.jmri.org/donations.shtml"
+          <a href="../../donations.shtml"
              style="background: #9ACD32; color: #3c3880; font-size: 0.78rem; padding: 6px 16px; border-radius: 8px; text-decoration: none; font-weight: 700;">Make a donation</a>
         </div>
       </div>
@@ -429,7 +429,7 @@
       </div>
       <div class="contrib-row">
         <div class="contrib-name">Jerry Britton</div>
-        <div class="contrib-desc">Acquired and maintained the domain registration for decoderpro.com, despite Matt Katzer's <a href="https://www.jmri.org/k/UDRP/index.shtml">despicable behavior</a>, and wrote a scripting example page</div>
+        <div class="contrib-desc">Acquired and maintained the domain registration for decoderpro.com, despite Matt Katzer's <a href="../../k/UDRP/index.shtml">despicable behavior</a>, and wrote a scripting example page</div>
       </div>
       <div class="contrib-row">
         <div class="contrib-name">Egbert Broerse<a class="contrib-gh" href="https://github.com/JMRI/JMRI/pulls?q=author%3Asilverailscolo+">GitHub &rarr;</a></div>
@@ -684,7 +684,7 @@
       </div>
       <div class="contrib-row">
         <div class="contrib-name">Max Ettinger</div>
-        <div class="contrib-desc">Made JMRI work with the QSI Quantum Programmer on Windows and wrote <a href="https://www.jmri.org/install/qsidriver/">great instructions</a>.</div>
+        <div class="contrib-desc">Made JMRI work with the QSI Quantum Programmer on Windows and wrote <a href="../../install/qsidriver/">great instructions</a>.</div>
       </div>
       <div class="contrib-row">
         <div class="contrib-name">Jim Exler</div>
@@ -1144,7 +1144,7 @@
       </div>
       <div class="contrib-row">
         <div class="contrib-name">Konrad Malkowski</div>
-        <div class="contrib-desc">Created and contributed the <a href= "https://www.jmri.org/resources/icons/functionicons">function label icon sets</a> and <a href="https://www.jmri.org/resources/icons/panels/DominoPanel">domino control panel icon sets</a>.</div>
+        <div class="contrib-desc">Created and contributed the <a href= "https://www.jmri.org/resources/icons/functionicons">function label icon sets</a> and <a href="../../resources/icons/panels/DominoPanel">domino control panel icon sets</a>.</div>
       </div>
       <div class="contrib-row">
         <div class="contrib-name">Peter Mansvelder</div>
@@ -1172,7 +1172,7 @@
       </div>
       <div class="contrib-row">
         <div class="contrib-name">Greg McCartney</div>
-        <div class="contrib-desc">Provided a <a href="https://www.jmri.org/xml/signals/NW-1981/index.shtml">Norfolk and Western signal definition</a>, the <a href= "https://www.jmri.org/xml/signals/B&amp;O-1980/index.shtml">B&amp;O 1980 signal definition</a>, the <a href="https://www.jmri.org/xml/signals/SOU-1981/index.shtml">Southern 1981 system</a>, and the <a href= "https://www.jmri.org/xml/signals/C&amp;O-1980/index.shtml">C&amp;O 1980 system</a>.</div>
+        <div class="contrib-desc">Provided a <a href="../../xml/signals/NW-1981/index.shtml">Norfolk and Western signal definition</a>, the <a href= "https://www.jmri.org/xml/signals/B&amp;O-1980/index.shtml">B&amp;O 1980 signal definition</a>, the <a href="../../xml/signals/SOU-1981/index.shtml">Southern 1981 system</a>, and the <a href= "https://www.jmri.org/xml/signals/C&amp;O-1980/index.shtml">C&amp;O 1980 system</a>.</div>
       </div>
       <div class="contrib-row">
         <div class="contrib-name">Bob McCown</div>
@@ -1224,7 +1224,7 @@
       </div>
       <div class="contrib-row">
         <div class="contrib-name">Bob Milhaupt<a class="contrib-gh" href="https://github.com/JMRI/JMRI/pulls?q=author%3Adevel-bobm+">GitHub &rarr;</a></div>
-        <div class="contrib-desc">Fixed a problem with transponding messages in the LocoNet monitor, provided a lot of usability improvements in the LocoNet monitor, updated several LocoNet-related help pages, and provided significant help with the <a href="https://www.jmri.org/help/en/html/tools/uss/index.shtml">USSCTC tools</a>.</div>
+        <div class="contrib-desc">Fixed a problem with transponding messages in the LocoNet monitor, provided a lot of usability improvements in the LocoNet monitor, updated several LocoNet-related help pages, and provided significant help with the <a href="html/tools/uss/index.shtml">USSCTC tools</a>.</div>
       </div>
       <div class="contrib-row">
         <div class="contrib-name">Dennis Miller</div>
@@ -1264,7 +1264,7 @@
       </div>
       <div class="contrib-row">
         <div class="contrib-name">Robert Myers</div>
-        <div class="contrib-desc">Provided <a href="https://www.jmri.org/install/OLPC_XO.shtml">instructions for installing JMRI on an OLPC XO laptop</a></div>
+        <div class="contrib-desc">Provided <a href="../../install/OLPC_XO.shtml">instructions for installing JMRI on an OLPC XO laptop</a></div>
       </div>
       <div class="letter-head" id="N">N</div>
       <div class="contrib-row">
@@ -1787,7 +1787,7 @@
       <div style="margin-top: 2.5rem; padding-top: 1.5rem; border-top: 2px solid #e2e8f0;">
         <h2 class="!text-sm !font-semibold !text-[#554FA0] !m-0 !mb-4 !pb-2 !border-b !border-slate-200">Visualizations of JMRI Development Activity</h2>
 
-      <p>The <a href="https://www.jmri.org/community/visuals/codeflower.shtml">JMRI CodeFlower</a> provides a dynamic
+      <p>The <a href="../../community/visuals/codeflower.shtml">JMRI CodeFlower</a> provides a dynamic
       view of the structure of whole GitHub source code repository. It shows the relative size of
       the code in each file and the structure in which the files are stored.</p>
 
@@ -1800,14 +1800,14 @@
       "https://www.openhub.net/p/jmri/contributors/summary">contributors</a> and <a href=
       "https://www.openhub.net/p/jmri/commits/summary">commits</a>.</p>
 
-      <p>Dennis Miller created a <a href="https://www.jmri.org/community/visuals/codeswarm.shtml">Code
+      <p>Dennis Miller created a <a href="../../community/visuals/codeswarm.shtml">Code
       Swarm of JMRI development</a> that represents activity from inception to January 2009. A Code
       Swarm is a fascinating and dynamic visual representation of change as developers come and go
       and make changes to the files that make up a project. More information is available on the
-      <a href="https://www.jmri.org/community/visuals/codeswarm.shtml">Code Swarm</a> page.</p>
+      <a href="../../community/visuals/codeswarm.shtml">Code Swarm</a> page.</p>
       </div>
     </main>
   </div>
-  <!--#include virtual="/help/en/parts/Footer.shtml" -->
+  <!--#include virtual="parts/Footer.shtml" -->
 </body>
 </html>

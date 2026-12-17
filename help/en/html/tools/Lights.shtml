@@ -7,9 +7,9 @@
   <meta name="Author" content="Bob Jacobsen">
   <meta name="keywords" content="light lights hardware variable timed intensity automated layout control controls effect lighting model railroad JMRI CMRI panelpro tools dmx512">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
-  <link rel="icon" href="/images/jmri.ico" type="image/png">
+  <link rel="icon" href="../../../../images/jmri.ico" type="image/png">
   <script src="https://cdn.tailwindcss.com"></script>
-  <script src="/js/help.js"></script>
+  <script src="../../../../js/help.js"></script>
   <style>
     /* Base */
     *, *::before, *::after { box-sizing: border-box; }
@@ -207,10 +207,10 @@
     }
     .link-card:hover { box-shadow: 0 2px 12px rgba(85,79,160,0.12); }
   </style>
-  <!--#include virtual="/help/en/parts/FaceliftSidebar.shtml" -->
+  <!--#include virtual="../../parts/FaceliftSidebar.shtml" -->
 </head>
 <body>
-  <!--#include virtual="/help/en/parts/Header.shtml" -->
+  <!--#include virtual="../../parts/Header.shtml" -->
 
   <div style="display: flex; padding-top: 64px; min-height: calc(100vh - 64px);">
     <!--#include virtual="Sidebar.shtml" -->
@@ -546,7 +546,7 @@
         <a class="link-card" href="../../package/jmri/jmrit/beantable/LightAddEdit.shtml#varLight"><i class="fa fa-adjust" aria-hidden="true"></i> Adding/editing variable intensity Lights</a>
         <a class="link-card" href="../../package/jmri/jmrit/simplelightctrl/SimpleLightCtrl.shtml"><i class="fa fa-sliders" aria-hidden="true"></i> Manual Light Control Tool</a>
       </div>
-      <!--#include virtual="/help/en/parts/Footer.shtml" -->
+      <!--#include virtual="../../parts/Footer.shtml" -->
     </main>
     <!-- closes main -->
   </div>

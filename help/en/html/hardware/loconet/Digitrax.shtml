@@ -8,9 +8,9 @@
   "Digitrax LocoNet LocoBuffer LocoBuffer-II LocoBuffer-USB LocoBuffer-NG MS100 PR2 PR3 PR4 DCS210 DCS240 DCS100 DCS240 DCS50 DCS51 DB150 JMRI DCS210Plus">
 
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
-  <link rel="icon" href="/images/jmri.ico" type="image/png">
+  <link rel="icon" href="../../../../../images/jmri.ico" type="image/png">
   <script src="https://cdn.tailwindcss.com"></script>
-  <script src="/js/help.js"></script>
+  <script src="../../../../../js/help.js"></script>
   <style>
     /* Base */
     *, *::before, *::after { box-sizing: border-box; }
@@ -289,10 +289,10 @@
     .col-table.boardid li { list-style: disc; padding: 2px 0; }
     p.tm { font-size: 0.72rem; color: #64748b; }
   </style>
-  <!--#include virtual="/help/en/parts/FaceliftSidebar.shtml" -->
+  <!--#include virtual="../../../parts/FaceliftSidebar.shtml" -->
 </head>
 <body>
-  <!--#include virtual="/help/en/parts/Header.shtml" -->
+  <!--#include virtual="../../../parts/Header.shtml" -->
 
   <div style="display: flex; padding-top: 64px; min-height: calc(100vh - 64px);">
     <!--#include virtual="Sidebar.shtml" -->
@@ -1006,7 +1006,7 @@
 
         <li>JMRI normally sends an "ON" LocoNet message followed by an "OFF" LocoNet message
         when controlling switches, just like Digitrax throttles do. <span class="since">Since
-        <a href="https://www.jmri.org/releasenotes/jmri4.15.7.shtml" target="_blank">JMRI
+        <a href="../../../../../releasenotes/jmri4.15.7.shtml" target="_blank">JMRI
         4.15.7</a></span>, it is possible to configure JMRI to send only "ON" messages to
         turnouts, without sending "OFF" messages. Many accessory decoders work well when only
         receiving "ON" messages.
@@ -1513,7 +1513,7 @@
       Inc.</a></p>
 
 
-      <!--#include virtual="/help/en/parts/Footer.shtml" -->
+      <!--#include virtual="../../../parts/Footer.shtml" -->
     </main>
     <!-- closes main -->
   </div>

@@ -8,9 +8,9 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
-  <link rel="icon" href="/images/jmri.ico" type="image/png">
+  <link rel="icon" href="../../../images/jmri.ico" type="image/png">
   <script src="https://cdn.tailwindcss.com"></script>
-  <script src="/js/help.js"></script>
+  <script src="../../../js/help.js"></script>
   <style>
     /* Base */
     *, *::before, *::after { box-sizing: border-box; }
@@ -201,14 +201,14 @@
     .req-table td { padding: 5px 10px; border: 1px solid #e2e8f0; color: #374151; }
     .req-table tr:nth-child(even) td { background: #fafafa; }
   </style>
-  <!--#include virtual="/help/en/parts/FaceliftSidebar.shtml" -->
+  <!--#include virtual="../parts/FaceliftSidebar.shtml" -->
   <style>
     #side.fs dt.dtheader[style] { background: none; padding: 14px 8px 0 !important; font-size: 0.62rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.07em; color: #94a3b8; }
   </style>
 </head>
 
 <body>
-  <!--#include virtual="/help/en/parts/Header.shtml" -->
+  <!--#include virtual="../parts/Header.shtml" -->
   <div style="display: flex; padding-top: 64px; min-height: calc(100vh - 64px);">
     <!--#include virtual="Sidebar.shtml" -->
     <main style="flex: 1; min-width: 0; padding: 32px 24px 48px;">
@@ -219,9 +219,9 @@
           Documentation for all JMRI applications and tools — current release and legacy versions.
         </p>
         <div style="display: flex; gap: 10px; flex-wrap: wrap;">
-          <a href="/help/en/html/apps/DecoderPro/Tour.shtml"
+          <a href="../html/apps/DecoderPro/Tour.shtml"
              style="border: 1.5px solid rgba(255,255,255,0.55); color: white; font-size: 0.78rem; padding: 6px 16px; border-radius: 8px; text-decoration: none; font-weight: 500; background: rgba(255,255,255,0.1);">DecoderPro tour &rarr;</a>
-          <a href="/help/en/html/apps/index.shtml"
+          <a href="../html/apps/index.shtml"
              style="background: #9ACD32; color: #3c3880; font-size: 0.78rem; padding: 6px 16px; border-radius: 8px; text-decoration: none; font-weight: 700;">All applications</a>
         </div>
       </div>
@@ -262,9 +262,9 @@
       <div class="legacy-group">
         <div class="legacy-ver">v2.14</div>
         <div class="legacy-links">
-          <a class="legacy-link" href="https://jmri.org/manual/JMRI_2-14_manual/index.shtml">JMRI v2.14.1</a>
-          <a class="legacy-link" href="https://jmri.org/manual/DP3_2-14_manual/index.shtml">DecoderPro 3 v2.14</a>
-          <a class="legacy-link" href="https://jmri.org/manual/pdf/DP3_Man_2_14.pdf">PDF v2.14 (6.7MB) &darr;</a>
+          <a class="legacy-link" href="../../../manual/JMRI_2-14_manual/index.shtml">JMRI v2.14.1</a>
+          <a class="legacy-link" href="../../../manual/DP3_2-14_manual/index.shtml">DecoderPro 3 v2.14</a>
+          <a class="legacy-link" href="../../../manual/pdf/DP3_Man_2_14.pdf">PDF v2.14 (6.7MB) &darr;</a>
         </div>
       </div>
 
@@ -282,7 +282,7 @@
         <li>Controlling layout signals and lighting &mdash; <a href="../html/tools/Audio.shtml">SoundPro&trade;</a></li>
       </ul>
       <p style="font-size: 0.82rem; color: #374151; margin-bottom: 20px;">
-        All in one <a href="https://jmri.org/download/index.shtml">download</a>.
+        All in one <a href="../../../download/index.shtml">download</a>.
       </p>
 
       <p class="section-head">Take it step by step</p>
@@ -298,7 +298,7 @@
       </p>
       <p style="font-size: 0.82rem; color: #374151; line-height: 1.75; margin-bottom: 16px;">
         New here? Start with the
-        <a href="https://jmri.org/help/en/html/apps/DecoderPro/Tour.shtml">DecoderPro&reg; tour</a>
+        <a href="../html/apps/DecoderPro/Tour.shtml">DecoderPro&reg; tour</a>
         for an overview of what JMRI can do.
       </p>
       <div style="clear: both;"></div>
@@ -306,10 +306,10 @@
       <p class="section-head">System requirements</p>
       <p style="font-size: 0.82rem; color: #374151; line-height: 1.7; margin-bottom: 10px;">
         JMRI requires Java on
-        <a href="https://jmri.org/install/MacOSX.shtml">macOS</a>,
-        <a href="https://jmri.org/install/WindowsNew.shtml">Windows</a>, or
-        <a href="https://jmri.org/install/Linux.shtml">Linux</a>.
-        See the <a href="/java/index.shtml">Java installer page</a> for details.
+        <a href="../../../install/MacOSX.shtml">macOS</a>,
+        <a href="../../../install/WindowsNew.shtml">Windows</a>, or
+        <a href="../../../install/Linux.shtml">Linux</a>.
+        See the <a href="../../../java/index.shtml">Java installer page</a> for details.
       </p>
       <table class="req-table">
         <thead>
@@ -324,7 +324,7 @@
         </tbody>
       </table>
 
-      <!--#include virtual="/help/en/parts/Footer.shtml" -->
+      <!--#include virtual="../parts/Footer.shtml" -->
     </main>
   </div>
 </body>

@@ -6,9 +6,9 @@
   <title>JMRI Hardware Support - OpenLCB on TCS Hardware</title>
 
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
-  <link rel="icon" href="/images/jmri.ico" type="image/png">
+  <link rel="icon" href="../../../../../images/jmri.ico" type="image/png">
   <script src="https://cdn.tailwindcss.com"></script>
-  <script src="/js/help.js"></script>
+  <script src="../../../../../js/help.js"></script>
   <style>
     /* Base */
     *, *::before, *::after { box-sizing: border-box; }
@@ -269,10 +269,10 @@
     p.tm { font-size: 0.72rem; color: #64748b; }
     .since { display: inline-block; font-size: 0.7rem; font-weight: 700; color: #4d7a0e; background: #ecf7d9; border-radius: 999px; padding: 2px 10px; margin-left: 6px; vertical-align: middle; }
   </style>
-  <!--#include virtual="/help/en/parts/FaceliftSidebar.shtml" -->
+  <!--#include virtual="../../../parts/FaceliftSidebar.shtml" -->
 </head>
 <body>
-  <!--#include virtual="/help/en/parts/Header.shtml" -->
+  <!--#include virtual="../../../parts/Header.shtml" -->
 
   <div style="display: flex; padding-top: 64px; min-height: calc(100vh - 64px);">
     <!--#include virtual="Sidebar.shtml" -->
@@ -309,7 +309,7 @@
         <li>Via a direct network connection.</li>
       </ul>
 
-        <h3 id="roster">Roster Support <span class="since">Since <a href="https://www.jmri.org/releasenotes/jmri5.3.4.shtml">JMRI 5.3.4</a></span></h3>
+        <h3 id="roster">Roster Support <span class="since">Since <a href="../../../../../releasenotes/jmri5.3.4.shtml">JMRI 5.3.4</a></span></h3>
 
       <p>To copy the function labels from a DecoderPro roster entry to the corresponding locomotive entry in the CS-105 command station for use with UWT-100 throttles:</p>
 
@@ -349,7 +349,7 @@
 <p>Back to the <a href="index.shtml">main OpenLCB Help page</a></p>
 
 
-      <!--#include virtual="/help/en/parts/Footer.shtml" -->
+      <!--#include virtual="../../../parts/Footer.shtml" -->
     </main>
     <!-- closes main -->
   </div>

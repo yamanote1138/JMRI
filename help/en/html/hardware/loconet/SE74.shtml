@@ -8,9 +8,9 @@
   <meta name="keywords" content="Digitrax SE74 with JMRI">
 
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
-  <link rel="icon" href="/images/jmri.ico" type="image/png">
+  <link rel="icon" href="../../../../../images/jmri.ico" type="image/png">
   <script src="https://cdn.tailwindcss.com"></script>
-  <script src="/js/help.js"></script>
+  <script src="../../../../../js/help.js"></script>
   <style>
     /* Base */
     *, *::before, *::after { box-sizing: border-box; }
@@ -282,10 +282,10 @@
     .col-table.examples td:not(.ctype) { font-weight: 400; color: inherit; }
     .col-table.examples tr.grp td { border-top: 2px solid #c7c3e8; }
   </style>
-  <!--#include virtual="/help/en/parts/FaceliftSidebar.shtml" -->
+  <!--#include virtual="../../../parts/FaceliftSidebar.shtml" -->
 </head>
 <body>
-  <!--#include virtual="/help/en/parts/Header.shtml" -->
+  <!--#include virtual="../../../parts/Header.shtml" -->
 
   <div style="display: flex; padding-top: 64px; min-height: calc(100vh - 64px);">
     <!--#include virtual="Sidebar.shtml" -->
@@ -332,7 +332,7 @@
       </figure>
 
       <h2 id="configuring">Configuring the SE74 with JMRI</h2>
-      <p><span class="since">Since <a href="https://www.jmri.org/releasenotes/jmri5.3.4.shtml">JMRI 5.3.4</a></span>
+      <p><span class="since">Since <a href="../../../../../releasenotes/jmri5.3.4.shtml">JMRI 5.3.4</a></span>
       DecoderPro can configure the Op Switches of the SE74 so long as it has
       a LocoNet connection to the SE74.</p>
       <p>To do this, you open DecoderPro (as an individual application or via
@@ -911,7 +911,7 @@
       Inc.</a></p>
 
 
-      <!--#include virtual="/help/en/parts/Footer.shtml" -->
+      <!--#include virtual="../../../parts/Footer.shtml" -->
     </main>
     <!-- closes main -->
   </div>

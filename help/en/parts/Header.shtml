@@ -3,12 +3,12 @@
 <header id="jh" class="jh">
   <button id="show-side" class="jh-icon" onclick="side_open()" title="Show the sidebar"><i class="fa fa-bars"></i></button>
 
-  <a class="jh-logo" href="https://jmri.org" title="JMRI Home Page" accesskey="1">
+  <a class="jh-logo" href="/" title="JMRI Home Page" accesskey="1">
     <img src="/images/jmri-small.svg" alt="JMRI Logo">
   </a>
 
   <nav class="jh-nav" aria-label="Main">
-    <a data-sec="/download/" href="https://jmri.org/download/index.shtml" title="Get the JMRI software">Downloads</a>
+    <a data-sec="/download/" href="/download/index.shtml" title="Get the JMRI software">Downloads</a>
     <a data-sec="/html/apps/" href="/help/en/html/apps/index.shtml" title="Learn about JMRI applications">Applications</a>
     <a data-sec="/html/hardware/" href="/help/en/html/hardware/index.shtml" title="What hardware does JMRI support">Hardware</a>
     <a data-sec="/webtoc" href="/help/en/webtoc.shtml" title="JMRI Help Screens">Help Index</a>
@@ -30,7 +30,7 @@
   <div id="jh-results" class="jh-panel jh-results" role="listbox" hidden></div>
 
   <nav id="jh-menu" class="jh-panel jh-menu" aria-label="Main" hidden>
-    <a data-sec="/download/" href="https://jmri.org/download/index.shtml">Downloads</a>
+    <a data-sec="/download/" href="/download/index.shtml">Downloads</a>
     <a data-sec="/html/apps/" href="/help/en/html/apps/index.shtml">Applications</a>
     <a data-sec="/html/hardware/" href="/help/en/html/hardware/index.shtml">Hardware</a>
     <a data-sec="/webtoc" href="/help/en/webtoc.shtml">Help Index</a>
