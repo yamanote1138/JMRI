@@ -1,0 +1,9 @@
+name: Old hold
+on:
+  pull_request:
+    types: [opened]
+jobs:
+  check-pr:
+    runs-on: ubuntu-latest
+    steps:
+      - run: exit 1
