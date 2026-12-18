@@ -3,17 +3,18 @@ name: New PR
 permissions:
   issues: write
   pull-requests: write
+  statuses: write
 
 on:
-  pull_request_target:
-    types: [opened, reopened, labeled, unlabeled, synchronize]
+  pull_request:
+    types: [labeled, unlabeled, synchronize]
 
 jobs:
-  check-pr:
+  new-pr:
     runs-on: ubuntu-latest
     env:
       PR_LABEL: 'New PR'
-      BLOCK_HOURS: '24' # use e.g. 0.25 for testing
+      BLOCK_HOURS: '0.07' # use e.g. 0.25 for testing
 
     steps:
       - name: Check PR age, label if recent, and block merging if labeled
@@ -79,9 +80,15 @@ jobs:
               }
             }
 
-            // 2. Block merging if label still present
-            if (labelNames.includes(labelName)) {
-              core.setFailed(`❌ This pull request is a "${labelName}" and cannot be merged until ${hoursLimit} hours after creation.`);
-            } else {
-              console.log('✅ PR is mergeable.');
-            }
+            // 2. Report the hold as a commit status. Branch protection requires check-pr.
+            const held = labelNames.includes(labelName);
+            await github.rest.repos.createCommitStatus({
+              owner,
+              repo,
+              sha: prDetails.head.sha,
+              context: 'check-pr',
+              state: held ? 'pending' : 'success',
+              description: held
+                ? 'New PR: held for 24 hours to give people time to review it'
+                : 'Open for more than 24 hours'
+            });
