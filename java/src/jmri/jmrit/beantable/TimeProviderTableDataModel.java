@@ -1,17 +1,22 @@
 package jmri.jmrit.beantable;
 
 import java.time.ZonedDateTime;
+import java.time.format.DateTimeFormatter;
+import java.time.format.FormatStyle;
 
 import jmri.*;
 
 import javax.annotation.Nonnull;
 import javax.swing.*;
 
+import jmri.time.TimeConsumer;
 import jmri.time.TimeProvider;
 import jmri.time.TimeProviderManager;
+import jmri.time.swing.TimeProviderDialog;
+import jmri.time.swing.TimeProviderSwingTools;
 
 /**
- * TableDataModel for the Clock Table.
+ * TableDataModel for the Time Provider Table.
  *
  * Split from {@link TimeProviderTableAction}
  *
@@ -19,6 +24,12 @@ import jmri.time.TimeProviderManager;
  * @author Steve Young Copyright (C) 2021
  */
 public class TimeProviderTableDataModel extends BeanTableDataModel<TimeProvider> {
+
+    public static final int RATECOL = BeanTableDataModel.NUMCOLUMN;
+    public static final int STATUSCOL = RATECOL + 1;
+    public static final int FOLLOWSCOL = STATUSCOL + 1;
+    public static final int EDITCOL = FOLLOWSCOL + 1;
+    private static final int COLUMNCOUNT = EDITCOL + 1;
 
     /**
      * Create a new Time Provider Table Data Model.
@@ -45,11 +56,7 @@ public class TimeProviderTableDataModel extends BeanTableDataModel<TimeProvider>
             return "?";
         }
         ZonedDateTime time = clock.getTime();
-        if (time != null) {
-            return time.toString();
-        } else {
-            return "";
-        }
+        return time == null ? "" : time.format(DateTimeFormatter.ofPattern("HH:mm"));
     }
 
     /** {@inheritDoc} */
@@ -83,12 +90,57 @@ public class TimeProviderTableDataModel extends BeanTableDataModel<TimeProvider>
         // we override setValueAt
     }
 
-    /*.* {@inheritDoc} *./
+    /** {@inheritDoc} */
+    @Override
+    public int getColumnCount() {
+        return COLUMNCOUNT + getPropertyColumnCount();
+    }
+
+    /** {@inheritDoc} */
+    @Override
+    public Object getValueAt(int row, int col) {
+        TimeProvider tp = getBySystemName(sysNameList.get(row));
+        if (tp == null) {
+            return super.getValueAt(row, col);
+        }
+        switch (col) {
+            case DELETECOL:
+                return isCellEditable(row, col) ? Bundle.getMessage("ButtonDelete") : "";
+            case RATECOL:
+                return tp.getRate().getRateString();
+            case STATUSCOL:
+                return getStatusText(tp);
+            case FOLLOWSCOL:
+                return getFollowsText(tp);
+            case EDITCOL:
+                return isCellEditable(row, col) ? Bundle.getMessage("ButtonEdit") : "";
+            default:
+                return super.getValueAt(row, col);
+        }
+    }
+
+    private String getStatusText(TimeProvider tp) {
+        switch (tp.getStatus()) {
+            case RUNNING:
+                return Bundle.getMessage("TimeProviderRunning");
+            case STOPPED:
+                return Bundle.getMessage("TimeProviderStopped");
+            default:
+                return Bundle.getMessage("TimeProviderError");
+        }
+    }
+
+    private String getFollowsText(TimeProvider tp) {
+        TimeProvider followed = tp instanceof TimeConsumer ? ((TimeConsumer) tp).getFollowedTimeProvider() : null;
+        return followed == null ? "-" : followed.getDisplayName();
+    }
+
+    /** {@inheritDoc} */
     @Override
     public void setValueAt(Object value, int row, int col) {
-        if (col == VALUECOL) {
-            getBySystemName(sysNameList.get(row)).setValue(value);
-            fireTableRowsUpdated(row, row);
+        if (col == EDITCOL) {
+            TimeProvider tp = getBySystemName(sysNameList.get(row));
+            SwingUtilities.invokeLater(() -> new TimeProviderDialog(null, tp).setVisible(true));
         } else {
             super.setValueAt(value, row, col);
         }
@@ -96,20 +148,70 @@ public class TimeProviderTableDataModel extends BeanTableDataModel<TimeProvider>
 
     /** {@inheritDoc} */
     @Override
-    public String getColumnName(int col) {
-        if (col == VALUECOL) {
-            return Bundle.getMessage("BlockValue");
+    public boolean isCellEditable(int row, int col) {
+        TimeProvider tp = getBySystemName(sysNameList.get(row));
+        switch (col) {
+            case VALUECOL:
+            case RATECOL:
+            case STATUSCOL:
+            case FOLLOWSCOL:
+                return false;
+            case DELETECOL:
+                return !InstanceManager.getDefault(TimeProviderManager.class).isPermanent(tp);
+            case EDITCOL:
+                return TimeProviderSwingTools.getConfiguratorForClass(tp.getClass()) != null;
+            default:
+                return super.isCellEditable(row, col);
         }
-        return super.getColumnName(col);
+    }
+
+    /** {@inheritDoc} */
+    @Override
+    public String getColumnName(int col) {
+        switch (col) {
+            case VALUECOL:
+                return Bundle.getMessage("TimeProviderColTime");
+            case RATECOL:
+                return Bundle.getMessage("TimeProviderColRate");
+            case STATUSCOL:
+                return Bundle.getMessage("TimeProviderColStatus");
+            case FOLLOWSCOL:
+                return Bundle.getMessage("TimeProviderColFollows");
+            case EDITCOL:
+                return Bundle.getMessage("ButtonEdit");
+            default:
+                return super.getColumnName(col);
+        }
     }
 
     /** {@inheritDoc} */
     @Override
     public Class<?> getColumnClass(int col) {
-        if (col == VALUECOL) {
-            return String.class;
-        } else {
-            return super.getColumnClass(col);
+        switch (col) {
+            case VALUECOL:
+            case RATECOL:
+            case STATUSCOL:
+            case FOLLOWSCOL:
+                return String.class;
+            case EDITCOL:
+                return JButton.class;
+            default:
+                return super.getColumnClass(col);
+        }
+    }
+
+    /** {@inheritDoc} */
+    @Override
+    public int getPreferredWidth(int col) {
+        switch (col) {
+            case RATECOL:
+            case STATUSCOL:
+            case EDITCOL:
+                return new JTextField(7).getPreferredSize().width;
+            case FOLLOWSCOL:
+                return new JTextField(15).getPreferredSize().width;
+            default:
+                return super.getPreferredWidth(col);
         }
     }
 
@@ -122,8 +224,9 @@ public class TimeProviderTableDataModel extends BeanTableDataModel<TimeProvider>
     /** {@inheritDoc} */
     @Override
     protected boolean matchPropertyName(java.beans.PropertyChangeEvent e) {
-        return true;
-        // return (e.getPropertyName().indexOf("alue")>=0);
+        // the table shows no seconds
+        return !TimeProvider.PROPERTY_CHANGE_SECONDS.equals(e.getPropertyName())
+                && !TimeProvider.PROPERTY_CHANGE_DATETIME.equals(e.getPropertyName());
     }
 
     /** {@inheritDoc} */
@@ -133,18 +236,17 @@ public class TimeProviderTableDataModel extends BeanTableDataModel<TimeProvider>
         return null;
     }
 
-    /**
-     * Additionally provide Clock value Class in value column.
-     * {@inheritDoc}
-     */
+    /** {@inheritDoc} */
     @Override
     public String getCellToolTip(JTable table, int row, int col) {
+        TimeProvider tp = getBySystemName(sysNameList.get(row));
         switch (col) {
             case VALUECOL:
-//                Clock m = getBySystemName(sysNameList.get(row));
-//                ZonedDateTime time = m.getTime();
-//                return (time == null ? null : time.getClass().getName());
-                return ZonedDateTime.class.getName();
+                ZonedDateTime time = tp.getTime();
+                return time == null ? null
+                        : time.format(DateTimeFormatter.ofLocalizedDateTime(FormatStyle.MEDIUM));
+            case STATUSCOL:
+                return tp.getMessage();
             default:
                 return super.getCellToolTip(table, row, col);
         }
