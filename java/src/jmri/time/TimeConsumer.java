@@ -28,6 +28,15 @@ public interface TimeConsumer extends TimeProvider {
     String PROPERTY_CHANGE_FOLLOWED = "followedTimeProvider";
 
     /**
+     * Property Change sent when a time provider lower in the chain changes to
+     * another time provider. For example, A follows B, and B changes from C to D.
+     * Then a listener on A gets this event, also if the time and the rate of C
+     * and D are equal. The values are the old and the new time provider that the
+     * lower one follows, here C and D.
+     */
+    String PROPERTY_CHANGE_CHAIN = "timeProviderChain";
+
+    /**
      * Get the time provider that this time provider follows now.
      * @return the time provider, or null if this time provider makes its own
      *         time now

@@ -84,6 +84,42 @@ public abstract class AbstractTimeConsumerTestBase {
     }
 
     @Test
+    public void testChangeInChainIsPassedOn() {
+        SelectTimeProvider lower = new SelectTimeProvider("IULOWER", internal).init();
+        SelectTimeProvider middle = new SelectTimeProvider("IUMIDDLE", lower).init();
+        AbstractTimeConsumer top = makeConsumer(middle);
+        // the same time, rate and status as the internal time provider of this test
+        InternalTimeProvider same = new InternalTimeProvider("IUSAME").init();
+        same.lockFromRunning();
+        same.setDateTime(START);
+
+        List<PropertyChangeEvent> events = recordEvents(top);
+        lower.setFollowedTimeProvider(same);
+        assertEquals(List.of(TimeConsumer.PROPERTY_CHANGE_CHAIN), names(events));
+        assertSame(top, events.get(0).getSource());
+        assertSame(internal, events.get(0).getOldValue());
+        assertSame(same, events.get(0).getNewValue());
+
+        top.dispose();
+        middle.dispose();
+        lower.dispose();
+        same.dispose();
+    }
+
+    @Test
+    public void testChainEventIsBeforeValueEvents() {
+        SelectTimeProvider lower = new SelectTimeProvider("IULOWER", internal).init();
+        AbstractTimeConsumer top = makeConsumer(lower);
+        List<PropertyChangeEvent> events = recordEvents(top);
+        lower.setFollowedTimeProvider(computer);
+        assertEquals(TimeConsumer.PROPERTY_CHANGE_CHAIN, events.get(0).getPropertyName());
+        assertTrue(names(events).contains(TimeProvider.PROPERTY_CHANGE_RUN), "events: " + names(events));
+        assertFalse(names(events).contains(TimeConsumer.PROPERTY_CHANGE_FOLLOWED), "events: " + names(events));
+        top.dispose();
+        lower.dispose();
+    }
+
+    @Test
     public void testSettersGoToFollowed() {
         assertTrue(consumer.canSetTime());
         assertTrue(consumer.canSetRun());

@@ -194,6 +194,9 @@ public abstract class AbstractTimeConsumer extends AbstractTimeProvider
     private void followedChanged(PropertyChangeEvent evt) {
         if (PROPERTY_CHANGE_MESSAGE.equals(evt.getPropertyName())) {
             fireMessageIfChanged(toOwnMessage((String) evt.getOldValue()));
+        } else if (PROPERTY_CHANGE_FOLLOWED.equals(evt.getPropertyName())
+                || PROPERTY_CHANGE_CHAIN.equals(evt.getPropertyName())) {
+            firePropertyChange(PROPERTY_CHANGE_CHAIN, evt.getOldValue(), evt.getNewValue());
         } else if (EVENTS_TO_PASS_ON.contains(evt.getPropertyName())) {
             firePropertyChange(evt.getPropertyName(), evt.getOldValue(), evt.getNewValue());
         }
