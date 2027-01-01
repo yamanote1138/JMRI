@@ -7,7 +7,9 @@ import jmri.InstanceManager;
 import jmri.Manager;
 import jmri.time.TimeProvider;
 import jmri.time.TimeProviderManager;
+import jmri.time.implementation.ComputerTimeProvider;
 import jmri.time.implementation.InternalTimeProvider;
+import jmri.time.implementation.SelectTimeProvider;
 import jmri.util.JUnitUtil;
 
 import org.junit.jupiter.api.*;
@@ -59,22 +61,44 @@ public class InternalTimeProviderManagerTest {
 
     @Test
     public void testFollowedCannotBeDeleted() {
-        JUnitUtil.useComputerTimeProvider();
-        TimeProvider main = manager.getTimeProvider();
-        for (Exception ex : assertCannotBeDeleted(computer())) {
-            assertTrue(ex.getMessage().contains(main.getDisplayName()), ex.getMessage());
+        TimeProvider other = new InternalTimeProvider("IUTESTOTHER").init();
+        manager.register(other);
+        TimeProvider consumer = new SelectTimeProvider("IUS1", other).init();
+        manager.register(consumer);
+        for (Exception ex : assertCannotBeDeleted(other)) {
+            assertTrue(ex.getMessage().contains(consumer.getDisplayName()), ex.getMessage());
         }
     }
 
     @Test
-    public void testNotFollowedCanBeDeleted() throws PropertyVetoException {
-        TimeProvider computer = computer();
-        manager.deleteBean(computer, Manager.PROPERTY_DO_DELETE);
-        assertNull(manager.getBySystemName(computer.getSystemName()), "deleted");
+    public void testConsumerCanBeDeleted() throws PropertyVetoException {
+        TimeProvider consumer = new SelectTimeProvider("IUS1", null).init();
+        manager.register(consumer);
+        manager.deleteBean(consumer, Manager.PROPERTY_DO_DELETE);
+        assertNull(manager.getBySystemName("IUS1"), "deleted");
+    }
+
+    @Test
+    public void testComputerTimeProviderCantBeDeleted() {
+        // nothing follows it
+        for (Exception ex : assertCannotBeDeleted(computer())) {
+            assertTrue(ex.getMessage().startsWith("The computer time provider can't be de"), ex.getMessage());
+        }
+    }
+
+    @Test
+    public void testIsPermanent() {
+        assertTrue(manager.isPermanent(internal), "internal");
+        assertTrue(manager.isPermanent(manager.getTimeProvider()), "main");
+        assertTrue(manager.isPermanent(computer()), "computer");
+
+        TimeProvider other = new SelectTimeProvider("IUS1", null).init();
+        manager.register(other);
+        assertFalse(manager.isPermanent(other), "made by the user");
     }
 
     private TimeProvider computer() {
-        return manager.getBySystemName(manager.makeSystemName("SystemClock"));
+        return manager.getBySystemName(manager.makeSystemName(ComputerTimeProvider.DEFAULT_NAME));
     }
 
     private List<Exception> assertCannotBeDeleted(TimeProvider tp) {

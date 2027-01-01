@@ -5,6 +5,7 @@ import java.beans.PropertyVetoException;
 
 import javax.annotation.Nonnull;
 
+import jmri.time.implementation.ComputerTimeProvider;
 import jmri.time.implementation.InternalTimeProvider;
 import jmri.time.implementation.SelectTimeProvider;
 import jmri.managers.AbstractTimeProviderManager;
@@ -42,7 +43,7 @@ public class InternalTimeProviderManager extends AbstractTimeProviderManager {
 
     /**
      * {@inheritDoc}
-     * The internal time provider and the main time provider can't be deleted.
+     * The internal, the main and the computer time provider can't be deleted.
      */
     @Override
     public void deleteBean(@Nonnull TimeProvider bean, @Nonnull String property) throws PropertyVetoException {
@@ -54,12 +55,16 @@ public class InternalTimeProviderManager extends AbstractTimeProviderManager {
             throw new PropertyVetoException(Bundle.getMessage("MainTimeProviderCantBeDeleted"),
                     new PropertyChangeEvent(this, PROPERTY_DO_NOT_DELETE, bean, null));
         }
+        if (isComputerTimeProvider(bean)) {
+            throw new PropertyVetoException(Bundle.getMessage("ComputerTimeProviderCantBeDeleted"),
+                    new PropertyChangeEvent(this, PROPERTY_DO_NOT_DELETE, bean, null));
+        }
         super.deleteBean(bean, property);
     }
 
     /**
      * {@inheritDoc}
-     * The internal time provider and the main time provider can't be deregistered.
+     * The internal, the main and the computer time provider can't be deregistered.
      * @throws IllegalArgumentException if the bean is one of them, or if another
      *         time provider follows the bean or can change to it
      */
@@ -71,7 +76,17 @@ public class InternalTimeProviderManager extends AbstractTimeProviderManager {
         if (isMainTimeProvider(bean)) {
             throw new IllegalArgumentException("The main time provider can't be deregistered");
         }
+        if (isComputerTimeProvider(bean)) {
+            throw new IllegalArgumentException("The computer time provider can't be deregistered");
+        }
         super.deregister(bean);
+    }
+
+    /** {@inheritDoc} */
+    @Override
+    public boolean isPermanent(@Nonnull TimeProvider timeProvider) {
+        return isInternalTimeProvider(timeProvider) || isMainTimeProvider(timeProvider)
+                || isComputerTimeProvider(timeProvider);
     }
 
     private boolean isMainTimeProvider(@Nonnull TimeProvider bean) {
@@ -80,6 +95,10 @@ public class InternalTimeProviderManager extends AbstractTimeProviderManager {
 
     private boolean isInternalTimeProvider(@Nonnull TimeProvider bean) {
         return bean.getSystemName().equals(makeSystemName(InternalTimeProvider.DEFAULT_NAME));
+    }
+
+    private boolean isComputerTimeProvider(@Nonnull TimeProvider bean) {
+        return bean.getSystemName().equals(makeSystemName(ComputerTimeProvider.DEFAULT_NAME));
     }
 
 }

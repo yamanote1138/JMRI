@@ -59,6 +59,19 @@ public class ProxyTimeProviderManagerTest {
     }
 
     @Test
+    public void testIsPermanent() {
+        ProxyTimeProviderManager proxy = (ProxyTimeProviderManager) InstanceManager.getDefault(TimeProviderManager.class);
+        TimeProviderManager internal = InstanceManager.getDefault(InternalSystemConnectionMemo.class)
+                .getTimeProviderManager();
+        proxy.register(new SelectTimeProvider("IUS1", null).init());
+        Assertions.assertEquals(4, proxy.getNamedBeanSet().size());
+        for (TimeProvider tp : proxy.getNamedBeanSet()) {
+            Assertions.assertEquals(!tp.getSystemName().equals("IUS1"), proxy.isPermanent(tp), tp.getSystemName());
+            Assertions.assertEquals(internal.isPermanent(tp), proxy.isPermanent(tp), tp.getSystemName());
+        }
+    }
+
+    @Test
     public void testDisposeOrder() {
         TimeProviderManager manager = InstanceManager.getDefault(TimeProviderManager.class);
         manager.getBySystemName("IU" + InternalTimeProvider.DEFAULT_NAME).dispose();

@@ -15,6 +15,9 @@ import jmri.util.TimerUtil;
  */
 public class ComputerTimeProvider extends AbstractTimeProvider {
 
+    /** The name, without the system prefix, of the computer time provider. */
+    public static final String DEFAULT_NAME = "SystemClock";
+
     // System date and time always has the rate 1:1.
     private static final Rate RATE = new IntegerRate(1);
     private static final int _100_MILLISECONDS = 100;

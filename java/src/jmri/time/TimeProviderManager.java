@@ -22,4 +22,14 @@ public interface TimeProviderManager extends Manager<TimeProvider> {
     @Nonnull
     TimeProvider getTimeProvider();
 
+    /**
+     * Is this a time provider that JMRI makes at startup and that can never be deleted?
+     * @param timeProvider the time provider
+     * @return true if it can never be deleted, false if the user can delete it
+     *         when no other time provider follows it
+     */
+    default boolean isPermanent(@Nonnull TimeProvider timeProvider) {
+        return false;
+    }
+
 }

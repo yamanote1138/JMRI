@@ -42,7 +42,7 @@ public class ProxyTimeProviderManager extends AbstractProxyManager<TimeProvider>
             register(newInternalTimeProvider);
             internalTimeProvider = newInternalTimeProvider;
         }
-        String systemClockName = internalManager.makeSystemName("SystemClock");
+        String systemClockName = internalManager.makeSystemName(ComputerTimeProvider.DEFAULT_NAME);
         if (internalManager.getBySystemName(systemClockName) == null) {
             register(new ComputerTimeProvider(systemClockName).init());
         }
@@ -113,6 +113,13 @@ public class ProxyTimeProviderManager extends AbstractProxyManager<TimeProvider>
     @Nonnull
     public final TimeProvider getTimeProvider() {
         return makeInternalManager().getTimeProvider();
+    }
+
+    /** {@inheritDoc} */
+    @Override
+    public boolean isPermanent(@Nonnull TimeProvider timeProvider) {
+        Manager<TimeProvider> manager = getManager(timeProvider.getSystemName());
+        return manager instanceof TimeProviderManager && ((TimeProviderManager) manager).isPermanent(timeProvider);
     }
 
     // initialize logging
